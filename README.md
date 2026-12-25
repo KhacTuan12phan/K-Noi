@@ -6,6 +6,12 @@ Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm n
 
 **Xem bản chạy thật:** https://k-noi.vercel.app
 
+**Video demo (3 phút 47 giây):** https://www.youtube.com/watch?v=XqEjeYBoSgc
+
+[![Xem video demo K-Nối trên YouTube](https://img.youtube.com/vi/XqEjeYBoSgc/hqdefault.jpg)](https://www.youtube.com/watch?v=XqEjeYBoSgc)
+
+Giọng đọc trong video là giọng máy, dùng dữ liệu VAIS-1000 (CC BY 4.0).
+
 > Mọi người bệnh, bếp, xe và số tiền trong prototype là dữ liệu mẫu. Không nhập thông tin người bệnh thật.
 
 ## Chạy trên máy
@@ -83,7 +89,6 @@ js/man-hinh-doi-tac.js       Nhà hảo tâm, bếp và tài xế
 js/man-hinh-ai.js            Bên trong AI, dành cho giám khảo
 js/kich-ban-demo.js          Kịch bản demo 7 bước
 js/ung-dung.js               Vẽ màn hình, xử lý thao tác, khởi động
-video/                       Mã dựng video demo
 ```
 
 Các tệp trong `js/` dùng chung biến toàn cục, nên phải nạp đúng thứ tự ghi trong `index.html`.
