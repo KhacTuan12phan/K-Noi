@@ -4,7 +4,7 @@ Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm n
 
 Đây là prototype bấm được, dự thi VNPT AI Hackathon 2026, Track 1 The Dreamer, đề số 2 (khám chữa bệnh, vận hành bệnh viện, trải nghiệm người bệnh).
 
-**Xem bản chạy thật:** https://k-noi.vercel.app
+**Xem bản chạy thật:** https://knoi.io.vn
 
 **Video demo (3 phút 47 giây):** https://www.youtube.com/watch?v=XqEjeYBoSgc
 
