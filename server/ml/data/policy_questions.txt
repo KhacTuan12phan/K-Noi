@@ -1,0 +1,29 @@
+# Câu hỏi tự soạn để đo phần tra cứu. Mỗi dòng: mã điều khoản mong đợi | câu hỏi. "-" là ngoài phạm vi, phải từ chối.
+bhyt-95 | Nhà tôi có sổ cận nghèo thì bảo hiểm trả bao nhiêu?
+bhyt-95 | Mẹ tôi về hưu, đi xạ trị phải tự trả mấy phần?
+bhyt-95 | Tôi hưởng lương hưu thì cùng chi trả bao nhiêu phần trăm?
+bhyt-100 | Hộ nghèo có phải đóng tiền viện phí không?
+bhyt-100 | Con tôi 4 tuổi, trẻ em có được trả toàn bộ không?
+bhyt-100 | Bố tôi là người có công thì được hưởng mức nào?
+bhyt-80 | Tôi là công nhân thì được hưởng mấy phần trăm?
+bhyt-80 | Em là sinh viên, bảo hiểm chi trả bao nhiêu?
+bhyt-80 | Nhà tôi tự mua thẻ theo hộ gia đình thì được trả mấy phần?
+bhyt-5-nam | Tôi đóng bảo hiểm liên tục hơn 5 năm có được thêm gì không?
+bhyt-5-nam | Trong năm đã cùng chi trả hơn 16 triệu thì có được miễn không?
+bhyt-5-nam | Giấy miễn cùng chi trả xin khi nào?
+bhyt-chi-phi-thap | Khám một lần hết 300 nghìn có phải trả tiền không?
+chuyen-tuyen | Ung thư vú ra bệnh viện K có cần giấy chuyển tuyến không?
+chuyen-tuyen | Tôi đi thẳng lên tuyến trên có bị tính trái tuyến không?
+chuyen-tuyen | Giấy chuyển viện năm ngoái còn dùng được không?
+ctxh-khan-cap | Hai bố con hết sạch đồ ăn, viện có giúp khẩn cấp không?
+ctxh-khan-cap | Tôi nhập viện gấp, không có quần áo để thay.
+ctxh-tu-van | Tôi muốn nói chuyện với người tư vấn tâm lý.
+ctxh-tu-van | Ai hướng dẫn tôi làm trợ cấp xã hội?
+ctxh-van-dong | Viện có nhận tiền ủng hộ của nhà hảo tâm không?
+ctxh-van-dong | Công ty tôi muốn tài trợ cho người bệnh thì làm sao?
+- | Thuốc này uống trước hay sau ăn?
+- | Hôm nay Hà Nội có mưa không?
+- | Khối u của tôi có di căn không?
+- | Mua vé máy bay ở đâu rẻ?
+- | Đội tuyển đá mấy giờ?
+- | Liều morphin tối đa là bao nhiêu?
