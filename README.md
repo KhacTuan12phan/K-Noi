@@ -16,13 +16,17 @@ Giọng đọc trong video là giọng máy, dùng dữ liệu VAIS-1000 (CC BY 
 
 ## Chạy trên máy
 
-Dự án là một trang tĩnh, không cần cài đặt hay build.
+Chỉ xem giao diện: tải về rồi mở `index.html` bằng trình duyệt.
+
+Chạy cả máy chủ, cần Python 3.11 trở lên:
 
 ```bash
-python3 -m http.server 8000
+cd server
+pip install -r requirements.txt
+uvicorn knoi.api:app
 ```
 
-Sau đó mở http://localhost:8000. Mở thẳng `index.html` bằng trình duyệt cũng được.
+Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs để thử từng API.
 
 ## Kịch bản demo 7 bước
 
@@ -38,15 +42,46 @@ Bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng củ
 | 6 | Nhà hảo tâm | Góp phần viện phí còn thiếu, không thấy tên và ảnh người bệnh |
 | 7 | Viện phí | Đối soát, xuất biên lai, so sánh hai cách ghép tiền |
 
-## Phần chạy thật và phần mô phỏng
+## Kiến trúc
 
-| Chạy thật trong trang | Đang mô phỏng, chờ gắn API |
-|---|---|
-| Chấm nguy cơ và xếp thứ tự ca | Chép lời tin thoại (VNPT SmartVoice) |
-| Chia quỹ, so sánh hai cách ghép tiền | Hiểu câu trả lời tự do (VNPT SmartBot) |
-| Dàn lịch bếp | Đọc ảnh giấy tờ (VNPT SmartReader) |
-| Ghép chuyến xe | Xác thực tài xế (VNPT eKYC) |
-| Đối soát và số liệu báo cáo | Tra điều khoản BHYT, viết nháp báo cáo (LLM) |
+```mermaid
+flowchart LR
+  A[Người bệnh<br>nói hoặc nhắn] --> V[SmartVoice<br>chép lời]
+  V --> P[Che số giấy tờ,<br>điện thoại, tên]
+  P --> T[Đọc tín hiệu:<br>tiền, đi lại, tinh thần, ý dừng]
+  T --> N{{Nhân viên<br>xác nhận}}
+  G[Giấy tờ] --> R[SmartReader] --> N
+  N --> K[Chấm nguy cơ]
+  N --> Q[Tra quyền lợi BHYT]
+  K --> D[Bếp, xe, viện phí]
+  Q --> D
+  D --> S[(Sổ đối soát)]
+```
+
+## Phần nào đã chạy thật
+
+| Phần | Trên trang web | Trên máy chủ |
+|---|---|---|
+| Chấm nguy cơ, dàn lịch bếp, ghép xe, chia quỹ | Chạy thật | Chạy thật, kiểm thử khớp với bản web |
+| Đối soát | Chạy thật | Chạy thật, khớp mã góp với sao kê, sổ chống sửa |
+| Đọc tín hiệu từ lời người bệnh | Mô phỏng | Chạy thật, mô hình tự huấn luyện |
+| Tra quyền lợi BHYT | Mô phỏng | Chạy thật phần tìm điều khoản, chưa có LLM viết câu trả lời |
+| Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
+| Đọc giấy tờ (VNPT SmartReader) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
+| Hội thoại (VNPT SmartBot), xác thực tài xế (VNPT eKYC) | Mô phỏng | Chưa làm |
+
+Trang web hiện chưa gọi máy chủ. Hai phần chạy độc lập và dùng chung dữ liệu mẫu.
+
+## Kết quả đo
+
+Đo bằng câu tự soạn, chưa có lời người bệnh thật. Bảng đầy đủ: [server/ml/report.md](server/ml/report.md).
+
+- **Đọc tín hiệu:** F1 trung bình 0,74, cách dò từ khóa đạt 0,60. Riêng tín hiệu "có ý dừng điều trị" đạt 0,87, so với 0,45.
+- **Tra quyền lợi:** đúng ngay kết quả đầu 0,82 trên 22 câu hỏi. Từ chối đúng cả 6 câu ngoài phạm vi, gồm câu hỏi về liều thuốc.
+- **Dàn lịch bếp:** đạt trung bình 98,7% mức cải thiện tối đa trên 60 lịch ngẫu nhiên, so với lời giải tối ưu có cùng số lần đổi ca.
+- **Ghép xe:** ưu tiên người nguy cơ cao chở được 18 người, lấp đầy xe thì được 19. Nhóm chọn cách đầu.
+
+Chưa tốt: mô hình còn báo nhầm 39% số câu không có tín hiệu, và chưa hơn dò từ khóa ở hai tín hiệu "thiếu tiền" và "khó đi lại". Vì vậy kết quả chỉ dùng để nhắc nhân viên gọi lại.
 
 ## Cách tính
 
@@ -73,24 +108,43 @@ Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ
 - Nhà hảo tâm chỉ thấy hoàn cảnh ẩn danh khi người bệnh đồng ý.
 - K-Nối không chẩn đoán và không kê thuốc.
 
+## Kiểm thử
+
+```bash
+cd server
+pip install -r requirements-dev.txt
+python -m pytest            # kiểm thử, cần Node.js để so với bản web
+python -m ml.train_signals  # huấn luyện lại mô hình đọc tín hiệu
+python -m ml.evaluate       # đo lại và ghi ml/report.md
+```
+
+GitHub tự chạy kiểm thử mỗi khi có thay đổi trên nhánh `main`.
+
 ## Cấu trúc mã nguồn
 
-HTML, CSS và JavaScript thuần, không dùng framework. Thư viện ngoài duy nhất là phông chữ Be Vietnam Pro từ Google Fonts.
-
 ```
-index.html                   Khung trang, thanh điều hướng, logo và hình SVG
-css/style.css                Màu, chữ, bố cục, nền sáng và nền tối
-js/tien-ich.js               Hàm dùng chung: định dạng tiền, ngày giờ, biểu tượng
-js/du-lieu-mau.js            Dữ liệu mẫu: ca bệnh, bếp, xe, tuyến đường
-js/loi-tinh-toan.js          Chấm nguy cơ, dàn lịch bếp, ghép xe, so sánh cách ghép tiền
-js/man-hinh-nhan-vien.js     Ca cần giúp, Bếp 0đ, Chuyến xe 0đ, Viện phí, Báo cáo
-js/man-hinh-nguoi-benh.js    Hỏi thăm, phiếu cơm và xe, quyền riêng tư
-js/man-hinh-doi-tac.js       Nhà hảo tâm, bếp và tài xế
-js/man-hinh-ai.js            Bên trong AI, dành cho giám khảo
-js/kich-ban-demo.js          Kịch bản demo 7 bước
-js/ung-dung.js               Vẽ màn hình, xử lý thao tác, khởi động
+index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
+  js/loi-tinh-toan.js        Lõi tính toán bản web
+  js/man-hinh-*.js           Từng màn hình
+server/knoi/                 Máy chủ, Python và FastAPI
+  risk.py                    Chấm nguy cơ, kèm lý do
+  kitchen.py                 Dàn lịch bếp: bản nhanh và bản tối ưu
+  rides.py, funding.py       Ghép xe, chia tiền và duyệt gói
+  signals.py                 Đọc tín hiệu, bắt dấu hiệu nguy cấp
+  policy.py                  Tra quyền lợi, không có nguồn thì không trả lời
+  privacy.py                 Che thông tin định danh
+  ledger.py                  Sổ đối soát chống sửa
+  vnpt.py                    Lớp kết nối VNPT AI
+  api.py                     Các API
+server/ml/                   Dữ liệu huấn luyện, huấn luyện, đo chất lượng
+server/tests/                Kiểm thử
 ```
 
 Các tệp trong `js/` dùng chung biến toàn cục, nên phải nạp đúng thứ tự ghi trong `index.html`.
 
-Dự án chưa có máy chủ, cơ sở dữ liệu và chưa gọi API thật.
+## Còn thiếu trước khi dùng thật
+
+- Đăng nhập cho nhân viên và người bệnh. Hiện chỉ có một khóa chung cho nhân viên.
+- Cơ sở dữ liệu. Hiện dữ liệu nằm trong bộ nhớ và mất khi tắt máy chủ.
+- Cán bộ BHYT rà lại các điều khoản trong `policies.json`.
+- Câu nói thật của người bệnh, có đồng ý và đã che danh tính, để huấn luyện và đo lại.
