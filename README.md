@@ -8,7 +8,7 @@ Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm n
 
 **Video demo (3 phút 47 giây):** https://www.youtube.com/watch?v=XqEjeYBoSgc
 
-[![Xem video demo K-Nối trên YouTube](https://img.youtube.com/vi/XqEjeYBoSgc/hqdefault.jpg)](https://www.youtube.com/watch?v=XqEjeYBoSgc)
+[![Xem video demo K-Nối trên YouTube](https://img.youtube.com/vi/XqEjeYBoSgc/maxresdefault.jpg)](https://www.youtube.com/watch?v=XqEjeYBoSgc)
 
 Giọng đọc trong video là giọng máy, dùng dữ liệu VAIS-1000 (CC BY 4.0).
 
