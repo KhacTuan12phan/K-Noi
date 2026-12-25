@@ -69,13 +69,23 @@ Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ
 
 ## Cấu trúc mã nguồn
 
-Toàn bộ nằm trong `index.html`, viết bằng HTML, CSS và JavaScript thuần:
+HTML, CSS và JavaScript thuần, không dùng framework. Thư viện ngoài duy nhất là phông chữ Be Vietnam Pro từ Google Fonts.
 
-1. Biến màu, chữ và kiểu dáng, có cả nền sáng và nền tối
-2. Logo và hình cành đào dạng SVG
-3. Dữ liệu mẫu: ca bệnh, bếp, xe
-4. Lõi tính toán: `risk`, `danLich`, `ghepXe`, `sim`
-5. Các màn hình trong đối tượng `V`
-6. Kịch bản demo và xử lý thao tác
+```
+index.html                   Khung trang, thanh điều hướng, logo và hình SVG
+css/style.css                Màu, chữ, bố cục, nền sáng và nền tối
+js/tien-ich.js               Hàm dùng chung: định dạng tiền, ngày giờ, biểu tượng
+js/du-lieu-mau.js            Dữ liệu mẫu: ca bệnh, bếp, xe, tuyến đường
+js/loi-tinh-toan.js          Chấm nguy cơ, dàn lịch bếp, ghép xe, so sánh cách ghép tiền
+js/man-hinh-nhan-vien.js     Ca cần giúp, Bếp 0đ, Chuyến xe 0đ, Viện phí, Báo cáo
+js/man-hinh-nguoi-benh.js    Hỏi thăm, phiếu cơm và xe, quyền riêng tư
+js/man-hinh-doi-tac.js       Nhà hảo tâm, bếp và tài xế
+js/man-hinh-ai.js            Bên trong AI, dành cho giám khảo
+js/kich-ban-demo.js          Kịch bản demo 7 bước
+js/ung-dung.js               Vẽ màn hình, xử lý thao tác, khởi động
+video/                       Mã dựng video demo
+```
 
-Thư viện ngoài duy nhất là phông chữ Be Vietnam Pro từ Google Fonts.
+Các tệp trong `js/` dùng chung biến toàn cục, nên phải nạp đúng thứ tự ghi trong `index.html`.
+
+Dự án chưa có máy chủ, cơ sở dữ liệu và chưa gọi API thật.
