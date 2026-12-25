@@ -1,0 +1,573 @@
+{
+ "note": "Dữ liệu mẫu tự soạn. Không có người bệnh, bếp hay nhà xe thật.",
+ "cases": [
+  {
+   "id": "KN-0142",
+   "name": "Chị Hạnh",
+   "age": 38,
+   "province": "Thanh Hóa",
+   "pickup": "Thanh Hóa",
+   "km": 155,
+   "route": "Nam",
+   "diagnosis": "ung thư vú",
+   "course": "hóa trị đợt 3/6",
+   "visit_in_days": 3,
+   "cost": 21400000,
+   "insurance_paid": 11800000,
+   "monthly_income": 5500000,
+   "missed_visits": 0,
+   "distress": 3,
+   "party_size": 2,
+   "reclining_seats": 0,
+   "diet": "mềm",
+   "days": 4,
+   "online_shares": 120,
+   "extra_benefit": 2600000,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  },
+  {
+   "id": "KN-0139",
+   "name": "Bác Tư",
+   "age": 67,
+   "province": "Nghệ An",
+   "pickup": "Vinh",
+   "km": 295,
+   "route": "Nam",
+   "diagnosis": "ung thư phổi",
+   "course": "xạ trị tuần 3",
+   "visit_in_days": 3,
+   "cost": 18000000,
+   "insurance_paid": 14400000,
+   "monthly_income": 2800000,
+   "missed_visits": 1,
+   "distress": 6,
+   "party_size": 2,
+   "reclining_seats": 1,
+   "diet": "mềm",
+   "days": 5,
+   "online_shares": 30,
+   "extra_benefit": 0,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "benefit_applied": false,
+   "approved": true,
+   "approved_by": "Chị Thu",
+   "fund_paid": 1800000,
+   "donated": 1800000,
+   "share_consent": true
+  },
+  {
+   "id": "KN-0136",
+   "name": "Anh Dũng",
+   "age": 29,
+   "province": "Ninh Bình",
+   "pickup": "Ninh Bình",
+   "km": 95,
+   "route": "Nam",
+   "diagnosis": "ung thư đại tràng",
+   "course": "hóa trị đợt 2/8",
+   "visit_in_days": 3,
+   "cost": 24600000,
+   "insurance_paid": 13100000,
+   "monthly_income": 7000000,
+   "missed_visits": 0,
+   "distress": 5,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "diet": "nhạt",
+   "days": 3,
+   "online_shares": 800,
+   "extra_benefit": 0,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  },
+  {
+   "id": "KN-0135",
+   "name": "Chị Thắm",
+   "age": 33,
+   "province": "Sơn La",
+   "pickup": "Sơn La",
+   "km": 300,
+   "route": "Tây Bắc",
+   "diagnosis": "ung thư vú",
+   "course": "hóa trị đợt 4/6",
+   "visit_in_days": 4,
+   "cost": 19800000,
+   "insurance_paid": 12400000,
+   "monthly_income": 3800000,
+   "missed_visits": 1,
+   "distress": 7,
+   "party_size": 2,
+   "reclining_seats": 0,
+   "diet": "thường",
+   "days": 4,
+   "online_shares": 60,
+   "extra_benefit": 1200000,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  },
+  {
+   "id": "KN-0131",
+   "name": "Cô Mận",
+   "age": 52,
+   "province": "Sơn La",
+   "pickup": "Mộc Châu",
+   "km": 190,
+   "route": "Tây Bắc",
+   "diagnosis": "ung thư cổ tử cung",
+   "course": "xạ trị tuần 2",
+   "visit_in_days": 4,
+   "cost": 12400000,
+   "insurance_paid": 10900000,
+   "monthly_income": 2100000,
+   "missed_visits": 2,
+   "distress": 7,
+   "party_size": 2,
+   "reclining_seats": 1,
+   "diet": "mềm",
+   "days": 5,
+   "online_shares": 10,
+   "extra_benefit": 0,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  },
+  {
+   "id": "KN-0128",
+   "name": "Cháu An",
+   "age": 9,
+   "province": "Phú Thọ",
+   "pickup": "Hòa Bình",
+   "km": 75,
+   "route": "Tây Bắc",
+   "diagnosis": "bạch cầu cấp",
+   "course": "hóa trị duy trì",
+   "visit_in_days": 4,
+   "cost": 17200000,
+   "insurance_paid": 9200000,
+   "monthly_income": 4500000,
+   "missed_visits": 0,
+   "distress": 4,
+   "party_size": 2,
+   "reclining_seats": 0,
+   "diet": "mềm",
+   "days": 3,
+   "online_shares": 9200,
+   "extra_benefit": 0,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  },
+  {
+   "id": "KN-0125",
+   "name": "Chị Liễu",
+   "age": 45,
+   "province": "Hải Phòng",
+   "pickup": "Hải Phòng",
+   "km": 120,
+   "route": "Đông",
+   "diagnosis": "ung thư tuyến giáp",
+   "course": "tái khám",
+   "visit_in_days": 5,
+   "cost": 3400000,
+   "insurance_paid": 2500000,
+   "monthly_income": 9000000,
+   "missed_visits": 0,
+   "distress": 2,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "diet": "thường",
+   "days": 1,
+   "online_shares": 5,
+   "extra_benefit": 0,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  },
+  {
+   "id": "KN-0121",
+   "name": "Ông Sáu",
+   "age": 71,
+   "province": "Thanh Hóa",
+   "pickup": "Thanh Hóa",
+   "km": 155,
+   "route": "Nam",
+   "diagnosis": "ung thư dạ dày",
+   "course": "hóa trị đợt 5/8",
+   "visit_in_days": 3,
+   "cost": 15600000,
+   "insurance_paid": 10400000,
+   "monthly_income": 2500000,
+   "missed_visits": 1,
+   "distress": 5,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "diet": "mềm",
+   "days": 3,
+   "online_shares": 15,
+   "extra_benefit": 0,
+   "flag": "",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "benefit_applied": false,
+   "approved": true,
+   "approved_by": "Chị Thu",
+   "fund_paid": 2600000,
+   "donated": 0,
+   "share_consent": true
+  },
+  {
+   "id": "KN-0144",
+   "name": "Anh Lộc",
+   "age": 41,
+   "province": "Hưng Yên",
+   "pickup": "Phố Nối",
+   "km": 65,
+   "route": "Đông",
+   "diagnosis": "ung thư gan",
+   "course": "nhập viện lần đầu",
+   "visit_in_days": 5,
+   "cost": 32000000,
+   "insurance_paid": 10000000,
+   "monthly_income": 8000000,
+   "missed_visits": 0,
+   "distress": 3,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "diet": "thường",
+   "days": 3,
+   "online_shares": 340,
+   "extra_benefit": 0,
+   "flag": "Ảnh hóa đơn trùng với một hồ sơ đã nộp tháng trước, và tổng tiền không khớp với các dòng cộng lại.",
+   "wants": {
+    "money": true,
+    "meals": true,
+    "ride": true,
+    "counselling": true
+   },
+   "share_consent": true
+  }
+ ],
+ "other_riders": [
+  {
+   "id": "KN-0110",
+   "pickup": "Vinh",
+   "km": 295,
+   "route": "Nam",
+   "visit_in_days": 3,
+   "party_size": 2,
+   "reclining_seats": 0,
+   "risk": 51
+  },
+  {
+   "id": "KN-0112",
+   "pickup": "Hà Tĩnh",
+   "km": 345,
+   "route": "Nam",
+   "visit_in_days": 3,
+   "party_size": 2,
+   "reclining_seats": 0,
+   "risk": 47
+  },
+  {
+   "id": "KN-0115",
+   "pickup": "Ninh Bình",
+   "km": 95,
+   "route": "Nam",
+   "visit_in_days": 3,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "risk": 33
+  },
+  {
+   "id": "KN-0117",
+   "pickup": "Thanh Hóa",
+   "km": 155,
+   "route": "Nam",
+   "visit_in_days": 3,
+   "party_size": 2,
+   "reclining_seats": 1,
+   "risk": 58
+  },
+  {
+   "id": "KN-0104",
+   "pickup": "Sơn La",
+   "km": 300,
+   "route": "Tây Bắc",
+   "visit_in_days": 4,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "risk": 44
+  },
+  {
+   "id": "KN-0107",
+   "pickup": "Hải Phòng",
+   "km": 120,
+   "route": "Đông",
+   "visit_in_days": 5,
+   "party_size": 2,
+   "reclining_seats": 0,
+   "risk": 40
+  },
+  {
+   "id": "KN-0108",
+   "pickup": "Phố Nối",
+   "km": 65,
+   "route": "Đông",
+   "visit_in_days": 5,
+   "party_size": 1,
+   "reclining_seats": 0,
+   "risk": 29
+  },
+  {
+   "id": "KN-0109",
+   "pickup": "Hải Phòng",
+   "km": 120,
+   "route": "Đông",
+   "visit_in_days": 5,
+   "party_size": 2,
+   "reclining_seats": 1,
+   "risk": 45
+  }
+ ],
+ "kitchens": [
+  {
+   "name": "Bếp Cổng Phụ",
+   "diets": [
+    "thường",
+    "mềm"
+   ]
+  },
+  {
+   "name": "Bếp Chùa Làng",
+   "diets": [
+    "chay",
+    "mềm"
+   ]
+  },
+  {
+   "name": "Bếp Phường",
+   "diets": [
+    "thường",
+    "nhạt"
+   ]
+  }
+ ],
+ "shifts": [
+  {
+   "kitchen": 0,
+   "weekday": 6,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 0,
+   "weekday": 6,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 1,
+   "weekday": 6,
+   "meal": 0,
+   "portions": 300
+  },
+  {
+   "kitchen": 2,
+   "weekday": 6,
+   "meal": 0,
+   "portions": 250
+  },
+  {
+   "kitchen": 2,
+   "weekday": 6,
+   "meal": 0,
+   "portions": 250
+  },
+  {
+   "kitchen": 0,
+   "weekday": 0,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 0,
+   "weekday": 0,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 1,
+   "weekday": 0,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 1,
+   "weekday": 0,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 2,
+   "weekday": 0,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 2,
+   "weekday": 0,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 2,
+   "weekday": 0,
+   "meal": 1,
+   "portions": 300
+  },
+  {
+   "kitchen": 0,
+   "weekday": 1,
+   "meal": 0,
+   "portions": 300
+  },
+  {
+   "kitchen": 1,
+   "weekday": 1,
+   "meal": 1,
+   "portions": 150
+  },
+  {
+   "kitchen": 1,
+   "weekday": 2,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 0,
+   "weekday": 2,
+   "meal": 1,
+   "portions": 200
+  },
+  {
+   "kitchen": 0,
+   "weekday": 3,
+   "meal": 0,
+   "portions": 300
+  },
+  {
+   "kitchen": 2,
+   "weekday": 3,
+   "meal": 0,
+   "portions": 200
+  },
+  {
+   "kitchen": 1,
+   "weekday": 3,
+   "meal": 1,
+   "portions": 150
+  },
+  {
+   "kitchen": 0,
+   "weekday": 4,
+   "meal": 0,
+   "portions": 300
+  },
+  {
+   "kitchen": 2,
+   "weekday": 4,
+   "meal": 1,
+   "portions": 200
+  },
+  {
+   "kitchen": 1,
+   "weekday": 5,
+   "meal": 0,
+   "portions": 250
+  },
+  {
+   "kitchen": 0,
+   "weekday": 5,
+   "meal": 1,
+   "portions": 200
+  }
+ ],
+ "lunch_need_by_weekday": [
+  300,
+  520,
+  540,
+  530,
+  510,
+  460,
+  340
+ ],
+ "dinner_ratio": 0.7,
+ "vehicles": [
+  {
+   "id": "X1",
+   "name": "Xe 16 chỗ",
+   "owner": "Nhà xe mẫu A",
+   "route": "Nam",
+   "visit_in_days": 3,
+   "seats": 15,
+   "reclining_seats": 2,
+   "verified": true
+  },
+  {
+   "id": "X2",
+   "name": "Xe 7 chỗ",
+   "owner": "Nhóm lái xe tình nguyện mẫu",
+   "route": "Tây Bắc",
+   "visit_in_days": 4,
+   "seats": 6,
+   "reclining_seats": 1,
+   "verified": true
+  }
+ ],
+ "hospital_fund": 20000000,
+ "simulated_donation": 30000000
+}
