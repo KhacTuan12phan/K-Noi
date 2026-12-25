@@ -1,0 +1,87 @@
+{
+  "signals": {
+    "train_size": 224,
+    "test_size": 56,
+    "model": {
+      "labels": {
+        "tien": {
+          "precision": 0.73,
+          "recall": 0.57,
+          "f1": 0.64
+        },
+        "di_lai": {
+          "precision": 0.67,
+          "recall": 0.91,
+          "f1": 0.77
+        },
+        "tinh_than": {
+          "precision": 0.64,
+          "recall": 0.7,
+          "f1": 0.67
+        },
+        "dung": {
+          "precision": 0.91,
+          "recall": 0.83,
+          "f1": 0.87
+        }
+      },
+      "macro_f1": 0.736,
+      "false_alarm_rate": 0.39
+    },
+    "keywords": {
+      "labels": {
+        "tien": {
+          "precision": 0.69,
+          "recall": 0.64,
+          "f1": 0.67
+        },
+        "di_lai": {
+          "precision": 0.71,
+          "recall": 0.91,
+          "f1": 0.8
+        },
+        "tinh_than": {
+          "precision": 0.43,
+          "recall": 0.6,
+          "f1": 0.5
+        },
+        "dung": {
+          "precision": 0.5,
+          "recall": 0.42,
+          "f1": 0.45
+        }
+      },
+      "macro_f1": 0.605,
+      "false_alarm_rate": 0.56
+    }
+  },
+  "policy": {
+    "answerable": 22,
+    "recall_at_1": 0.82,
+    "recall_at_3": 0.91,
+    "out_of_scope": 6,
+    "refused": 6
+  },
+  "kitchen": {
+    "sample": {
+      "before": 2140,
+      "greedy": 503,
+      "greedy_moves": 8,
+      "optimal_same_moves": 503,
+      "optimal": 341,
+      "optimal_moves": 13
+    },
+    "random": {
+      "trials": 60,
+      "share_of_optimal_gain": 0.987,
+      "worst_share": 0.926,
+      "mean_extra_shortage": 20.7
+    }
+  },
+  "rides": {
+    "people_waiting": 26,
+    "by_risk": 18,
+    "fill_first": 19,
+    "seats": 21
+  }
+}
