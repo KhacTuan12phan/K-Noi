@@ -294,6 +294,7 @@ def ledger() -> dict:
 
 if (WEB / "index.html").exists():
     app.mount("/css", StaticFiles(directory=WEB / "css"), name="css")
+    app.mount("/img", StaticFiles(directory=WEB / "img"), name="img")
     app.mount("/js", StaticFiles(directory=WEB / "js"), name="js")
 
     @app.get("/", include_in_schema=False)

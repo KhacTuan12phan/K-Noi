@@ -5,7 +5,7 @@
 
 # K-Nối
 
-> Không ai phải đi qua ung thư một mình.
+> Không ai phải chống chọi với ung thư một mình.
 
 Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm người bệnh ung thư có nguy cơ bỏ điều trị và kết nối họ với đúng nguồn hỗ trợ.
 
@@ -170,7 +170,8 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/tri-thuc.js             Tri thức, sinh từ ontology.json
   js/loi-tinh-toan.js        Lõi tính toán bản web
   js/man-hinh-*.js           Từng màn hình, bắt đầu từ man-hinh-trang-chu.js
-  js/tranh-ve.js             Tranh minh họa và chân dung, vẽ bằng SVG
+  js/tranh-ve.js             Ô chữ cái đầu tên và ảnh đầu trang
+img/                         Ảnh minh họa do AI tạo, không phải người bệnh thật
 logo/                        Logo nền sáng, nền tối và biểu tượng
 server/knoi/                 Máy chủ, Python và FastAPI
   graph.py                   Mạng ngữ nghĩa: suy luận, đường đi, lý do loại
