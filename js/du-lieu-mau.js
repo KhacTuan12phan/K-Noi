@@ -132,7 +132,7 @@ const init = () => ({
   cases: [
     ca(
       'KN-0142',
-      'Cháu An',
+      'Cháu An Tâm',
       'cháu',
       10,
       'Đồng Nai',

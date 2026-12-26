@@ -2997,8 +2997,10 @@ section > .nguoi {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.hs dl:has(.rong) div:not(.rong) dd {
-  white-space: nowrap;
+@media (min-width: 641px) {
+  .hs dl:has(.rong) div:not(.rong) dd {
+    white-space: nowrap;
+  }
 }
 .hs dl .rong dd {
   max-width: 34ch;

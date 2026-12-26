@@ -38,8 +38,8 @@ const khop = (i) => {
 const G = [
   [
     'nguoi-benh',
-    'Hỏi thăm gia đình cháu An',
-    'Cháu An 10 tuổi, ung thư cơ, đang ở đợt hóa trị 3 trên 6. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn cho thấy điều bà chưa dám nói với bác sĩ.',
+    'Hỏi thăm gia đình cháu An Tâm',
+    'Cháu An Tâm 10 tuổi, ung thư cơ, đang ở đợt hóa trị 3 trên 6. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn cho thấy điều bà chưa dám nói với bác sĩ.',
     () => {
       S.ptab = 'hoi';
       while (S.q < 4) ans([2, 2, 8, 1][S.q]);
@@ -48,7 +48,7 @@ const G = [
   [
     'ca',
     'Đọc giấy tờ',
-    'Cháu An lên đầu danh sách cần gọi. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
+    'Cháu An Tâm lên đầu danh sách cần gọi. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
     () => {
       S.sel = 'KN-0142';
       if (!hanh().docs) doc(hanh());
@@ -124,5 +124,5 @@ const guide = () => {
     xong = S.step + (S.ran ? 1 : 0);
   $('#guide').innerHTML = S.open
     ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]}</p></div><div class="row">${S.step ? '<button class="b" data-a="prev">Lùi</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Chạy bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
-    : '<div class="g"><b>Câu chuyện của cháu An</b><button class="b" data-a="hide">Mở</button></div>';
+    : '<div class="g"><b>Câu chuyện của cháu An Tâm</b><button class="b" data-a="hide">Mở</button></div>';
 };

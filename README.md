@@ -37,7 +37,7 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 
 ## Kịch bản demo 7 bước
 
-Ở trang đầu, bấm **Đi cùng cháu An qua 7 bước**, rồi bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
+Ở trang đầu, bấm **Đi cùng cháu An Tâm qua 7 bước**, rồi bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
 
 | Bước | Màn hình | Điều xảy ra |
 |---|---|---|
@@ -64,7 +64,7 @@ Người bệnh, giấy tờ, quyền lợi, quỹ, bếp và xe được nối 
 
 ```mermaid
 flowchart LR
-  H[Cháu An] -->|nộp| G[Giấy xác nhận<br>hộ cận nghèo]
+  H[Cháu An Tâm] -->|nộp| G[Giấy xác nhận<br>hộ cận nghèo]
   G -->|chứng nhận| N[Hộ cận nghèo]
   N -->|được hưởng mức| M[BHYT trả 100%<br>từ 1/1/2026]
   N -.->|hết hiệu lực 31/12/2025| C[BHYT trả 95%]

@@ -15,7 +15,7 @@ const DO = [
 
 V.ai = () =>
   H('Bên trong AI', 'Chỗ nào cần AI, chỗ nào dùng luật tính được, và phần nào của prototype là mô phỏng.') +
-  `<section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến Vòng 2</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng ngữ nghĩa của cháu An</a></p></section>
+  `<section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến Vòng 2</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng ngữ nghĩa của cháu An Tâm</a></p></section>
  <section><h2>Kết quả đã đo</h2><table class="stack"><thead><tr><th>Việc</th><th>K-Nối</th><th>So với</th><th>Đo trên</th></tr></thead><tbody>${DO.map((r) => `<tr>${r.map((x, i) => `<td data-l="${['Việc', 'K-Nối', 'So với', 'Đo trên'][i]}">${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Câu thử và tình huống do nhóm tự soạn, chưa có lời người bệnh thật. <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/report.md">Bảng đầy đủ trên GitHub</a>.</p></section>
  <section><h2>Từng bước dùng gì</h2><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
     [

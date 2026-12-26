@@ -4,7 +4,7 @@ const Q = () => {
   const c = hanh();
   return [
     {
-      t: `Chào bà, con là trợ lý tự động của phòng Công tác xã hội. ${dm(hen(c.h))} An vào ${c.dot}. Tiền viện phí đợt này nhà mình lo được chưa bà?`,
+      t: `Chào bà, con là trợ lý tự động của phòng Công tác xã hội. ${dm(hen(c.h))} An Tâm vào ${c.dot}. Tiền viện phí đợt này nhà mình lo được chưa bà?`,
       o: ['Lo đủ rồi', 'Còn thiếu một ít', 'Chưa biết xoay đâu'],
       f: (i) => (c.xoay = [0, 0.6, 0.9][i]),
       v: ['', 'Tiền còn thiếu một ít.', 'Tiền viện phí chưa biết xoay đâu.'],
@@ -17,7 +17,7 @@ const Q = () => {
     },
     { t: 'Tuần qua lòng bà nặng tới mức nào? 0 là nhẹ nhõm, 10 là quá sức.', k: 1 },
     {
-      t: 'Có lúc nào bà nghĩ tới cho An dừng điều trị không?',
+      t: 'Có lúc nào bà nghĩ tới cho An Tâm dừng điều trị không?',
       o: ['Không', 'Có lúc', 'Đang định dừng'],
       f: (i) => (c.stop = [0, 0.5, 1][i]),
       v: ['', 'Có lúc bà nghĩ tới cho cháu dừng.', 'Bà đang định cho cháu dừng.'],
@@ -32,7 +32,7 @@ const ask = {
       ? `Xe ${v.t.toLowerCase().replace('xe ', '')} đón hai bà cháu ở ${c.don} lúc ${pickup(c.km)}, ${dm(truoc(c.h)).toLowerCase()}. Tài xế sẽ gọi trước 30 phút.`
       : c.ok
         ? 'Hai bà cháu đã được duyệt đi xe 0đ. Phòng đang xếp chuyến, có giờ là con nhắn bà ngay.'
-        : 'Phòng đang xem hồ sơ của An. Có xe con sẽ nhắn giờ đón.';
+        : 'Phòng đang xem hồ sơ của An Tâm. Có xe con sẽ nhắn giờ đón.';
   },
   'Tôi ăn ở đâu?': () => {
     const c = hanh();
@@ -46,7 +46,7 @@ const ask = {
     'Dạ, con đã báo chị Thu ở phòng Công tác xã hội. Chị Thu sẽ gọi cho bà trong giờ làm việc hôm nay.',
 };
 const END =
-  'Cảm ơn bà đã nói thật với con. Chuyện này hai bà cháu không phải lo một mình. Chị Thu ở phòng Công tác xã hội sẽ gọi bà trong hôm nay. Nếu An sốt, khó thở hoặc chảy máu, hãy gọi 115 hoặc tới cơ sở y tế gần nhất ngay.';
+  'Cảm ơn bà đã nói thật với con. Chuyện này hai bà cháu không phải lo một mình. Chị Thu ở phòng Công tác xã hội sẽ gọi bà trong hôm nay. Nếu An Tâm sốt, khó thở hoặc chảy máu, hãy gọi 115 hoặc tới cơ sở y tế gần nhất ngay.';
 /* câu đáp ngắn sau mỗi câu trả lời: ghi nhận việc cụ thể, không hô hào */
 const dap = (n, i) =>
   [
@@ -123,24 +123,24 @@ V['nguoi-benh'] = () => {
     b = c.ok
       ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Bắt đầu chiều ${dm(truoc(c.h)).toLowerCase()}.</p><p class="ma">Mã phiếu<b>${c.id}-C</b></p></div>
   <div class="t"><h3>${ic('xe')}Vé xe 0đ</h3><div class="big">${v ? pickup(c.km) + ', ' + c.don : 'Đang xếp chuyến'}</div><p>${dm(truoc(c.h))}, ${c.pp} chỗ. Tới viện khoảng 17:00.</p><p class="ma">Mã vé<b>${c.id}-X</b></p></div>
-  <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An vào viện đúng hẹn.' : 'Đợt này nhà mình không phải đóng thêm.'}</p></div>
+  <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An Tâm vào viện đúng hẹn.' : 'Đợt này nhà mình không phải đóng thêm.'}</p></div>
   <div class="t tron"><h3>${ic('tam')}Người trò chuyện</h3><div class="big">${c.dis >= 7 ? 'Tham vấn viên sẽ gọi' : c.dis >= 4 ? 'Gia đình cùng cảnh' : 'Hỏi thăm mỗi tuần'}</div><p>Bà có thể từ chối bất cứ lúc nào.</p></div>`
       : '<p><b>Chưa có phiếu.</b></p><p>Khi phòng Công tác xã hội duyệt gói hỗ trợ, phiếu cơm và vé xe sẽ hiện ở đây.</p><button class="b p" style="width:100%" data-a="tab" data-k="ptab" data-v="hoi">Trả lời hỏi thăm</button>';
   if (S.ptab === 'ben') {
     const L = [['thu', 'Chị Thu, phòng Công tác xã hội', c.ok ? c.note : 'Có gì khó bà cứ nhắn, không phiền đâu.']];
     if (c.ok) {
-      if (c.want.com) L.push(['bep', 'Cô bếp, ' + bepCho(c).t, 'Cô nấu món mềm cho An. Con ăn được bao nhiêu thì ăn, đừng ép con.']);
+      if (c.want.com) L.push(['bep', 'Cô bếp, ' + bepCho(c).t, 'Cô nấu món mềm cho An Tâm. Con ăn được bao nhiêu thì ăn, đừng ép con.']);
       if (c.want.xe && v) L.push(['tai', 'Bác tài, đón hai bà cháu ' + pickup(c.km), 'Lên xe mệt thì hai bà cháu cứ ngủ, tới nơi bác gọi.']);
       if (c.want.tam) L.push(['ban', c.dis >= 7 ? 'Cô Vân, tham vấn viên' : 'Chị Mai, có con cùng bệnh', c.dis >= 7 ? 'Tối nay cháu gọi. Bà không cần chuẩn bị gì đâu.' : 'Con của cháu đi qua đợt sáu rồi. Đêm nào khó ngủ thì bà nhắn cháu.']);
-      if (c.got || c.hold) L.push(['gop', 'Một người góp viện phí, xin giấu tên', S.loi[c.id] || 'Gửi An phần còn thiếu của đợt này.']);
+      if (c.got || c.hold) L.push(['gop', 'Một người góp viện phí, xin giấu tên', S.loi[c.id] || 'Gửi An Tâm phần còn thiếu của đợt này.']);
     }
     b = `<h2>${c.ok ? L.length + ' người đang lo cùng hai bà cháu' : 'Chị Thu đang ở đây với bà'}</h2><div class="vong">${L.map((x) => tay2(...x)).join('')}</div>${c.ok ? '' : '<p class="s">Khi gói hỗ trợ được duyệt, cô bếp, bác tài và người trò chuyện sẽ hiện thêm ở đây.</p>'}`;
   }
   if (S.ptab === 'rieng')
-    b = `<p><b>Bà quyết định ai được biết gì về An.</b></p><label class="sw"><span>Phòng Công tác xã hội dùng hồ sơ để xét hỗ trợ<br><small>Bắt buộc để nhận gói</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh ẩn danh cho nhà hảo tâm<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Tắt mục này thì ca biến mất ngay khỏi ứng dụng nhà hảo tâm. Phần cơm, xe và quỹ bệnh viện không bị ảnh hưởng.</p>`;
+    b = `<p><b>Bà quyết định ai được biết gì về An Tâm.</b></p><label class="sw"><span>Phòng Công tác xã hội dùng hồ sơ để xét hỗ trợ<br><small>Bắt buộc để nhận gói</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh ẩn danh cho nhà hảo tâm<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Tắt mục này thì ca biến mất ngay khỏi ứng dụng nhà hảo tâm. Phần cơm, xe và quỹ bệnh viện không bị ảnh hưởng.</p>`;
   return (
-    H('Người bệnh', 'Điện thoại của bà ngoại cháu An. Bà không còn thấy đường, nên mỗi câu hỏi đều có nút đọc to và An bấm giúp bà.') +
-    `<div class="duo"><div class="ph">${SB()}<header>${LK}<button class="goi" data-a="gap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.500 4L7.500 8.500c1 2 2 3 4 4L13 10.500l4 1.500v3c0 1-1 2-2 2C8.500 16.500 3.500 11.500 3 5c0-1 1-2 2-2z"/></svg>Gặp chị Thu</button></header><div class="hanh">${mat(MAT[c.id])}<p>${chao()}, hai bà cháu<br><b>An đã đi qua ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</b><br>Đợt ${dotCua(c)[0]} vào viện ${dm(hen(c.h))}</p>${canh(c)}</div><div class="in" id="scr">${b}</div>${tabs(
+    H('Người bệnh', 'Điện thoại của bà ngoại cháu An Tâm. Bà không còn thấy đường, nên mỗi câu hỏi đều có nút đọc to và An Tâm bấm giúp bà.') +
+    `<div class="duo"><div class="ph">${SB()}<header>${LK}<button class="goi" data-a="gap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.500 4L7.500 8.500c1 2 2 3 4 4L13 10.500l4 1.500v3c0 1-1 2-2 2C8.500 16.500 3.500 11.500 3 5c0-1 1-2 2-2z"/></svg>Gặp chị Thu</button></header><div class="hanh">${mat(MAT[c.id])}<p>${chao()}, hai bà cháu<br><b>An Tâm đã đi qua ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</b><br>Đợt ${dotCua(c)[0]} vào viện ${dm(hen(c.h))}</p>${canh(c)}</div><div class="in" id="scr">${b}</div>${tabs(
       'ptab',
       [
         ['hoi', 'Hỏi thăm'],
@@ -148,6 +148,6 @@ V['nguoi-benh'] = () => {
         ['ben', 'Bên bà'],
         ['rieng', 'Riêng tư'],
       ],
-    )}</div><div><div class="note">Nguy cơ bỏ điều trị của An lúc này là <b>${risk(c)}/100</b>. Gia đình không nhìn thấy điểm này, chỉ nhân viên thấy.</div>${side((l) => /SmartBot|SmartVoice|nguy cơ/.test(l.m), 'Phía sau màn hình')}</div></div>`
+    )}</div><div><div class="note">Nguy cơ bỏ điều trị của An Tâm lúc này là <b>${risk(c)}/100</b>. Gia đình không nhìn thấy điểm này, chỉ nhân viên thấy.</div>${side((l) => /SmartBot|SmartVoice|nguy cơ/.test(l.m), 'Phía sau màn hình')}</div></div>`
   );
 };
