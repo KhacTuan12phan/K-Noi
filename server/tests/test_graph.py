@@ -78,7 +78,7 @@ def test_sources_respect_conditions_and_consent(data, net):
 def test_kitchen_and_vehicle_choices(net):
     assert used(net.kitchens(HANH)) == ["Bếp Cổng Phụ", "Bếp Chùa Làng"]
     assert used(net.vehicles(HANH)) == ["X1"]
-    assert why_not(net.vehicles(HANH)) == {"X2": "Chạy Quốc lộ 6 Tây Bắc"}
+    assert why_not(net.vehicles(HANH)) == {"X2": "Chạy Quốc lộ 22 từ Tây Ninh"}
 
 
 def test_every_conclusion_can_be_traced(net, data):
@@ -116,7 +116,7 @@ def test_no_trip_breaks_a_hard_constraint():
     """200 tình huống ngẫu nhiên, gồm cả xe chưa xác thực và xe thiếu ghế ngả."""
     rng = random.Random(11)
     for _ in range(200):
-        routes, days = ["Nam", "Tây Bắc", "Đông"], [3, 4, 5]
+        routes, days = ["QL14", "QL22", "QL51"], [3, 4, 5]
         vehicles = [
             Vehicle(f"X{i}", "Xe", "", rng.choice(routes), rng.choice(days), rng.choice([4, 6, 15]), rng.randrange(3), rng.random() < 0.8)
             for i in range(4)

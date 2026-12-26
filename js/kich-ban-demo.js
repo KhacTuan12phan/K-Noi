@@ -82,7 +82,7 @@ const G = [
   [
     'xe',
     'Ghép chuyến xe 0đ',
-    'Một xe gom người từ Hà Tĩnh ra viện đúng lịch điều trị. Tuyến nào thiếu xe thì hiện ngay.',
+    'Một xe gom người từ Bù Đăng lên viện đúng lịch điều trị. Tuyến nào thiếu xe thì hiện ngay.',
     () => {
       S.ghep = 1;
       log(

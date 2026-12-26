@@ -13,7 +13,7 @@ from typing import Mapping, Sequence
 from . import risk
 from .models import Case, Rider, Vehicle
 
-MIN_KM = 60
+MIN_KM = 50
 
 
 @dataclass

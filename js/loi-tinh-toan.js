@@ -8,7 +8,7 @@ const parts = (c) => {
   const g = left(c);
   return [
     ['Tiền còn thiếu so với thu nhập 3 tháng', 35, g ? cl(Math.max(g / (c.inc * 3), c.ok ? 0 : c.xoay)) : 0],
-    ['Quãng đường và cách đi lại', 20, cl((c.km / 300) * c.di) * (c.ok && c.want.xe ? 0.2 : 1)],
+    ['Quãng đường và cách đi lại', 20, cl((c.km / 180) * c.di) * (c.ok && c.want.xe ? 0.2 : 1)],
     ['Mức nặng lòng tự chấm 0–10', 25, c.dis / 10],
     ['Từng trễ hẹn, từng nghĩ tới dừng', 20, cl(c.miss * 0.3 + c.stop)],
   ];
@@ -64,7 +64,7 @@ const danLich = () => {
 };
 const khach = () => [
   ...S.cases
-    .filter((c) => c.km >= 60 && !c.flag && c.want.xe && c.di >= 1)
+    .filter((c) => c.km >= 50 && !c.flag && c.want.xe && c.di >= 1)
     .map((c) => ({ ...c, r: risk({ ...c, ok: 0 }), tam: !c.ok })),
   ...EXT,
 ];

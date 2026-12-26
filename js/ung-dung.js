@@ -27,6 +27,7 @@ const draw = () => {
   b('#n-xe', S.veh.filter((v) => !v.ok).length);
   b('#n-vp', S.pl.filter((p) => !p.ok).length);
   guide();
+  moBanDo();
   if (!same) scrollTo(0, 0);
   if (a) document.getElementById(a)?.focus({ preventScroll: true });
   const s = $('#scr');
@@ -108,6 +109,41 @@ const A = {
   unghep() {
     S.ghep = 0;
     S.picked = {};
+    S.tre = {};
+    S.toi = {};
+    S.viTri = {};
+    S.chay = {};
+  },
+  len(d) {
+    S.picked[d.v] = !S.picked[d.v];
+    delete S.tre[d.v];
+    if (!S.picked[d.v]) delete S.toi[d.k];
+    if (!S.chay[d.k]) S.chay[d.k] = 2; /* đủ người thì xe tự đi tiếp tới điểm sau */
+    veLich(d, 'len-' + d.v);
+    chayXe();
+  },
+  tre(d) {
+    S.tre[d.v] = 1;
+    veLich(d, 'len-' + d.v);
+    say('Đã báo chị Thu gọi cho gia đình');
+  },
+  chay(d) {
+    if (S.toi[d.k]) {
+      delete S.toi[d.k];
+      S.viTri[d.k] = 0;
+      xeTheo(d.k).p.forEach((k) => (delete S.picked[k.id], delete S.tre[k.id]));
+      S.chay[d.k] = 0;
+    }
+    S.chay[d.k] = S.chay[d.k] === 1 ? 0 : 1;
+    if (S.chay[d.k] && BD[d.k]) {
+      BD[d.k].luc = performance.now() + 1100;
+      ngamXe(d.k, 1);
+    }
+    veLich(d, 'chay-' + d.k);
+    chayXe();
+  },
+  ngam(d) {
+    ngamXe(d.k, +d.v);
   },
   okxe(d) {
     S.veh.find((v) => v.id === d.v).ok = 1;
@@ -146,7 +182,7 @@ const A = {
       },
     );
     c.stop = 1;
-    log('SmartVoice', 'Tin thoại 9 giây', 'Bản chép lời, giọng Thanh Hóa');
+    log('SmartVoice', 'Tin thoại 9 giây', 'Bản chép lời, giọng miền Nam');
     log('Chấm nguy cơ', c.id, 'Ý định hoãn điều trị, lên ' + risk(c), 1);
     say('Đã báo nhân viên trực');
   },
@@ -223,7 +259,7 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const k = b.dataset.a;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke'].includes(k)) draw();
+  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam'].includes(k)) draw();
 });
 document.addEventListener('change', (e) => {
   const t = e.target;

@@ -22,6 +22,8 @@ ANSWER_VALUES = {
     "stop": (0.0, 0.5, 1.0),  # không, có lúc, đang định dừng
 }
 
+FAR_KM = 180  # xa cỡ này thì tính đủ điểm quãng đường: vùng Đông Nam Bộ về TP.HCM
+
 
 @dataclass(frozen=True)
 class Factor:
@@ -45,7 +47,7 @@ def factors(case: Case) -> list[Factor]:
         need = gap / (case.monthly_income * 3) if case.monthly_income else 1.0
         money = clamp(max(need, worry))
     ride_booked = case.approved and case.wants.get("ride", False)
-    distance = clamp(case.km / 300 * case.travel_difficulty) * (0.2 if ride_booked else 1)
+    distance = clamp(case.km / FAR_KM * case.travel_difficulty) * (0.2 if ride_booked else 1)
     return [
         Factor("money", "Tiền còn thiếu so với thu nhập 3 tháng", WEIGHTS["money"], money),
         Factor("distance", "Quãng đường và cách đi lại", WEIGHTS["distance"], distance),

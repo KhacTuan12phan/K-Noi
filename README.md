@@ -132,7 +132,7 @@ Chưa tốt: mô hình còn báo nhầm 39% số câu không có tín hiệu, v�
 | Yếu tố | Tối đa | Cách tính |
 |---|---|---|
 | Tiền còn thiếu | 35 | So với thu nhập ba tháng của gia đình |
-| Quãng đường | 20 | Theo số km tới viện và cách đi lại |
+| Quãng đường | 20 | Theo số km tới viện (180 km là đủ điểm) và cách đi lại |
 | Tinh thần | 25 | Mức nặng lòng người bệnh tự chấm, 0 đến 10 |
 | Nguy cơ bỏ hẹn | 20 | Số lần trễ hẹn và ý định dừng điều trị |
 

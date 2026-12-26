@@ -95,7 +95,7 @@ V.ca = () => {
 `,
     GOI = ` <section><div class="row sp"><h2>Gói hỗ trợ</h2><a href="#mang">Vì sao là gói này?</a></div><div class="pks">${tick('tien', 'Viện phí', c.ok ? fm(c.fund) + ' từ quỹ' : fm(quyCho(c)) + ' từ quỹ', l ? `Còn ${fm(l)} mời nhà hảo tâm góp, ${c.share ? 'thông tin đã ẩn danh' : 'người bệnh chưa cho chia sẻ hoàn cảnh'}.` : 'Đã đủ, không cần gọi thêm.')}
  ${tick('com', 'Bếp 0đ', suat(c) + ' suất, món ' + c.diet, `${bepCho(c).t}, ${c.pp} người ăn trưa và chiều trong ${c.days} ngày. Chế độ ăn do khoa chỉ định.`)}
- ${tick('xe', 'Chuyến xe 0đ', c.km < 60 ? 'Không cần xe' : c.di < 1 ? 'Đã có người đưa' : myx ? myx.t + ', ' + pickup(c.km) : vx ? vx.t + ' còn chỗ' : 'Chưa có xe', c.km < 60 ? 'Nhà gần viện.' : (vx ? `Đón ở ${c.don}, ${dm(truoc(c.h))}, tới viện 17:00. Phiếu cơm chiều mở sẵn.` : `Tuyến ${TUYEN[c.tuyen]} chưa có xe ngày ${dm(truoc(c.h))}. Đang gọi nhà xe.`) + (c.nga ? ' Cần ghế ngả.' : ''))}
+ ${tick('xe', 'Chuyến xe 0đ', c.km < 50 ? 'Không cần xe' : c.di < 1 ? 'Đã có người đưa' : myx ? myx.t + ', ' + pickup(c.km) : vx ? vx.t + ' còn chỗ' : 'Chưa có xe', c.km < 50 ? 'Nhà gần viện.' : (vx ? `Đón ở ${c.don}, ${dm(truoc(c.h))}, tới viện 17:00. Phiếu cơm chiều mở sẵn.` : `Tuyến ${TUYEN[c.tuyen]} chưa có xe ngày ${dm(truoc(c.h))}. Đang gọi nhà xe.`) + (c.nga ? ' Cần ghế ngả.' : ''))}
  ${tick('tam', 'Tinh thần', tam[0], tam[1])}</div>
  ${c.ok ? tay2('thu', 'Lời đã gửi kèm gói', c.note || loiThu(c)) : `<label class="viet-kem"><span>Viết vài chữ gửi kèm. Dòng này do người viết, AI không viết thay.</span><textarea class="viet" id="note" rows="2">${E(c.note || loiThu(c))}</textarea></label>`}
  <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${c.docs && c.chk && !c.flag ? '' : 'disabled'}>Duyệt gói cho ${c.n}</button><small>${c.flag && c.docs ? 'Đang khóa vì cần kiểm tra tay.' : c.docs && c.chk ? 'AI chỉ đề xuất. Nhân viên là người quyết định.' : 'Cần đọc và đối chiếu giấy tờ trước.'}</small>`}</div></section>`;
@@ -151,7 +151,7 @@ V.bep = () => {
  }
  <section class="cmp"><div><h2>Món hôm nay theo chỉ định của khoa</h2>${df.map((f) => `<div class="m"><span>${f[0]}: ${so(n * f[1])} suất</span><u><span style="width:${(f[1] * 100) / 0.58}%"></span></u></div>`).join('')}</div>
  <div><h2>Điều kiện để một bếp được nhận</h2><ul class="mv"><li>Giấy xác nhận an toàn thực phẩm còn hạn</li><li>Lưu mẫu món ăn 24 giờ</li><li>Ghi nhiệt độ lúc giao</li><li>Có bếp nhận thay khi hủy ca</li></ul></div></section>
- <p class="s">Vì sao cần: tại phường Tân Phú, TP.HCM, bếp 0đ của Mặt trận nấu ba đợt mỗi tháng, mỗi đợt 400–600 suất, theo <a href="https://tuoitre.vn/nhung-can-nha-tro-dac-biet-cua-benh-nhi-ung-thu-20240415082910414.htm">Tuổi Trẻ, 2024</a>. Số trong biểu đồ là dữ liệu mẫu.</p>`
+ <p class="s">Vì sao cần: ngay gần bệnh viện, tại phường Tân Phú cũ, bếp 0đ của Mặt trận nấu ba đợt mỗi tháng, mỗi đợt 400–600 suất, theo <a href="https://tuoitre.vn/nhung-can-nha-tro-dac-biet-cua-benh-nhi-ung-thu-20240415082910414.htm">Tuổi Trẻ, 2024</a>. Số trong biểu đồ là dữ liệu mẫu.</p>`
   );
 };
 
@@ -163,11 +163,6 @@ V.xe = () => {
     veP = act.flatMap((v) => v.p).reduce((s, k) => s + k.pp * k.km * 900, 0),
     by = {};
   con.forEach((k) => (by[k.tuyen] ??= []).push(k));
-  const stops = (v) => {
-    const m = {};
-    v.p.forEach((k) => (m[k.don] ??= { km: k.km, p: [] }).p.push(k));
-    return Object.entries(m).sort((a, b) => b[1].km - a[1].km);
-  };
   return (
     H(
       'Chuyến xe 0đ',
@@ -182,20 +177,8 @@ V.xe = () => {
        `<div class="note row sp"><span><b>Có xe mới xin tham gia:</b> ${v.t}, tuyến ${TUYEN[v.tuyen]}, ${dm(truoc(v.h))}. eKYC tài xế khớp, đăng kiểm còn hạn.</span><button class="b p" data-a="okxe" data-v="${v.id}">Nhận xe này</button></div>`,
    )
    .join('')}
- <div class="row" style="margin-bottom:18px">${S.ghep ? '<button class="b" data-a="unghep">Bỏ ghép</button><small>Ưu tiên người có nguy cơ cao, rồi mới tới số ghế và ghế ngả.</small>' : `<button class="b p" data-a="ghep">Ghép chuyến cho ${khach().length} gia đình</button><small>${S.veh.filter((v) => v.ok).length} xe đã sẵn sàng.</small>`}</div>
- ${act
-   .map(
-     (v) =>
-       `<article class="trip"><div class="row sp"><div><h2 style="margin:0">${TUYEN[v.tuyen]}, ${dm(truoc(v.h))}</h2><small>${v.t}, ${v.own}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small></div></div><ol class="stops">${stops(
-         v,
-       )
-         .map(
-           ([n, s]) =>
-             `<li><b>${pickup(s.km)} ${n}</b>${s.p.map((k) => `${k.n}${k.pp > 1 ? ' và ' + (k.pp - 1) + ' người nhà' : ''}${k.tam ? ' (giữ chỗ tạm)' : ''}`).join('<br>')}</li>`,
-         )
-         .join('')}<li><b>17:00</b>Bệnh viện</li></ol></article>`,
-   )
-   .join('')}
+ <div class="row" style="margin-bottom:18px">${S.ghep ? '<button class="b" data-a="unghep">Bỏ ghép</button><small>Ưu tiên người có nguy cơ cao, rồi mới tới số ghế và ghế ngả.</small>' : `<button class="b p" data-a="ghep">Ghép chuyến cho ${khach().length} gia đình</button><small>${S.veh.filter((v) => v.ok).length} xe đã sẵn sàng. Ghép xong sẽ thấy xe trên bản đồ và điểm danh từng người.</small>`}</div>
+ ${act.map(theXe).join('')}
  <section><h2>${S.ghep ? 'Chưa có chỗ' : 'Đang chờ ghép'}</h2>${
    con.length
      ? `<ul class="mv">${Object.entries(by)
@@ -209,7 +192,7 @@ V.xe = () => {
      : '<p>Mọi gia đình đã có chỗ.</p>'
  }</section>
  <section><h2>Trước khi xe chạy</h2><ul class="mv"><li>Khoa điều trị xác nhận người bệnh đủ sức đi đường</li><li>Tài xế chỉ thấy tên gọi, điểm đón và loại ghế, không thấy bệnh</li><li>Trễ quá 15 phút ở điểm đón thì nhân viên gọi cho gia đình</li></ul></section>
- <p class="s">Vì sao cần: chuyến xe miễn phí được đưa tin nhiều là dịp Tết, như 13 xe chở 360 người của Bệnh viện K đầu năm 2024 theo <a href="https://thoibaotaichinhvietnam.vn/tien-benh-nhan-ung-thu-ve-que-don-tet-tren-chuyen-xe-yeu-thuong-0-dong-144721.html">Thời báo Tài chính</a>. Giờ đón ước tính ở 45 km/giờ.</p>`
+ <p class="s">Vì sao cần: cơ sở II tiếp nhận khoảng 4.800–5.000 lượt mỗi ngày, đa số người bệnh từ miền Tây, Đông Nam Bộ và Tây Nguyên, theo <a href="https://tienphong.vn/benh-nhan-ung-thu-va-vat-cho-tu-sang-den-khuya-de-xa-tri-post1883955.tpo">Tiền Phong, 10/2026</a>. Chuyến xe miễn phí được đưa tin nhiều là dịp Tết, như 13 xe chở 360 người của Bệnh viện K đầu năm 2024 theo <a href="https://thoibaotaichinhvietnam.vn/tien-benh-nhan-ung-thu-ve-que-don-tet-tren-chuyen-xe-yeu-thuong-0-dong-144721.html">Thời báo Tài chính</a>. Giờ đón ước tính ở 45 km/giờ.</p>`
   );
 };
 

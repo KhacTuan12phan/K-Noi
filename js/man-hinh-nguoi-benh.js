@@ -10,7 +10,7 @@ const Q = () => {
       v: ['', 'Tiền còn thiếu một ít.', 'Tiền viện phí chưa biết xoay đâu.'],
     },
     {
-      t: 'Từ Thanh Hóa ra viện lần này chị đi bằng gì?',
+      t: 'Từ Đồng Xoài lên viện lần này chị đi bằng gì?',
       o: ['Có người nhà đưa', 'Đi xe khách', 'Chưa có cách đi'],
       f: (i) => (c.di = [0.4, 1, 1.5][i]),
       v: ['', 'Tôi đi xe khách.', 'Chưa có cách đi.'],

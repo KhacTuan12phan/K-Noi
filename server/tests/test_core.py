@@ -125,7 +125,7 @@ def test_rides_respect_every_limit(data):
 
 def test_unverified_vehicle_carries_nobody(data):
     riders = rides.riders_from_cases(data["cases"]) + data["other_riders"]
-    van = Vehicle("X9", "Xe 7 chỗ", "Chưa xác thực", "Đông", 5, 6, 1, verified=False)
+    van = Vehicle("X9", "Xe 7 chỗ", "Chưa xác thực", "QL51", 5, 6, 1, verified=False)
     trips, waiting = rides.match(riders, [van])
     assert trips[0].people == 0 and len(waiting) == len(riders)
 

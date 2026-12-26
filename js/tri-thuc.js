@@ -289,8 +289,8 @@ const TT = {
     ]
   },
   "routes": {
-    "Nam": "Quốc lộ 1 phía Nam",
-    "Tây Bắc": "Quốc lộ 6 Tây Bắc",
-    "Đông": "Quốc lộ 5 phía Đông"
+    "QL14": "Quốc lộ 14 từ Bù Đăng",
+    "QL22": "Quốc lộ 22 từ Tây Ninh",
+    "QL51": "Quốc lộ 51 từ Vũng Tàu"
   }
 };
