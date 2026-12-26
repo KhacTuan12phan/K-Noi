@@ -1,4 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo/K-Noi_logo_nen_toi.svg">
+  <img src="logo/K-Noi_logo.svg" alt="K-Nối" width="320">
+</picture>
+
 # K-Nối
+
+> Chữa bệnh đã đủ mệt rồi. Phần còn lại, mình lo cùng nhau.
 
 Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm người bệnh ung thư có nguy cơ bỏ điều trị và kết nối họ với đúng nguồn hỗ trợ.
 
@@ -30,17 +37,26 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 
 ## Kịch bản demo 7 bước
 
-Bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
+Ở trang đầu, bấm **Đi cùng chị Hạnh qua 7 bước**, rồi bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
 
 | Bước | Màn hình | Điều xảy ra |
 |---|---|---|
 | 1 | Người bệnh | Trả lời bốn câu hỏi ngắn, nguy cơ tăng từ 38 lên 77 |
-| 2 | Ca cần giúp | Đọc hai giấy tờ, chỉ ra một trường cần người đối chiếu |
-| 3 | Ca cần giúp | Rà quyền lợi BHYT, duyệt gói viện phí, cơm, xe, tinh thần |
+| 2 | Người cần giúp | Đọc hai giấy tờ, chỉ ra một trường cần người đối chiếu |
+| 3 | Người cần giúp | Rà quyền lợi BHYT, duyệt gói viện phí, cơm, xe, tinh thần |
 | 4 | Bếp 0đ | Dàn lại lịch nấu, suất thiếu giảm từ 2.140 còn 503 |
 | 5 | Chuyến xe 0đ | Ghép 18/26 người vào hai xe theo tuyến và ngày hẹn |
 | 6 | Nhà hảo tâm | Góp phần viện phí còn thiếu, không thấy tên và ảnh người bệnh |
 | 7 | Viện phí | Đối soát, xuất biên lai, so sánh hai cách ghép tiền |
+
+## Cách K-Nối nói với người bệnh
+
+- **Chữ viết tay chỉ dành cho lời của người thật.** Lời của máy luôn là chữ thường, để người bệnh biết mình đang nói với ai.
+- **Luôn có lối gặp người thật.** Nút "Gặp chị Thu" nằm sẵn trên mọi màn hình của người bệnh.
+- **Ghi nhận bằng việc cụ thể, không hô hào.** Trợ lý nói "Chuyện tiền để phòng cùng tính với chị", không nói "Cố lên".
+- **Mỗi đợt điều trị đã qua là một bông đào nở**, đợt sắp tới là nụ.
+
+Logo cũng theo ý đó: hai chiếc lá ở chữ K là hai bàn tay, dấu nối là trái tim, dấu mũ là mái nhà, chữ i nở một bông đào.
 
 ## Kiến trúc
 
@@ -105,7 +121,7 @@ Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ
 - AI chỉ đề xuất, nhân viên công tác xã hội duyệt mọi gói hỗ trợ.
 - Trường nào AI đọc dưới 85% độ chắc thì người phải đối chiếu bản gốc.
 - K-Nối không giữ tiền. Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp.
-- Nhà hảo tâm chỉ thấy hoàn cảnh ẩn danh khi người bệnh đồng ý.
+- Nhà hảo tâm chỉ thấy hoàn cảnh ẩn danh khi người bệnh đồng ý: không tên, không ảnh, không tỉnh, không ngày vào viện.
 - K-Nối không chẩn đoán và không kê thuốc.
 
 ## Kiểm thử
@@ -125,7 +141,9 @@ GitHub tự chạy kiểm thử mỗi khi có thay đổi trên nhánh `main`.
 ```
 index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/loi-tinh-toan.js        Lõi tính toán bản web
-  js/man-hinh-*.js           Từng màn hình
+  js/man-hinh-*.js           Từng màn hình, bắt đầu từ man-hinh-trang-chu.js
+  js/tranh-ve.js             Tranh minh họa và chân dung, vẽ bằng SVG
+logo/                        Logo nền sáng, nền tối và biểu tượng
 server/knoi/                 Máy chủ, Python và FastAPI
   risk.py                    Chấm nguy cơ, kèm lý do
   kitchen.py                 Dàn lịch bếp: bản nhanh và bản tối ưu

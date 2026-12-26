@@ -1,5 +1,7 @@
 /* Màn hình của nhà hảo tâm, bếp và tài xế. */
 
+/* lời nhắn chọn sẵn, để không ai vô tình làm người bệnh chạnh lòng */
+const LOI = ['Phần này để tôi lo cùng bạn.', 'Mong bạn có một ngày nhẹ nhàng.', 'Cảm ơn bạn đã cho tôi góp một tay.'];
 V['nha-hao-tam'] = () => {
   let b = '';
   const g = grid(S.moves),
@@ -10,7 +12,7 @@ V['nha-hao-tam'] = () => {
       o
         .map((c) => {
           const l = Math.max(0, left(c) - c.hold);
-          return `<div class="give"><b>Người bệnh ${c.age < 18 ? 'dưới 18' : 'ngoài ' + Math.floor(c.age / 10) * 10} tuổi, ${c.tinh}</b><br><small>${c.dx[0].toUpperCase() + c.dx.slice(1)}, vào viện ${dm(hen(c.h)).toLowerCase()}. Giấy tờ đã đối chiếu.</small><div class="pg"><span style="width:${(1 - left(c) / c.cost) * 100}%"></span></div><p>Còn thiếu <b>${fm(left(c))}</b> trên ${fm(c.cost)}${c.hold ? `, trong đó ${fm(c.hold)} đang chờ bệnh viện xác nhận` : ''}.</p><div class="opts">${l > 5e5 ? `<button class="b" data-a="gop" data-k="${c.id}" data-v="500000">Góp 500 nghìn</button>` : ''}${l ? `<button class="b p" data-a="gop" data-k="${c.id}" data-v="${l}">Góp đủ ${fm(l)}</button>` : '<b>Đã có người góp đủ. Cảm ơn anh chị.</b>'}</div></div>`;
+          return `<div class="give"><b>Người bệnh ${c.age < 18 ? 'dưới 18' : 'ngoài ' + Math.floor(c.age / 10) * 10} tuổi, ${VUNG[c.tinh]}</b><br><small>${c.dx[0].toUpperCase() + c.dx.slice(1)}${dotCua(c) ? `, đã qua ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt` : ''}. Cần trong ${c.h} ngày tới. Giấy tờ đã đối chiếu.</small><div class="pg"><span style="width:${(1 - left(c) / c.cost) * 100}%"></span></div><p>Còn thiếu <b>${fm(left(c))}</b> trên ${fm(c.cost)}${c.hold ? `, trong đó ${fm(c.hold)} đang chờ bệnh viện xác nhận` : ''}.</p><div class="opts">${l > 5e5 ? `<button class="b" data-a="gop" data-k="${c.id}" data-v="500000">Góp 500 nghìn</button>` : ''}${l ? `<button class="b p" data-a="gop" data-k="${c.id}" data-v="${l}">Góp đủ ${fm(l)}</button>` : `<b>Đã có người góp đủ. Cảm ơn anh chị.</b>${S.pl.some((p) => p.id === c.id) ? (S.loi[c.id] ? `<p class="viet">${S.loi[c.id]}</p>` : `<small>Gửi kèm một lời, nếu anh chị muốn:</small>${LOI.map((x) => `<button class="b viet" data-a="nhan" data-k="${c.id}" data-v="${x}">${x}</button>`).join('')}`) : ''}`}</div></div>`;
         })
         .join('') ||
       '<p><b>Các ca đã duyệt đều đủ viện phí.</b></p><p>Anh chị có thể góp cơm hoặc góp xe.</p>';
@@ -43,7 +45,7 @@ V['nha-hao-tam'] = () => {
       : '<p>Phòng Công tác xã hội đang ghép chuyến. Tuyến nào thiếu xe sẽ hiện ở đây.</p>';
   }
   return (
-    H('Nhà hảo tâm', 'Chọn được việc mình muốn giúp mà không phải soi tên tuổi hay ảnh của người bệnh.') +
+    H('Nhà hảo tâm', 'Giúp đúng chỗ đang thiếu mà người bệnh không phải kể khổ, không phải đưa ảnh lên mạng.') +
     `<div class="duo"><div class="ph">${SB()}<header>${LK}<small>Góp đúng chỗ đang thiếu</small></header><div class="in" id="scr">${b}</div>${tabs(
       'dtab',
       [
@@ -51,7 +53,7 @@ V['nha-hao-tam'] = () => {
         ['com', 'Góp cơm'],
         ['xe', 'Góp xe'],
       ],
-    )}</div><div><h2>Khoản góp của anh chị</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ca ${p.id}</span><b>${p.ok ? 'Có biên lai BL-' + (1041 + i) : 'Chờ bệnh viện xác nhận'}</b></li>`).join('')}</ul>` : '<p>Chưa có khoản nào trong lần demo này.</p>'}<div class="note" style="margin-top:18px"><b>Ba điều nhà hảo tâm không thấy:</b> tên người bệnh, ảnh người bệnh và số lượt chia sẻ. Thứ tự hiển thị theo độ khẩn cấp.</div></div></div>`
+    )}</div><div><h2>Khoản góp của anh chị</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ca ${p.id}</span><b>${p.ok ? 'Có biên lai BL-' + (1041 + i) : 'Chờ bệnh viện xác nhận'}</b></li>`).join('')}</ul>` : '<p>Chưa có khoản nào trong lần demo này.</p>'}<div class="note" style="margin-top:18px"><b>Nhà hảo tâm không thấy:</b> tên, ảnh, quê quán, ngày vào viện và số lượt chia sẻ. Ai cần gấp hơn thì hiện trước.</div></div></div>`
   );
 };
 
@@ -63,7 +65,7 @@ V['doi-tac'] = () => {
     st = v.p.length ? [...v.p].sort((a, b) => b.km - a.km) : [];
   return (
     H('Bếp và tài xế', 'Hai màn hình tối giản cho người đang bận tay nấu và lái.') +
-    `<div class="cmp"><div class="ph">${SB()}<header><b>Bếp 0đ</b><small>Hôm nay, ${dm(T0).toLowerCase()}</small></header><div class="in"><div class="fig" style="border:0;padding-top:0"><div><b>${S.scan}</b><small>phiếu đã nhận hôm nay</small></div></div><button class="b p" style="width:100%;min-height:56px" data-a="scan">Quét phiếu mẫu</button>${S.last ? `<p style="margin-top:10px"><b>${S.last}</b></p>` : ''}
+    `<div class="cmp"><div class="ph">${SB()}<header class="co">${mat(MAT.bep)}<div><b>Bếp 0đ</b><small>Hôm nay, ${dm(T0).toLowerCase()}</small></div></header><div class="in"><div class="fig" style="border:0;padding-top:0"><div><b>${S.scan}</b><small>phiếu đã nhận hôm nay</small></div></div><button class="b p" style="width:100%;min-height:56px" data-a="scan">Quét phiếu mẫu</button>${S.last ? `<p style="margin-top:10px"><b>${S.last}</b></p>` : ''}
  <h2 style="margin-top:20px">Đề nghị đổi ca</h2>${
    w.length
      ? w
@@ -74,6 +76,6 @@ V['doi-tac'] = () => {
          .join('')
      : `<p>${S.moves.length ? 'Đã trả lời hết các đề nghị.' : 'Chưa có đề nghị nào. Nhân viên cần bấm dàn lịch ở màn hình Bếp 0đ.'}</p>`
  }</div></div>
- <div class="ph">${SB()}<header><b>Tài xế, ${v.t.toLowerCase()}</b><small>${TUYEN[v.tuyen]}, ${dm(truoc(v.h)).toLowerCase()}</small></header><div class="in">${st.length ? `<p>${st.filter((k) => S.picked[k.id]).length}/${st.length} gia đình đã lên xe.</p>` + st.map((k) => `<label class="sw"><span><b>${pickup(k.km)} ${k.don}</b><br>${k.n}, ${k.pp} chỗ${k.nga ? ', ghế ngả' : ''}</span><input type="checkbox" id="p-${k.id}" data-p="${k.id}" ${S.picked[k.id] ? 'checked' : ''}></label>`).join('') + '<p class="s" style="margin-top:12px">Có người mệt trên đường: dừng xe, gọi 115 rồi báo phòng Công tác xã hội.</p>' : '<p><b>Chưa có danh sách đón.</b></p><p>Nhân viên cần bấm ghép chuyến ở màn hình Chuyến xe 0đ.</p>'}</div></div></div>`
+ <div class="ph">${SB()}<header class="co">${mat(MAT.tai)}<div><b>Tài xế, ${v.t.toLowerCase()}</b><small>${TUYEN[v.tuyen]}, ${dm(truoc(v.h)).toLowerCase()}</small></div></header><div class="in">${st.length ? `<p>${st.filter((k) => S.picked[k.id]).length}/${st.length} gia đình đã lên xe.</p>` + st.map((k) => `<label class="sw"><span><b>${pickup(k.km)} ${k.don}</b><br>${k.n}, ${k.pp} chỗ${k.nga ? ', ghế ngả' : ''}</span><input type="checkbox" id="p-${k.id}" data-p="${k.id}" ${S.picked[k.id] ? 'checked' : ''}></label>`).join('') + '<p class="s" style="margin-top:12px">Có người mệt trên đường: dừng xe, gọi 115 rồi báo phòng Công tác xã hội.</p>' : '<p><b>Chưa có danh sách đón.</b></p><p>Nhân viên cần bấm ghép chuyến ở màn hình Chuyến xe 0đ.</p>'}</div></div></div>`
   );
 };

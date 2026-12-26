@@ -3,16 +3,17 @@
 let now = '';
 const draw = () => {
   const h = location.hash.slice(1),
-    k = V[h] ? h : 'ca',
+    k = V[h] ? h : 'trang-chu',
     a = document.activeElement?.id,
     y = $('#scr')?.scrollTop,
     same = k === now;
   $('#main').innerHTML = V[k]();
   now = k;
+  document.body.classList.toggle('o-nha', k === 'trang-chu');
   document.querySelectorAll('.rail a:not(.logo)').forEach((x) => {
     if (x.hash === '#' + k) {
       x.setAttribute('aria-current', 'page');
-      if (!same) x.parentNode.scrollTo?.({ left: x.offsetLeft - 120 });
+      if (!same) x.parentNode.scrollTo?.({ left: x.offsetLeft - 150 });
     } else x.removeAttribute('aria-current');
   });
   const b = (id, n) => {
@@ -53,6 +54,19 @@ const A = {
     S.sel = d.v;
     draw();
     if (innerWidth <= 680) $('#ct').scrollIntoView();
+  },
+  ke() {
+    S.step = S.ran = 0;
+    S.open = 1;
+    go(G[0][0]);
+  },
+  gap() {
+    S.ptab = 'hoi';
+    A.ask({ v: 'Tôi muốn gặp người thật' });
+  },
+  nhan(d) {
+    S.loi[d.k] = d.v;
+    say('Lời nhắn sẽ tới tay người bệnh');
   },
   doc() {
     doc(cur());
@@ -119,7 +133,7 @@ const A = {
       },
       {
         w: 'bot',
-        t: 'Em hiểu chị đang rất khó. Chị khoan hủy hẹn nhé. Em báo chị Thu gọi cho chị ngay bây giờ.',
+        t: 'Dạ, em nghe rồi. Chị khoan hủy hẹn nhé, em báo chị Thu gọi cho chị ngay bây giờ.',
       },
     );
     c.stop = 1;
@@ -200,7 +214,7 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const k = b.dataset.a;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin'].includes(k)) draw();
+  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke'].includes(k)) draw();
 });
 document.addEventListener('change', (e) => {
   const t = e.target;
@@ -214,13 +228,18 @@ document.addEventListener('change', (e) => {
     S.pool = +t.value;
     draw();
   } else if (t.id === 'hl') cur().hl = t.value;
+  else if (t.id === 'note') cur().note = t.value;
   else if (t.dataset.p) {
     S.picked[t.dataset.p] = t.checked;
     draw();
   }
 });
 document.addEventListener('input', (e) => {
-  if (e.target.id === 'dis') $('#disv').textContent = e.target.value;
+  if (e.target.id !== 'dis') return;
+  const v = +e.target.value;
+  $('#disv').textContent = v;
+  $('#troi').innerHTML = troi(v);
+  $('#lo').textContent = LONG(v);
 });
 addEventListener('hashchange', draw);
 const hot = window.claude?.hot;

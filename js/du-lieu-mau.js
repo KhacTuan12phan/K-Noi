@@ -1,5 +1,27 @@
 /* Dữ liệu mẫu: ca bệnh, bếp, xe, tuyến đường. Không có người bệnh thật. */
 
+/* Lời người bệnh trong các cuộc hỏi thăm trước đó (dữ liệu mẫu). */
+const NOI = {
+  'KN-0139': 'Đường xa quá, bác ngồi lâu là đau.',
+  'KN-0136': 'Em xin nghỉ làm mà chưa biết chỗ cũ có chờ em không.',
+  'KN-0135': 'Hai đứa nhỏ ở nhà với bà, tôi nằm viện mà cứ thấp thỏm.',
+  'KN-0131': 'Cô lỡ hai lần hẹn rồi, tại không có ai đưa ra.',
+  'KN-0128': 'Cháu cứ hỏi mẹ bao giờ được đi học lại.',
+  'KN-0125': 'Tôi đỡ nhiều rồi, lần này chỉ tái khám thôi.',
+  'KN-0121': 'Ông không muốn phiền con cháu.',
+  'KN-0144': 'Lần đầu vào viện, tôi chưa biết phải bắt đầu từ đâu.',
+};
+/* Nhà hảo tâm chỉ thấy vùng, không thấy tỉnh. */
+const VUNG = {
+  'Thanh Hóa': 'Bắc Trung Bộ',
+  'Nghệ An': 'Bắc Trung Bộ',
+  'Sơn La': 'miền núi phía Bắc',
+  'Phú Thọ': 'miền núi phía Bắc',
+  'Ninh Bình': 'đồng bằng Bắc Bộ',
+  'Hải Phòng': 'đồng bằng Bắc Bộ',
+  'Hưng Yên': 'đồng bằng Bắc Bộ',
+};
+
 const ca = (
   id,
   n,
@@ -62,6 +84,8 @@ const ca = (
   share: 1,
   want: { tien: 1, com: 1, xe: 1, tam: 1 },
   hl: HL,
+  noi: NOI[id] ? [NOI[id]] : [],
+  note: '',
   flag: '',
   ...x,
 });
@@ -76,6 +100,8 @@ const init = () => ({
   ghep: 0,
   scan: 212,
   last: '',
+  loi: {},
+  dap: '',
   step: 0,
   ran: 0,
   open: 1,

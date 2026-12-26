@@ -5,10 +5,14 @@ const doc = (c) => {
   log('SmartReader', `2 ảnh giấy tờ của ${c.id}`, '8 trường, 1 trường dưới 85%');
   if (c.flag) log('Kiểm tra trùng', c.id, 'Ảnh trùng hồ sơ cũ, khóa nút duyệt', 0);
 };
+const loiThu = (c) =>
+  `${c.age < 18 ? 'Mẹ ' + c.n[0].toLowerCase() + c.n.slice(1) : c.n} ơi, Thu ở phòng Công tác xã hội đây. ${c.age < 18 ? 'Chị' : c.goi[0].toUpperCase() + c.goi.slice(1)} cứ vào viện đúng hẹn nhé, phần còn lại phòng cùng lo.`;
 const duyet = (c) => {
   c.fund = c.want.tien ? quyCho(c) : 0;
   S.quy -= c.fund;
   c.ok = 1;
+  c.note ||= loiThu(c);
+  if (c === hanh()) S.chat.push({ w: 'thu', t: c.note });
   log(
     'Ghép nguồn',
     c.id,
@@ -42,7 +46,7 @@ const G = [
   [
     'ca',
     'Đọc giấy tờ',
-    'Chị Hạnh nhảy lên đầu danh sách. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
+    'Chị Hạnh lên đầu danh sách cần gọi. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
     () => {
       S.sel = 'KN-0142';
       if (!hanh().docs) doc(hanh());
@@ -108,8 +112,9 @@ const G = [
   ],
 ];
 const guide = () => {
-  const g = G[S.step];
+  const g = G[S.step],
+    xong = S.step + (S.ran ? 1 : 0);
   $('#guide').innerHTML = S.open
-    ? `<div class="sg" aria-hidden="true">${G.map((_, i) => `<i class="${i < S.step || (i === S.step && S.ran) ? 'x' : i === S.step ? 'n' : ''}"></i>`).join('')}</div><div class="g"><div><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]}</p></div><div class="row" style="flex:none">${S.step ? '<button class="b" data-a="prev">Lùi</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b r" data-a="next">Bước tiếp theo</button>' : '<a class="b r" href="#bao-cao" style="text-decoration:none">Xem báo cáo</a>') : '<button class="b r" data-a="run">Chạy bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
-    : '<div class="g"><b>Kịch bản demo</b><button class="b" data-a="hide">Mở</button></div>';
+    ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]}</p></div><div class="row">${S.step ? '<button class="b" data-a="prev">Lùi</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Chạy bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
+    : '<div class="g"><b>Câu chuyện của chị Hạnh</b><button class="b" data-a="hide">Mở</button></div>';
 };

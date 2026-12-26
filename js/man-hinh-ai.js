@@ -60,6 +60,8 @@ V.ai = () =>
     .join(
       '',
     )}</tbody></table><p class="s" style="margin-top:8px">Các mục tiêu là đề xuất, chưa phải kết quả đo.</p></section>
+ <section class="cmp"><div><h2>Trợ lý nói thế này</h2><ul class="mv"><li>“Dạ, em ghi lại rồi. Chuyện tiền để phòng cùng tính với chị.”</li><li>“8 trên 10 là nặng lắm. Cảm ơn chị đã nói ra.”</li><li>“Chị cứ vào viện đúng hẹn.”</li><li>“Câu này em không trả lời thay bác sĩ được.”</li></ul></div><div><h2>Trợ lý không nói thế này</h2><ul class="mv"><li>“Cố lên, phải mạnh mẽ chiến đấu!”</li><li>“Còn nhiều người khổ hơn chị.”</li><li>“Em hiểu cảm giác của chị.” Máy thì không trải qua được.</li><li>Đoán bệnh, đoán thuốc, hứa khỏi bệnh.</li></ul></div></section>
+ <p class="s">Chữ viết tay trong K-Nối chỉ dùng cho lời của người thật. Lời của máy luôn là chữ thường.</p>
  <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm nguy cơ và xếp thứ tự ca</li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul></div><div><h2>Đang mô phỏng, chờ gắn API</h2><ul class="mv"><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Tra điều khoản BHYT và viết nháp (LLM)</li></ul></div></section>
  <section><h2>Nhật ký xử lý</h2><div class="log">${S.log
    .slice(0, 20)

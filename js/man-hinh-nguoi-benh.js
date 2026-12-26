@@ -7,17 +7,20 @@ const Q = () => {
       t: `Chào chị Hạnh, em là trợ lý tự động của phòng Công tác xã hội. ${dm(hen(c.h))} chị vào ${c.dot}. Tiền viện phí đợt này chị lo được chưa?`,
       o: ['Lo đủ rồi', 'Còn thiếu một ít', 'Chưa biết xoay đâu'],
       f: (i) => (c.xoay = [0, 0.6, 0.9][i]),
+      v: ['', 'Tiền còn thiếu một ít.', 'Tiền viện phí chưa biết xoay đâu.'],
     },
     {
       t: 'Từ Thanh Hóa ra viện lần này chị đi bằng gì?',
       o: ['Có người nhà đưa', 'Đi xe khách', 'Chưa có cách đi'],
       f: (i) => (c.di = [0.4, 1, 1.5][i]),
+      v: ['', 'Tôi đi xe khách.', 'Chưa có cách đi.'],
     },
     { t: 'Tuần qua lòng chị nặng tới mức nào? 0 là nhẹ nhõm, 10 là quá sức.', k: 1 },
     {
       t: 'Có lúc nào chị nghĩ tới dừng điều trị không?',
       o: ['Không', 'Có lúc', 'Đang định dừng'],
       f: (i) => (c.stop = [0, 0.5, 1][i]),
+      v: ['', 'Có lúc tôi nghĩ tới dừng.', 'Tôi đang định dừng.'],
     },
   ];
 };
@@ -34,8 +37,8 @@ const ask = {
   'Tôi ăn ở đâu?': () => {
     const c = hanh();
     return c.ok
-      ? `Chị và người nhà có ${suat(c)} suất ở ${bepCho(c).t}. Chị mở mục Phiếu của tôi, đưa mã cho bếp là được.`
-      : 'Khi gói được duyệt, phiếu cơm sẽ hiện ở mục Phiếu của tôi.';
+      ? `Chị và người nhà có ${suat(c)} suất ở ${bepCho(c).t}. Chị mở mục Phiếu, đưa mã cho bếp là được.`
+      : 'Khi gói được duyệt, phiếu cơm sẽ hiện ở mục Phiếu.';
   },
   'Thuốc này uống thế nào?': () =>
     'Câu này em không trả lời thay bác sĩ được. Em đã chuyển câu hỏi cho điều dưỡng khoa, họ sẽ gọi lại cho chị.',
@@ -44,13 +47,31 @@ const ask = {
 };
 const END =
   'Cảm ơn chị đã nói thật với em. Chuyện này chị không phải lo một mình. Chị Thu ở phòng Công tác xã hội sẽ gọi chị trong hôm nay. Nếu chị sốt, khó thở hoặc chảy máu, hãy gọi 115 hoặc tới cơ sở y tế gần nhất ngay.';
+/* câu đáp ngắn sau mỗi câu trả lời: ghi nhận việc cụ thể, không hô hào */
+const dap = (n, i) =>
+  [
+    ['', 'Dạ, em ghi lại rồi. Phần thiếu để phòng cùng tính với chị. ', 'Dạ, em ghi lại rồi. Chuyện tiền để phòng cùng tính với chị. '],
+    ['', 'Dạ, đi xe khách lúc đang mệt vất vả lắm. Để phòng tìm xe cho chị. ', 'Dạ, để phòng tìm xe cho chị. '],
+  ][n]?.[i] || (n === 2 && i >= 7 ? i + ' trên 10 là nặng lắm. Cảm ơn chị đã nói ra. ' : '');
+const LONG = (v) => ['Nhẹ nhõm', 'Hơi mệt', 'Nặng lòng', 'Rất nặng', 'Quá sức'][v <= 2 ? 0 : v <= 4 ? 1 : v <= 6 ? 2 : v <= 8 ? 3 : 4];
+/* trời trong lòng: nắng, mây, mưa theo mức 0 tới 10 */
+const troi = (v) => {
+  const k = v / 10,
+    mix = (a, b) => a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(' '),
+    may = (x, y, s, o) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M-34 12C-46 12-46-6-32-7C-30-24-6-27 0-13C10-22 28-14 25-2C40-3 41 12 30 12Z" fill="rgb(${mix([255, 255, 255], [118, 136, 146])})"/></g>`;
+  return `<svg viewBox="0 0 320 104" aria-hidden="true"><rect width="320" height="104" fill="rgb(${mix([255, 236, 205], [196, 208, 215])})"/><g transform="translate(160 ${46 + 34 * k})" opacity="${(1.15 - k).toFixed(2)}"><circle r="34" fill="#ffd27a" opacity=".45"/><circle r="22" fill="#f6b73c"/></g>${v > 1 ? may(112, 44, 0.8 + k * 0.5, cl(k * 1.6)) : ''}${v > 3 ? may(206, 40, 0.8 + k * 0.6, cl(k * 1.5 - 0.3)) : ''}${v > 5 ? may(160, 34, 1.5, cl(k * 2 - 0.9)) : ''}${v > 6 ? [...Array((v - 6) * 6)].map((_, i) => `<path d="M${62 + ((i * 47) % 200)} ${62 + ((i * 29) % 26)}l-3 11" stroke="#6d8a98" stroke-width="2.400" stroke-linecap="round"/>`).join('') : ''}<path d="M0 104V92C60 82 120 96 180 88S280 84 320 92V104Z" fill="rgb(${mix([157, 205, 180], [126, 158, 146])})"/></svg>`;
+};
 const ans = (i) => {
   const q = Q()[S.q],
     c = hanh(),
     b = risk(c);
-  S.chat.push({ w: 'bot', t: q.t }, { w: 'me', t: q.k ? String(i) : q.o[i] });
+  S.chat.push({ w: 'bot', t: S.dap + q.t }, { w: 'me', t: q.k ? i + ' trên 10' : q.o[i] });
+  S.dap = dap(S.q, +i);
   if (q.k) c.dis = +i;
-  else q.f(i);
+  else {
+    q.f(i);
+    if (q.v[i]) c.noi.push(q.v[i]);
+  }
   S.q++;
   log('SmartBot', `Câu ${S.q}/4 của ${c.id}`, `Ghi nhận “${q.k ? i + '/10' : q.o[i]}”`);
   log('Chấm nguy cơ', c.id, `${b} lên ${risk(c)}`.replace(/(\d+) lên \1$/, 'giữ $1'), 1);
@@ -69,12 +90,19 @@ const side = (f, t) =>
   }</div></div>`;
 const TI = {
   hoi: 'M3 4h14v9H9l-4 3.5V13H3z',
+  ben: 'M7 9a2.600 2.600 0 1 0 0-5.200A2.600 2.600 0 0 0 7 9zM13.500 10a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM2.500 16c.3-3 2-4.500 4.500-4.500s4.200 1.500 4.500 4.500M13 12.500c2.500-.3 4.200 1 4.500 3.500',
   phieu: 'M2.5 5h15v3.2a1.8 1.8 0 0 0 0 3.6V15h-15v-3.2a1.8 1.8 0 0 0 0-3.6zM12 5v10',
   rieng: 'M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 6 0V9',
   tien: 'M2.5 5h15v10h-15zM2.5 8.5h15M5.5 12h3',
   com: 'M2.5 9.5h15c0 4.5-3 7-5.5 7H8c-2.5 0-5.5-2.5-5.5-7zM7 6.5c0-1.5 1-1.5 1-3M11.5 6.5c0-1.5 1-1.5 1-3',
   xe: 'M2.5 5h11l4 4.5V14h-15zM2.5 9.5h15M8.5 5v4.5M5 14v2M15 14v2',
 };
+const chao = () => {
+  const h = new Date().getHours();
+  return h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
+};
+/* chữ viết tay chỉ dành cho lời của người thật */
+const tay2 = (k, ten, loi) => `<div class="nguoi">${mat(MAT[k])}<div><small>${ten}</small><p class="viet">${E(loi)}</p></div></div>`;
 const tabs = (k, a) =>
   `<nav>${a.map(([v, t]) => `<button data-a="tab" data-k="${k}" data-v="${v}" aria-pressed="${S[k] === v}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${TI[v]}"/></svg>${t}</button>`).join('')}</nav>`;
 V['nguoi-benh'] = () => {
@@ -84,28 +112,40 @@ V['nguoi-benh'] = () => {
   let b = '';
   if (S.ptab === 'hoi')
     b =
-      S.chat.map((m) => `<div class="${m.w}">${m.h || ''}${E(m.t)}</div>`).join('') +
+      '<p class="ai-day">Trợ lý tự động đang hỏi thăm. Muốn nói với người thật, chị bấm Gặp chị Thu.</p>' +
+      S.chat.map((m) => (m.w === 'thu' ? tay2('thu', 'Chị Thu, phòng Công tác xã hội', m.t) : `<div class="${m.w}">${m.h || ''}${E(m.t)}</div>`)).join('') +
       (q
-        ? `<div class="bot">${q.t}</div>${q.k ? `<input type="range" id="dis" min="0" max="10" value="6" aria-label="Mức nặng lòng"><button class="b p" style="width:100%" data-a="dis">Gửi mức <span id="disv">6</span></button>` : `<div class="opts">${q.o.map((o, i) => `<button class="b" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`}`
+        ? `<div class="bot">${S.dap}${q.t}</div>${q.k ? `<div class="long"><div id="troi">${troi(6)}</div><b id="lo">${LONG(6)}</b></div><input type="range" id="dis" min="0" max="10" value="6" aria-label="Mức nặng lòng"><button class="b p" style="width:100%" data-a="dis">Gửi mức <span id="disv">6</span></button>` : `<div class="opts">${q.o.map((o, i) => `<button class="b" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`}`
         : `<div class="opts">${Object.keys(ask)
             .map((k) => `<button class="b" data-a="ask" data-v="${k}">${k}</button>`)
             .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button></div>`);
   if (S.ptab === 'phieu')
     b = c.ok
-      ? `<div class="t"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Bắt đầu chiều ${dm(truoc(c.h)).toLowerCase()}.</p><p class="ma">Mã phiếu<b>${c.id}-C</b></p></div>
+      ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Bắt đầu chiều ${dm(truoc(c.h)).toLowerCase()}.</p><p class="ma">Mã phiếu<b>${c.id}-C</b></p></div>
   <div class="t"><h3>${ic('xe')}Vé xe 0đ</h3><div class="big">${v ? pickup(c.km) + ', ' + c.don : 'Đang xếp chuyến'}</div><p>${dm(truoc(c.h))}, ${c.pp} chỗ. Tới viện khoảng 17:00.</p><p class="ma">Mã vé<b>${c.id}-X</b></p></div>
   <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Chị cứ vào viện đúng hẹn.' : 'Đợt này chị không phải đóng thêm.'}</p></div>
   <div class="t tron"><h3>${ic('tam')}Người trò chuyện</h3><div class="big">${c.dis >= 7 ? 'Tham vấn viên sẽ gọi' : c.dis >= 4 ? 'Bạn đồng bệnh' : 'Hỏi thăm mỗi tuần'}</div><p>Chị có thể từ chối bất cứ lúc nào.</p></div>`
       : '<p><b>Chưa có phiếu.</b></p><p>Khi phòng Công tác xã hội duyệt gói hỗ trợ, phiếu cơm và vé xe sẽ hiện ở đây.</p><button class="b p" style="width:100%" data-a="tab" data-k="ptab" data-v="hoi">Trả lời hỏi thăm</button>';
+  if (S.ptab === 'ben') {
+    const L = [['thu', 'Chị Thu, phòng Công tác xã hội', c.ok ? c.note : 'Có gì khó chị cứ nhắn, không phiền đâu.']];
+    if (c.ok) {
+      if (c.want.com) L.push(['bep', 'Cô bếp, ' + bepCho(c).t, 'Cô nấu món mềm. Ăn được bao nhiêu thì ăn, đừng ép mình.']);
+      if (c.want.xe && v) L.push(['tai', 'Bác tài, đón chị ' + pickup(c.km), 'Lên xe mệt thì chị cứ ngủ, tới nơi bác gọi.']);
+      if (c.want.tam) L.push(['ban', c.dis >= 7 ? 'Cô Vân, tham vấn viên' : 'Chị Mai, bạn đồng bệnh', c.dis >= 7 ? 'Tối nay mình gọi. Chị không cần chuẩn bị gì đâu.' : 'Mình đi qua đợt sáu rồi. Đêm nào khó ngủ thì nhắn mình.']);
+      if (c.got || c.hold) L.push(['gop', 'Một người góp viện phí, xin giấu tên', S.loi[c.id] || 'Gửi chị phần còn thiếu của đợt này.']);
+    }
+    b = `<h2>${c.ok ? L.length + ' người đang lo cùng chị' : 'Chị Thu đang ở đây với chị'}</h2><div class="vong">${L.map((x) => tay2(...x)).join('')}</div>${c.ok ? '' : '<p class="s">Khi gói hỗ trợ được duyệt, cô bếp, bác tài và người trò chuyện sẽ hiện thêm ở đây.</p>'}`;
+  }
   if (S.ptab === 'rieng')
     b = `<p><b>Chị quyết định ai được biết gì.</b></p><label class="sw"><span>Phòng Công tác xã hội dùng hồ sơ để xét hỗ trợ<br><small>Bắt buộc để nhận gói</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh ẩn danh cho nhà hảo tâm<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Tắt mục này thì ca biến mất ngay khỏi ứng dụng nhà hảo tâm. Phần cơm, xe và quỹ bệnh viện không bị ảnh hưởng.</p>`;
   return (
-    H('Người bệnh', 'Chữ to, câu ngắn, trả lời bằng cách bấm hoặc nói. Đây là điện thoại của chị Hạnh.') +
-    `<div class="duo"><div class="ph">${SB()}<header>${LK}<small>Phòng Công tác xã hội</small></header><div class="hanh"><p><b>Chị đã đi qua ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</b><br>Đợt ${dotCua(c)[0]} vào viện ${dm(hen(c.h))}</p>${canh(c)}</div><div class="in" id="scr">${b}</div>${tabs(
+    H('Người bệnh', 'Điện thoại của chị Hạnh. Câu hỏi ngắn, chữ to, lúc nào cũng có lối gặp người thật.') +
+    `<div class="duo"><div class="ph">${SB()}<header>${LK}<button class="goi" data-a="gap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.500 4L7.500 8.500c1 2 2 3 4 4L13 10.500l4 1.500v3c0 1-1 2-2 2C8.500 16.500 3.500 11.500 3 5c0-1 1-2 2-2z"/></svg>Gặp chị Thu</button></header><div class="hanh">${mat(MAT[c.id])}<p>${chao()}, chị Hạnh<br><b>Chị đã đi qua ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</b><br>Đợt ${dotCua(c)[0]} vào viện ${dm(hen(c.h))}</p>${canh(c)}</div><div class="in" id="scr">${b}</div>${tabs(
       'ptab',
       [
         ['hoi', 'Hỏi thăm'],
-        ['phieu', 'Phiếu của tôi'],
+        ['phieu', 'Phiếu'],
+        ['ben', 'Bên chị'],
         ['rieng', 'Riêng tư'],
       ],
     )}</div><div><div class="note">Nguy cơ của chị Hạnh lúc này là <b>${risk(c)}/100</b>. Người bệnh không nhìn thấy điểm này, chỉ nhân viên thấy.</div>${side((l) => /SmartBot|SmartVoice|nguy cơ/.test(l.m), 'Phía sau màn hình')}</div></div>`
