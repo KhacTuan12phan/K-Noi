@@ -1,11 +1,26 @@
 /* Màn hình Bên trong AI, dành cho giám khảo. */
 
+const TANG = [
+  ['Học máy đọc', 'Biến lời nói, câu trả lời và ảnh giấy tờ thành dữ liệu.', 'Mô hình đọc tín hiệu do nhóm huấn luyện', 'SmartVoice, SmartReader, SmartBot'],
+  ['Mạng ngữ nghĩa suy ra', 'Đi theo các mối nối để tìm quyền lợi, quỹ, bếp, xe. Luôn có đường đi và lý do loại.', '14 loại nút, 18 loại quan hệ, có ngày hiệu lực', 'Lưu trên PostgreSQL'],
+  ['Thuật toán xếp', 'Chỉ chọn trong những gì mạng cho phép, ưu tiên người có nguy cơ cao.', 'Chấm nguy cơ, dàn lịch bếp, ghép xe', 'OR-Tools CP-SAT'],
+  ['Người duyệt', 'Nhân viên xem lý do rồi quyết định. AI không tự duyệt.', 'Nút duyệt khóa tới khi giấy tờ được đối chiếu', 'eKYC cho tài xế'],
+];
+const DO = [
+  ['Nhận ra ý muốn dừng điều trị', 'F1 0,87', 'dò từ khóa 0,45', '56 câu thử'],
+  ['Đọc cả bốn tín hiệu, tính trung bình', 'F1 0,74', 'dò từ khóa 0,60', '56 câu thử, còn báo nhầm 39% câu không có tín hiệu'],
+  ['Chọn đúng điều khoản theo ngày khám', '20/20', 'tìm theo chữ 12/20', '20 tình huống, chưa tính lỗi đọc giấy tờ'],
+  ['Dàn lịch bếp', '98,7%', 'lời giải tối ưu 100%', '60 lịch ngẫu nhiên, cùng số lần đổi ca'],
+];
+
 V.ai = () =>
   H('Bên trong AI', 'Chỗ nào cần AI, chỗ nào dùng luật tính được, và phần nào của prototype là mô phỏng.') +
-  `<section><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
+  `<section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến Vòng 2</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng ngữ nghĩa của chị Hạnh</a></p></section>
+ <section><h2>Kết quả đã đo</h2><table class="stack"><thead><tr><th>Việc</th><th>K-Nối</th><th>So với</th><th>Đo trên</th></tr></thead><tbody>${DO.map((r) => `<tr>${r.map((x, i) => `<td data-l="${['Việc', 'K-Nối', 'So với', 'Đo trên'][i]}">${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Câu thử và tình huống do nhóm tự soạn, chưa có lời người bệnh thật. <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/report.md">Bảng đầy đủ trên GitHub</a>.</p></section>
+ <section><h2>Từng bước dùng gì</h2><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
     [
       'Hỏi thăm',
-      'VNPT SmartVoice, SmartBot',
+      'VNPT SmartVoice, SmartBot, mô hình đọc tín hiệu tự huấn luyện',
       'Giọng nói hoặc nút bấm, ra 4 câu trả lời có cấu trúc',
       'Hỏi lại một lần, rồi chuyển người thật',
       'Hiểu đúng ý từ 90% trên 200 câu thử, ba miền',
@@ -40,7 +55,7 @@ V.ai = () =>
     ],
     [
       'Chuyến xe 0đ',
-      'Ghép chuyến có ràng buộc',
+      'Mạng ngữ nghĩa lọc xe hợp lệ, thuật toán ghép chỗ',
       'Lịch hẹn, điểm đón, loại ghế, ra danh sách từng xe',
       'Không xếp được thì gọi thêm xe',
       'Dùng từ 80% số ghế',
@@ -62,7 +77,7 @@ V.ai = () =>
     )}</tbody></table><p class="s" style="margin-top:8px">Các mục tiêu là đề xuất, chưa phải kết quả đo.</p></section>
  <section class="cmp"><div><h2>Trợ lý nói thế này</h2><ul class="mv"><li>“Dạ, em ghi lại rồi. Chuyện tiền để phòng cùng tính với chị.”</li><li>“8 trên 10 là nặng lắm. Cảm ơn chị đã nói ra.”</li><li>“Chị cứ vào viện đúng hẹn.”</li><li>“Câu này em không trả lời thay bác sĩ được.”</li></ul></div><div><h2>Trợ lý không nói thế này</h2><ul class="mv"><li>“Cố lên, phải mạnh mẽ chiến đấu!”</li><li>“Còn nhiều người khổ hơn chị.”</li><li>“Em hiểu cảm giác của chị.” Máy thì không trải qua được.</li><li>Đoán bệnh, đoán thuốc, hứa khỏi bệnh.</li></ul></div></section>
  <p class="s">Chữ viết tay trong K-Nối chỉ dùng cho lời của người thật. Lời của máy luôn là chữ thường.</p>
- <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm nguy cơ và xếp thứ tự ca</li><li>Suy ra quyền lợi BHYT, nguồn tiền, bếp và xe trên <a href="#mang">mạng tri thức</a></li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul></div><div><h2>Đang mô phỏng, chờ gắn API</h2><ul class="mv"><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Viết lời giải thích quyền lợi và báo cáo nháp (LLM)</li></ul></div></section>
+ <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm nguy cơ và xếp thứ tự ca</li><li><span>Suy ra quyền lợi BHYT, nguồn tiền, bếp và xe trên <a href="#mang">mạng tri thức</a></span></li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul><p class="s" style="margin-top:10px">Mô hình đọc tín hiệu chạy thật trên máy chủ trong mã nguồn. Trang này chưa gọi máy chủ.</p></div><div><h2>Đang mô phỏng, chờ gắn API</h2><ul class="mv"><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Viết lời giải thích quyền lợi và báo cáo nháp (LLM)</li></ul></div></section>
  <section><h2>Nhật ký xử lý</h2><div class="log">${S.log
    .slice(0, 20)
    .map(
