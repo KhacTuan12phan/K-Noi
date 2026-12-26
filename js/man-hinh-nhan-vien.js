@@ -81,7 +81,7 @@ V.ca = () => {
             )}<tr><td>Hiệu lực đến${c.chk ? '' : '<br><small>Con dấu đè lên chữ</small>'}</td><td>${c.chk ? `<b>${E(c.hl)}</b>` : `<input id="hl" value="${E(c.hl)}" aria-label="Hiệu lực đến">`}</td><td>${c.chk ? 'Người xác nhận' : '<span class="hi">71%</span>'}</td></tr></tbody></table>${c.chk ? '' : '<div class="row" style="margin-top:12px"><button class="b" data-a="chk">Đã đối chiếu bản gốc</button><small>Dưới 85% thì người phải nhìn lại.</small></div>'}`
         : '<p class="s">Bảng kê viện phí và ' + c.giay.toLowerCase() + ' đã được gia đình chụp gửi.</p>'
     }</section>
- <section><h2>Tiền viện phí đợt này: ${fm(c.cost)}</h2>${c.ben && c.docs && !c.benOn ? `<div class="note"><b>Có quyền lợi chưa dùng.</b> ${c.giay} chưa được cập nhật vào thẻ BHYT. Ước tính giảm thêm ${fm(c.ben)}, cần bộ phận BHYT xác nhận. <div style="margin-top:8px"><button class="b" data-a="ben">Gửi hồ sơ cập nhật</button></div></div>` : ''}
+ <section><h2>Tiền viện phí đợt này: ${fm(c.cost)}</h2>${c.ben && c.docs && !c.benOn ? `<div class="note"><b>Có quyền lợi chưa dùng.</b> ${c.giay} chưa được cập nhật vào thẻ BHYT. Ước tính giảm thêm ${fm(c.ben)}, cần bộ phận BHYT xác nhận. <a href="#mang">Xem vì sao</a><div style="margin-top:8px"><button class="b" data-a="ben">Gửi hồ sơ cập nhật</button></div></div>` : ''}
  <div class="wf" role="img" aria-label="Các nguồn trả viện phí"><span class="c1" style="width:${w(c.bh)}"></span><span class="c2" style="width:${w(ben)}"></span><span class="c3" style="width:${w(q)}"></span><span class="c4" style="width:${w(c.got)}"></span><span class="c5" style="width:${w(l)}"></span></div>
  <div class="key">${[
    ['c1', 'BHYT', c.bh],
@@ -93,7 +93,7 @@ V.ca = () => {
    .map((k) => `<div><i class="${k[0]}"></i>${k[1]}<b>${fm(k[2])}</b></div>`)
    .join('')}</div></section>
 `,
-    GOI = ` <section><h2>Gói hỗ trợ</h2><div class="pks">${tick('tien', 'Viện phí', c.ok ? fm(c.fund) + ' từ quỹ' : fm(quyCho(c)) + ' từ quỹ', l ? `Còn ${fm(l)} mời nhà hảo tâm góp, ${c.share ? 'thông tin đã ẩn danh' : 'người bệnh chưa cho chia sẻ hoàn cảnh'}.` : 'Đã đủ, không cần gọi thêm.')}
+    GOI = ` <section><div class="row sp"><h2>Gói hỗ trợ</h2><a href="#mang">Vì sao là gói này?</a></div><div class="pks">${tick('tien', 'Viện phí', c.ok ? fm(c.fund) + ' từ quỹ' : fm(quyCho(c)) + ' từ quỹ', l ? `Còn ${fm(l)} mời nhà hảo tâm góp, ${c.share ? 'thông tin đã ẩn danh' : 'người bệnh chưa cho chia sẻ hoàn cảnh'}.` : 'Đã đủ, không cần gọi thêm.')}
  ${tick('com', 'Bếp 0đ', suat(c) + ' suất, món ' + c.diet, `${bepCho(c).t}, ${c.pp} người ăn trưa và chiều trong ${c.days} ngày. Chế độ ăn do khoa chỉ định.`)}
  ${tick('xe', 'Chuyến xe 0đ', c.km < 60 ? 'Không cần xe' : c.di < 1 ? 'Đã có người đưa' : myx ? myx.t + ', ' + pickup(c.km) : vx ? vx.t + ' còn chỗ' : 'Chưa có xe', c.km < 60 ? 'Nhà gần viện.' : (vx ? `Đón ở ${c.don}, ${dm(truoc(c.h))}, tới viện 17:00. Phiếu cơm chiều mở sẵn.` : `Tuyến ${TUYEN[c.tuyen]} chưa có xe ngày ${dm(truoc(c.h))}. Đang gọi nhà xe.`) + (c.nga ? ' Cần ghế ngả.' : ''))}
  ${tick('tam', 'Tinh thần', tam[0], tam[1])}</div>

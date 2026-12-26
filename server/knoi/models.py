@@ -55,6 +55,12 @@ class Case:
     online_shares: int
     extra_benefit: int
     flag: str = ""
+
+    # Đọc từ giấy tờ gia đình gửi, là đầu vào của mạng ngữ nghĩa.
+    paper: str = ""
+    paper_valid_to: str = ""
+    copay: int = 0  # phần cùng chi trả trong danh mục BHYT
+
     wants: dict[str, bool] = field(default_factory=dict)
     share_consent: bool = False  # chưa hỏi thì coi như chưa đồng ý
 

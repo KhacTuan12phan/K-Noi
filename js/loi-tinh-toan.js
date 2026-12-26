@@ -18,7 +18,10 @@ const muc = (r) => (r >= 65 ? 'cao' : r >= 40 ? 'vừa' : 'thấp');
 const quyCho = (c) =>
   Math.min(S.quy, 4 * M, Math.round((c.cost - c.bh - (c.benOn ? c.ben : 0) - c.got) / 2 / 1e5) * 1e5);
 const suat = (c) => c.pp * 2 * c.days;
-const bepCho = (c) => BEP.find((b) => b.mon.includes(c.diet));
+const bepCho = (c) => {
+  const k = bepCua('case:' + c.id, dungMang()).find((x) => x.ok);
+  return BEP.find((b) => 'kitchen:' + b.t === k.id);
+};
 const pickup = (km) => {
   let m = 17 * 60 - Math.round(((km / 45) * 60) / 15) * 15;
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
@@ -67,13 +70,12 @@ const khach = () => [
 ];
 const ghepXe = () => {
   const cho = khach().sort((a, b) => b.r - a.r),
-    xe = S.veh.map((v) => ({ ...v, p: [], s: 0, g: 0 }));
+    xe = S.veh.map((v) => ({ ...v, p: [], s: 0, g: 0 })),
+    G = dungMang();
   const con = cho.filter((k) => {
-    const v =
-      S.ghep &&
-      xe.find(
-        (v) => v.ok && v.tuyen === k.tuyen && v.h === k.h && v.s + k.pp <= v.seat && v.g + k.nga <= v.nga,
-      );
+    /* mạng tri thức cho biết xe nào được phép chở, ở đây chỉ còn đếm chỗ */
+    const duoc = xeCua('case:' + k.id, G).filter((x) => x.ok).map((x) => x.id),
+      v = S.ghep && xe.find((v) => duoc.includes('vehicle:' + v.id) && v.s + k.pp <= v.seat && v.g + k.nga <= v.nga);
     if (!v) return true;
     v.p.push(k);
     v.s += k.pp;

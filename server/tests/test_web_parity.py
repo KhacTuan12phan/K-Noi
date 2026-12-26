@@ -3,14 +3,16 @@
 import json
 import shutil
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from knoi import funding, kitchen, rides, risk
+from knoi import funding, graph, kitchen, rides, risk
 from knoi.models import load_sample
 
 FRIDAY = 5
+TODAY = date(2026, 12, 25)  # đúng thứ Sáu này, web_core.cjs cũng đặt như vậy
 
 
 @pytest.fixture(scope="module")
@@ -51,3 +53,26 @@ def test_funding(web, data):
     result = funding.compare(data["cases"], data["simulated_donation"])
     assert [result["covered_by_popularity"], result["covered_by_risk"]] == web["covered"]
     assert result["excess_by_popularity"] == web["excess"]
+
+
+def test_web_uses_the_same_knowledge(web):
+    """Hỏng ở đây nghĩa là đã sửa ontology.json mà quên chạy: python -m knoi.export_web"""
+    assert web["knowledge"] == graph.ontology()
+
+
+@pytest.mark.parametrize("key, on", [("hen", None), ("2025-12-20", date(2025, 12, 20))])
+def test_semantic_network(web, data, key, on):
+    """Mọi kết luận, đường đi, số tiền và lý do loại phải giống hệt nhau trên cả chín ca."""
+    net = graph.build(data["cases"], TODAY, data["kitchens"], data["vehicles"], data["other_riders"])
+    assert [net.size()["nodes"], net.size()["edges"]] == web["size"]
+    for case in data["cases"]:
+        mine = {"extra": net.reason(case.id, on)["extra_benefit"]}
+        for kind in ("clauses", "sources", "kitchens", "vehicles", "supports"):
+            mine[kind] = [
+                {
+                    **{k: f[k] for k in ("target", "label", "ok", "reason", "amount")},
+                    "path": [[h["source"], h["relation"], h["target"]] for h in f["path"]],
+                }
+                for f in net.reason(case.id, on)[kind]
+            ]
+        assert mine == web["reason"][key][case.id]

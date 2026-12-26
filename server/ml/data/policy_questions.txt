@@ -1,5 +1,5 @@
 # Câu hỏi tự soạn để đo phần tra cứu. Mỗi dòng: mã điều khoản mong đợi | câu hỏi. "-" là ngoài phạm vi, phải từ chối.
-bhyt-95 | Nhà tôi có sổ cận nghèo thì bảo hiểm trả bao nhiêu?
+bhyt-can-ngheo | Nhà tôi có sổ cận nghèo thì bảo hiểm trả bao nhiêu?
 bhyt-95 | Mẹ tôi về hưu, đi xạ trị phải tự trả mấy phần?
 bhyt-95 | Tôi hưởng lương hưu thì cùng chi trả bao nhiêu phần trăm?
 bhyt-100 | Hộ nghèo có phải đóng tiền viện phí không?

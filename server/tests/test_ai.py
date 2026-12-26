@@ -66,8 +66,17 @@ def test_masking_keeps_ordinary_numbers():
 
 def test_policy_answers_carry_a_source():
     result = policy.answer("Hộ cận nghèo được bảo hiểm trả bao nhiêu phần trăm?")
-    assert result["found"] and result["sources"][0]["id"] == "bhyt-95"
+    assert result["found"] and result["sources"][0]["id"] == "bhyt-can-ngheo"
+    assert "100%" in result["message"]
     assert all(s["url"].startswith("https://") and s["basis"] for s in result["sources"])
+
+
+def test_policy_never_returns_an_expired_clause():
+    from datetime import date
+
+    ids = lambda on: [h["id"] for h in policy.search("Tôi có giấy xác nhận hộ cận nghèo", on=on)]
+    assert "bhyt-can-ngheo" in ids(date(2026, 1, 1)) and "bhyt-can-ngheo-cu" not in ids(date(2026, 1, 1))
+    assert "bhyt-can-ngheo-cu" in ids(date(2025, 12, 31)) and "bhyt-can-ngheo" not in ids(date(2025, 12, 31))
 
 
 def test_policy_refuses_without_a_source():

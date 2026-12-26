@@ -51,6 +51,10 @@ def test_bad_answers_are_rejected(hanh, field, value):
         risk.apply_check_in(hanh, **answers)
 
 
+def test_family_without_income_is_scored_not_crashed(hanh):
+    assert risk.factors(replace(hanh, monthly_income=0))[0].level == 1.0
+
+
 def test_check_in_does_not_change_the_original(hanh):
     risk.apply_check_in(hanh, money=2, travel=2, distress=8, stop=1)
     assert risk.score(hanh) == 38

@@ -8,9 +8,12 @@ from __future__ import annotations
 import json
 import random
 import statistics
+import time
+from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
-from knoi import kitchen, policy, rides, signals
+from knoi import graph, kitchen, policy, rides, signals
 from knoi.models import Shift, load_sample
 
 from .dataset import DATA, load
@@ -75,6 +78,48 @@ def eval_policy() -> dict:
     }
 
 
+def eval_network() -> dict:
+    """Chọn đúng điều khoản theo ngày khám: tìm theo chữ so với đi trên mạng ngữ nghĩa."""
+    rows = [
+        [part.strip() for part in line.split("|")]
+        for line in (DATA / "entitlement_cases.txt").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    clauses = {c["id"]: c for c in graph.ontology()["clauses"]}
+    data = load_sample()
+    sample = data["cases"][0]
+    changed = right_text = right_dated = right_graph = right_text_changed = right_dated_changed = 0
+    for day, paper, expected, question in rows:
+        on, want = date.fromisoformat(day), clauses[expected]["policy"]
+        top = lambda **k: [h["id"] for h in policy.search(question, limit=1, **k)] == [want]
+        net = graph.build([replace(sample, paper=paper, paper_valid_to="")], on)
+        found = [f.target for f in net.entitlements(sample.id, on) if f.ok]
+        text, dated = top(check_dates=False), top(on=on)
+        right_text += text
+        right_dated += dated
+        right_graph += found == [f"clause:{expected}"]
+        if clauses[expected]["to"] or clauses[expected].get("replaces"):
+            changed += 1
+            right_text_changed += text
+            right_dated_changed += dated
+
+    many = [replace(random.Random(i).choice(data["cases"]), id=f"T{i}") for i in range(1000)]
+    start = time.perf_counter()
+    net = graph.build(many, date(2026, 12, 26), data["kitchens"], data["vehicles"])
+    built = time.perf_counter() - start
+    start = time.perf_counter()
+    for case in many[:200]:
+        net.reason(case.id)
+    size = graph.build(data["cases"], date(2026, 12, 26), data["kitchens"], data["vehicles"], data["other_riders"]).size()
+    return {
+        "scenarios": len(rows), "changed": changed,
+        "text": right_text, "text_changed": right_text_changed,
+        "text_with_dates": right_dated, "text_with_dates_changed": right_dated_changed,
+        "network": right_graph, "size": size,
+        "build_1000_cases_ms": round(built * 1000), "reason_one_case_ms": round((time.perf_counter() - start) * 5, 1),
+    }
+
+
 def eval_kitchen(trials: int = 60) -> dict:
     data = load_sample()
     need = kitchen.needs(data["lunch_need"], today=5, dinner_ratio=data["dinner_ratio"])
@@ -131,7 +176,7 @@ def vn(value: float) -> str:
 
 
 def markdown(r: dict) -> str:
-    s, p, k, x = r["signals"], r["policy"], r["kitchen"], r["rides"]
+    s, p, n, k, x = r["signals"], r["policy"], r["network"], r["kitchen"], r["rides"]
     m, b = s["model"], s["keywords"]
     lines = [
         "# Kết quả đo",
@@ -159,6 +204,22 @@ def markdown(r: dict) -> str:
         f"- Câu hỏi trong phạm vi: {p['answerable']}. Đúng ngay kết quả đầu: {vn(p['recall_at_1'])}. Có trong 3 kết quả đầu: {vn(p['recall_at_3'])}.",
         f"- Câu hỏi ngoài phạm vi: {p['out_of_scope']}. Từ chối trả lời đúng: {p['refused']}.",
         "",
+        "## Mạng ngữ nghĩa",
+        "",
+        f"{n['scenarios']} tình huống tự soạn, mỗi tình huống có một ngày khám. {n['changed']} tình huống thuộc nhóm đổi mức hưởng từ 01/01/2026.",
+        "",
+        "| Cách chọn điều khoản | Đúng | Đúng ở nhóm đổi mức hưởng |",
+        "|---|---|---|",
+        f"| Tìm theo chữ, không xét ngày | {n['text']}/{n['scenarios']} | {n['text_changed']}/{n['changed']} |",
+        f"| Tìm theo chữ, có lọc ngày hiệu lực | {n['text_with_dates']}/{n['scenarios']} | {n['text_with_dates_changed']}/{n['changed']} |",
+        f"| Đi trên mạng ngữ nghĩa | {n['network']}/{n['scenarios']} | {n['changed'] if n['network'] == n['scenarios'] else '-'}/{n['changed']} |",
+        "",
+        "Mạng nhận loại giấy tờ, hai cách kia nhận câu hỏi. Mạng đúng hết là do luật được khai đúng, nên con số này đo cái giá của việc "
+        "chỉ tìm theo chữ, không đo chất lượng đọc giấy tờ. Sai sót khi dùng thật sẽ đến từ bước đọc giấy tờ và bước nhập điều khoản.",
+        "",
+        f"Mạng của dữ liệu mẫu có {n['size']['nodes']} nút, {n['size']['edges']} cạnh, {n['size']['node_types']} loại nút, {n['size']['relations']} loại quan hệ. "
+        f"Dựng mạng cho 1.000 ca mất {n['build_1000_cases_ms']} ms, suy luận một ca mất {vn(n['reason_one_case_ms'])} ms trên máy đo.",
+        "",
         "## Dàn lịch bếp",
         "",
         "| Cách làm | Suất thiếu trong 7 ngày | Số lần đổi ca |",
@@ -181,7 +242,7 @@ def markdown(r: dict) -> str:
 
 
 def main() -> None:
-    report = {"signals": eval_signals(), "policy": eval_policy(), "kitchen": eval_kitchen(), "rides": eval_rides()}
+    report = {"signals": eval_signals(), "policy": eval_policy(), "network": eval_network(), "kitchen": eval_kitchen(), "rides": eval_rides()}
     (HERE / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     text = markdown(report)
     (HERE / "report.md").write_text(text, encoding="utf-8")

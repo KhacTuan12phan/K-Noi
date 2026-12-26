@@ -57,10 +57,28 @@
   },
   "policy": {
     "answerable": 22,
-    "recall_at_1": 0.82,
+    "recall_at_1": 0.86,
     "recall_at_3": 0.91,
     "out_of_scope": 6,
     "refused": 6
+  },
+  "network": {
+    "scenarios": 20,
+    "changed": 12,
+    "text": 12,
+    "text_changed": 6,
+    "text_with_dates": 16,
+    "text_with_dates_changed": 10,
+    "network": 20,
+    "size": {
+      "nodes": 75,
+      "edges": 127,
+      "node_types": 14,
+      "node_types_used": 14,
+      "relations": 18
+    },
+    "build_1000_cases_ms": 21,
+    "reason_one_case_ms": 0.7
   },
   "kitchen": {
     "sample": {

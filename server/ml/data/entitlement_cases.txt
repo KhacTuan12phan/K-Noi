@@ -1,0 +1,22 @@
+# ngày khám | giấy tờ | điều khoản đúng (id trong ontology.json) | câu hỏi
+# Nhóm tự soạn. Đáp án theo Điều 22 Luật BHYT và Nghị quyết 261/2025/QH15 (hiệu lực 01/01/2026).
+2025-03-10 | Giấy xác nhận hộ cận nghèo | can-ngheo-95 | Hộ cận nghèo được bảo hiểm trả bao nhiêu phần trăm?
+2025-07-02 | Giấy xác nhận hộ cận nghèo | can-ngheo-95 | Nhà tôi có sổ cận nghèo thì phải đóng thêm mấy phần trăm viện phí?
+2025-10-15 | Giấy xác nhận hộ cận nghèo | can-ngheo-95 | Tôi vừa nộp giấy xác nhận hộ cận nghèo, BHYT tính cho tôi mức nào?
+2025-12-31 | Giấy xác nhận hộ cận nghèo | can-ngheo-95 | Diện cận nghèo đi hóa trị thì được giảm bao nhiêu?
+2026-01-01 | Giấy xác nhận hộ cận nghèo | can-ngheo-100 | Hộ cận nghèo được bảo hiểm trả bao nhiêu phần trăm?
+2026-05-20 | Giấy xác nhận hộ cận nghèo | can-ngheo-100 | Nhà tôi có sổ cận nghèo thì phải đóng thêm mấy phần trăm viện phí?
+2026-09-08 | Giấy xác nhận hộ cận nghèo | can-ngheo-100 | Tôi vừa nộp giấy xác nhận hộ cận nghèo, BHYT tính cho tôi mức nào?
+2026-12-29 | Giấy xác nhận hộ cận nghèo | can-ngheo-100 | Diện cận nghèo đi hóa trị thì được giảm bao nhiêu?
+2025-04-11 | Quyết định trợ cấp hưu trí xã hội | tu-75-80 | Mẹ tôi 77 tuổi, đang nhận trợ cấp hưu trí xã hội, BHYT trả bao nhiêu?
+2025-11-05 | Quyết định trợ cấp hưu trí xã hội | tu-75-80 | Ông nhà tôi 80 tuổi có trợ cấp hưu trí xã hội thì còn phải trả mấy phần trăm?
+2026-02-14 | Quyết định trợ cấp hưu trí xã hội | tu-75-100 | Mẹ tôi 77 tuổi, đang nhận trợ cấp hưu trí xã hội, BHYT trả bao nhiêu?
+2026-08-30 | Quyết định trợ cấp hưu trí xã hội | tu-75-100 | Ông nhà tôi 80 tuổi có trợ cấp hưu trí xã hội thì còn phải trả mấy phần trăm?
+2025-06-18 | Giấy xác nhận hộ nghèo | ngheo-100 | Nhà tôi hộ nghèo thì có phải trả viện phí không?
+2026-06-18 | Giấy xác nhận hộ nghèo | ngheo-100 | Nhà tôi hộ nghèo thì có phải trả viện phí không?
+2025-09-01 | Giấy xác nhận hộ nghèo | ngheo-100 | Tôi có giấy xác nhận hộ nghèo, bảo hiểm trả mức nào?
+2026-09-01 | Giấy xác nhận hộ nghèo | ngheo-100 | Tôi có giấy xác nhận hộ nghèo, bảo hiểm trả mức nào?
+2025-05-06 | Quyết định nghỉ hưu | huu-tri-95 | Tôi về hưu có lương hưu thì bảo hiểm trả bao nhiêu?
+2026-05-06 | Quyết định nghỉ hưu | huu-tri-95 | Tôi về hưu có lương hưu thì bảo hiểm trả bao nhiêu?
+2025-08-22 | Quyết định nghỉ hưu | huu-tri-95 | Người hưởng lương hưu phải cùng chi trả mấy phần trăm?
+2026-08-22 | Quyết định nghỉ hưu | huu-tri-95 | Người hưởng lương hưu phải cùng chi trả mấy phần trăm?

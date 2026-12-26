@@ -1685,6 +1685,231 @@ section > .nguoi {
 #toast.on {
   opacity: 1;
 }
+/* Mạng tri thức */
+.chon-nguoi {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  margin: 0 -8px 18px;
+  padding: 2px 8px;
+  scrollbar-width: none;
+}
+.chon-nguoi button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 5px 8px 5px 5px;
+  border: 0;
+  background: none;
+  border-radius: 18px 6px 18px 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.chon-nguoi button:hover {
+  background: var(--pan);
+}
+.chon-nguoi [aria-pressed='true'] {
+  background: var(--mint);
+  font-weight: 600;
+}
+.chon-nguoi .mat {
+  width: 34px;
+  border-radius: 14px 5px 14px 5px;
+}
+.xet {
+  margin-bottom: 26px;
+  gap: 8px 10px;
+  font-size: 14px;
+}
+.xet .b {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.xet .b[aria-pressed='true'] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+.mang-cuon {
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+}
+.mang {
+  position: relative;
+  min-width: 860px;
+}
+.mang > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mang > svg path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.mang > svg path.than {
+  stroke: light-dark(#c3aaa0, #6d5b53);
+  stroke-width: 2;
+}
+.mang > svg path.bo {
+  stroke: light-dark(#d9c8c0, #51463f);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+.mang > svg path.sang {
+  stroke: var(--go);
+  stroke-width: 4.5;
+}
+.mang > svg path.sang.bo {
+  stroke-width: 2.5;
+  stroke-dasharray: 2 7;
+}
+.goc {
+  position: absolute;
+  left: 0;
+  width: 12.5%;
+  transform: translateY(-50%);
+  background: var(--blush);
+  border-radius: 40px 12px 40px 12px;
+  overflow: hidden;
+  text-align: center;
+  padding: 14px 6px 14px;
+  line-height: 1.35;
+}
+.goc .mat {
+  width: 76px;
+  display: block;
+  margin: 0 auto 8px;
+  border-radius: 28px 10px 28px 10px;
+}
+.goc b,
+.goc small {
+  display: block;
+}
+.nut,
+.ket {
+  position: absolute;
+  height: 52px;
+  display: grid;
+  align-content: center;
+  text-align: left;
+  border-radius: 18px 6px 18px 6px;
+  padding: 0 14px;
+  line-height: 1.3;
+  font-size: 14px;
+}
+.nut {
+  background: var(--mint);
+}
+.nut.an {
+  background: var(--bo);
+}
+.nut.di {
+  background: var(--troi);
+}
+.nut.tam {
+  background: var(--blush);
+}
+.nut span {
+  font-weight: 500;
+}
+.nut small,
+.nut span,
+.ket b,
+.ket small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+.ket {
+  background: var(--bg);
+  border: 1.5px solid light-dark(#cbbdb6, #57504a);
+  cursor: pointer;
+}
+.ket.no {
+  border-color: var(--leaf);
+  padding-left: 50px;
+}
+.ket.no > svg {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 34px;
+  height: 34px;
+}
+.ket.bo {
+  border-style: dashed;
+  color: var(--mut);
+}
+.ket.bo b {
+  font-weight: 500;
+}
+.ket.trung {
+  cursor: default;
+  background: var(--pan);
+  border-color: transparent;
+}
+.ket:is(button):hover {
+  background: var(--pan);
+}
+.ket[aria-pressed='true'],
+.ket[aria-pressed='true']:hover {
+  background: var(--mint);
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 1px var(--leaf);
+}
+.ket.bo[aria-pressed='true'],
+.ket.bo[aria-pressed='true']:hover {
+  background: var(--blush);
+  border-color: var(--cor);
+  border-style: solid;
+  box-shadow: 0 0 0 1px var(--cor);
+}
+.vi-sao ol {
+  counter-reset: b;
+}
+.vi-sao li {
+  counter-increment: b;
+  position: relative;
+  padding: 0 0 14px 34px;
+}
+.vi-sao li::before {
+  content: counter(b);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+.vi-sao li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 10.5px;
+  top: 26px;
+  bottom: 2px;
+  width: 1.5px;
+  background: var(--line);
+}
+.vi-sao.loai li:last-child::before {
+  content: '×';
+  background: var(--redfill);
+}
+.vi-sao.loai li:last-child b {
+  color: var(--red);
+}
 @media (max-width: 1100px) {
   .rk {
     grid-template-columns: minmax(0, 1fr);

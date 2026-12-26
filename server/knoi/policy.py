@@ -1,7 +1,8 @@
 """Tra cứu quyền lợi: tìm đoạn văn bản liên quan và luôn kèm căn cứ.
 
 Đây là nửa "truy hồi" của RAG, chạy bằng BM25 trên tiếng Việt không dấu. Nửa "sinh câu
-trả lời" chờ gắn mô hình ngôn ngữ. Nguyên tắc: không tìm được nguồn thì không trả lời.
+trả lời" chờ gắn mô hình ngôn ngữ. Nguyên tắc: không tìm được nguồn thì không trả lời, và
+không bao giờ trả về điều khoản đã hết hiệu lực vào ngày được hỏi.
 """
 
 from __future__ import annotations
@@ -9,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 from collections import Counter
+from datetime import date
 from functools import lru_cache
 
 from .models import DATA_DIR
@@ -38,12 +40,23 @@ def _index():
     return raw["note"], items, docs, frequency, average
 
 
-def search(question: str, limit: int = 3) -> list[dict]:
-    """Các điều khoản liên quan nhất. Danh sách rỗng nghĩa là không đủ căn cứ."""
+def in_force(item: dict, on: date) -> bool:
+    day = on.isoformat()
+    return item.get("valid_from", "") <= day <= item.get("valid_to", "9999-12-31")
+
+
+def search(question: str, limit: int = 3, on: date | None = None, check_dates: bool = True) -> list[dict]:
+    """Các điều khoản liên quan nhất. Danh sách rỗng nghĩa là không đủ căn cứ.
+
+    check_dates=False chỉ dùng khi đo, để biết tìm theo chữ mà bỏ qua ngày hiệu lực thì sai bao nhiêu.
+    """
+    on = on or date.today()
     _, items, docs, frequency, average = _index()
     query = set(tokens(question))
     ranked = []
     for item, doc in zip(items, docs):
+        if check_dates and not in_force(item, on):
+            continue
         length, total = sum(doc.values()), 0.0
         for term in query:
             tf = doc.get(term, 0)

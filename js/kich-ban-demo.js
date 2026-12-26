@@ -63,7 +63,7 @@ const G = [
       c.chk = 1;
       if (!c.benOn) {
         c.benOn = 1;
-        log('LLM + RAG', c.giay, 'Quyền lợi chưa dùng, ước tính ' + fm(c.ben));
+        log('Mạng tri thức', c.giay, 'Quyền lợi chưa dùng, ước tính ' + fm(c.ben), 1);
       }
       if (!c.ok) duyet(c);
     },

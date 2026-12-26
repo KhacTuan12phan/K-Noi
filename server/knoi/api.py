@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import __version__, funding, kitchen, policy, privacy, rides, risk, signals, vnpt
+from . import __version__, funding, graph, kitchen, policy, privacy, rides, risk, signals, vnpt
 from .models import Case, RuleError
 from .store import NotFound, Store
 
@@ -89,6 +89,11 @@ class Message(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
 
 
+class ReasonIn(BaseModel):
+    said: str | None = Field(None, max_length=2000, description="Câu người bệnh vừa nói, nếu có")
+    on: date | None = Field(None, description="Ngày cần xét hiệu lực, bỏ trống thì lấy ngày hẹn khám")
+
+
 def staff_view(case: Case) -> dict:
     return {
         "id": case.id,
@@ -145,6 +150,25 @@ def approve(case_id: str, body: Approval) -> dict:
     """Duyệt gói hỗ trợ. Phải có tên người duyệt."""
     case = store.approve(case_id, body.reviewer, body.use_extra_benefit)
     return {"fund_paid": case.fund_paid, "fund_left": store.fund, **staff_view(case)}
+
+
+@app.post("/api/cases/{case_id}/reason", tags=["AI"], dependencies=[Staff])
+def reason(case_id: str, body: ReasonIn) -> dict:
+    """Suy luận trên mạng ngữ nghĩa: quyền lợi, nguồn tiền, bếp, xe, kèm đường đi và lý do loại.
+
+    Có câu nói của người bệnh thì mô hình học máy đọc trước, rồi nối kết quả vào mạng.
+    """
+    store.get(case_id)
+    net = store.network()
+    if body.said:
+        net.add_signals(case_id, analyse_message(Message(text=body.said))["signals"])
+    return net.reason(case_id, body.on)
+
+
+@app.get("/api/network", tags=["AI"], dependencies=[Staff])
+def network_size() -> dict:
+    """Mạng đang có bao nhiêu nút, cạnh, loại nút và loại quan hệ."""
+    return store.network().size()
 
 
 @app.post("/api/messages/analyse", tags=["AI"])
@@ -211,7 +235,8 @@ def kitchen_plan(today: Annotated[int | None, Query(ge=0, le=6)] = None) -> dict
 def rides_plan() -> dict:
     """Danh sách từng chuyến xe và những người còn chờ."""
     riders = rides.riders_from_cases(list(store.cases.values())) + store.data["other_riders"]
-    trips, waiting = rides.match(riders, store.data["vehicles"])
+    allowed = graph.ride_candidates(store.network(), riders)
+    trips, waiting = rides.match(riders, store.data["vehicles"], allowed)
     return {
         "trips": [
             {

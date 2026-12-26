@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import threading
 from dataclasses import replace
+from datetime import date
 
-from . import funding, risk
+from . import funding, graph, risk
 from .ledger import Donations, Ledger
 from .models import Case, RuleError, load_sample
 
@@ -51,9 +52,20 @@ class Store:
             )
             return after
 
+    def network(self, today: date | None = None) -> graph.SemanticNetwork:
+        """Mạng ngữ nghĩa dựng từ trạng thái hiện tại. Vài chục ca thì dựng lại nhanh hơn là đồng bộ."""
+        with self._lock:
+            d = self.data
+            return graph.build(
+                list(self.cases.values()), today or date.today(), d["kitchens"], d["vehicles"], d["other_riders"]
+            )
+
     def approve(self, case_id: str, reviewer: str, use_extra_benefit: bool) -> Case:
         with self._lock:
-            case = replace(self.get(case_id), benefit_applied=use_extra_benefit)
+            case = self.get(case_id)
+            # Quyền lợi phải suy ra được từ giấy tờ và điều khoản còn hiệu lực, không lấy số ghi sẵn.
+            benefit = max((f.amount for f in self.network().entitlements(case_id) if f.ok), default=0)
+            case = replace(case, benefit_applied=use_extra_benefit, extra_benefit=benefit)
             case, self.fund = funding.approve(case, self.fund, reviewer)
             self.cases[case_id] = case
             self.ledger.append("duyet_goi", case.approved_by, case_id=case_id, fund_paid=case.fund_paid)

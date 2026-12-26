@@ -41,7 +41,9 @@ def factors(case: Case) -> list[Factor]:
     if gap:
         # Lời người bệnh tự nói chỉ có tác dụng trước khi gói hỗ trợ được duyệt.
         worry = 0.0 if case.approved else case.money_worry
-        money = clamp(max(gap / (case.monthly_income * 3), worry))
+        # Không có thu nhập thì thiếu bao nhiêu cũng là thiếu hẳn.
+        need = gap / (case.monthly_income * 3) if case.monthly_income else 1.0
+        money = clamp(max(need, worry))
     ride_booked = case.approved and case.wants.get("ride", False)
     distance = clamp(case.km / 300 * case.travel_difficulty) * (0.2 if ride_booked else 1)
     return [

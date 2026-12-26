@@ -47,13 +47,22 @@ const go = (v) => {
 const A = {
   reset() {
     S = init();
+    raQuyen();
     say('Đã đặt lại dữ liệu mẫu');
     go('ca');
   },
   sel(d) {
     S.sel = d.v;
+    S.nut = '';
     draw();
-    if (innerWidth <= 680) $('#ct').scrollIntoView();
+    if (innerWidth <= 680) $('#ct')?.scrollIntoView();
+  },
+  nut(d) {
+    S.nut = d.v;
+  },
+  xet(d) {
+    S.xet = d.v;
+    S.nut = '';
   },
   ke() {
     S.step = S.ran = 0;
@@ -79,7 +88,7 @@ const A = {
   ben() {
     const c = cur();
     c.benOn = 1;
-    log('LLM + RAG', c.giay, 'Quyền lợi chưa dùng, ước tính ' + fm(c.ben));
+    log('Mạng tri thức', c.giay, 'Quyền lợi chưa dùng, ước tính ' + fm(c.ben), 1);
     say('Đã gửi bộ phận BHYT, tạm tính vào gói');
   },
   ok() {
@@ -227,7 +236,13 @@ document.addEventListener('change', (e) => {
   } else if (t.id === 'pool') {
     S.pool = +t.value;
     draw();
-  } else if (t.id === 'hl') cur().hl = t.value;
+  } else if (t.id === 'hl') {
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(t.value)) {
+      cur().hl = t.value;
+      raQuyen();
+    } else say('Ghi ngày theo dạng ' + cur().hl);
+    draw();
+  }
   else if (t.id === 'note') cur().note = t.value;
   else if (t.dataset.p) {
     S.picked[t.dataset.p] = t.checked;

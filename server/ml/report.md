@@ -18,8 +18,22 @@ Tỷ lệ báo nhầm trên câu không có tín hiệu: mô hình 0,39, dò t�
 
 ## Tra cứu quyền lợi
 
-- Câu hỏi trong phạm vi: 22. Đúng ngay kết quả đầu: 0,82. Có trong 3 kết quả đầu: 0,91.
+- Câu hỏi trong phạm vi: 22. Đúng ngay kết quả đầu: 0,86. Có trong 3 kết quả đầu: 0,91.
 - Câu hỏi ngoài phạm vi: 6. Từ chối trả lời đúng: 6.
+
+## Mạng ngữ nghĩa
+
+20 tình huống tự soạn, mỗi tình huống có một ngày khám. 12 tình huống thuộc nhóm đổi mức hưởng từ 01/01/2026.
+
+| Cách chọn điều khoản | Đúng | Đúng ở nhóm đổi mức hưởng |
+|---|---|---|
+| Tìm theo chữ, không xét ngày | 12/20 | 6/12 |
+| Tìm theo chữ, có lọc ngày hiệu lực | 16/20 | 10/12 |
+| Đi trên mạng ngữ nghĩa | 20/20 | 12/12 |
+
+Mạng nhận loại giấy tờ, hai cách kia nhận câu hỏi. Mạng đúng hết là do luật được khai đúng, nên con số này đo cái giá của việc chỉ tìm theo chữ, không đo chất lượng đọc giấy tờ. Sai sót khi dùng thật sẽ đến từ bước đọc giấy tờ và bước nhập điều khoản.
+
+Mạng của dữ liệu mẫu có 75 nút, 127 cạnh, 14 loại nút, 18 loại quan hệ. Dựng mạng cho 1.000 ca mất 21 ms, suy luận một ca mất 0,7 ms trên máy đo.
 
 ## Dàn lịch bếp
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from itertools import combinations
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from . import risk
 from .models import Case, Rider, Vehicle
@@ -58,12 +58,19 @@ def riders_from_cases(cases: Sequence[Case]) -> list[Rider]:
     ]
 
 
-def match(riders: Sequence[Rider], vehicles: Sequence[Vehicle]) -> tuple[list[Trip], list[Rider]]:
-    """Trả về các chuyến đã xếp và những người còn chờ xe."""
+def match(
+    riders: Sequence[Rider], vehicles: Sequence[Vehicle], allowed: Mapping[str, set[str]] | None = None
+) -> tuple[list[Trip], list[Rider]]:
+    """Trả về các chuyến đã xếp và những người còn chờ xe.
+
+    allowed là tập xe mà mạng ngữ nghĩa cho phép từng người đi (graph.ride_candidates).
+    """
     trips = [Trip(v) for v in vehicles]
     waiting = []
     for rider in sorted(riders, key=lambda r: -r.risk):
-        trip = next((t for t in trips if t.fits(rider)), None)
+        trip = next(
+            (t for t in trips if (allowed is None or t.vehicle.id in allowed[rider.id]) and t.fits(rider)), None
+        )
         if trip:
             trip.riders.append(rider)
         else:

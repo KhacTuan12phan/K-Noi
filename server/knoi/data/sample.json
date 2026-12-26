@@ -30,7 +30,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy xác nhận hộ cận nghèo",
+   "paper_valid_to": "2027-12-31",
+   "copay": 2600000
   },
   {
    "id": "KN-0139",
@@ -66,7 +69,10 @@
    "approved_by": "Chị Thu",
    "fund_paid": 1800000,
    "donated": 1800000,
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy ra viện",
+   "paper_valid_to": "2027-12-31",
+   "copay": 3600000
   },
   {
    "id": "KN-0136",
@@ -97,7 +103,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy ra viện",
+   "paper_valid_to": "2027-12-31",
+   "copay": 3300000
   },
   {
    "id": "KN-0135",
@@ -128,7 +137,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy xác nhận hộ nghèo",
+   "paper_valid_to": "2027-12-31",
+   "copay": 1200000
   },
   {
    "id": "KN-0131",
@@ -159,7 +171,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy xác nhận hộ nghèo",
+   "paper_valid_to": "2027-12-31",
+   "copay": 0
   },
   {
    "id": "KN-0128",
@@ -190,7 +205,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy khai sinh",
+   "paper_valid_to": "2027-12-31",
+   "copay": 2300000
   },
   {
    "id": "KN-0125",
@@ -221,7 +239,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy hẹn khám lại",
+   "paper_valid_to": "2027-12-31",
+   "copay": 600000
   },
   {
    "id": "KN-0121",
@@ -257,7 +278,10 @@
    "approved_by": "Chị Thu",
    "fund_paid": 2600000,
    "donated": 0,
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Giấy ra viện",
+   "paper_valid_to": "2027-12-31",
+   "copay": 2600000
   },
   {
    "id": "KN-0144",
@@ -288,7 +312,10 @@
     "ride": true,
     "counselling": true
    },
-   "share_consent": true
+   "share_consent": true,
+   "paper": "Hóa đơn thuốc ngoài",
+   "paper_valid_to": "2027-12-31",
+   "copay": 2500000
   }
  ],
  "other_riders": [
