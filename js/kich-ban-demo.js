@@ -51,6 +51,7 @@ const G = [
       S.sel = 'KN-0142';
       if (!hanh().docs) doc(hanh());
     },
+    '#ct .doc',
   ],
   [
     'ca',
@@ -67,6 +68,7 @@ const G = [
       }
       if (!c.ok) duyet(c);
     },
+    '#ct',
   ],
   [
     'bep',
@@ -78,6 +80,7 @@ const G = [
         log('Dàn lịch bếp', '23 ca nấu, 14 bữa', `${S.moves.length} đề nghị đổi ca`, 1);
       }
     },
+    '.wk',
   ],
   [
     'xe',
@@ -92,6 +95,7 @@ const G = [
         1,
       );
     },
+    '.trip',
   ],
   [
     'nha-hao-tam',
@@ -103,12 +107,14 @@ const G = [
         l = left(c) - c.hold;
       if (c.ok && l > 0) gop(c.id, l);
     },
+    '.give',
   ],
   [
     'vien-phi',
     'Đối soát và khép vòng',
     'Bệnh viện nhận tiền thì biên lai mới sinh ra. Mở Báo cáo để xem nguy cơ trước và sau.',
     () => S.pl.forEach((_, i) => khop(i)),
+    '.stack',
   ],
 ];
 const guide = () => {

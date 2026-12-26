@@ -117,7 +117,7 @@ const theXe = (v) => {
     q = encodeURIComponent,
     mo = `https://www.google.com/maps/dir/?api=1&origin=${q(d[0])}&destination=${q(VIEN.join(','))}${d[1] ? '&waypoints=' + q(d.slice(1).join('|')) : ''}&travelmode=driving`;
   return `<article class="trip"><h2>${TUYEN[v.tuyen]}, ${dm(truoc(v.h))}</h2><small>${v.t}, ${v.own}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small>
-<div class="theo-doi"><div class="khung"><div class="ban-do" id="bd-${v.id}" data-k="${v.id}" role="region" aria-label="Bản đồ chuyến xe ${TUYEN[v.tuyen]}"></div><b class="dong-ho" data-gio="${v.id}">${tinXe(v).gio}</b><div class="nut-bd"><button data-a="ngam" data-k="${v.id}" data-v="0">Toàn tuyến</button><button data-a="ngam" data-k="${v.id}" data-v="1">Theo xe</button></div></div><aside id="bang-${v.id}">${bangXe(v)}</aside></div>
+<div class="theo-doi"><div class="khung"><div class="ban-do" id="bd-${v.id}" data-k="${v.id}" role="region" aria-label="Bản đồ chuyến xe ${TUYEN[v.tuyen]}"></div><span class="cham">Chạm vào bản đồ để kéo</span><b class="dong-ho" data-gio="${v.id}">${tinXe(v).gio}</b><div class="nut-bd"><button data-a="ngam" data-k="${v.id}" data-v="0">Toàn tuyến</button><button data-a="ngam" data-k="${v.id}" data-v="1">Theo xe</button></div></div><aside id="bang-${v.id}">${bangXe(v)}</aside></div>
 <div class="duoi"><a class="b" href="${mo}" target="_blank" rel="noopener">Mở chỉ đường trong Google Maps</a><small>Vị trí xe trong bản này là mô phỏng. Bản đồ chỉ nhận tọa độ nơi đón, không nhận tên người bệnh.</small></div>
 <details><summary>Xem cả lịch đón và điểm danh</summary><div id="lich-${v.id}">${lichDon(v)}</div></details></article>`;
 };
@@ -150,7 +150,7 @@ const moBanDo = async () => {
     if (e._leaflet_id) return;
     const v = xeTheo(e.dataset.k),
       cs = chang(v),
-      m = L.map(e, { scrollWheelZoom: false, minZoom: 8, maxZoom: 14, maxBounds: [[8.800, 104.200], [13.400, 109]], maxBoundsViscosity: 1 });
+      m = L.map(e, { scrollWheelZoom: false, dragging: !L.Browser.mobile, minZoom: 8, maxZoom: 14, maxBounds: [[8.800, 104.200], [13.400, 109]], maxBoundsViscosity: 1 });
     BD[v.id]?.m.remove();
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
     m.attributionControl.setPrefix('');
@@ -163,6 +163,9 @@ const moBanDo = async () => {
     );
     L.marker(VIEN, { icon: L.divIcon({ className: 'tram vien', html: '<i></i><span>BV Ung bướu cơ sở II <b>17:00</b></span>', iconSize: [0, 0] }), interactive: false }).addTo(m);
     const xe = L.marker(cs[0][0], { icon: L.divIcon({ className: 'xe-bd', html: `<u></u><div>${XE_TREN}</div>`, iconSize: [0, 0] }), interactive: false, zIndexOffset: 900 }).addTo(m);
+    /* điện thoại: vuốt qua bản đồ vẫn cuộn trang, chạm một cái mới kéo được bản đồ */
+    if (L.Browser.mobile) m.on('click', () => (m.dragging.enable(), e.parentNode.classList.add('keo')));
+    m.on('dragstart', () => (BD[v.id].theo = 0));
     BD[v.id] = { m, cs, qua, xe, cho, theo: 0, luc: 0 };
     datXe(v);
   });
@@ -246,3 +249,17 @@ const veLich = (d, id) => {
   datXe(v);
   if (a) ((trong && document.querySelector(`#lich-${d.k} [data-id="${a}"]`)) || document.querySelector(`[data-id="${a}"]`) || document.getElementById(a))?.focus({ preventScroll: true });
 };
+/* cuộn trang đi chỗ khác thì khóa kéo lại, để lần vuốt sau không mắc trong bản đồ */
+addEventListener(
+  'scroll',
+  () =>
+    Object.values(BD).forEach(({ m }) => {
+      const e = m.getContainer();
+      if (!e.parentNode?.classList.contains('keo')) return;
+      const r = e.getBoundingClientRect();
+      if (r.bottom > 80 && r.top < innerHeight - 160) return;
+      m.dragging.disable();
+      e.parentNode.classList.remove('keo');
+    }),
+  { passive: true },
+);

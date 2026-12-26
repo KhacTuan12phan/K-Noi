@@ -1,19 +1,34 @@
 /* Vẽ màn hình, xử lý thao tác và khởi động. */
 
 let now = '';
+const nho = matchMedia('(max-width: 760px)');
+let cuon = '', /* chỗ cần cuộn tới sau khi chạy một bước demo trên điện thoại */
+  soTin = -1;
+const NGANG = ['.list', '.chon-nguoi', '.mang-cuon'];
+const dongMenu = () => {
+  document.body.classList.remove('mo-menu');
+  $('#nut-menu').setAttribute('aria-expanded', 'false');
+};
 const draw = () => {
   const h = location.hash.slice(1),
     k = V[h] ? h : 'trang-chu',
     a = document.activeElement?.id,
     y = $('#scr')?.scrollTop,
     same = k === now;
+  const ngang = NGANG.map((x) => $(x)?.scrollLeft);
   $('#main').innerHTML = V[k]();
+  NGANG.forEach((x, i) => {
+    const e = $(x);
+    if (!e) return;
+    if (same && ngang[i] != null) e.scrollLeft = ngang[i];
+    else e.scrollLeft = (e.querySelector('[aria-pressed=true]:not(.ket)')?.offsetLeft || 16) - 16;
+  });
+  if (!same) dongMenu();
   now = k;
   document.body.classList.toggle('o-nha', k === 'trang-chu');
-  document.querySelectorAll('.rail a:not(.logo)').forEach((x) => {
+  document.querySelectorAll('.rail a:not(.logo), .day a').forEach((x) => {
     if (x.hash === '#' + k) {
       x.setAttribute('aria-current', 'page');
-      if (!same) x.parentNode.scrollTo?.({ left: x.offsetLeft - 150 });
     } else x.removeAttribute('aria-current');
   });
   const b = (id, n) => {
@@ -30,6 +45,13 @@ const draw = () => {
   moBanDo();
   if (!same) scrollTo(0, 0);
   if (a) document.getElementById(a)?.focus({ preventScroll: true });
+  if (nho.matches) {
+    const tin = k === 'nguoi-benh' && S.ptab === 'hoi' && S.chat.length,
+      e = tin && soTin >= 0 && S.chat.length > soTin ? $('#scr > :last-child') : cuon && $(cuon);
+    if (e) e.scrollIntoView({ block: tin ? 'end' : 'start' });
+  }
+  soTin = S.chat.length;
+  cuon = '';
   const s = $('#scr');
   if (s) s.scrollTop = k === 'nguoi-benh' && S.ptab === 'hoi' ? s.scrollHeight : same ? y || 0 : 0;
 };
@@ -56,7 +78,6 @@ const A = {
     S.sel = d.v;
     S.nut = '';
     draw();
-    if (innerWidth <= 680) $('#ct')?.scrollIntoView();
   },
   nut(d) {
     S.nut = d.v;
@@ -238,6 +259,7 @@ const A = {
     const g = G[S.step];
     g[3]();
     S.ran = 1;
+    cuon = g[4] || '';
     go(g[0]);
   },
   next() {
@@ -250,17 +272,24 @@ const A = {
     S.ran = 0;
     go(G[S.step][0]);
   },
+  menu() {
+    const mo = document.body.classList.toggle('mo-menu');
+    $('#nut-menu').setAttribute('aria-expanded', mo);
+    if (mo) $('.rail a:not(.logo)').focus({ preventScroll: true });
+  },
   hide() {
     S.open = S.open ? 0 : 1;
   },
 };
 document.addEventListener('click', (e) => {
+  if (document.body.classList.contains('mo-menu') && !e.target.closest('#nut-menu') && (!e.target.closest('.rail') || e.target.closest('.rail a, .rail button'))) dongMenu();
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled) return;
   const k = b.dataset.a;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam'].includes(k)) draw();
+  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu'].includes(k)) draw();
 });
+document.addEventListener('keydown', (e) => e.key === 'Escape' && dongMenu());
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.dataset.w) {
