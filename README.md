@@ -13,11 +13,11 @@ Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm n
 
 **Xem bản chạy thật:** https://knoi.io.vn
 
-**Video demo (3 phút 47 giây):** https://www.youtube.com/watch?v=XqEjeYBoSgc
+**Video demo (6 phút 13 giây):** https://www.youtube.com/watch?v=9PoqSR2jt8A
 
-[![Xem video demo K-Nối trên YouTube](https://img.youtube.com/vi/XqEjeYBoSgc/maxresdefault.jpg)](https://www.youtube.com/watch?v=XqEjeYBoSgc)
+[![Xem video demo K-Nối trên YouTube](https://img.youtube.com/vi/9PoqSR2jt8A/maxresdefault.jpg)](https://www.youtube.com/watch?v=9PoqSR2jt8A)
 
-Giọng đọc trong video là giọng máy, dùng dữ liệu VAIS-1000 (CC BY 4.0).
+Giọng đọc trong video là giọng người thật thu âm.
 
 > Mọi người bệnh, bếp, xe và số tiền trong prototype là dữ liệu mẫu. Không nhập thông tin người bệnh thật.
 
