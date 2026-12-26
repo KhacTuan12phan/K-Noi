@@ -5,7 +5,7 @@ const CUA = [
   ['nha-hao-tam', 'c2n', 'gop', 'Tôi muốn giúp một tay', 'Góp đúng phần còn thiếu: viện phí, bữa cơm hay chuyến xe.'],
   ['ca', 'c3n', 'thu', 'Tôi làm ở bệnh viện', 'Biết hôm nay nên gọi cho ai trước, và duyệt gói hỗ trợ trong một lần.'],
 ];
-MAT.gop = { toc: 'ngan', ao: '#e3b03b', nen: '#fff6df', da: 3 };
+MAT.gop = { toc: 'ngan', ao: '#d99a1f', nen: '#fff6df', da: 3, co: 'somi', nghieng: 5 };
 const BON = [
   ['tien', 'Viện phí', 'Rà lại bảo hiểm trước, rồi tới quỹ bệnh viện và người góp.'],
   ['com', 'Bữa cơm', 'Phiếu ăn cho cả người nhà. Khó nuốt thì có món mềm.'],
@@ -23,9 +23,9 @@ const Y_NGHIA = [
 V['trang-chu'] = () => `<div class="nha">
 <div class="mo">${TRANH()}
  <header><a href="#trang-chu" aria-label="K-Nối"><svg class="lon" viewBox="0 -30 309 132" aria-hidden="true">${$('#lk').innerHTML}</svg></a><nav aria-label="Lối vào nhanh"><a href="#ca">Nhân viên</a><a href="#bep">Bếp 0đ</a><a href="#xe">Chuyến xe 0đ</a><a href="#ai">Bên trong AI</a></nav></header>
- <div class="loi-mo"><h1><span>Chữa bệnh đã đủ mệt rồi.</span> <span>Phần còn lại, mình lo cùng nhau.</span></h1>
+ <div class="loi-mo"><h1><span>Không ai phải đi&nbsp;qua ung&nbsp;thư một&nbsp;mình.</span></h1>
  <p>K-Nối giúp phòng Công tác xã hội bệnh viện nhận ra sớm khi một người bệnh ung thư sắp phải dừng điều trị, rồi nối họ với viện phí, bữa cơm, chuyến xe và một người để trò chuyện.</p>
- <button class="b p" data-a="ke">Đi cùng chị Hạnh qua 7 bước</button><small>Bản chạy thử. Chị Hạnh là nhân vật mẫu.</small></div>
+ <button class="b p" data-a="ke">Đi cùng chị Hạnh qua 7 bước</button></div>
 </div>
 <div class="cua">${CUA.map(([h, k, m, t, p]) => `<a class="${k}" href="#${h}">${mat(MAT[m])}<span><b>${t}</b>${p}</span></a>`).join('')}</div>
 <section class="bon"><h2>Bốn việc được lo cùng một lúc</h2><p>Có tiền mà không có xe thì vẫn không tới được viện. Nên <span class="nb">K-Nối</span> gom bốn việc vào một gói, để người bệnh không phải đi xin từng nơi.</p>

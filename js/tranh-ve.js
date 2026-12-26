@@ -1,66 +1,75 @@
-/* Tranh minh họa vẽ tay bằng SVG: chân dung, nhóm người, xe, bếp. Không dùng ảnh người bệnh thật. */
+/* Tranh cắt giấy bằng SVG: chân dung, cảnh đầu trang, bếp, xe. Không dùng ảnh người bệnh thật.
+   Chân dung không vẽ mắt miệng: một nửa mặt sáng, nửa kia khuất, đường ranh là nét nghiêng của khuôn mặt. */
 
-const DA = ['#c98f74', '#d9a489', '#b97f66', '#e2b196'];
-const dau = (o) => {
-  const d = DA[o.da ?? 1],
-    t = o.mau || '#2b2320';
-  const sau = {
-    dai: `<path d="M-17-4C-20-22 20-22 17-4C19 10 21 22 17 30H-17C-21 22-19 10-17-4Z" fill="${t}"/>`,
-    khan: `<path d="M12-6C20-2 24 10 21 24C15 22 10 10 9 0ZM10-4C15 6 15 18 10 27C5 20 5 6 7-2Z" fill="${t}"/><path d="M10-4C15 6 15 18 10 27C8 24 9 8 7-2Z" fill="#0002"/>`,
-    bui: `<circle cx="0" cy="-21" r="8.5" fill="${t}"/>`,
-  };
-  const truoc = {
-    dai: `<path d="M-15.500 2C-18-20-2-19 1-18C14-18 18-8 15.500 2C13-4 10-9 4-11C-4-7-12-6-15.500 2Z" fill="${t}"/>`,
-    ngan: `<path d="M-15.500 0C-19-16-8-20 1-19.500C13-19 18-11 15.500 0C14-4 13-7 10-9C3-7-6-8-11-9.500C-13-7-15-4-15.500 0Z" fill="${t}"/>`,
-    bac: `<path d="M-15.500 3C-18-6-16-14-9-17C-3-20 7-19 11-16C16-13 17-5 15.500 3C14 0 13.500-4 12.500-7C6-12-5-12-12-8C-13.500-5-14 0-15.500 3Z" fill="${t}"/>`,
-    khan: `<path d="M-15.800-1C-19-20 19-21 15.800-1C10-8 4-10 0-10S-10-8-15.800-1Z" fill="${t}"/><path d="M-14-7C-6-14 7-14 14.500-6.500" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.800"/>`,
-    bui: `<path d="M-15.500 1C-18-18-3-18 0-18S18-18 15.500 1C13-6 6-9 0-12C-6-9-13-6-15.500 1Z" fill="${t}"/>`,
-    bep: `<path d="M-14-8C-23-12-20-25-10-24C-7-31 7-31 10-24C20-25 23-12 14-8Z" fill="${t}"/><path d="M-15.500-9H15.500V-3.500C8-6-8-6-15.500-3.500Z" fill="${t}"/><path d="M-15-8.500C-6-10.500 6-10.500 15-8.500M-5-13V-20M5-13V-20" fill="none" stroke="#0e4a40" stroke-opacity=".16" stroke-width="1.300"/>`,
-    mu: `<circle cx="0" cy="-21" r="4.500" fill="#fff"/><path d="M-15.500-5C-17-23 17-23 15.500-5Z" fill="${t}"/><rect x="-17" y="-8.500" width="34" height="7" rx="3.500" fill="#fff"/><rect x="-17" y="-8.500" width="34" height="7" rx="3.500" fill="${t}" opacity=".35"/>`,
-  };
-  return `${sau[o.toc] || ''}<circle cx="-15" cy="2" r="3.200" fill="${d}"/><circle cx="15" cy="2" r="3.200" fill="${d}"/><path d="M-15-2C-15-18 15-18 15-2C15 9 8 16.500 0 16.500S-15 9-15-2Z" fill="${d}"/><circle cx="-8.800" cy="6.500" r="3" fill="#e8674a" opacity=".26"/><circle cx="8.800" cy="6.500" r="3" fill="#e8674a" opacity=".26"/>${o.nham ? '<path d="M-8.500 1.500Q-6-1-3.500 1.500M3.500 1.500Q6-1 8.500 1.500" fill="none" stroke="#3d2822" stroke-width="1.600" stroke-linecap="round"/>' : '<circle cx="-5.800" cy="1" r="1.550" fill="#3d2822"/><circle cx="5.800" cy="1" r="1.550" fill="#3d2822"/>'}<path d="M-4.200 8.200Q0 11.400 4.200 8.200" fill="none" stroke="#8a4a3c" stroke-width="1.500" stroke-linecap="round"/>${truoc[o.toc] || ''}${o.kinh ? '<g fill="none" stroke="#3b4a45" stroke-width="1.200"><circle cx="-5.800" cy="1.200" r="4.200"/><circle cx="5.800" cy="1.200" r="4.200"/><path d="M-1.600 1h3.200"/></g>' : ''}${o.rau ? '<path d="M-8 9.500C-4 7 4 7 8 9.500C7 16 3 19.500 0 19.500S-7 16-8 9.500Z" fill="#eceae6"/><path d="M-3.500 11Q0 13 3.500 11" fill="none" stroke="#8a4a3c" stroke-width="1.300" stroke-linecap="round"/>' : ''}`;
+const DA = [
+  ['#dfae8e', '#b97f62'],
+  ['#e8bb9d', '#c78e70'],
+  ['#cf9877', '#a46d51'],
+  ['#efc8ac', '#d09a7c'],
+];
+const toi = (d) => `<path d="${d}" fill="#1c1420" opacity=".2"/>`;
+const TOC = {
+  ngan: (t) => ['', `<path d="M55 68C46 36 62 22 83 22C105 22 113 42 105 68C103 60 102 53 97 47C85 52 71 50 63 46C59 52 58 60 55 68Z" fill="${t}"/>${toi('M83 22C105 22 113 42 105 68C103 60 102 53 97 47C93 49 89 50 85 50C92 42 92 30 83 22Z')}`],
+  bac: (t) => ['', `<path d="M55 72C47 44 58 26 80 25C103 25 113 44 105 72C102 64 102 56 100 48C92 38 70 37 62 46C58 54 58 64 55 72Z" fill="${t}"/>${toi('M80 25C103 25 113 44 105 72C102 64 102 56 100 48C96 43 91 40 86 39C90 34 87 28 80 25Z')}`],
+  dai: (t) => [`<path d="M50 62C46 24 114 24 110 62C110 88 120 104 114 128C100 136 60 136 46 128C40 104 50 88 50 62Z" fill="${t}"/>`, `<path d="M55 78C48 42 64 23 84 24C106 25 113 48 106 78C102 62 95 50 83 42C77 54 64 60 55 78Z" fill="${t}"/>${toi('M84 24C106 25 113 48 106 78C102 62 95 50 83 42C88 36 89 30 84 24Z')}`],
+  bui: (t) => [`<circle cx="104" cy="30" r="15" fill="${t}"/>${toi('M104 15A15 15 0 0 1 104 45C110 38 110 24 104 15Z')}`, `<path d="M55 70C47 36 64 23 82 23C104 23 113 44 105 70C101 58 94 49 82 43C76 52 62 56 55 70Z" fill="${t}"/>${toi('M82 23C104 23 113 44 105 70C101 58 94 49 82 43C89 38 88 30 82 23Z')}`],
+  khan: (t) => [
+    `<path d="M96 50C116 54 128 82 120 116C108 110 98 84 94 62Z" fill="${t}"/><path d="M100 52C108 66 110 96 104 124C94 112 90 82 92 60Z" fill="${t}"/>${toi('M100 52C108 66 110 96 104 124C94 112 90 82 92 60Z')}`,
+    `<path d="M54 66C45 34 62 18 82 18C106 18 115 42 106 66C97 53 88 48 79 47C69 48 61 54 54 66Z" fill="${t}"/>${toi('M82 18C106 18 115 42 106 66C100 57 94 52 88 49C94 40 92 26 82 18Z')}<path d="M55 54C66 40 86 34 105 44M58 42C70 30 88 27 102 34" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>`,
+  ],
+  mu: (t) => ['', `<path d="M53 60C44 26 64 14 81 14C104 14 116 34 107 60Z" fill="${t}"/>${toi('M81 14C104 14 116 34 107 60H88C96 44 94 26 81 14Z')}<path d="M50 52C64 44 96 44 110 52L108 66C96 58 64 58 52 66Z" fill="#fff"/><path d="M50 52C64 44 96 44 110 52L108 66C96 58 64 58 52 66Z" fill="${t}" opacity=".45"/>`],
+  bep: () => ['', '<path d="M52 44C34 34 44 8 62 14C70 0 92 0 100 14C118 8 126 34 108 44Z" fill="#fffaf2"/><path d="M53 40H107V56C92 49 68 49 53 56Z" fill="#fffaf2"/><path d="M100 14C118 8 126 34 108 44H107V56C101 53 95 52 88 51C100 40 102 26 100 14ZM53 42H107V45H53Z" fill="#0e4a40" opacity=".13"/>'],
+  luoi: (t) => [`<path d="M54 74C48 54 50 44 56 40H104C110 48 110 60 106 74Z" fill="#2b292d"/>`, `<path d="M52 52C48 26 64 17 82 17C104 17 114 32 109 52Z" fill="${t}"/>${toi('M82 17C104 17 114 32 109 52H90C98 40 94 25 82 17Z')}<path d="M108 48C88 44 62 46 40 58C52 62 82 56 109 57Z" fill="${t}"/>${toi('M108 48C88 44 62 46 40 58C52 62 82 56 109 57Z')}`],
+};
+const CO = {
+  tron: '<path d="M64 119C70 133 90 133 96 119" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>',
+  somi: '<path d="M66 116L56 128L74 142L80 130L86 142L104 128L94 116L80 130Z" fill="#fff" opacity=".85"/><path d="M80 132V170" stroke="#1c1420" stroke-opacity=".22" stroke-width="1.800"/>',
+  baba: '<path d="M64 119C70 132 76 140 80 146C84 140 90 132 96 119" fill="none" stroke="#1c1420" stroke-opacity=".26" stroke-width="2.200"/><path d="M80 146V170" stroke="#1c1420" stroke-opacity=".26" stroke-width="2"/><circle cx="80" cy="154" r="2.200" fill="#fff"/>',
+  khoac: '<path d="M64 118L80 150L96 118L90 116C86 124 74 124 70 116Z" fill="#fff"/><path d="M60 119L80 158L100 119" fill="none" stroke="#a5e0c4" stroke-width="3"/>',
+  tap: '<path d="M54 122V170H106V122L96 119V136H64V119Z" fill="#fffaf2"/>',
 };
 /* chân dung nhỏ cạnh tên */
-const mat = (o, cls = 'mat') =>
-  `<svg class="${cls}" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="${o.nen || '#f9d3c8'}"/><path d="M6 84C8 63 24 57 40 57S72 63 74 84Z" fill="${o.ao || '#2f9e78'}"/><path d="M33 46H47V58C45 62 35 62 33 58Z" fill="${DA[o.da ?? 1]}"/><path d="M33 52C37 56 43 56 47 52V56C43 60 37 60 33 56Z" fill="#0002"/><g transform="translate(40 36) scale(1.180)">${dau(o)}</g></svg>`;
+const mat = (o, cls = 'mat') => {
+  const [s, t] = DA[o.da ?? 1],
+    [sau, truoc] = TOC[o.toc](o.mau || '#2b292d'),
+    be = o.be ? 'translate(9 15) scale(.89)' : '';
+  return `<svg class="${cls}" viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" fill="${o.nen || '#f9d3c8'}"/><g transform="${be}"><g transform="rotate(${o.nghieng ?? -5} 80 112)">${sau}</g><path d="M69 90H92V118C88 130 72 130 69 118Z" fill="${t}"/><path d="M8 172C10 138 40 128 67 116C72 130 88 130 94 116C121 128 150 138 152 172Z" fill="${o.ao || '#2f9e78'}"/>${toi('M94 116C121 128 150 138 152 172H104C112 150 108 130 94 116Z')}${CO[o.co || 'tron']}<g transform="rotate(${o.nghieng ?? -5} 80 112)"><path d="M56 64C56 44 66 34 80 34S105 44 105 64C105 86 95 106 81 106S56 86 56 64Z" fill="${s}"/><path d="M84 34C83 46 84 54 82 61C79 68 74 74 72 79C73 82 77 82 79 83C76 86 76 88 78 90C76 93 78 95 80 97C79 101 79 104 81 106C95 106 105 86 105 64C105 46 96 35 84 34Z" fill="${t}"/>${o.rau ? '<path d="M58 80C64 86 72 84 78 85C86 84 96 86 102 79C100 98 92 113 81 114C68 113 60 98 58 80Z" fill="#f3f1ec"/><path d="M79 85C87 84 96 86 102 79C100 98 92 113 81 114Z" fill="#1c1420" opacity=".14"/>' : ''}${truoc}${o.kinh ? '<g fill="none" stroke="#2b292d" stroke-width="2.200"><circle cx="68" cy="67" r="8.500"/><circle cx="90" cy="67" r="8.500"/><path d="M76.500 66Q79 64 81.500 66"/></g>' : ''}</g></g></svg>`;
+};
 const MAT = {
-  'KN-0142': { toc: 'khan', mau: '#dd5f44', ao: '#f3b2a1', nen: '#fbe0d8' },
-  'KN-0139': { toc: 'bac', mau: '#a9b0ac', ao: '#5d8aa3', nen: '#dcebf0', kinh: 1, da: 2 },
-  'KN-0136': { toc: 'ngan', ao: '#3f7f6c', nen: '#d8ede3', da: 0 },
-  'KN-0135': { toc: 'khan', mau: '#7a629e', ao: '#d9c9ea', nen: '#ece4f4' },
-  'KN-0131': { toc: 'bui', mau: '#4a3a34', ao: '#c98a3c', nen: '#fbeccb', da: 2 },
-  'KN-0128': { toc: 'mu', mau: '#3f8fb0', ao: '#f2c14e', nen: '#dcf0f5', da: 3 },
-  'KN-0125': { toc: 'dai', ao: '#e58f7b', nen: '#fbe0d8', da: 3 },
-  'KN-0121': { toc: 'bac', mau: '#d4d6d2', ao: '#7c6a5c', nen: '#ece6dd', rau: 1, da: 0 },
-  'KN-0144': { toc: 'ngan', mau: '#3a302b', ao: '#556f8f', nen: '#dfe7f1', da: 2 },
-  thu: { toc: 'bui', mau: '#33261f', ao: '#17695a', nen: '#d8ede3' },
-  bep: { toc: 'bep', mau: '#fdf8f2', ao: '#f1ede6', nen: '#fbe9c9', da: 0 },
-  tai: { toc: 'ngan', mau: '#2a211e', ao: '#3478a0', nen: '#dcebf0', da: 2 },
-  ban: { toc: 'khan', mau: '#7a629e', ao: '#e9dff3', nen: '#ece4f4', nham: 1 },
+  'KN-0142': { toc: 'khan', mau: '#d8573c', ao: '#ee9f8a', nen: '#fbdcd2', co: 'baba', nghieng: -7 },
+  'KN-0139': { toc: 'bac', mau: '#aeb5b3', ao: '#4f7d96', nen: '#d5e7ed', kinh: 1, da: 2, co: 'somi', nghieng: 3 },
+  'KN-0136': { toc: 'ngan', ao: '#2f7a66', nen: '#cfe8dc', da: 0, nghieng: -3 },
+  'KN-0135': { toc: 'khan', mau: '#745a99', ao: '#b9a3d3', nen: '#e8def3', co: 'baba', nghieng: 5 },
+  'KN-0131': { toc: 'bui', mau: '#46362f', ao: '#c4832f', nen: '#fae5b8', da: 2, co: 'baba', nghieng: -4 },
+  'KN-0128': { toc: 'mu', mau: '#2f83a6', ao: '#efb93d', nen: '#d3ecf3', da: 3, be: 1, nghieng: 6 },
+  'KN-0125': { toc: 'dai', ao: '#d97c66', nen: '#fbdcd2', da: 3, nghieng: 4 },
+  'KN-0121': { toc: 'bac', mau: '#dcdcd7', ao: '#75614f', nen: '#e9e0d2', rau: 1, da: 0, co: 'somi', nghieng: -4 },
+  'KN-0144': { toc: 'ngan', mau: '#3a302b', ao: '#4c688c', nen: '#dae3f0', da: 2, co: 'somi', nghieng: 4 },
+  thu: { toc: 'bui', mau: '#33261f', ao: '#125a4c', nen: '#cfe8dc', co: 'khoac', nghieng: -6 },
+  bep: { toc: 'bep', ao: '#dd8570', nen: '#fae5b8', da: 0, co: 'tap', nghieng: 4 },
+  tai: { toc: 'luoi', mau: '#1f5f82', ao: '#3478a0', nen: '#d5e7ed', da: 2, co: 'somi', nghieng: -3 },
+  ban: { toc: 'khan', mau: '#745a99', ao: '#cbb7e2', nen: '#e8def3', nghieng: 6 },
 };
-/* người đứng, cao khoảng 190 đơn vị, gốc tọa độ ở mặt đất */
-const tay = (p, c, d) =>
-  `<path d="M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/><circle cx="${p[6] ?? p[4]}" cy="${p[7] ?? p[5]}" r="6" fill="${d}"/>`;
-const dung = (o, x, y, s) => {
-  const d = DA[o.da ?? 1];
-  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="1" rx="34" ry="4.500" fill="#0e4a40" opacity=".13"/>${o.sau || ''}<path d="M-17-82L-15-5H-2L0-66L2-5H15L17-82Z" fill="${o.quan || '#37474b'}"/><path d="M-19 1C-19-5-12-7-2-6V1ZM19 1C19-5 12-7 2-6V1Z" fill="#2a2422"/>${o.t1 ? tay(o.t1, o.dam || o.ao, d) : ''}<path d="M-22-76C-26-104-26-136-13-143C-5-146 5-146 13-143C26-136 26-104 22-76C14-73-14-73-22-76Z" fill="${o.ao}"/>${o.them || ''}<path d="M-6.500-154H6.500V-143C4-138.500-4-138.500-6.500-143Z" fill="${d}"/><path d="M-6.500-149C-3-146 3-146 6.500-149V-145C3-142-3-142-6.500-145Z" fill="#0002"/><g transform="translate(0 -167)">${dau(o)}</g>${o.t2 ? tay(o.t2, o.dam || o.ao, d) : ''}${o.truoc || ''}</g>`;
-};
-/* người ngồi nhìn nghiêng sang phải, tay đưa ra phía trước */
-const ngoi = (o) => {
-  const d = o.da,
-    hoa = o.hoa
-      ? `<g fill="${o.hoa}" opacity=".75">${[[-24, -74], [-7, -98], [-30, -34], [-5, -54], [16, -24], [44, -26], [72, -20], [-9, -12], [24, -100], [84, 22], [78, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`
-      : '';
-  return `<path d="M70 70L98 70C108 79 122 81 126 91L68 91Z" fill="${o.giay}"/><path d="M-36 6C-40-22-12-38 20-40L84-40C106-40 108-18 104 0L99 74H69L67 10H-30Z" fill="${o.quan}"/><path d="M-38 8C-48-34-46-78-28-112C-20-128-6-138 14-138C32-136 40-120 40-98C40-70 34-44 34-14C20 2-10 12-38 8Z" fill="${o.ao}"/><path d="M7-152L26-146C28-138 30-134 33-130C24-123 9-126 3-134Z" fill="${d}"/>${hoa}<path d="M16-196C36-198 47-184 46-168C50-162 52-158 47-156C48-146 42-140 30-142C20-142 10-150 8-162Z" fill="${d}"/><circle cx="33" cy="-156" r="5" fill="#e8674a" opacity=".24"/><path d="M34-168Q38.500-172 43-168" fill="none" stroke="#3d2822" stroke-width="2.200" stroke-linecap="round"/><path d="M37-151Q42-148 45.500-152" fill="none" stroke="#8a4a3c" stroke-width="2" stroke-linecap="round"/>${o.dau}<path d="M4-122C-9-116-10-96-2-82C8-64 28-58 48-60L112-66L110-82L52-80C38-80 28-90 24-104C20-118 14-128 4-122Z" fill="${o.tay}"/><path d="M108-82C118-86 128-82 128-75C128-67 118-63 110-66Z" fill="${d}"/>`;
-};
-const KHAN = (a, b) =>
-  `<path d="M-12-176C-14-200 6-212 26-206C40-202 47-190 46-180C36-190 22-186 14-168C10-152 2-148-6-154C-10-160-12-168-12-176Z" fill="${a}"/><path d="M-6-156C-16-150-26-134-26-116C-18-120-8-132-2-148ZM-2-152C-6-140-8-128-4-112C4-122 6-138 4-150Z" fill="${b}"/><path d="M-10-180C6-180 26-190 44-186" fill="none" stroke="#fff" stroke-width="2.200" opacity=".4"/>`;
-const TOC = (a) =>
-  `<circle cx="-14" cy="-178" r="13" fill="${a}"/><path d="M-10-168C-14-198 4-212 26-207C41-203 47-192 45-181C38-190 24-190 17-176C16-164 10-154 2-154C-5-156-9-160-10-168Z" fill="${a}"/>`;
-const HANH_NGOI = ngoi({ da: '#d9a489', ao: '#ee9b86', tay: '#f4ae9b', quan: '#a8493a', giay: '#8d5c4c', hoa: '#fbd9cf', dau: KHAN('#dd5f44', '#c44d35') });
-const THU_NGOI = ngoi({ da: '#d3997d', ao: '#17695a', tay: '#218270', quan: '#2b3f47', giay: '#2a2422', dau: TOC('#33261f') + '<path d="M-2-134C10-124 22-122 34-128" fill="none" stroke="#8fd8b8" stroke-width="3"/><path d="M24-122V-96" stroke="#8fd8b8" stroke-width="2.500"/><rect x="15" y="-98" width="19" height="23" rx="2.500" fill="#fff"/><path d="M19-90h11M19-84h8" stroke="#8fb3a4" stroke-width="2"/>' });
 const XE16 = `<ellipse cx="6" cy="3" rx="196" ry="9" fill="#0e4a40" opacity=".14"/><path d="M-176-24V-118Q-176-140-154-140H70C98-140 116-128 130-104L144-80C168-76 184-66 186-44V-24Q186-14 176-14H-166Q-176-14-176-24Z" fill="#fbfdfc" stroke="#cfe3da" stroke-width="2"/><path d="M-176-62H187V-46H-176Z" fill="#e8674a"/><path d="M-160-124H-112V-80H-160ZM-102-124H-54V-80H-102ZM-44-124H4V-80H-44Z" fill="#9cc9d1"/><path d="M60-124H70C88-124 100-116 110-100L122-80H60Z" fill="#9cc9d1"/><path d="M14-126V-16M52-126V-16" stroke="#0e4a4022" stroke-width="2"/><circle cx="-112" cy="-12" r="26" fill="#26332f"/><circle cx="-112" cy="-12" r="11" fill="#c5d3cd"/><circle cx="124" cy="-12" r="26" fill="#26332f"/><circle cx="124" cy="-12" r="11" fill="#c5d3cd"/><path d="M176-60H187V-44H176Z" fill="#ffd98a"/><text x="6" y="-22" text-anchor="middle" font-size="18" font-weight="700" fill="#0e4a40">Chuyến xe 0 đồng</text>`;
-const KHAY = `<path d="M-30-98H30L26-91H-26Z" fill="#b98a5a"/><path d="M-20-112H8C8-103 2-98-6-98S-20-103-20-112Z" fill="#fff"/><path d="M-20-112H8V-109H-20Z" fill="#2f9e78"/><path d="M12-108H26V-98H12Z" fill="#f2c14e"/><g fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".95"><path d="M-12-117q4-5 0-9t0-9"/><path d="M-2-117q4-5 0-9t0-9"/></g>`;
+/* hai người ngồi nhìn từ phía sau, một người tựa vào vai người kia; gốc tọa độ ở mặt ghế */
+const HAI_NGUOI = `
+<path d="M-104 4C-100 34-98 52-100 72H-72L-66 4ZM-52 4L-50 72H-24C-28 50-22 30-22 4Z" fill="#8c3f33"/><path d="M26 4L30 72H58L60 4ZM74 4L78 72H106L104 4Z" fill="#26373d"/>
+<path d="M-102 70H-70V80H-106ZM-52 70H-22V80H-56Z" fill="#6b4132"/><path d="M28 70H60V80H24ZM76 70H108V80H72Z" fill="#1b2529"/>
+<path d="M-2 4C-6-54-10-112 18-134C32-144 44-148 52-156H80C90-147 116-142 126-112C134-78 131-40 131 4Z" fill="#125a4c"/>
+<path d="M80-156C90-147 116-142 126-112C134-78 131-40 131 4H92C104-50 104-116 80-156Z" fill="#0b4238"/>
+<path d="M54-172H78V-150C72-142 60-142 54-150Z" fill="#b97f62"/>
+<g transform="rotate(-9 66 -160)"><circle cx="69" cy="-244" r="18" fill="#3d2d24"/><path d="M69-262A18 18 0 0 1 69-226C78-236 78-252 69-262Z" fill="#241a15"/><path d="M58-250C64-257 74-257 79-249M58-241C64-248 73-248 78-240" fill="none" stroke="#6b5243" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="-190" r="6" fill="#c78e70"/><circle cx="96" cy="-190" r="6" fill="#b97f62"/><path d="M38-196C36-226 50-236 67-236S98-226 96-196C95-172 84-160 67-160S39-172 38-196Z" fill="#33261f"/><path d="M67-236C84-236 98-226 96-196C95-172 84-160 67-160C84-176 84-216 67-236Z" fill="#241a15"/><path d="M50-168C56-196 60-214 66-228M82-168C78-196 74-214 68-228M66-162V-226" fill="none" stroke="#5a4335" stroke-width="1.800" stroke-linecap="round"/></g>
+<path d="M-122 4C-128-54-128-100-100-118C-86-127-76-128-66-136L-38-138C-28-130-10-126-4-110C2-76-2-36-3 4Z" fill="#ee9f8a"/>
+<path d="M-38-138C-28-130-10-126-4-110C2-76-2-36-3 4H-34C-20-44-20-100-38-138Z" fill="#d97f69"/>
+<g fill="#fde3d9">${[[-104, -84], [-84, -106], [-62, -116], [-92, -52], [-66, -30], [-108, -22], [-46, -60], [-24, -92], [-26, -26]].map(([x, y]) => `<path d="M${x} ${y - 5}q5 5 0 10q-5-5 0-10M${x - 5} ${y}q5-5 10 0q-5 5-10 0"/>`).join('')}</g>
+<path d="M-66-150L-40-154L-36-134C-44-128-58-126-68-132Z" fill="#c78e70"/>
+<g transform="rotate(17 -50 -146)"><path d="M-80-176C-82-206-68-216-51-216S-20-206-22-176C-23-156-34-146-51-146S-79-156-80-176Z" fill="#d8573c"/><path d="M-51-216C-34-216-20-206-22-176C-23-156-34-146-51-146C-32-162-34-200-51-216Z" fill="#b8432b"/><path d="M-78-186C-66-198-40-200-24-190M-74-200C-62-208-44-208-30-202" fill="none" stroke="#f7a891" stroke-width="2.200" stroke-linecap="round"/></g>
+<path d="M-62-148C-84-138-90-108-84-80C-70-92-58-118-54-142Z" fill="#c94c32"/><path d="M-56-146C-66-124-64-96-54-72C-44-92-44-122-48-144Z" fill="#d8573c"/><ellipse cx="-55" cy="-148" rx="9" ry="7" fill="#b8432b"/>
+<path d="M30-116C-6-94-50-80-106-84" fill="none" stroke="#0b4238" stroke-width="31" stroke-linecap="round"/><path d="M30-119C-6-97-50-84-104-88" fill="none" stroke="#17695a" stroke-width="27" stroke-linecap="round"/>
+<path d="M-104-101C-116-103-127-98-131-91C-134-85-130-80-124-80C-128-75-122-70-116-72C-112-69-106-71-102-75Z" fill="#dfae8e"/><path d="M-130-88C-124-91-118-91-113-89M-124-79C-119-82-114-82-110-80" fill="none" stroke="#b97f62" stroke-width="1.800" stroke-linecap="round"/>`;
+const GHE = `<path d="M-206-66H206V-48H-206ZM-206-34H206V-16H-206Z" fill="#a8764f"/><path d="M-206-54H206V-48H-206ZM-206-22H206V-16H-206Z" fill="#825637"/><path d="M-214 0H214V14H-214Z" fill="#8f6140"/><path d="M-180-74H-164V80H-180ZM164-74H180V80H164Z" fill="#5f4130"/>`;
+/* cặp lồng cơm */
+const CAP_LONG = `<path d="M-20-66C-20-88 20-88 20-66" fill="none" stroke="#5f6f69" stroke-width="4"/><rect x="-22" y="-66" width="44" height="20" rx="5" fill="#f4f7f5"/><rect x="-24" y="-46" width="48" height="22" rx="4" fill="#e3ebe7"/><rect x="-24" y="-23" width="48" height="23" rx="4" fill="#f4f7f5"/><path d="M8-66H17Q22-66 22-61V-46H24V0H10Z" fill="#0e4a40" opacity=".13"/><path d="M-24-40H24M-24-17H24" stroke="#2f9e78" stroke-width="3"/>`;
 /* cành đào lớn: đường cong, sáu mấu */
 const canhLon = (P, w0, w1, H) => {
   const f = (t, i) => (1 - t) ** 3 * P[0][i] + 3 * (1 - t) ** 2 * t * P[1][i] + 3 * (1 - t) * t * t * P[2][i] + t ** 3 * P[3][i],
@@ -81,27 +90,23 @@ const canhLon = (P, w0, w1, H) => {
 const TRANH = () => {
   const doi = (y, a, s, p) => {
     let d = 'M-20 640';
-    for (let x = -20; x <= 1460; x += 40) d += `L${x} ${(y - a * (0.5 + 0.5 * Math.sin(x * s + p) + 0.28 * Math.sin(x * s * 2.4 + p))).toFixed(1)}`;
+    for (let x = -20; x <= 1460; x += 20) d += `L${x} ${(y - a * (0.5 + 0.5 * Math.sin(x * s + p) + 0.28 * Math.sin(x * s * 2.4 + p))).toFixed(1)}`;
     return d + 'L1460 640Z';
   };
-  return `<svg class="tranh" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Chị Hạnh ngồi trên ghế đá trước cổng viện, chị Thu ở phòng Công tác xã hội nắm tay chị. Quanh họ là cô bếp bưng bát cháo, một người bạn đồng bệnh, bác tài và nhà hảo tâm.">
-<defs><linearGradient id="troi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeae4"/><stop offset=".62" stop-color="#fff4ec"/><stop offset="1" stop-color="#fffaf4"/></linearGradient></defs>
-<rect width="1440" height="640" fill="url(#troi)"/><circle cx="985" cy="352" r="132" fill="#ffdccf"/><circle cx="985" cy="352" r="96" fill="#ffcfbf"/>
-<path d="${doi(498, 92, 0.0056, 2.4)}" fill="#d9ede3"/><path d="${doi(528, 56, 0.0083, 3.6)}" fill="#bfe0d0"/>
-<g transform="translate(1284 0)"><path d="M-2 372H150V560H-2Z" fill="#f7fbf9"/><path d="M-10 362H158V374H-10Z" fill="#8cc4ab"/>${[0, 1, 2, 3].map((j) => [0, 1, 2, 3].map((i) => (j > 2 && (i === 1 || i === 2) ? '' : `<rect x="${12 + i * 34}" y="${392 + j * 34}" width="20" height="20" rx="2" fill="#a9d6c0"/>`)).join('')).join('')}<path d="M67 336h14v10h10v14H81v0H67v0H57v-14h10z" fill="#e8674a"/></g>
-<path d="M-20 560C300 532 760 548 1460 540V660H-20Z" fill="#9dcdb4"/><path d="M-20 596C360 574 900 590 1460 578V660H-20Z" fill="#86bfa3"/>
-<g transform="translate(1356 588) scale(.94)">${XE16}</g>
-<rect x="852" y="468" width="296" height="13" rx="4" fill="#b88a68"/><rect x="852" y="488" width="296" height="13" rx="4" fill="#b88a68"/>
-${dung({ toc: 'khan', mau: '#7a629e', ao: '#e6daf1', dam: '#d6c6e6', quan: '#5a4a72', nham: 1, t1: [-16, -132, -36, -116, -49, -96], t2: [17, -132, 27, -108, 20, -84] }, 1000, 582, 1.62)}
-<path d="M840 526H1160V540H840Z" fill="#a27453"/><path d="M864 540H878V606H864ZM1122 540H1136V606H1122Z" fill="#7c563d"/><ellipse cx="1000" cy="609" rx="190" ry="8" fill="#0e4a40" opacity=".13"/>
-<g transform="translate(900 530) scale(.8)">${HANH_NGOI}</g><g transform="translate(1101 530) scale(-.8 .8)">${THU_NGOI}</g>
-${dung({ toc: 'bep', mau: '#fdf8f2', ao: '#e58f7b', quan: '#4d5a58', da: 0, them: '<path d="M-15-128H15V-60C6-56-6-56-15-60Z" fill="#fff"/><path d="M-13-143L-11-126M13-143L11-126" stroke="#fff" stroke-width="4"/>', t1: [-18, -132, -34, -108, -24, -95], t2: [18, -132, 34, -108, 24, -95], truoc: KHAY }, 760, 604, 1.64)}
-${dung({ toc: 'ngan', ao: '#f2c14e', dam: '#e3b03b', quan: '#46607c', da: 3, t1: [-17, -132, -30, -106, -20, -84], t2: [17, -132, 34, -116, 26, -102], truoc: '<path d="M14-116H38V-98H14Z" fill="#fff"/><path d="M14-116L26-106L38-116" fill="none" stroke="#e8674a" stroke-width="2"/>' }, 652, 600, 1.6)}
-${dung({ toc: 'ngan', mau: '#2a211e', ao: '#3478a0', dam: '#2d6a8e', quan: '#3a3f46', da: 2, t1: [-17, -132, -40, -140, -42, -168], t2: [17, -132, 32, -106, 20, -88] }, 1218, 606, 1.64)}
-${canhLon([[1470, 26], [1240, 170], [1010, 70], [716, 168]], 13, 2.2, [[0.13, -8, 58, 'hoa', 1.9, 10], [0.2, 24, -46, 'mam', 2, 20], [0.3, -16, 54, 'hoa', 2.2, -14], [0.4, 12, -50, 'hoa', 1.8, 30], [0.53, -14, 48, 'hoa', 2, 6], [0.62, 10, -38, 'nu', 1.7, 12], [0.74, -14, 38, 'hoa', 1.6, -20], [0.84, 4, -32, 'mam', 1.7, 10], [0.99, -14, 6, 'nu', 1.4, -60]])}</svg>`;
+  return `<svg class="tranh" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Nhìn từ phía sau, hai người ngồi trên ghế đá dưới cành đào. Một người đội khăn tựa đầu vào vai người bên cạnh. Trước mặt họ là đồi núi lúc bình minh và một chuyến xe đang tới.">
+<defs><linearGradient id="troi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9cf"/><stop offset=".5" stop-color="#ffeadb"/><stop offset="1" stop-color="#fff6e6"/></linearGradient><radialGradient id="nang"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient><filter id="giay" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="-3" stdDeviation="5" flood-color="#0e4a40" flood-opacity=".16"/></filter></defs>
+<rect width="1440" height="640" fill="url(#troi)"/><circle cx="1010" cy="330" r="330" fill="url(#nang)"/><circle cx="1010" cy="322" r="86" fill="#ffc9a6"/>
+<path d="${doi(436, 84, 0.0061, 0.6)}" fill="#e6dfe3" filter="url(#giay)"/><path d="${doi(462, 70, 0.0049, 2.5)}" fill="#c6dcd6" filter="url(#giay)"/><path d="${doi(500, 58, 0.0066, 4)}" fill="#98c7b3" filter="url(#giay)"/>
+<path d="M1460 455C1360 462 1300 474 1262 490C1216 510 1290 520 1350 534C1410 546 1440 556 1460 562V542C1420 530 1330 516 1290 505C1270 499 1330 480 1460 472Z" fill="#fbeedd"/>
+<g transform="translate(1340 482) scale(.27)">${XE16}</g>
+<path d="M-20 560C220 512 560 566 860 548S1290 530 1460 566V660H-20Z" fill="#5fa588" filter="url(#giay)"/><path d="M-20 606C300 572 700 612 1040 594S1360 590 1460 604V660H-20Z" fill="#3c8a6d" filter="url(#giay)"/>
+<ellipse cx="1000" cy="616" rx="290" ry="9" fill="#0b332c" opacity=".22"/>
+<g transform="translate(1000 520) scale(1.19)">${HAI_NGUOI}${GHE}<g transform="translate(164 0) scale(.92)">${CAP_LONG}</g></g>
+${canhLon([[1470, 26], [1240, 170], [1010, 70], [716, 148]], 13, 2.2, [[0.13, -8, 58, 'hoa', 1.9, 10], [0.2, 24, -46, 'mam', 2, 20], [0.3, -16, 54, 'hoa', 2.2, -14], [0.4, 12, -50, 'hoa', 1.8, 30], [0.55, -14, 40, 'hoa', 2, 6], [0.62, 10, -38, 'nu', 1.7, 12], [0.74, -14, 38, 'hoa', 1.6, -20], [0.84, 4, -32, 'mam', 1.7, 10], [0.99, -14, 6, 'nu', 1.4, -60]])}
+<g fill="#f2a08c">${[[826, 262, 20], [1168, 300, 80], [1262, 372, -30], [752, 392, 130], [1322, 262, 50], [884, 566, 95], [1196, 604, 70]].map(([x, y, r]) => `<use href="#pt" transform="translate(${x} ${y}) rotate(${r}) scale(.85)"/>`).join('')}</g></svg>`;
 };
-/* hình nhỏ đầu trang cho bếp và xe */
+/* hình nhỏ đầu trang cho bếp và xe: chỉ vẽ đồ vật */
 const HINH = {
-  bep: `<svg class="hinh" viewBox="-110 -190 330 200" aria-hidden="true">${dung({ toc: 'bep', mau: '#fdf8f2', ao: '#e58f7b', quan: '#4d5a58', da: 0, them: '<path d="M-15-128H15V-60C6-56-6-56-15-60Z" fill="#fff"/>', t1: [-18, -132, -34, -108, -24, -95], t2: [18, -132, 34, -108, 24, -95], truoc: KHAY }, -30, 0, 0.98)}${dung({ toc: 'bui', mau: '#6b5a50', ao: '#7fc4ab', dam: '#6bb399', quan: '#3f4e52', da: 2, t1: [-17, -132, -32, -112, -20, -96], t2: [17, -132, 32, -112, 20, -96], truoc: '<path d="M-26-108H26V-92H-26ZM-22-122H22V-108H-22Z" fill="#fff"/><path d="M-26-100H26M-22-115H22" stroke="#d9cdbb" stroke-width="2"/>' }, 64, 0, 0.98)}<g transform="translate(160 0)"><path d="M-34-58H42V-8Q42 0 34 0H-26Q-34 0-34-8Z" fill="#9fb8ae"/><path d="M-40-64H48V-54H-40Z" fill="#c5d6ce"/><path d="M-6-72H14V-64H-6Z" fill="#7d958b"/></g></svg>`,
-  xe: `<svg class="hinh" viewBox="-190 -190 470 200" aria-hidden="true">${XE16}${dung({ toc: 'ngan', mau: '#2a211e', ao: '#3478a0', dam: '#2d6a8e', quan: '#3a3f46', da: 2, t1: [-17, -132, -40, -140, -42, -168], t2: [17, -132, 32, -106, 20, -88] }, 238, 0, 0.98)}</svg>`,
+  bep: `<svg class="hinh" viewBox="-150 -140 320 150" aria-hidden="true"><path d="M-150 0H170" stroke="var(--go)" stroke-width="5" stroke-linecap="round"/><path d="M-104-66H16V-14Q16-3 5-3H-93Q-104-3-104-14Z" fill="#17695a"/><path d="M-26-66H16V-14Q16-3 5-3H-38C-22-20-20-44-26-66Z" fill="#0e4a40"/><path d="M-112-76H24V-64H-112Z" fill="#2f9e78"/><path d="M-120-50H-104M16-50H32" stroke="#0e4a40" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="var(--p2)" stroke-width="5" stroke-linecap="round"><path d="M-74-90q9-10 0-20t0-20"/><path d="M-44-90q9-10 0-20t0-20"/><path d="M-14-90q9-10 0-20t0-20"/></g><g transform="translate(66 -3)">${CAP_LONG}</g><path d="M104-34H158C158-14 146-3 131-3S104-14 104-34Z" fill="#fff6e6"/><path d="M138-34H158C158-14 146-3 131-3C140-10 142-22 138-34Z" fill="#0e4a40" opacity=".16"/><path d="M104-34H158V-28H104Z" fill="#e8674a"/></svg>`,
+  xe: `<svg class="hinh" viewBox="-190 -150 400 162" aria-hidden="true">${XE16}</svg>`,
 };

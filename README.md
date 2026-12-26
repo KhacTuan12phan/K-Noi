@@ -5,7 +5,7 @@
 
 # K-Nối
 
-> Chữa bệnh đã đủ mệt rồi. Phần còn lại, mình lo cùng nhau.
+> Không ai phải đi qua ung thư một mình.
 
 Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm người bệnh ung thư có nguy cơ bỏ điều trị và kết nối họ với đúng nguồn hỗ trợ.
 
