@@ -1430,7 +1430,7 @@ section > .nguoi {
 .loi-mo p {
   margin: 18px 0 24px;
   font-size: 17px;
-  max-width: 480px;
+  max-width: min(480px, 29.5vw);
 }
 .loi-mo .b.p {
   background: #17694f;
@@ -1996,6 +1996,9 @@ section > .nguoi {
     width: auto;
     max-width: 680px;
     margin-right: 20px;
+  }
+  .loi-mo p {
+    max-width: 480px;
   }
   .cua {
     grid-template-columns: minmax(0, 1fr);
