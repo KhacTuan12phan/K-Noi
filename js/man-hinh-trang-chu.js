@@ -5,6 +5,14 @@ const CUA = [
   ['nha-hao-tam', 'c2n', 'gop', 'Tôi muốn giúp một tay', 'Góp đúng phần còn thiếu: viện phí, bữa cơm hay chuyến xe.'],
   ['ca', 'c3n', 'thu', 'Tôi làm ở bệnh viện', 'Biết hôm nay nên gọi cho ai trước, và duyệt gói hỗ trợ trong một lần.'],
 ];
+/* nhãn vai trò trên ảnh, từ trái sang: tên, vị trí theo phần trăm của ảnh */
+const VAI = [
+  ['Bếp 0đ phát cháo', 15.500, 46],
+  ['Nhà hảo tâm góp bữa này', 17.500, 68],
+  ['Người bệnh', 48.300, 26],
+  ['Nhân viên công tác xã hội rà viện phí', 71.500, 22.500, 'hanh'],
+  ['Tài xế xe 0đ', 84, 6],
+];
 const BON = [
   ['tien', 'Viện phí', 'Rà lại bảo hiểm trước, rồi tới quỹ bệnh viện và người góp.'],
   ['com', 'Bữa cơm', 'Phiếu ăn cho cả người nhà. Khó nuốt thì có món mềm.'],
@@ -20,13 +28,15 @@ const Y_NGHIA = [
   [['273 -9 36 36', 'lk-h'], 'Chữ i nở một bông đào', 'Mỗi đợt điều trị đi qua là một bông hoa nở, như cành đào của chị Hạnh.'],
 ];
 V['trang-chu'] = () => `<div class="nha">
-<div class="mo"><img class="tranh" src="img/mam-com.jpg" alt="Sáu người ngồi quanh bàn ăn dưới cành đào. Người phụ nữ đội khăn màu san hô ôm bát cháo nóng, nhân viên công tác xã hội và một người bạn đồng cảnh ngồi sát bên. Cô bếp bưng nồi cháo, một người lớn tuổi trao phong bì có trái tim, bác tài ngồi cùng, chiếc xe đỗ phía sau. Phía trước còn một chiếc bát trống.">
+<div class="mo"><img class="tranh" src="img/mot-minh.jpg" alt="Đêm khuya trong hành lang dài của một bệnh viện hư cấu. Một người bệnh đội mũ len ngồi một mình trên chiếu, gục đầu vào tay, tay kia cầm tờ viện phí dài chạm sàn. Bên cạnh là túi quần áo, đôi dép và ly mì ăn dở.">
  <header><a href="#trang-chu" aria-label="K-Nối"><svg class="lon" viewBox="0 -30 309 132" aria-hidden="true">${$('#lk').innerHTML}</svg></a><nav aria-label="Lối vào nhanh"><a href="#ca">Nhân viên</a><a href="#bep">Bếp 0đ</a><a href="#xe">Chuyến xe 0đ</a><a href="#ai">Bên trong AI</a></nav></header>
  <div class="loi-mo"><h1><span>Không ai phải chống&nbsp;chọi với ung&nbsp;thư một&nbsp;mình.</span></h1>
- <p>Viện phí, bữa cơm, chuyến xe, một người để trò chuyện. K-Nối giúp phòng Công tác xã hội bệnh viện nhận ra sớm ai sắp phải dừng điều trị, rồi gọi mọi người cùng tới.</p>
- <button class="b p" data-a="ke">Đi cùng chị Hạnh qua 7 bước</button></div>
+ <p class="nhoi">Một đợt hóa trị: <b>21,4 triệu</b>.<br>Lương cả nhà: <b>5,5 triệu</b> một tháng.</p>
+ <p>Tiền chưa xoay được, mai chị có còn quay lại không?</p>
+ <button class="b p" data-a="ke">Đi cùng chị Hạnh qua 7 bước</button><small>Chị Hạnh là nhân vật mẫu. Chuyện thật: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8464564">68% gia đình người bệnh ung thư ở Việt Nam</a> kiệt quệ tài chính ngay trong năm đầu.</small></div>
 </div>
 <div class="cua">${CUA.map(([h, k, m, t, p]) => `<a class="${k}" href="#${h}"><img src="img/${m}.jpg" alt="" width="132" height="132"><span><b>${t}</b>${p}</span></a>`).join('')}</div>
+<section class="co-nguoi"><div><h2>Cho tới khi có người ngồi xuống cạnh</h2><p>K-Nối giúp phòng Công tác xã hội bệnh viện nhận ra sớm ai sắp phải bỏ điều trị. Rồi viện phí, bữa cơm, chuyến xe và một người để trò chuyện được lo cùng một lúc.</p><p>Không cần kể khổ. Không cần chụp ảnh nhận quà.</p></div><div class="anh-vai"><img src="img/sanh-cho.jpg" alt="Sảnh chờ đông người của một bệnh viện hư cấu. Trên hàng ghế inox, nhân viên công tác xã hội ngồi cạnh một người bệnh đội mũ len, cùng rà xấp giấy viện phí. Phía sau, cô bếp đeo khẩu trang phát cháo từ xe đẩy. Ngoài cửa kính, bác tài cầm chìa khóa đứng cạnh chiếc xe trắng."><ul class="vai">${VAI.map(([t, x, y, k = '']) => `<li class="${k}" style="left:${x}%;top:${y}%">${t}</li>`).join('')}</ul></div></section>
 <section class="bon"><h2>Bốn việc được lo cùng một lúc</h2><p>Có tiền mà không có xe thì vẫn không tới được viện. Nên <span class="nb">K-Nối</span> gom bốn việc vào một gói, để người bệnh không phải đi xin từng nơi.</p>
  <svg class="noi" viewBox="0 0 1120 96" aria-hidden="true"><path d="M-10 74C190 88 330 44 560 58S940 70 1130 34L1130 36C940 76 780 70 560 65S190 98-10 84Z" fill="var(--go)"/>${[[60, 80], [345, 60], [630, 61], [915, 59]].map(([x, y], i) => `<path d="M${x - 12} ${y}Q${x - 4} ${y - 14} ${x} ${y - 26}" fill="none" stroke="var(--go)" stroke-width="3.500" stroke-linecap="round"/><g transform="translate(${x} ${y - 30}) scale(1.500) rotate(${i * 21})"><use href="#hoa"/></g>`).join('')}</svg>
  <ul>${BON.map(([k, t, p]) => `<li><h3>${ic(k)}${t}</h3><p>${p}</p></li>`).join('')}</ul></section>
