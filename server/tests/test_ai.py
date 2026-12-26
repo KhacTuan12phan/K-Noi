@@ -52,10 +52,10 @@ def test_urgent_phrases(text, expected):
 
 
 def test_masks_identity_numbers():
-    text = "Tôi là Chị Hạnh, CCCD 038188001234, thẻ CN3380012345678, gọi 0912 345 678 hoặc a.b@mail.vn"
-    masked, counts = privacy.mask(text, ["Chị Hạnh"])
+    text = "Tôi là Chị Thắm, CCCD 038188001234, thẻ CN3380012345678, gọi 0912 345 678 hoặc a.b@mail.vn"
+    masked, counts = privacy.mask(text, ["Chị Thắm"])
     assert counts == {"EMAIL": 1, "THE_BHYT": 1, "CCCD": 1, "DIEN_THOAI": 1, "TEN": 1}
-    for secret in ("Hạnh", "038188001234", "3380012345678", "345 678", "mail.vn"):
+    for secret in ("Thắm", "038188001234", "3380012345678", "345 678", "mail.vn"):
         assert secret not in masked
 
 

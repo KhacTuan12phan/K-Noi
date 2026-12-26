@@ -190,17 +190,32 @@ const A = {
       /Thuốc|người thật/.test(d.v) ? 'Chuyển người thật' : 'Trả lời từ dữ liệu gói',
     );
   },
+  docto() {
+    /* đọc bằng giọng tiếng Việt có sẵn trên máy; vòng 2 thay bằng SmartVoice */
+    const y = window.speechSynthesis,
+      g = y?.getVoices().find((v) => /^vi/i.test(v.lang)),
+      q = Q()[S.q];
+    if (!q) return;
+    if (!g) return say('Máy này chưa có giọng đọc tiếng Việt');
+    const u = new SpeechSynthesisUtterance([S.dap + q.t, ...(q.o || [])].join('. '));
+    u.lang = 'vi-VN';
+    u.voice = g;
+    u.rate = 0.95;
+    y.cancel();
+    y.speak(u);
+    say('Đang đọc câu hỏi');
+  },
   voice() {
     const c = hanh();
     S.chat.push(
       {
         w: 'me',
-        t: '“Đợt này chắc tôi xin nghỉ ở nhà ít bữa, tiền chưa lo kịp.”',
+        t: '“Đợt này chắc tôi xin cho cháu nghỉ ở nhà ít bữa, tiền chưa lo kịp.”',
         h: '<small>Tin thoại 0:09, bản chép lời</small>',
       },
       {
         w: 'bot',
-        t: 'Dạ, em nghe rồi. Chị khoan hủy hẹn nhé, em báo chị Thu gọi cho chị ngay bây giờ.',
+        t: 'Dạ, con nghe rồi. Bà khoan hủy hẹn nhé, con báo chị Thu gọi cho bà ngay bây giờ.',
       },
     );
     c.stop = 1;

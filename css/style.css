@@ -2964,3 +2964,42 @@ section > .nguoi {
   line-height: 1.5;
   vertical-align: 2px;
 }
+
+/* hoàn cảnh gia đình trong hồ sơ, và nút đọc to cho người không thấy đường */
+.hs dl .rong {
+  grid-column: 1/-1;
+}
+.doc-to {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0 -6px;
+  padding: 6px 12px 6px 6px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 12px 4px;
+  background: none;
+  color: var(--wall);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.doc-to:hover {
+  background: #0b7a5b14;
+}
+.doc-to svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hs dl:has(.rong) div:not(.rong) dd {
+  white-space: nowrap;
+}
+.hs dl .rong dd {
+  max-width: 34ch;
+}

@@ -3,13 +3,13 @@
  "cases": [
   {
    "id": "KN-0142",
-   "name": "Chị Hạnh",
-   "age": 38,
+   "name": "Cháu An",
+   "age": 10,
    "province": "Đồng Nai",
    "pickup": "Đồng Xoài",
    "km": 93,
    "route": "QL14",
-   "diagnosis": "ung thư vú",
+   "diagnosis": "ung thư cơ",
    "course": "hóa trị đợt 3/6",
    "visit_in_days": 3,
    "cost": 21400000,
@@ -178,7 +178,7 @@
   },
   {
    "id": "KN-0128",
-   "name": "Cháu An",
+   "name": "Cháu My",
    "age": 9,
    "province": "Tây Ninh",
    "pickup": "Gò Dầu",

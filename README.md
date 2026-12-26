@@ -37,7 +37,7 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 
 ## Kịch bản demo 7 bước
 
-Ở trang đầu, bấm **Đi cùng chị Hạnh qua 7 bước**, rồi bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
+Ở trang đầu, bấm **Đi cùng cháu An qua 7 bước**, rồi bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
 
 | Bước | Màn hình | Điều xảy ra |
 |---|---|---|
@@ -53,7 +53,7 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 
 - **Chữ viết tay chỉ dành cho lời của người thật.** Lời của máy luôn là chữ thường, để người bệnh biết mình đang nói với ai.
 - **Luôn có lối gặp người thật.** Nút "Gặp chị Thu" nằm sẵn trên mọi màn hình của người bệnh.
-- **Ghi nhận bằng việc cụ thể, không hô hào.** Trợ lý nói "Chuyện tiền để phòng cùng tính với chị", không nói "Cố lên".
+- **Ghi nhận bằng việc cụ thể, không hô hào.** Trợ lý nói "Chuyện tiền để phòng cùng tính với bà", không nói "Cố lên".
 - **Mỗi đợt điều trị đã qua là một bông đào nở**, đợt sắp tới là nụ.
 
 Logo cũng theo ý đó: hai chiếc lá ở chữ K là hai bàn tay, dấu nối là trái tim, dấu mũ là mái nhà, chữ i nở một bông đào.
@@ -64,15 +64,15 @@ Người bệnh, giấy tờ, quyền lợi, quỹ, bếp và xe được nối 
 
 ```mermaid
 flowchart LR
-  H[Chị Hạnh] -->|nộp| G[Giấy xác nhận<br>hộ cận nghèo]
+  H[Cháu An] -->|nộp| G[Giấy xác nhận<br>hộ cận nghèo]
   G -->|chứng nhận| N[Hộ cận nghèo]
   N -->|được hưởng mức| M[BHYT trả 100%<br>từ 1/1/2026]
   N -.->|hết hiệu lực 31/12/2025| C[BHYT trả 95%]
   M -->|giảm| K[Phần cùng chi trả]
   H -->|phải trả| T[Phần tự trả<br>ngoài danh mục]
-  Q[Quỹ nữ ung thư mẫu] -->|chi cho| T
-  Q -->|chỉ nhận| U[Ung thư vú]
-  H -->|mắc| U
+  Q[Quỹ bệnh nhi mẫu] -->|chi cho| T
+  Q -->|chỉ nhận| U[Trẻ dưới 16 tuổi]
+  H -->|thuộc nhóm| U
 ```
 
 - **Học máy đọc, luật suy ra.** Mô hình đọc lời nói tạo ra nút và cạnh. Luật trong mạng quyết định, nên cùng hồ sơ và cùng ngày thì luôn ra một đáp án.

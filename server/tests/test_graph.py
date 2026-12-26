@@ -65,8 +65,8 @@ def test_benefits_match_the_sample_records(net, data):
 
 def test_sources_respect_conditions_and_consent(data, net):
     hanh = net.sources(HANH)
-    assert used(hanh) == ["quy-bv", "quy-nu", "nha-hao-tam"]
-    assert why_not(hanh) == {"quy-nhi": "Chỉ nhận: dưới 16 tuổi"}
+    assert used(hanh) == ["quy-bv", "quy-nhi", "nha-hao-tam"]
+    assert why_not(hanh) == {"quy-nu": "Chỉ nhận: ung thư vú, ung thư cổ tử cung"}
     assert {f.amount for f in hanh if f.ok} == {7_000_000}
     assert used(net.sources("KN-0128")) == ["quy-bv", "quy-nhi", "nha-hao-tam"]
 

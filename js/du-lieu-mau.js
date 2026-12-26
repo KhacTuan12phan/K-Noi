@@ -2,6 +2,7 @@
 
 /* Lời người bệnh trong các cuộc hỏi thăm trước đó (dữ liệu mẫu). */
 const NOI = {
+  'KN-0142': 'Mẹ con nằm một chỗ rồi, con tự đi làm thủ tục từ sớm.',
   'KN-0139': 'Đường xa quá, bác ngồi lâu là đau.',
   'KN-0136': 'Em xin nghỉ làm mà chưa biết chỗ cũ có chờ em không.',
   'KN-0135': 'Hai đứa nhỏ ở nhà với bà, tôi nằm viện mà cứ thấp thỏm.',
@@ -131,14 +132,14 @@ const init = () => ({
   cases: [
     ca(
       'KN-0142',
-      'Chị Hạnh',
-      'chị',
-      38,
+      'Cháu An',
+      'cháu',
+      10,
       'Đồng Nai',
       'Đồng Xoài',
       93,
       'QL14',
-      'ung thư vú',
+      'ung thư cơ',
       'hóa trị đợt 3/6',
       3,
       21.4,
@@ -153,6 +154,12 @@ const init = () => ({
       120,
       2.6,
       'Giấy xác nhận hộ cận nghèo',
+      {
+        que: 'Quảng Ngãi',
+        nha: 'bà ngoại',
+        xung: 'bà',
+        canhNha: 'Mẹ nằm một chỗ sau tai nạn. Bà ngoại chăm mẹ, mắt không còn thấy đường. Con tự đi làm thủ tục.',
+      },
     ),
     ca(
       'KN-0139',
@@ -257,7 +264,7 @@ const init = () => ({
     ),
     ca(
       'KN-0128',
-      'Cháu An',
+      'Cháu My',
       'cháu',
       9,
       'Tây Ninh',

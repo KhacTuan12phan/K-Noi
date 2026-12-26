@@ -99,7 +99,7 @@ const veMang = (c, B, chon) => {
   return `<div class="mang" style="height:${cao}px"><svg viewBox="0 0 1000 ${cao}" preserveAspectRatio="none" aria-hidden="true">${day
     .sort((a, b) => a[0] - b[0])
     .map((x) => x[1])
-    .join('')}</svg><div class="goc" style="top:${goc.y}px">${mat(MAT[c.id])}<b>${c.n}</b><small>${c.age} tuổi, ${c.tinh}</small></div>${o
+    .join('')}</svg><div class="goc" style="top:${goc.y}px">${mat(MAT[c.id])}<b>${c.n}</b><small>${c.age} tuổi, ${c.que ? 'quê ' + c.que : c.tinh}</small></div>${o
     .map(([cot, x, lop]) => {
       const p = `style="left:${COT[cot][0]}%;width:${COT[cot][1]}%;top:${vt[x.id].y - CAO / 2}px"`;
       if (cot !== 'phai') return `<div class="nut ${lop}" ${p}><small>${E(x.tren)}</small><span>${E(x.t)}</span></div>`;

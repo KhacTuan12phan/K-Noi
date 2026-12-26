@@ -6,7 +6,9 @@ const doc = (c) => {
   if (c.flag) log('Kiểm tra trùng', c.id, 'Ảnh trùng hồ sơ cũ, khóa nút duyệt', 0);
 };
 const loiThu = (c) =>
-  `${c.age < 18 ? 'Mẹ ' + c.n[0].toLowerCase() + c.n.slice(1) : c.n} ơi, Thu ở phòng Công tác xã hội đây. ${c.age < 18 ? 'Chị' : c.goi[0].toUpperCase() + c.goi.slice(1)} cứ vào viện đúng hẹn nhé, phần còn lại phòng cùng lo.`;
+  c.age < 18
+    ? `${hoa(c.nha || 'mẹ')} ${thuong(c.n)} ơi, Thu ở phòng Công tác xã hội đây. ${hoa(c.xung || 'chị')} cứ đưa cháu vào viện đúng hẹn nhé, phần còn lại phòng cùng lo.`
+    : `${c.n} ơi, Thu ở phòng Công tác xã hội đây. ${hoa(c.goi)} cứ vào viện đúng hẹn nhé, phần còn lại phòng cùng lo.`;
 const duyet = (c) => {
   c.fund = c.want.tien ? quyCho(c) : 0;
   S.quy -= c.fund;
@@ -36,8 +38,8 @@ const khop = (i) => {
 const G = [
   [
     'nguoi-benh',
-    'Chị Hạnh trả lời hỏi thăm',
-    'Chị Hạnh 38 tuổi, đang ở đợt hóa trị 3 trên 6. Bốn câu hỏi ngắn cho thấy điều chị chưa dám nói với bác sĩ.',
+    'Hỏi thăm gia đình cháu An',
+    'Cháu An 10 tuổi, ung thư cơ, đang ở đợt hóa trị 3 trên 6. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn cho thấy điều bà chưa dám nói với bác sĩ.',
     () => {
       S.ptab = 'hoi';
       while (S.q < 4) ans([2, 2, 8, 1][S.q]);
@@ -46,7 +48,7 @@ const G = [
   [
     'ca',
     'Đọc giấy tờ',
-    'Chị Hạnh lên đầu danh sách cần gọi. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
+    'Cháu An lên đầu danh sách cần gọi. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
     () => {
       S.sel = 'KN-0142';
       if (!hanh().docs) doc(hanh());
@@ -122,5 +124,5 @@ const guide = () => {
     xong = S.step + (S.ran ? 1 : 0);
   $('#guide').innerHTML = S.open
     ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]}</p></div><div class="row">${S.step ? '<button class="b" data-a="prev">Lùi</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Chạy bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
-    : '<div class="g"><b>Câu chuyện của chị Hạnh</b><button class="b" data-a="hide">Mở</button></div>';
+    : '<div class="g"><b>Câu chuyện của cháu An</b><button class="b" data-a="hide">Mở</button></div>';
 };

@@ -4,6 +4,10 @@ const $ = (s) => document.querySelector(s),
   M = 1e6;
 const E = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+/* chữ hoa, chữ thường đầu câu; tên người nói trong cuộc hỏi thăm */
+const hoa = (s) => s[0].toUpperCase() + s.slice(1),
+  thuong = (s) => s[0].toLowerCase() + s.slice(1),
+  tenNha = (c) => (c.nha ? `${thuong(c.n)} và ${c.nha}` : (c.age < 18 ? 'mẹ ' : '') + thuong(c.n));
 const so = (x) => Math.round(x).toLocaleString('vi-VN');
 const fm = (x) =>
   x <= 0

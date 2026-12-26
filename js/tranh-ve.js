@@ -10,12 +10,12 @@ const [HONG, XANH, VANG, TIM, TROI] = [
   ['#d3e8ef', '#1d5068'],
 ].map(([nen, muc]) => ({ nen, muc }));
 const MAT = {
-  'KN-0142': { chu: 'H', ...HONG },
+  'KN-0142': { chu: 'A', ...HONG },
   'KN-0139': { chu: 'T', ...TROI },
   'KN-0136': { chu: 'D', ...XANH },
   'KN-0135': { chu: 'T', ...TIM },
   'KN-0131': { chu: 'M', ...VANG },
-  'KN-0128': { chu: 'A', ...TROI },
+  'KN-0128': { chu: 'M', ...TROI },
   'KN-0125': { chu: 'L', ...HONG },
   'KN-0121': { chu: 'S', ...VANG },
   'KN-0144': { chu: 'L', ...XANH },
