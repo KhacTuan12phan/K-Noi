@@ -26,6 +26,7 @@ const draw = () => {
   if (!same) dongMenu();
   now = k;
   document.body.classList.toggle('o-nha', k === 'trang-chu');
+  document.body.classList.toggle('o-doi', k === 'doi-ngu');
   document.querySelectorAll('.rail a:not(.logo), .day a').forEach((x) => {
     if (x.hash === '#' + k) {
       x.setAttribute('aria-current', 'page');
@@ -271,6 +272,10 @@ const A = {
     S.step--;
     S.ran = 0;
     go(G[S.step][0]);
+  },
+  nguoi(d) {
+    S.nguoi = S.nguoi === +d.v ? -1 : +d.v;
+    cuon = '.doi-anh';
   },
   menu() {
     const mo = document.body.classList.toggle('mo-menu');

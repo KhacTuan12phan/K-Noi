@@ -110,6 +110,7 @@ const init = () => ({
   tre: {},
   toi: {},
   viTri: {},
+  nguoi: -1,
   chay: {},
   log: [
     {
