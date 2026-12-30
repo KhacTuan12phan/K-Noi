@@ -10,7 +10,7 @@ import threading
 from dataclasses import replace
 from datetime import date
 
-from . import funding, graph, risk
+from . import funding, graph, rides, risk
 from .ledger import Donations, Ledger
 from .models import Case, RuleError, load_sample
 
@@ -32,6 +32,18 @@ class Store:
             self.fund: int = data["hospital_fund"]
             self.ledger = Ledger()
             self.donations = Donations(self.ledger)
+            self._mark_seats()
+
+    def _mark_seats(self) -> None:
+        """Ca đã duyệt phần xe mà chưa có chỗ thì đường xa vẫn là nguy cơ."""
+        cases = list(self.cases.values())
+        riders = rides.riders_from_cases(cases) + self.data["other_riders"]
+        trips, _ = rides.match(riders, self.data["vehicles"], graph.ride_candidates(self.network(), riders))
+        seated = {r.id for t in trips for r in t.riders}
+        for c in cases:
+            waiting = c.approved and bool(c.wants.get("ride")) and c.id not in seated
+            if waiting != c.ride_waiting:
+                self.cases[c.id] = replace(c, ride_waiting=waiting)
 
     def get(self, case_id: str) -> Case:
         try:
@@ -46,7 +58,9 @@ class Store:
     def check_in(self, case_id: str, **answers: int) -> Case:
         with self._lock:
             before = self.get(case_id)
-            after = self.cases[case_id] = risk.apply_check_in(before, **answers)
+            self.cases[case_id] = risk.apply_check_in(before, **answers)
+            self._mark_seats()
+            after = self.cases[case_id]
             self.ledger.append(
                 "hoi_tham", "tro_ly", case_id=case_id, before=risk.score(before), after=risk.score(after)
             )
@@ -68,6 +82,8 @@ class Store:
             case = replace(case, benefit_applied=use_extra_benefit, extra_benefit=benefit)
             case, self.fund = funding.approve(case, self.fund, reviewer)
             self.cases[case_id] = case
+            self._mark_seats()
+            case = self.cases[case_id]
             self.ledger.append("duyet_goi", case.approved_by, case_id=case_id, fund_paid=case.fund_paid)
             return case
 

@@ -46,7 +46,7 @@ def factors(case: Case) -> list[Factor]:
         # Không có thu nhập thì thiếu bao nhiêu cũng là thiếu hẳn.
         need = gap / (case.monthly_income * 3) if case.monthly_income else 1.0
         money = clamp(max(need, worry))
-    ride_booked = case.approved and case.wants.get("ride", False)
+    ride_booked = case.approved and case.wants.get("ride", False) and not case.ride_waiting
     distance = clamp(case.km / FAR_KM * case.travel_difficulty) * (0.2 if ride_booked else 1)
     return [
         Factor("money", "Tiền còn thiếu so với thu nhập 3 tháng", WEIGHTS["money"], money),

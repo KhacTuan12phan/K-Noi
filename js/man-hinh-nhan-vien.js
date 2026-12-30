@@ -42,6 +42,15 @@ const canh = (c) => {
 const LK = `<svg class="lk" viewBox="0 -30 309 132" role="img" aria-label="K-Nối"><use href="#lk"/></svg>`;
 const SB = () =>
   `<div class="sb" aria-hidden="true"><span>${gio()}</span><svg viewBox="0 0 44 12"><path d="M0 9h2v3H0zM4 6h2v6H4zM8 3h2v9H8zM12 0h2v12h-2z"/><rect x="21.5" y="1.5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="23.5" y="3.5" width="11" height="5" rx="1"/><path d="M41 4.5h1.5v3H41z"/></svg></div>`;
+const theGoi = () => {
+  const L = S.goi.filter((g) => !g.xong).sort((a, b) => b.khan - a.khan);
+  return L.length
+    ? `<section class="goi-lai" aria-label="Yêu cầu gọi lại">${L.map((g) => {
+        const c = C(g.id);
+        return `<div class="${g.khan ? 'warn' : 'note'} row sp"><span><b>${g.khan ? 'KHẨN, gọi ngay' : 'Yêu cầu gọi lại'}: ${c.n}</b><br>${g.ly.map(E).join('. ')}. Nhận lúc ${g.t}${g.khan ? '' : ', hẹn gọi ' + henGoi()}.</span><span class="row"><button class="b" data-a="sel" data-v="${g.id}">Xem ca</button><button class="b p" data-a="goixong" data-v="${g.id}">Đã gọi xong</button></span></div>`;
+      }).join('')}</section>`
+    : '';
+};
 V.ca = () => {
   const L = [...S.cases].sort((a, b) => risk(b) - risk(a)),
     c = cur(),
@@ -68,6 +77,11 @@ V.ca = () => {
   const tr = ghepXe(),
     myx = tr.xe.find((v) => v.p.some((p) => p.id === c.id)),
     vx = S.veh.find((v) => v.ok && v.tuyen === c.tuyen && v.h === c.h);
+  const han = c.docs && hetHan(c),
+    chan = han && !c.boHan, /* giấy hết hạn thì phải có người quyết định trước khi duyệt */
+    baoHan = han
+      ? `<div class="warn"><b>Giấy hết hạn trước ngày vào viện</b><p>Giấy ghi hiệu lực đến ${E(c.hl)}, ngày vào viện là ${dm(hen(c.h))}. ${c.boHan ? 'Nhân viên đã chọn xét gói mà không tính quyền lợi theo giấy này.' : 'Hãy xin giấy mới, sửa lại ngày nếu AI đọc sai, hoặc xét gói mà không tính quyền lợi theo giấy này.'}</p>${c.ok || c.boHan ? '' : '<button class="b" data-a="bohan">Vẫn xét gói, không tính quyền lợi này</button>'}</div>`
+      : '';
   const GIAY = ` <section><div class="row sp"><h2>Giấy tờ</h2>${c.docs ? '' : `<button class="b p" data-a="doc">Đọc 2 giấy tờ</button>`}</div>${
       c.docs
         ? `<table class="doc"><thead><tr><th>Trường</th><th>AI đọc được</th><th style="text-align:right">Độ chắc</th></tr></thead><tbody>${[
@@ -78,7 +92,7 @@ V.ca = () => {
             .map((f) => `<tr><td>${f[0]}</td><td><b>${f[1]}</b></td><td>${f[2]}%</td></tr>`)
             .join(
               '',
-            )}<tr><td>Hiệu lực đến${c.chk ? '' : '<br><small>Con dấu đè lên chữ</small>'}</td><td>${c.chk ? `<b>${E(c.hl)}</b>` : `<input id="hl" value="${E(c.hl)}" aria-label="Hiệu lực đến">`}</td><td>${c.chk ? 'Người xác nhận' : '<span class="hi">71%</span>'}</td></tr></tbody></table>${c.chk ? '' : '<div class="row" style="margin-top:12px"><button class="b" data-a="chk">Đã đối chiếu bản gốc</button><small>Dưới 85% thì người phải nhìn lại.</small></div>'}`
+            )}<tr><td>Hiệu lực đến${c.chk ? '' : '<br><small>Con dấu đè lên chữ</small>'}</td><td>${c.chk ? `<b>${E(c.hl)}</b>` : `<input id="hl" value="${E(c.hl)}" aria-label="Hiệu lực đến">`}</td><td>${c.chk ? `Người xác nhận${c.ok ? '' : '<br><button class="b" data-a="suahl">Sửa ngày</button>'}` : '<span class="hi">71%</span>'}</td></tr></tbody></table>${c.chk ? '' : '<div class="row" style="margin-top:12px"><button class="b" data-a="chk">Đã đối chiếu bản gốc</button><small>Dưới 85% thì người phải nhìn lại.</small></div>'}${baoHan}`
         : '<p class="s">Bảng kê viện phí và ' + c.giay.toLowerCase() + ' đã được gia đình chụp gửi.</p>'
     }</section>
  <section><h2>Tiền viện phí đợt này: ${fm(c.cost)}</h2>${c.ben && c.docs && !c.benOn ? `<div class="note"><b>Có quyền lợi chưa dùng.</b> ${c.giay} chưa được cập nhật vào thẻ BHYT. Ước tính giảm thêm ${fm(c.ben)}, cần bộ phận BHYT xác nhận. <a href="#mang">Xem vì sao</a><div style="margin-top:8px"><button class="b" data-a="ben">Gửi hồ sơ cập nhật</button></div></div>` : ''}
@@ -98,18 +112,21 @@ V.ca = () => {
  ${tick('xe', 'Chuyến xe 0đ', c.km < 50 ? 'Không cần xe' : c.di < 1 ? 'Đã có người đưa' : myx ? myx.t + ', ' + pickup(c.km) : vx ? vx.t + ' còn chỗ' : 'Chưa có xe', c.km < 50 ? 'Nhà gần viện.' : (vx ? `Đón ở ${c.don}, ${dm(truoc(c.h))}, tới viện 17:00. Phiếu cơm chiều mở sẵn.` : `Tuyến ${TUYEN[c.tuyen]} chưa có xe ngày ${dm(truoc(c.h))}. Đang gọi nhà xe.`) + (c.nga ? ' Cần ghế ngả.' : ''))}
  ${tick('tam', 'Tinh thần', tam[0], tam[1])}</div>
  ${c.ok ? tay2('thu', 'Lời đã gửi kèm gói', c.note || loiThu(c)) : `<label class="viet-kem"><span>Viết vài chữ gửi kèm. Dòng này do người viết, AI không viết thay.</span><textarea class="viet" id="note" rows="2">${E(c.note || loiThu(c))}</textarea></label>`}
- <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${c.docs && c.chk && !c.flag ? '' : 'disabled'}>Duyệt gói cho ${c.n}</button><small>${c.flag && c.docs ? 'Đang khóa vì cần kiểm tra tay.' : c.docs && c.chk ? 'AI chỉ đề xuất. Nhân viên là người quyết định.' : 'Cần đọc và đối chiếu giấy tờ trước.'}</small>`}</div></section>`;
+ <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${c.docs && c.chk && !c.flag && !chan ? '' : 'disabled'}>Duyệt gói cho ${c.n}</button><small>${c.flag && c.docs ? 'Đang khóa vì cần kiểm tra tay.' : chan && c.chk ? 'Đang khóa vì giấy hết hạn.' : c.docs && c.chk ? 'AI chỉ đề xuất. Nhân viên là người quyết định.' : 'Cần đọc và đối chiếu giấy tờ trước.'}</small>`}</div></section>`;
   return (
     H('Người cần giúp', `${S.cases.length} người có hẹn trong 5 ngày tới. Ai dễ bỏ điều trị nhất thì nằm trên cùng, để được gọi trước.`) +
+    theGoi() +
     `<div class="two"><div class="list" role="group" aria-label="Danh sách ca">${L.map((x) => {
       const k = risk(x);
-      return `<button data-a="sel" data-v="${x.id}" aria-pressed="${x === c}">${mat(MAT[x.id])}<span><b>${x.n}, ${x.age} tuổi</b><small>${x.que ? 'Quê ' + x.que : x.tinh}, hẹn ${dm(hen(x.h))}</small><small>${x.flag ? 'Cần kiểm tra tay' : x.ok ? (left(x) ? 'Đã duyệt, còn thiếu ' + fm(left(x)) : 'Đủ gói') : x.docs ? 'Chờ duyệt gói' : 'Chưa đọc giấy tờ'}</small></span><strong class="${k >= 65 ? 'hi' : ''}">${k}</strong></button>`;
+      return `<button data-a="sel" data-v="${x.id}" aria-pressed="${x === c}">${mat(MAT[x.id])}<span><b>${x.n}, ${x.age} tuổi</b><small>${x.que ? 'Quê ' + x.que : x.tinh}, hẹn ${dm(hen(x.h))}</small><small>${x.choAnh ? 'Chờ gia đình gửi lại ảnh' : x.flag ? 'Cần kiểm tra tay' : x.ok ? (left(x) ? 'Đã duyệt, còn thiếu ' + fm(left(x)) : 'Đủ gói') : x.docs ? 'Chờ duyệt gói' : 'Chưa đọc giấy tờ'}</small></span><strong class="${k >= 65 ? 'hi' : ''}">${k}</strong></button>`;
     }).join('')}</div>
  <div id="ct"><div class="hs ${dotCua(c) ? '' : 'mot'}">${mat(MAT[c.id])}<div><h2>${c.n}, ${c.age} tuổi</h2><p>${c.dx[0].toUpperCase() + c.dx.slice(1)}, ${c.dot}</p><dl><div><dt>Hẹn vào viện</dt><dd>${dm(hen(c.h))}</dd></div><div><dt>Từ</dt><dd>${c.que ? c.don : c.tinh}, ${c.km} km</dd></div>${c.que ? `<div><dt>Quê</dt><dd>${c.que}</dd></div>` : ''}<div><dt>Đi</dt><dd>${c.pp} người</dd></div><div><dt>Mã ca</dt><dd>${c.id}</dd></div>${c.canhNha ? `<div class="rong"><dt>Hoàn cảnh</dt><dd>${c.canhNha}</dd></div>` : ''}</dl></div>${dotCua(c) ? `<figure>${canh(c)}<figcaption>Đã đi qua ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</figcaption></figure>` : ''}</div>
  ${c.noi.length ? `<figure class="noi-ra"><blockquote class="viet">${c.noi.map((x) => `<span>${E(x)}</span>`).join(' ')}</blockquote><figcaption>Lời của ${tenNha(c)}, ghi lại từ cuộc hỏi thăm</figcaption></figure>` : ''}
  <div class="rk ${r >= 65 ? 'cao' : ''}"><div class="rk1"><span>Nguy cơ bỏ điều trị</span><b>${r}</b><small>trên 100, mức ${muc(r)}</small></div><div><div class="rkb" aria-hidden="true">${P.map((p, i) => `<i class="k${i}" style="width:${p[1] * p[2]}%"></i>`).join('')}</div><ul>${P.map((p, i) => `<li><i class="k${i}"></i><span>${p[0]}</span><b>${Math.round(p[1] * p[2])}<small>/${p[1]}</small></b></li>`).join('')}</ul></div></div>
  <ol class="steps">${nm.map((n, i) => `<li class="${st[i] ? 'ok' : ''}">${n}</li>`).join('')}</ol>
- ${c.docs && c.flag ? `<div class="warn"><b>Cần kiểm tra tay trước khi đi tiếp</b><p>${c.flag} Hệ thống tạm khóa nút duyệt. Hãy gọi lại cho gia đình, có thể họ gửi nhầm ảnh.</p></div>` : ''}
+ ${c.docs && c.flag ? `<div class="warn"><b>Cần kiểm tra tay trước khi đi tiếp</b><p>${c.flag} Hệ thống tạm khóa nút duyệt. Hãy gọi lại cho gia đình, có thể họ gửi nhầm ảnh.</p><label class="viet-kem"><span>Đã kiểm tra thế nào? Ghi lại trước khi mở khóa.</span><textarea id="lydo" rows="2">${E(c.lyDo)}</textarea></label><div class="row" style="margin-top:12px"><button class="b p" data-a="mokhoa">Đã xác minh, mở khóa</button><button class="b" data-a="xinanh">Yêu cầu gửi lại ảnh</button></div></div>` : ''}
+ ${c.choAnh && !c.docs ? `<div class="note"><b>Đang chờ gia đình gửi lại ảnh.</b> Đã yêu cầu lúc ${c.choAnh}. Khi có ảnh mới, bấm Đọc 2 giấy tờ để kiểm tra lại.</div>` : ''}
+ ${c.moKhoa ? `<div class="note"><b>Đã mở khóa lúc ${c.moKhoa}.</b> Lý do: ${E(c.lyDo)}</div>` : ''}
 ${c.ok ? GOI + GIAY : GIAY + GOI}</div></div>`
   );
 };
@@ -208,7 +225,7 @@ V['vien-phi'] = () => {
       'Tiền đi thẳng vào tài khoản bệnh viện hoặc quỹ hợp pháp. K-Nối chỉ ghi nhận và đối soát.',
     ) +
     `<div class="fig"><div><b>${fm(S.quy)}</b><small>quỹ bệnh viện còn lại</small></div><div><b>${fm(S.cases.filter((c) => c.ok).reduce((t, c) => t + left(c), 0))}</b><small>còn thiếu ở các ca đã duyệt</small></div><div><b>${S.pl.filter((p) => !p.ok).length}</b><small>khoản chờ kế toán xác nhận</small></div></div>
- <section><h2>Sổ đối soát</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ${p.id}, lúc ${p.t}<br><small>Nội dung chuyển khoản: ${p.id} VP${String(i + 1).padStart(3, '0')}</small></span>${p.ok ? `<span><b>Đã khớp</b><br><small>Biên lai BL-${String(1041 + i)}</small></span>` : `<button class="b p" data-a="khop" data-v="${i}">Bệnh viện đã nhận tiền</button>`}</li>`).join('')}</ul>` : '<p>Chưa có khoản mới. Khi nhà hảo tâm góp trong ứng dụng, khoản đó hiện ở đây để kế toán đối chiếu.</p>'}</section>
+ <section><h2>Sổ đối soát</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ${p.id}, lúc ${p.t}<br><small>Nội dung chuyển khoản: ${p.ma}</small></span>${p.ok ? `<span><b>Đã khớp</b><br><small>Biên lai BL-${String(1041 + i)}</small></span>` : `<button class="b p" data-a="khop" data-v="${i}">Bệnh viện đã nhận tiền</button>`}</li>`).join('')}</ul>` : '<p>Chưa có khoản mới. Khi nhà hảo tâm góp trong ứng dụng, khoản đó hiện ở đây để kế toán đối chiếu.</p>'}</section>
  <section><h2>Cùng ${S.pool} triệu, ghép cách nào giúp được nhiều người hơn?</h2><p>Mô phỏng trên ${s.n} ca mẫu. Giả định bên trái: tiền chảy đúng theo số lượt chia sẻ trên mạng.</p>
  <label class="row" style="margin-bottom:14px">Số tiền có trong tay <input type="range" id="pool" min="10" max="50" step="5" value="${S.pool}" style="flex:1;max-width:320px;height:44px;accent-color:var(--leaf)"><b>${S.pool} triệu</b></label>
  <div class="cmp"><div><div class="fig" style="padding-bottom:10px"><div><b class="hi">${s.A}/${s.n}</b><small>ca đủ tiền khi chia theo lượt chia sẻ, dư ${fm(s.du)} ở ca nổi tiếng</small></div></div>${s.a.map(bar).join('')}</div>

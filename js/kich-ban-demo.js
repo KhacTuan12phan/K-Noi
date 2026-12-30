@@ -2,6 +2,7 @@
 
 const doc = (c) => {
   c.docs = 1;
+  if (c.choAnh) c.flag = c.choAnh = ''; /* ảnh mới gửi lại, mô phỏng là đã đúng */
   log('SmartReader', `2 ảnh giấy tờ của ${c.id}`, '8 trường, 1 trường dưới 85%');
   if (c.flag) log('Kiểm tra trùng', c.id, 'Ảnh trùng hồ sơ cũ, khóa nút duyệt', 0);
 };
@@ -24,7 +25,7 @@ const duyet = (c) => {
 };
 const gop = (id, v) => {
   C(id).hold += v;
-  S.pl.push({ id, v, ok: 0, t: gio() });
+  S.pl.push({ id, v, ok: 0, t: gio(), ma: maMoi('GOP') });
 };
 const khop = (i) => {
   const p = S.pl[i];

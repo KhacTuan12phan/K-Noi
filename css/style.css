@@ -719,6 +719,21 @@ input[type='range'] {
 .warn p {
   margin: 4px 0 0;
 }
+.goi-lai > div {
+  margin: 0 0 12px;
+}
+.goi-lai .row .row {
+  flex-wrap: wrap;
+}
+.khan {
+  margin: 14px 0 0;
+}
+.khan .b {
+  margin-top: 10px;
+}
+#hl[aria-invalid='true'] {
+  border-color: var(--red);
+}
 .note {
   background: var(--pan);
   border-radius: 28px 10px 28px 10px;

@@ -104,3 +104,14 @@ def test_serves_the_website_but_not_the_server_files(client):
     assert client.get("/js/ung-dung.js").status_code == 200
     for path in ("/server/knoi/api.py", "/js/../server/requirements.txt", "/js/%2e%2e/server/requirements.txt"):
         assert client.get(path).status_code == 404
+
+
+def test_risk_of_distance_stays_until_there_is_a_seat(client):
+    """Tuyến Vũng Tàu chưa có xe, nên duyệt gói không được làm giảm điểm đường đi."""
+
+    def distance(case):
+        return next(r["points"] for r in case["risk"]["reasons"] if r["key"] == "distance")
+
+    before = next(c for c in client.get("/api/cases").json() if c["id"] == "KN-0125")
+    after = client.post("/api/cases/KN-0125/approve", json={"reviewer": "Chị Thu"}).json()
+    assert distance(after) == distance(before) > 0

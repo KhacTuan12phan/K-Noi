@@ -28,6 +28,7 @@ const ask = {
   'Xe đón tôi lúc nào?': () => {
     const c = hanh(),
       v = ghepXe().xe.find((v) => v.p.some((p) => p.id === c.id));
+    if (c.ok && !c.want.xe) return 'Gói lần này không có phần xe. Nếu hai bà cháu cần xe, bà bấm Gặp chị Thu để phòng xem lại.';
     return c.ok && v
       ? `Xe ${v.t.toLowerCase().replace('xe ', '')} đón hai bà cháu ở ${c.don} lúc ${pickup(c.km)}, ${dm(truoc(c.h)).toLowerCase()}. Tài xế sẽ gọi trước 30 phút.`
       : c.ok
@@ -36,6 +37,7 @@ const ask = {
   },
   'Tôi ăn ở đâu?': () => {
     const c = hanh();
+    if (c.ok && !c.want.com) return 'Gói lần này không có phần cơm. Nếu cần, bà bấm Gặp chị Thu để phòng xem lại.';
     return c.ok
       ? `Hai bà cháu có ${suat(c)} suất ở ${bepCho(c).t}. Bà mở mục Phiếu, đưa mã cho bếp là được.`
       : 'Khi gói được duyệt, phiếu cơm sẽ hiện ở mục Phiếu.';
@@ -43,10 +45,10 @@ const ask = {
   'Thuốc này uống thế nào?': () =>
     'Câu này con không trả lời thay bác sĩ được. Con đã chuyển câu hỏi cho điều dưỡng khoa, họ sẽ gọi lại cho bà.',
   'Tôi muốn gặp người thật': () =>
-    'Dạ, con đã báo chị Thu ở phòng Công tác xã hội. Chị Thu sẽ gọi cho bà trong giờ làm việc hôm nay.',
+    'Dạ, con đã báo chị Thu ở phòng Công tác xã hội. Chị Thu sẽ gọi cho bà ' + henGoi() + '.',
 };
-const END =
-  'Cảm ơn bà đã nói thật với con. Chuyện này hai bà cháu không phải lo một mình. Chị Thu ở phòng Công tác xã hội sẽ gọi bà trong hôm nay. Nếu An Tâm sốt, khó thở hoặc chảy máu, hãy gọi 115 hoặc tới cơ sở y tế gần nhất ngay.';
+const END = () =>
+  'Cảm ơn bà đã nói thật với con. Chuyện này hai bà cháu không phải lo một mình. Chị Thu ở phòng Công tác xã hội sẽ gọi bà ' + henGoi() + '. Nếu An Tâm sốt, khó thở hoặc chảy máu, hãy gọi 115 hoặc tới cơ sở y tế gần nhất ngay.';
 /* câu đáp ngắn sau mỗi câu trả lời: ghi nhận việc cụ thể, không hô hào */
 const dap = (n, i) =>
   [
@@ -75,7 +77,14 @@ const ans = (i) => {
   S.q++;
   log('SmartBot', `Câu ${S.q}/4 của ${c.id}`, `Ghi nhận “${q.k ? i + '/10' : q.o[i]}”`);
   log('Chấm nguy cơ', c.id, `${b} lên ${risk(c)}`.replace(/(\d+) lên \1$/, 'giữ $1'), 1);
-  if (S.q === 4) S.chat.push({ w: 'bot', t: END });
+  if (canKhan(c) && !goiDang(c.id)?.khan) {
+    xinGoi(c.id, `Mức nặng lòng ${c.dis}/10${c.stop >= 1 ? ', đang định dừng điều trị' : ''}`, 1);
+    log('Báo khẩn', c.id, 'Chuyển người thật gọi ngay', 1);
+  }
+  if (S.q === 4) {
+    S.chat.push({ w: 'bot', t: END() });
+    xinGoi(c.id, `Trả lời xong hỏi thăm, nguy cơ ${risk(c)}/100`);
+  }
 };
 const side = (f, t) =>
   `<div><h2>${t}</h2><div class="log">${
@@ -118,13 +127,17 @@ V['nguoi-benh'] = () => {
         ? `<div class="bot">${S.dap}${q.t}<button class="doc-to" data-a="docto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500h3L10.500 4v12L6 12.500H3zM13 7.500q2 2.500 0 5M15.300 5.200q4 4.800 0 9.600"/></svg>Đọc to cho bà nghe</button></div>${q.k ? `<div class="long"><div id="troi">${troi(6)}</div><b id="lo">${LONG(6)}</b></div><input type="range" id="dis" min="0" max="10" value="6" aria-label="Mức nặng lòng"><button class="b p" style="width:100%" data-a="dis">Gửi mức <span id="disv">6</span></button>` : `<div class="opts">${q.o.map((o, i) => `<button class="b" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`}`
         : `<div class="opts">${Object.keys(ask)
             .map((k) => `<button class="b" data-a="ask" data-v="${k}">${k}</button>`)
-            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button></div>`);
+            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button></div>`) +
+      /* đặt cuối để luôn nằm trong tầm mắt khi khung chat tự cuộn xuống */
+      (goiDang(c.id)?.khan
+        ? '<div class="warn khan" role="alert"><b>Con đã báo khẩn cho phòng Công tác xã hội.</b><p>Trong lúc chờ, bà đừng ở một mình, hãy gọi người thân hoặc hàng xóm sang. Nếu bà thấy không an toàn, hoặc nghĩ tới việc làm đau mình, gọi 115 ngay.</p><a class="b p" href="tel:115">Gọi 115</a></div>'
+        : '');
   if (S.ptab === 'phieu')
     b = c.ok
-      ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Bắt đầu chiều ${dm(truoc(c.h)).toLowerCase()}.</p><p class="ma">Mã phiếu<b>${c.id}-C</b></p></div>
-  <div class="t"><h3>${ic('xe')}Vé xe 0đ</h3><div class="big">${v ? pickup(c.km) + ', ' + c.don : 'Đang xếp chuyến'}</div><p>${dm(truoc(c.h))}, ${c.pp} chỗ. Tới viện khoảng 17:00.</p><p class="ma">Mã vé<b>${c.id}-X</b></p></div>
+      ? `${c.want.com ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Bắt đầu chiều ${dm(truoc(c.h)).toLowerCase()}.</p><p class="ma">Mã phiếu<b>${c.mc}</b></p></div>` : ''}
+  ${c.want.xe && c.km >= 50 && c.di >= 1 ? `<div class="t"><h3>${ic('xe')}Vé xe 0đ</h3><div class="big">${v ? pickup(c.km) + ', ' + c.don : 'Đang xếp chuyến'}</div><p>${dm(truoc(c.h))}, ${c.pp} chỗ. Tới viện khoảng 17:00.</p><p class="ma">Mã vé<b>${c.mx}</b></p></div>` : ''}
   <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An Tâm vào viện đúng hẹn.' : 'Đợt này nhà mình không phải đóng thêm.'}</p></div>
-  <div class="t tron"><h3>${ic('tam')}Người trò chuyện</h3><div class="big">${c.dis >= 7 ? 'Tham vấn viên sẽ gọi' : c.dis >= 4 ? 'Gia đình cùng cảnh' : 'Hỏi thăm mỗi tuần'}</div><p>Bà có thể từ chối bất cứ lúc nào.</p></div>`
+  ${c.want.tam ? `<div class="t tron"><h3>${ic('tam')}Người trò chuyện</h3><div class="big">${c.dis >= 7 ? 'Tham vấn viên sẽ gọi' : c.dis >= 4 ? 'Gia đình cùng cảnh' : 'Hỏi thăm mỗi tuần'}</div><p>Bà có thể từ chối bất cứ lúc nào.</p></div>` : ''}`
       : '<p><b>Chưa có phiếu.</b></p><p>Khi phòng Công tác xã hội duyệt gói hỗ trợ, phiếu cơm và vé xe sẽ hiện ở đây.</p><button class="b p" style="width:100%" data-a="tab" data-k="ptab" data-v="hoi">Trả lời hỏi thăm</button>';
   if (S.ptab === 'ben') {
     const L = [['thu', 'Chị Thu, phòng Công tác xã hội', c.ok ? c.note : 'Có gì khó bà cứ nhắn, không phiền đâu.']];

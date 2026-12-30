@@ -38,7 +38,7 @@ const draw = () => {
     e.hidden = !n;
     e.style.display = n ? '' : 'none';
   };
-  b('#n-ca', S.cases.filter((c) => !c.ok && risk(c) >= 65).length);
+  b('#n-ca', S.cases.filter((c) => (!c.ok && risk(c) >= 65) || goiDang(c.id)).length);
   b('#n-bep', S.moves.filter((m) => m.st === 'cho').length);
   b('#n-xe', S.veh.filter((v) => !v.ok).length);
   b('#n-vp', S.pl.filter((p) => !p.ok).length);
@@ -67,6 +67,12 @@ const say = (t) => {
 const go = (v) => {
   if (location.hash === '#' + v) draw();
   else location.hash = v;
+};
+const datHan = (c, t) => {
+  if (c.hl !== t) c.boHan = 0;
+  c.hl = t;
+  raQuyen();
+  if (!c.ben) c.benOn = 0;
 };
 const A = {
   reset() {
@@ -105,8 +111,40 @@ const A = {
     say(cur().flag ? 'Phát hiện điểm cần kiểm tra tay' : 'Đã đọc xong, còn 1 trường cần nhìn lại');
   },
   chk() {
-    cur().chk = 1;
+    const c = cur(),
+      t = $('#hl')?.value.trim() ?? c.hl;
+    if (!docNgay(t)) return say('Ngày không có thật. Ghi theo dạng ' + HL);
+    datHan(c, t);
+    c.chk = 1;
     say('Đã lưu xác nhận của nhân viên');
+  },
+  suahl() {
+    cur().chk = cur().boHan = 0;
+  },
+  bohan() {
+    const c = cur();
+    c.boHan = 1;
+    log('Nhân viên', c.id, 'Giấy hết hạn, xét gói không tính quyền lợi theo giấy', 1);
+  },
+  mokhoa() {
+    const c = cur();
+    if (c.lyDo.trim().length < 5) return say('Hãy ghi đã kiểm tra thế nào trước khi mở khóa');
+    c.flag = '';
+    c.moKhoa = gio();
+    log('Nhân viên', c.id, 'Mở khóa: ' + c.lyDo.trim(), 1);
+    say('Đã mở khóa, có thể xét gói');
+  },
+  xinanh() {
+    const c = cur();
+    c.docs = c.chk = 0;
+    c.choAnh = gio();
+    log('Nhân viên', c.id, 'Yêu cầu gia đình gửi lại ảnh', 1);
+    say('Đã ghi yêu cầu gửi lại ảnh');
+  },
+  goixong(d) {
+    goiDang(d.v).xong = gio();
+    log('Nhân viên', d.v, 'Đã gọi lại cho gia đình', 1);
+    say('Đã ghi nhận cuộc gọi');
   },
   ben() {
     const c = cur();
@@ -184,6 +222,8 @@ const A = {
   },
   ask(d) {
     S.chat.push({ w: 'me', t: d.v }, { w: 'bot', t: ask[d.v]() });
+    if (/người thật/.test(d.v)) xinGoi(hanh().id, 'Người nhà muốn gặp người thật');
+    if (/Thuốc/.test(d.v)) xinGoi(hanh().id, 'Hỏi về thuốc, cần điều dưỡng khoa trả lời');
     log(
       'SmartBot',
       '“' + d.v + '”',
@@ -215,13 +255,14 @@ const A = {
       },
       {
         w: 'bot',
-        t: 'Dạ, con nghe rồi. Bà khoan hủy hẹn nhé, con báo chị Thu gọi cho bà ngay bây giờ.',
+        t: 'Dạ, con nghe rồi. Bà khoan hủy hẹn nhé, con đã báo chị Thu. Chị Thu sẽ gọi cho bà ' + henGoi() + '.',
       },
     );
     c.stop = 1;
+    xinGoi(c.id, 'Tin thoại: định cho cháu nghỉ ở nhà, tiền chưa lo kịp', canKhan(c) ? 1 : 0);
     log('SmartVoice', 'Tin thoại 9 giây', 'Bản chép lời, giọng miền Nam');
     log('Chấm nguy cơ', c.id, 'Ý định hoãn điều trị, lên ' + risk(c), 1);
-    say('Đã báo nhân viên trực');
+    say('Đã báo phòng Công tác xã hội');
   },
   tab(d) {
     S[d.k] = d.v;
@@ -250,14 +291,10 @@ const A = {
     say('Đã gửi đăng ký xe cho phòng Công tác xã hội');
   },
   scan() {
-    S.scan++;
-    const x = [
-      ['KN-0142-C', 'mềm'],
-      ['KN-0139-C', 'mềm'],
-      ['KN-0115-C', 'thường'],
-      ['KN-0104-C', 'chay'],
-    ][S.scan % 4];
-    S.last = `Phiếu ${x[0]} hợp lệ, món ${x[1]}`;
+    /* lần lượt: phiếu của An Tâm, bác Tư, ông Sáu, bác Tư quét lại, một phiếu giả */
+    const ma = [hanh().mc, C('KN-0139').mc, C('KN-0121').mc, C('KN-0139').mc, 'CM-00000000'][S.luot++ % 5];
+    S.last = quetPhieu(ma);
+    if (S.last.ok) S.scan++;
   },
   mv(d) {
     S.moves[+d.v].st = d.k;
@@ -322,11 +359,11 @@ document.addEventListener('change', (e) => {
     S.pool = +t.value;
     draw();
   } else if (t.id === 'hl') {
-    if (/^\d{2}\/\d{2}\/\d{4}$/.test(t.value)) {
-      cur().hl = t.value;
-      raQuyen();
-    } else say('Ghi ngày theo dạng ' + cur().hl);
-    draw();
+    /* không vẽ lại ở đây, nếu không cú bấm vào nút bên cạnh sẽ bị mất */
+    const ok = !!docNgay(t.value);
+    t.setAttribute('aria-invalid', !ok);
+    if (ok) datHan(cur(), t.value.trim());
+    else say('Ngày không có thật. Ghi theo dạng ' + HL);
   }
   else if (t.id === 'note') cur().note = t.value;
   else if (t.dataset.p) {
@@ -335,6 +372,7 @@ document.addEventListener('change', (e) => {
   }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'lydo') cur().lyDo = e.target.value;
   if (e.target.id !== 'dis') return;
   const v = +e.target.value;
   $('#disv').textContent = v;
@@ -345,7 +383,7 @@ addEventListener('hashchange', draw);
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
 const start = (d) => {
-  if (d && d.cases) S = d;
+  if (d && d.cases && d.goi) S = d;
   draw();
 };
 if (hot?.ready) hot.ready(start);

@@ -4,11 +4,17 @@ const C = (id) => S.cases.find((c) => c.id === id),
   cur = () => C(S.sel),
   hanh = () => C('KN-0142');
 const left = (c) => Math.max(0, c.cost - c.bh - (c.benOn ? c.ben : 0) - (c.ok ? c.fund : 0) - c.got);
+/* đã được xếp chỗ trên một chuyến xe thật, không phải chỉ mới đăng ký */
+const coCho = (c) => !!(S.ghep && ghepXe().xe.some((v) => v.p.some((p) => p.id === c.id)));
+const hetHan = (c) => {
+  const d = docNgay(c.hl);
+  return !d || d < hen(c.h);
+};
 const parts = (c) => {
   const g = left(c);
   return [
     ['Tiền còn thiếu so với thu nhập 3 tháng', 35, g ? cl(Math.max(g / (c.inc * 3), c.ok ? 0 : c.xoay)) : 0],
-    ['Quãng đường và cách đi lại', 20, cl((c.km / 180) * c.di) * (c.ok && c.want.xe ? 0.2 : 1)],
+    ['Quãng đường và cách đi lại', 20, cl((c.km / 180) * c.di) * (c.ok && c.want.xe && coCho(c) ? 0.2 : 1)],
     ['Mức nặng lòng tự chấm 0–10', 25, c.dis / 10],
     ['Từng trễ hẹn, từng nghĩ tới dừng', 20, cl(c.miss * 0.3 + c.stop)],
   ];
@@ -107,5 +113,26 @@ const sim = () => {
     du: a.reduce((s, x) => s + Math.max(0, x.v - x.g), 0),
     n: cs.length,
   };
+};
+/* Yêu cầu gọi lại: mỗi ca chỉ giữ một thẻ đang mở, lý do mới gộp vào thẻ đó. */
+const goiDang = (id) => S.goi.find((g) => g.id === id && !g.xong);
+const xinGoi = (id, ly, khan = 0) => {
+  const g = goiDang(id);
+  if (!g) S.goi.unshift({ id, t: gio(), ly: [ly], khan, xong: 0 });
+  else {
+    if (!g.ly.includes(ly)) g.ly.push(ly);
+    if (khan) g.khan = 1;
+  }
+};
+/* Mức nặng lòng từ 9, hoặc từ 7 kèm ý định dừng, thì báo khẩn. Ngưỡng này cần chuyên gia tâm lý duyệt. */
+const canKhan = (c) => c.dis >= 9 || (c.dis >= 7 && c.stop >= 1);
+/* Bếp quét phiếu: chỉ nhận phiếu có thật, đã duyệt phần cơm, và chưa nhận suất của bữa này. */
+const quetPhieu = (ma) => {
+  const c = S.cases.find((x) => x.mc === ma);
+  if (!c) return { ok: 0, t: `Phiếu ${ma} không có trong hệ thống` };
+  if (!c.ok || !c.want.com) return { ok: 0, t: `Phiếu ${ma} chưa được duyệt` };
+  if (c.nhan) return { ok: 0, t: `Phiếu ${ma} đã nhận suất bữa này` };
+  c.nhan = 1;
+  return { ok: 1, t: `Phiếu ${ma} hợp lệ, ${c.pp} suất món ${c.diet}` };
 };
 const log = (m, i, o, r = 0) => S.log.unshift({ t: gio(), m, i, o, r });

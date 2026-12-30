@@ -38,6 +38,30 @@ const gio = () => {
   const d = new Date();
   return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 };
+/* mã ngẫu nhiên, không suy ra được từ mã ca */
+const maMoi = (dau) => {
+  const chu = '23456789ABCDEFGHJKMNPQRSTUVWXYZ',
+    b = globalThis.crypto?.getRandomValues ? [...crypto.getRandomValues(new Uint8Array(8))] : [...Array(8)].map(() => Math.random() * 256);
+  return dau + '-' + b.map((x) => chu[Math.floor(x) % chu.length]).join('');
+};
+/* đọc ngày dd/mm/yyyy, trả về null nếu ngày không có thật */
+const docNgay = (t) => {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(t).trim());
+  if (!m) return null;
+  const d = new Date(+m[3], m[2] - 1, +m[1]);
+  return d.getFullYear() === +m[3] && d.getMonth() === m[2] - 1 && d.getDate() === +m[1] ? d : null;
+};
+/* giờ làm việc giả định: thứ Hai tới thứ Sáu, 7:30 tới 16:30, nghỉ lễ theo ngày dương */
+const NGHI_LE = ['1/1', '30/4', '1/5', '2/9'];
+const ngayLam = (d) => d.getDay() % 6 !== 0 && !NGHI_LE.includes(d.getDate() + '/' + (d.getMonth() + 1));
+const henGoi = (x = new Date()) => {
+  const p = x.getHours() * 60 + x.getMinutes();
+  if (ngayLam(x) && p < 16 * 60) return 'trong hôm nay';
+  const d = new Date(x);
+  do d.setDate(d.getDate() + 1);
+  while (!ngayLam(d));
+  return 'vào sáng ' + dm(d).toLowerCase();
+};
 const HL = '31/12/' + (T0.getFullYear() + 1);
 const IC = {
   tien: '<path d="M3 6h20v14H3zM3 10h20M7 16h5"/>',

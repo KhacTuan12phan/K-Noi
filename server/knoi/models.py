@@ -75,6 +75,7 @@ class Case:
     approved_by: str = ""
     fund_paid: int = 0
     donated: int = 0
+    ride_waiting: bool = False  # đã duyệt phần xe nhưng chưa có chỗ trên chuyến nào
 
     @property
     def gap(self) -> int:
