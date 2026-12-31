@@ -47,7 +47,7 @@ const theGoi = () => {
   return L.length
     ? `<section class="goi-lai" aria-label="Cần gọi lại">${L.map((g) => {
         const c = C(g.id);
-        return `<div class="${g.khan ? 'warn' : 'note'} row sp"><span><b>${g.khan ? 'KHẨN, gọi ngay' : 'Cần gọi lại'}: ${thuong(c.n)}</b><br>${g.ly.map(E).join('. ')}. Nhận lúc ${g.t}${g.khan ? '' : ', hẹn gọi ' + henGoi()}.</span><span class="row"><button class="b" data-a="sel" data-v="${g.id}">Xem hồ sơ</button><button class="b p" data-a="goixong" data-v="${g.id}">Đã gọi xong</button></span></div>`;
+        return `<div class="${g.khan ? 'warn' : 'note'} row sp"><span><b>${g.khan ? 'KHẨN, gọi ngay' : 'Cần gọi lại'}: ${thuong(c.n)}</b><br>${g.ly.map(E).join('. ')}. Nhận lúc ${g.t}${g.khan ? '' : ', hẹn gọi ' + henGoi()}.</span><span class="row"><button class="b" data-a="xemhs" data-v="${g.id}">Xem hồ sơ</button><button class="b p" data-a="goixong" data-v="${g.id}">Đã gọi xong</button></span></div>`;
       }).join('')}</section>`
     : '';
 };

@@ -4825,3 +4825,27 @@ header > .tieng + .vao-nut {
   object-fit: cover;
   vertical-align: middle;
 }
+
+/* vừa mở từ nút Xem hồ sơ: viền sáng lên rồi tắt dần */
+.hs {
+  scroll-margin-top: 20px;
+}
+.hs h2:focus {
+  outline: 0;
+}
+.hs.vua-mo {
+  animation: vua-mo 1.8s ease-out;
+}
+@keyframes vua-mo {
+  0%,
+  45% {
+    box-shadow:
+      0 0 0 4px #fff,
+      0 0 0 8px #0b7a5b;
+  }
+  100% {
+    box-shadow:
+      0 0 0 4px #fff0,
+      0 0 0 8px #0b7a5b00;
+  }
+}

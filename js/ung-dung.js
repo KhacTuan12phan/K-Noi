@@ -173,6 +173,16 @@ const A = {
     S.nut = '';
     draw();
   },
+  /* mở hồ sơ từ thẻ báo gọi: hồ sơ đang mở sẵn thì vẫn cuộn tới và nháy sáng, để người bấm thấy có đáp lại */
+  xemhs(d) {
+    A.sel(d);
+    const e = $('#ct .hs');
+    e.classList.add('vua-mo');
+    e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const h = e.querySelector('h2');
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  },
   nut(d) {
     S.nut = d.v;
   },
@@ -495,7 +505,7 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const k = b.dataset.a;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
+  if (!['reset', 'sel', 'xemhs', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') dongMenu();
