@@ -145,7 +145,7 @@ const G = [
   [
     'vien-phi',
     'Ra biên lai, đóng ca',
-    'Bệnh viện nhận tiền, nhà hảo tâm có biên lai. Tới ngày hẹn, An Tâm vào viện, nhân viên đóng ca. Xem tiếp Báo cáo để biết nguy cơ đã giảm bao nhiêu.',
+    'Bệnh viện nhận tiền, nhà hảo tâm có biên lai. Tới ngày hẹn, An Tâm vào viện, nhân viên đóng ca. Xem tiếp Báo cáo để biết điểm ưu tiên đã giảm bao nhiêu.',
     () => {
       const c = hanh();
       S.pl.forEach((_, i) => khop(i));

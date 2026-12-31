@@ -10,7 +10,7 @@ const LUONG = {
     gioi: 'Trả lời hỏi thăm, gửi giấy tờ, nhận phiếu cơm và vé xe.',
     mo: 'Có hẹn vào viện trong 5 ngày tới',
     dong: 'Đã vào viện đúng hẹn',
-    khong: 'Điểm nguy cơ, tên người góp',
+    khong: 'Điểm ưu tiên, tên người góp',
     buoc: [
       ['Trả lời hỏi thăm', 'Bốn câu ngắn về tiền, xe và tinh thần. Người nhà trả lời giúp cũng được.'],
       ['Gửi ảnh giấy tờ', 'Bảng kê viện phí, và giấy hộ nghèo hoặc cận nghèo nếu có.'],
@@ -28,7 +28,7 @@ const LUONG = {
     dong: 'Người bệnh đã vào viện, từng phần hỗ trợ có kết quả',
     khong: 'Tài khoản ngân hàng của người góp',
     buoc: [
-      ['Xem ai cần gọi trước', 'Người có nguy cơ bỏ điều trị cao nhất xếp trên cùng.'],
+      ['Xem ai cần gọi trước', 'Người có điểm ưu tiên hỗ trợ cao nhất xếp trên cùng.'],
       ['Gọi và kiểm giấy tờ', 'Gọi cho gia đình, đối chiếu bản gốc chỗ máy đọc chưa rõ.'],
       ['Duyệt gói hỗ trợ', 'BHYT trước, quỹ bệnh viện sau. Còn thiếu mới mời nhà hảo tâm.'],
       ['Xếp bếp, xếp xe', 'Việc chung cả tuần: gom suất ăn và chỗ ngồi của mọi ca.'],

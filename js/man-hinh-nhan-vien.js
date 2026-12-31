@@ -117,7 +117,7 @@ V.ca = () => {
  <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${c.docs && c.chk && !c.flag && !chan && !goiDang(c.id) ? '' : 'disabled'}>Duyệt gói cho ${thuong(c.n)}</button><small>${c.flag && c.docs ? 'Đang khóa vì giấy tờ cần kiểm tra lại.' : chan && c.chk ? 'Đang khóa vì giấy hết hạn.' : c.docs && c.chk ? (goiDang(c.id) ? 'Gọi cho gia đình trước, bấm Đã gọi xong rồi mới duyệt.' : 'Máy chỉ gợi ý, anh chị là người quyết định.') : 'Cần đọc và đối chiếu giấy tờ trước.'}</small>`}</div></section>`;
   const DONG = ` <section><h2>Kết thúc ca</h2>${c.dong ? `<p><b>Đã đóng ca lúc ${c.dong}.</b> ${hoa(thuong(c.n))} đã vào viện đúng hẹn.</p>` : `<div class="row"><button class="b p" data-a="dongca">Đã vào viện, đóng ca</button><small>${c.den ? `Gia đình báo đã tới viện lúc ${c.den}.` : `Bấm khi người bệnh đã vào viện. Hẹn ${thuong(dm(hen(c.h)))}.`}</small></div>`}</section>`;
   return (
-    H('Người cần giúp', `${S.cases.length} người có hẹn vào viện trong 5 ngày tới. Ai có nguy cơ bỏ điều trị cao nhất thì xếp trên cùng để gọi trước.`) +
+    H('Người cần giúp', `${S.cases.length} người có hẹn vào viện trong 5 ngày tới. Ai có điểm ưu tiên hỗ trợ cao nhất thì xếp trên cùng để gọi trước.`) +
     theGoi() +
     `<div class="two"><div class="list" role="group" aria-label="Danh sách ca">${L.map((x) => {
       const k = risk(x);
@@ -125,7 +125,7 @@ V.ca = () => {
     }).join('')}</div>
  <div id="ct"><div class="hs ${dotCua(c) ? '' : 'mot'}">${mat(MAT[c.id])}<div><h2>${c.n}, ${c.age} tuổi</h2><p>${c.dx[0].toUpperCase() + c.dx.slice(1)}, ${c.dot}</p><dl><div><dt>Hẹn vào viện</dt><dd>${dm(hen(c.h))}</dd></div><div><dt>Đón ở</dt><dd>${c.que ? c.don : c.tinh}, ${c.km} km</dd></div>${c.que ? `<div><dt>Quê</dt><dd>${c.que}</dd></div>` : ''}<div><dt>Số người đi</dt><dd>${c.pp} người</dd></div><div><dt>Mã hồ sơ</dt><dd>${c.id}</dd></div>${c.canhNha ? `<div class="rong"><dt>Hoàn cảnh</dt><dd>${c.canhNha}</dd></div>` : ''}</dl></div>${dotCua(c) ? `<figure>${canh(c)}<figcaption>Đã xong ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</figcaption></figure>` : ''}</div>
  ${c.noi.length ? `<figure class="noi-ra"><blockquote class="viet">${c.noi.map((x) => `<span>${E(x)}</span>`).join(' ')}</blockquote><figcaption>Lời của ${tenNha(c)}, ghi lại khi hỏi thăm</figcaption></figure>` : ''}
- <div class="rk ${r >= 65 ? 'cao' : ''}"><div class="rk1"><span>Nguy cơ bỏ điều trị</span><b>${r}</b><small>trên 100, mức ${muc(r)}</small></div><div><div class="rkb" aria-hidden="true">${P.map((p, i) => `<i class="k${i}" style="width:${p[1] * p[2]}%"></i>`).join('')}</div><ul>${P.map((p, i) => `<li><i class="k${i}"></i><span>${p[0]}</span><b>${Math.round(p[1] * p[2])}<small>/${p[1]}</small></b></li>`).join('')}</ul></div></div>
+ <div class="rk ${r >= 65 ? 'cao' : ''}"><div class="rk1"><span>Điểm ưu tiên hỗ trợ (thử nghiệm)</span><b>${r}</b><small>trên 100, mức ${muc(r)}</small></div><div><div class="rkb" aria-hidden="true">${P.map((p, i) => `<i class="k${i}" style="width:${p[1] * p[2]}%"></i>`).join('')}</div><ul>${P.map((p, i) => `<li><i class="k${i}"></i><span>${p[0]}</span><b>${Math.round(p[1] * p[2])}<small>/${p[1]}</small></b></li>`).join('')}</ul></div></div>
  <ol class="steps">${nm.map((n, i) => `<li class="${i < buoc ? 'ok' : ''}">${n}</li>`).join('')}</ol>
  ${c.docs && c.flag ? `<div class="warn"><b>Giấy tờ cần kiểm tra lại</b><p>${c.flag} Nút duyệt đang tạm khóa. Anh chị gọi hỏi gia đình trước, có thể họ gửi nhầm ảnh.</p><label class="viet-kem"><span>Anh chị đã kiểm tra thế nào?</span><textarea id="lydo" rows="2">${E(c.lyDo)}</textarea></label><div class="row" style="margin-top:12px"><button class="b p" data-a="mokhoa">Đã kiểm tra, mở khóa</button><button class="b" data-a="xinanh">Xin gia đình gửi lại ảnh</button></div></div>` : ''}
  ${c.choAnh && !c.docs ? `<div class="note"><b>Đang chờ gia đình gửi lại ảnh.</b> Đã nhắn lúc ${c.choAnh}. ${c.gui ? 'Có ảnh mới thì bấm Đọc 2 giấy tờ.' : ''}</div>` : ''}
@@ -197,7 +197,7 @@ V.xe = () => {
        `<div class="note row sp"><span><b>Có xe mới đăng ký:</b> ${v.t}, ${thuong(TUYEN[v.tuyen])}, ${thuong(dm(truoc(v.h)))}. Giấy tờ tài xế khớp, đăng kiểm còn hạn.</span><button class="b p" data-a="okxe" data-v="${v.id}">Nhận xe này</button></div>`,
    )
    .join('')}
- <div class="row" style="margin-bottom:18px">${S.ghep ? '<button class="b" data-a="unghep">Xếp lại từ đầu</button><small>Người có nguy cơ cao được xếp trước, rồi mới tính số ghế và ghế ngả.</small>' : `<button class="b p" data-a="ghep">Xếp xe cho ${khach().length} gia đình</button><small>Đã có ${S.veh.filter((v) => v.ok).length} xe nhận chạy. Xếp xong sẽ thấy xe trên bản đồ và điểm danh được từng người.</small>`}</div>
+ <div class="row" style="margin-bottom:18px">${S.ghep ? '<button class="b" data-a="unghep">Xếp lại từ đầu</button><small>Người có điểm ưu tiên cao được xếp trước, rồi mới tính số ghế và ghế ngả.</small>' : `<button class="b p" data-a="ghep">Xếp xe cho ${khach().length} gia đình</button><small>Đã có ${S.veh.filter((v) => v.ok).length} xe nhận chạy. Xếp xong sẽ thấy xe trên bản đồ và điểm danh được từng người.</small>`}</div>
  ${act.map(theXe).join('')}
  <section><h2>${S.ghep ? 'Chưa có chỗ' : 'Đang chờ xếp xe'}</h2>${
    con.length
@@ -250,7 +250,7 @@ V['bao-cao'] = () => {
       'Tổng hợp từ các ca đã duyệt, lịch bếp và chuyến xe.',
     ) +
     `${r.o.length ? `<div class="di-tiep"><div>${r.o.map((c) => mat(MAT[c.id])).join('')}</div><p><b>${r.o.map((c) => c.n).join(', ')}</b><br>${r.d === r.o.length ? 'đã đủ viện phí cho đợt này.' : r.d + ' người đã đủ viện phí cho đợt này, những người còn lại đang chờ góp thêm.'}</p></div>` : ''}<div class="fig"><div><b>${r.v}/${r.o.length}</b><small>người đã vào viện đúng hẹn</small></div><div><b>${r.d}/${r.o.length}</b><small>ca đã duyệt có đủ viện phí</small></div><div><b>${so(r.su)}</b><small>suất cơm đã cấp phiếu</small></div><div><b>${r.ng}</b><small>chỗ xe đã xếp</small></div><div><b>${fm(r.f + r.g + r.b)}</b><small>quỹ, nhà hảo tâm và BHYT tìm thêm</small></div></div>
- <section><h2>Nguy cơ trước và sau gói hỗ trợ</h2><div class="wk">${r.o
+ <section><h2>Điểm ưu tiên trước và sau gói hỗ trợ</h2><div class="wk">${r.o
    .map((c) => {
      const a = risk({ ...c, ok: 0, got: 0, benOn: 0 }),
        b = risk(c);

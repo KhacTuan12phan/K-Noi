@@ -144,7 +144,7 @@ const init = () => ({
     },
     {
       t: '08:20',
-      m: 'Chấm nguy cơ',
+      m: 'Chấm điểm ưu tiên',
       i: '9 ca có hẹn trong 5 ngày tới',
       o: '1 ca cao, 3 ca vừa, 5 ca thấp',
       r: 1,

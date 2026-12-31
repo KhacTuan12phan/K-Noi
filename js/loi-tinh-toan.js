@@ -1,4 +1,4 @@
-/* Lõi tính toán: chấm nguy cơ, dàn lịch bếp, ghép xe, so sánh hai cách ghép tiền. */
+/* Lõi tính toán: chấm điểm ưu tiên, dàn lịch bếp, ghép xe, so sánh hai cách ghép tiền. */
 
 const C = (id) => S.cases.find((c) => c.id === id),
   cur = () => C(S.sel),

@@ -41,7 +41,7 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 
 | Bước | Màn hình | Điều xảy ra |
 |---|---|---|
-| 1 | Người bệnh | Trả lời bốn câu hỏi ngắn, nguy cơ tăng từ 38 lên 77 |
+| 1 | Người bệnh | Trả lời bốn câu hỏi ngắn, điểm ưu tiên tăng từ 38 lên 77 |
 | 2 | Người cần giúp | Đọc hai giấy tờ, chỉ ra một trường cần người đối chiếu |
 | 3 | Người cần giúp | Rà quyền lợi BHYT, duyệt gói viện phí, cơm, xe, tinh thần |
 | 4 | Bếp 0đ | Dàn lại lịch nấu, suất thiếu giảm từ 2.140 còn 503 |
@@ -91,7 +91,7 @@ flowchart LR
   P --> T[Đọc tín hiệu:<br>tiền, đi lại, tinh thần, ý dừng]
   T --> N{{Nhân viên<br>xác nhận}}
   G[Giấy tờ] --> R[SmartReader] --> N
-  N --> K[Chấm nguy cơ]
+  N --> K[Chấm điểm ưu tiên]
   N --> Q[(Mạng ngữ nghĩa:<br>quyền lợi, quỹ, bếp, xe)]
   K --> D[Bếp, xe, viện phí]
   Q --> D
@@ -102,7 +102,7 @@ flowchart LR
 
 | Phần | Trên trang web | Trên máy chủ |
 |---|---|---|
-| Chấm nguy cơ, dàn lịch bếp, ghép xe, chia quỹ | Chạy thật | Chạy thật, kiểm thử khớp với bản web |
+| Chấm điểm ưu tiên, dàn lịch bếp, ghép xe, chia quỹ | Chạy thật | Chạy thật, kiểm thử khớp với bản web |
 | Mạng ngữ nghĩa: suy ra quyền lợi, quỹ, bếp, xe | Chạy thật | Chạy thật, kiểm thử khớp với bản web |
 | Đối soát | Chạy thật | Chạy thật, khớp mã góp với sao kê, sổ chống sửa |
 | Đọc tín hiệu từ lời người bệnh | Mô phỏng | Chạy thật, mô hình tự huấn luyện |
@@ -122,13 +122,13 @@ Trang web hiện chưa gọi máy chủ Python. Hai phần chạy độc lập v
 - **Tra quyền lợi:** đúng ngay kết quả đầu 0,86 trên 22 câu hỏi. Từ chối đúng cả 6 câu ngoài phạm vi, gồm câu hỏi về liều thuốc.
 - **Chọn đúng điều khoản theo ngày khám:** đi trên mạng ngữ nghĩa đúng 20/20 tình huống tự soạn. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Mạng đúng hết vì luật đã khai đúng, con số này không đo bước đọc giấy tờ.
 - **Dàn lịch bếp:** đạt trung bình 98,7% mức cải thiện tối đa trên 60 lịch ngẫu nhiên, so với lời giải tối ưu có cùng số lần đổi ca.
-- **Ghép xe:** ưu tiên người nguy cơ cao chở được 18 người, lấp đầy xe thì được 19. Nhóm chọn cách đầu.
+- **Ghép xe:** ưu tiên người có điểm cao chở được 18 người, lấp đầy xe thì được 19. Nhóm chọn cách đầu.
 
 Chưa tốt: mô hình còn báo nhầm 39% số câu không có tín hiệu, và chưa hơn dò từ khóa ở hai tín hiệu "thiếu tiền" và "khó đi lại". Vì vậy kết quả chỉ dùng để nhắc nhân viên gọi lại.
 
 ## Cách tính
 
-**Nguy cơ bỏ điều trị**, thang 0 đến 100, cộng từ bốn yếu tố:
+**Điểm ưu tiên hỗ trợ (thử nghiệm)**, không phải xác suất bỏ điều trị, thang 0 đến 100, cộng từ bốn yếu tố:
 
 | Yếu tố | Tối đa | Cách tính |
 |---|---|---|
@@ -140,7 +140,7 @@ Chưa tốt: mô hình còn báo nhầm 39% số câu không có tín hiệu, v�
 Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ liệu của bệnh viện.
 
 - **Dàn lịch bếp:** tìm kiếm tham lam. Mỗi vòng chọn một ca nấu và chuyển sang bữa làm giảm số suất thiếu nhiều nhất. Tổng số suất không đổi, bếp có quyền từ chối.
-- **Ghép chuyến xe:** xếp người theo nguy cơ giảm dần, với ràng buộc cùng tuyến, cùng ngày hẹn, đủ ghế và đủ ghế ngả.
+- **Ghép chuyến xe:** xếp người theo điểm ưu tiên giảm dần, với ràng buộc cùng tuyến, cùng ngày hẹn, đủ ghế và đủ ghế ngả.
 - **Chia tiền:** rà quyền lợi BHYT trước, quỹ bệnh viện sau, nhà hảo tâm cuối cùng.
 
 ## Nguyên tắc
@@ -246,7 +246,7 @@ server/knoi/                 Máy chủ, Python và FastAPI
   graph.py                   Mạng ngữ nghĩa: suy luận, đường đi, lý do loại
   data/ontology.json         Loại nút, quan hệ, điều khoản có ngày hiệu lực
   export_web.py              Chép ontology sang bản web
-  risk.py                    Chấm nguy cơ, kèm lý do
+  risk.py                    Chấm điểm ưu tiên, kèm lý do
   kitchen.py                 Dàn lịch bếp: bản nhanh và bản tối ưu
   rides.py, funding.py       Ghép xe, chia tiền và duyệt gói
   signals.py                 Đọc tín hiệu, bắt dấu hiệu nguy cấp

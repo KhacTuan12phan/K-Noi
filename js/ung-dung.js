@@ -1,6 +1,30 @@
 /* Vẽ màn hình, xử lý thao tác và khởi động. */
 
 let now = '';
+
+/* Giữ thao tác trong thẻ trình duyệt đang mở: tải lại trang vẫn còn, đóng thẻ là mất, không gửi đi đâu.
+   Không giữ phần đang điền ở trang đăng nhập (số điện thoại, mã). Sang ngày mới hoặc khi cấu trúc dữ liệu đổi thì bắt đầu lại. */
+const KHO = 'knoi-phien';
+const dauKho = () => {
+  const d = init();
+  return [T0.toDateString(), Object.keys(d), Object.keys(d.cases[0]), d.cases.map((c) => c.id)].join('|');
+};
+const DAU = dauKho();
+const luuPhien = () => {
+  try {
+    sessionStorage.setItem(KHO, JSON.stringify({ dau: DAU, s: { ...S, dn: undefined, chay: {} } }));
+  } catch {
+    /* trình duyệt chặn bộ nhớ thì web vẫn chạy, chỉ là tải lại sẽ mất */
+  }
+};
+const moPhien = () => {
+  try {
+    const k = JSON.parse(sessionStorage.getItem(KHO));
+    return k?.dau === DAU ? { ...k.s, dn: dnMoi() } : null;
+  } catch {
+    return null;
+  }
+};
 const nho = matchMedia('(max-width: 760px)');
 let cuon = '', /* chỗ cần cuộn tới sau khi chạy một bước demo trên điện thoại */
   soTin = -1;
@@ -63,6 +87,7 @@ const draw = () => {
     const me = S.q > 3 && !goiDang(hanh().id)?.khan && [...s.querySelectorAll('.me')].pop();
     s.scrollTop = me ? me.offsetTop - s.offsetTop - 12 : s.scrollHeight;
   } else if (s) s.scrollTop = same ? y || 0 : 0;
+  luuPhien();
 };
 let tm;
 const say = (t) => {
@@ -322,7 +347,7 @@ const A = {
     c.stop = 1;
     xinGoi(c.id, 'Tin thoại: định cho cháu nghỉ ở nhà, tiền chưa lo kịp', canKhan(c) ? 1 : 0);
     log('SmartVoice', 'Tin thoại 9 giây', 'Bản chép lời, giọng miền Nam');
-    log('Chấm nguy cơ', c.id, 'Ý định hoãn điều trị, lên ' + risk(c), 1);
+    log('Chấm điểm ưu tiên', c.id, 'Ý định hoãn điều trị, lên ' + risk(c), 1);
     say('Đã báo phòng Công tác xã hội');
   },
   tab(d) {
@@ -513,10 +538,12 @@ document.addEventListener('input', (e) => {
   $('#lo').textContent = LONG(v);
 });
 addEventListener('hashchange', draw);
+addEventListener('pagehide', luuPhien); /* ghi chú, điểm danh xe: những thao tác không vẽ lại cả trang */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
 const start = (d) => {
-  if (d && d.cases && d.goi) S = d;
+  const cu = d && d.cases && d.goi ? d : moPhien();
+  if (cu) S = cu;
   NN.batDau();
   draw();
 };

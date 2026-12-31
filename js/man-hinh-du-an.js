@@ -24,16 +24,16 @@ V['vi-sao'] = () => {
  <li><span><b>4.800–5.000 lượt mỗi ngày</b> là số cơ sở II tiếp nhận, đa số người bệnh từ miền Tây, Đông Nam Bộ và Tây Nguyên. <a href="https://tienphong.vn/benh-nhan-ung-thu-va-vat-cho-tu-sang-den-khuya-de-xa-tri-post1883955.tpo">Nguồn: Tiền Phong, 10/2026</a></span></li>
  <li><span><b>Xe miễn phí hay được nhắc tới vào dịp Tết</b>, như 13 xe chở 360 người của Bệnh viện K đầu năm 2024. <a href="https://thoibaotaichinhvietnam.vn/tien-benh-nhan-ung-thu-ve-que-don-tet-tren-chuyen-xe-yeu-thuong-0-dong-144721.html">Nguồn: Thời báo Tài chính</a></span></li>
  <li><span><b>Bếp 0đ nấu theo đợt</b>: gần bệnh viện, bếp của Mặt trận phường Tân Phú cũ nấu ba đợt mỗi tháng, mỗi đợt 400–600 suất. <a href="https://tuoitre.vn/nhung-can-nha-tro-dac-biet-cua-benh-nhi-ung-thu-20240415082910414.htm">Nguồn: Tuổi Trẻ, 2024</a></span></li></ul>
- <section><h2>Cùng ${S.pool} triệu, chia cách nào giúp được nhiều người hơn?</h2><p>Phép tính trên ${s.n} ca mẫu. Bên trái giả định tiền góp đi theo số lượt chia sẻ trên mạng. Bên phải là cách của K-Nối: ai có nguy cơ cao thì giúp trước.</p>
+ <section><h2>Cùng ${S.pool} triệu, chia cách nào giúp được nhiều người hơn?</h2><p>Phép tính trên ${s.n} ca mẫu. Bên trái giả định tiền góp đi theo số lượt chia sẻ trên mạng. Bên phải là cách của K-Nối: ai có điểm ưu tiên cao thì giúp trước.</p>
  <label class="row" style="margin-bottom:14px">Số tiền có trong tay <input type="range" id="pool" min="10" max="50" step="5" value="${S.pool}" style="flex:1;max-width:320px;height:44px;accent-color:var(--leaf)"><b>${S.pool} triệu</b></label>
  <div class="cmp"><div><div class="fig" style="padding-bottom:10px"><div><b class="hi">${s.A}/${s.n}</b><small>ca đủ tiền nếu chia theo lượt chia sẻ, ca được chia sẻ nhiều dư ${fm(s.du)}</small></div></div>${s.a.map(bar).join('')}</div>
- <div><div class="fig" style="padding-bottom:10px"><div><b>${s.B}/${s.n}</b><small>ca đủ tiền nếu chia theo nguy cơ</small></div></div>${s.b.map(bar).join('')}</div></div></section>`
+ <div><div class="fig" style="padding-bottom:10px"><div><b>${s.B}/${s.n}</b><small>ca đủ tiền nếu chia theo điểm ưu tiên</small></div></div>${s.b.map(bar).join('')}</div></div></section>`
   );
 };
 
 V['nhat-ky'] = () =>
   H('Nhật ký xử lý', 'Mỗi thao tác ở các màn hình để lại một dòng ở đây, kèm ghi chú đã chạy thật hay còn mô phỏng.') +
-  `<div class="note">Nguy cơ bỏ điều trị của An Tâm lúc này: <b>${risk(hanh())}/100</b>. Chỉ nhân viên thấy điểm này, gia đình không thấy.</div>
+  `<div class="note">Điểm ưu tiên hỗ trợ của An Tâm lúc này: <b>${risk(hanh())}/100</b>. Chỉ nhân viên thấy điểm này, gia đình không thấy.</div>
  <section><div class="log">${S.log
    .slice(0, 30)
    .map((l) => `<div>${l.t} <b>${l.m}</b><span class="tag">${l.r ? 'chạy thật' : 'mô phỏng'}</span><br>${E(l.i)}: ${E(l.o)}</div>`)

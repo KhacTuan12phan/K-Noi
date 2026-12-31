@@ -3,7 +3,7 @@
 const TANG = [
   ['Đọc', 'Mô hình học máy đọc lời nói, câu trả lời và ảnh giấy tờ.', 'Mô hình đọc tín hiệu do nhóm huấn luyện', 'SmartVoice, SmartReader, SmartBot'],
   ['Xét', 'Mạng tri thức tìm quyền lợi, quỹ, bếp và xe phù hợp. Được hay không đều có lý do.', '14 loại nút, 18 loại quan hệ, có ngày hiệu lực', 'Lưu trên PostgreSQL'],
-  ['Xếp', 'Thuật toán xếp lịch bếp và chỗ trên xe, ai có nguy cơ cao thì xếp trước.', 'Chấm nguy cơ, dàn lịch bếp, ghép xe', 'OR-Tools CP-SAT'],
+  ['Xếp', 'Thuật toán xếp lịch bếp và chỗ trên xe, ai có điểm ưu tiên cao thì xếp trước.', 'Chấm điểm ưu tiên, dàn lịch bếp, ghép xe', 'OR-Tools CP-SAT'],
   ['Duyệt', 'Nhân viên xem lý do rồi quyết định. Máy không tự duyệt.', 'Nút duyệt khóa tới khi giấy tờ được đối chiếu', 'eKYC cho tài xế'],
 ];
 const DO = [
@@ -35,7 +35,7 @@ V.ai = () =>
       'Hiểu đúng ý từ 90% trên 200 câu thử, ba miền',
     ],
     [
-      'Chấm nguy cơ',
+      'Chấm điểm ưu tiên',
       'Luật có trọng số, sau thay bằng mô hình học từ dữ liệu viện',
       'Tiền, đường, tinh thần, lịch sử hẹn, ra điểm kèm lý do',
       'Nhân viên sửa được từng yếu tố',
@@ -86,5 +86,5 @@ V.ai = () =>
     )}</tbody></table><p class="s" style="margin-top:8px">Các mục tiêu là đề xuất, chưa phải kết quả đo.</p></section>
  <section class="cmp"><div><h2>Trợ lý nói thế này</h2><ul class="mv"><li>“Dạ con ghi lại rồi. Chuyện tiền để phòng tính cùng bà.”</li><li>“8 trên 10 là nặng lắm rồi. Con cảm ơn bà đã nói ra.”</li><li>“Bà cứ đưa cháu vào viện đúng hẹn.”</li><li>“Dạ, chuyện thuốc con không dám trả lời thay bác sĩ.”</li></ul></div><div><h2>Trợ lý không nói thế này</h2><ul class="mv"><li>“Cố lên, phải mạnh mẽ chiến đấu!”</li><li>“Còn nhiều người khổ hơn bà.”</li><li>“Con hiểu cảm giác của bà.” Máy chưa từng trải qua thì không nên nói vậy.</li><li>Đoán bệnh, đoán thuốc, hứa khỏi bệnh.</li></ul></div></section>
  <p class="s">Chữ viết tay trong K-Nối chỉ dùng cho lời của người thật. Lời của máy luôn là chữ thường.</p>
- <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm nguy cơ và xếp thứ tự ca</li><li><span>Suy ra quyền lợi BHYT, nguồn tiền, bếp và xe trên <a href="#mang">mạng tri thức</a></span></li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul><p class="s" style="margin-top:10px">Mô hình đọc tín hiệu chạy thật trên máy chủ trong mã nguồn, trang này chưa gọi tới.</p></div><div><h2>Còn mô phỏng, chờ gắn API</h2><ul class="mv"><li>Đọc to câu hỏi (SmartVoice): đã viết xong phần gọi, chờ đặt khóa, tạm phát tệp đọc sẵn</li><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Viết lời giải thích quyền lợi và báo cáo nháp (LLM)</li></ul></div></section>
+ <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm điểm ưu tiên và xếp thứ tự ca</li><li><span>Suy ra quyền lợi BHYT, nguồn tiền, bếp và xe trên <a href="#mang">mạng tri thức</a></span></li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul><p class="s" style="margin-top:10px">Mô hình đọc tín hiệu chạy thật trên máy chủ trong mã nguồn, trang này chưa gọi tới.</p></div><div><h2>Còn mô phỏng, chờ gắn API</h2><ul class="mv"><li>Đọc to câu hỏi (SmartVoice): đã viết xong phần gọi, chờ đặt khóa, tạm phát tệp đọc sẵn</li><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Viết lời giải thích quyền lợi và báo cáo nháp (LLM)</li></ul></div></section>
  <p class="s"><a href="#nhat-ky">Xem nhật ký xử lý</a> để biết từng thao tác chạy phần nào.</p>`;

@@ -57,14 +57,14 @@ const ans = (i) => {
   }
   S.q++;
   log('SmartBot', `Câu ${S.q}/4 của ${c.id}`, `Ghi nhận “${q.k ? i + '/10' : q.o[i]}”`);
-  log('Chấm nguy cơ', c.id, `${b} lên ${risk(c)}`.replace(/(\d+) lên \1$/, 'giữ $1'), 1);
+  log('Chấm điểm ưu tiên', c.id, `${b} lên ${risk(c)}`.replace(/(\d+) lên \1$/, 'giữ $1'), 1);
   if (canKhan(c) && !goiDang(c.id)?.khan) {
     xinGoi(c.id, `Mức nặng lòng ${c.dis}/10${c.stop >= 1 ? ', đang định dừng điều trị' : ''}`, 1);
     log('Báo khẩn', c.id, 'Chuyển người thật gọi ngay', 1);
   }
   if (S.q === 4) {
     S.chat.push({ w: 'bot', t: END() });
-    xinGoi(c.id, `Vừa trả lời hỏi thăm, nguy cơ ${risk(c)}/100`);
+    xinGoi(c.id, `Vừa trả lời hỏi thăm, điểm ưu tiên ${risk(c)}/100`);
   }
 };
 const TI = {

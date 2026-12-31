@@ -111,7 +111,7 @@ V['dang-nhap'] = () => {
   return `<div class="vao ${k} ${doi ? 'moi-doi' : ''}"><div class="vao-hinh"><a class="vao-logo" href="#trang-chu" aria-label="K-Nối, về trang đầu">${LOGO}</a><p class="vao-mang">${MANG.find((m) => m[2].includes(k))[1]}</p><p class="vao-ten">${LUONG[k].ten}</p><p class="vao-gioi">${LUONG[k].gioi}</p>${LA_NEN}${NGUOI[k]}</div>${NN.nut()}
  <section class="the-vao" aria-live="polite"><h1>${dau[0]}</h1>${dau[1] ? `<p class="vao-phu">${dau[1]}</p>` : ''}
  ${b}
- <p class="dieu-khoan">Bằng cách tiếp tục, bạn đồng ý với <a href="#rieng-tu">Điều khoản và Quyền riêng tư</a> của K-Nối.<br>${that('sdt') ? 'Số điện thoại chỉ dùng để gửi mã đăng nhập.' : that('google') ? 'Bản chạy thử không lưu thông tin của bạn. Mã qua điện thoại còn là mẫu, xin đừng điền số thật.' : 'Đây là bản chạy thử, xin đừng điền thông tin thật.'}</p><a class="ve-dau" href="#trang-chu">Về trang đầu</a></section></div>`;
+ <p class="dieu-khoan">Bằng cách tiếp tục, bạn đồng ý với <a href="#rieng-tu">Điều khoản và Quyền riêng tư</a> của K-Nối.<br>${that('sdt') ? 'Số điện thoại chỉ dùng để gửi mã đăng nhập.' : that('google') ? 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, đóng thẻ là mất. Mã qua điện thoại còn là mẫu, xin đừng điền số thật.' : 'Đây là bản chạy thử, xin đừng điền thông tin thật.'}</p><a class="ve-dau" href="#trang-chu">Về trang đầu</a></section></div>`;
 };
 const dnMoi = () => ({ moi: 0, ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} });
 
@@ -263,4 +263,4 @@ V['rieng-tu'] = () =>
 <h2>Ai thấy thông tin của ai</h2><p>Nhà hảo tâm không thấy tên, ảnh, quê quán hay ngày vào viện của người bệnh. Bếp chỉ thấy mã phiếu, số suất và loại món. Bác tài chỉ thấy tên gọi, điểm đón và loại ghế. Người bệnh không biết ai đã góp. Nhân viên công tác xã hội thấy hồ sơ để xét hỗ trợ.</p>
 <h2>Người bệnh tự quyết định</h2><p>Người bệnh tắt việc kể hoàn cảnh cho nhà hảo tâm lúc nào cũng được. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p>
 <h2>Tiền góp</h2><p>Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p>
-<h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác trong bản chạy thử không được lưu, đóng trang là mất.' : 'Bản chạy thử không lưu gì, đóng trang là mất.'} Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>`;
+<h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác trong bản chạy thử chỉ nằm trong thẻ trình duyệt này, đóng thẻ là mất.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này để tải lại trang không mất, đóng thẻ là mất. Không gửi về máy chủ của K-Nối.'} Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>`;
