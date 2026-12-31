@@ -51,7 +51,7 @@ const vaoVoi = (ten, cach, anh = '') => {
   go(KHU[S.tk.vai].man.some((m) => m[0] === veSau) ? veSau : LUONG[S.tk.vai].o);
 };
 /* năm gương mặt để chọn vai: cắt phần đầu từ đúng hình ở trang chủ, tên gọi ngắn cho vừa một hàng */
-const GUONG = { benh: ['Người bệnh', '46 2 124 124'], tam: ['Nhà hảo tâm', '24 7 74 74'], bep: ['Bếp 0đ', '12 0 86 86'], xe: ['Xe 0đ', '26 2 86 86'], phong: ['Nhân viên', '36 6 88 88'] };
+const GUONG = { benh: ['Người bệnh', '46 2 124 124'], tam: ['Nhà hảo tâm', '24 7 74 74'], bep: ['Bếp 0đ', '16 0 80 80'], xe: ['Xe 0đ', '26 2 86 86'], phong: ['Nhân viên', '36 6 88 88'] };
 /* ba mảng, cùng tên và cùng thứ tự với khu ba bên ở trang chủ: người nối đứng giữa */
 const MANG = [
   ['can', 'Bên cần giúp', ['benh']],
