@@ -2090,6 +2090,20 @@ section > .nguoi {
 .bon li p {
   margin: 6px 0 0;
 }
+/* cột cuối lấn nhẹ ra lề, để hai câu có vần đứng trọn hai dòng */
+@media (min-width: 1081px) {
+  .bon li:last-child p {
+    margin-right: -26px;
+  }
+}
+@media (max-width: 1380px) {
+  .bon ul {
+    gap: 24px;
+  }
+  .bon li p {
+    font-size: 15px;
+  }
+}
 @media (max-width: 1080px) {
   .bon .noi {
     display: none;
