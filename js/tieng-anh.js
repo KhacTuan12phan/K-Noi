@@ -1618,5 +1618,5 @@ Tới phần giấy tờ => Go to the documents
 Gọi cho gia đình => Call the family
 Xong => Done
 Xong các việc ở trên thì nút này mở. => This button unlocks once the steps above are done.
-Góp phần viện phí còn thiếu, góp suất cơm, hoặc lấy xe nhà đi đón bạn. Hai bên không biết tên nhau. => They cover the rest of a bill, pay for meals, or pick you up in their own car. Neither side learns the other's name.
+Góp phần viện phí còn thiếu, góp suất cơm, hoặc lấy xe nhà đi đón bạn. Góp tiền thì hai bên ẩn danh. => They cover the rest of a bill, pay for meals, or pick you up in their own car. Money is given anonymously on both sides.
 `);

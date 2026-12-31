@@ -5,7 +5,7 @@ const BON = [
   ['com', 'Bữa cơm', 'Phiếu cơm 0đ cho cả người bệnh và người nhà. Bếp nấu món mềm, món nhạt theo lời dặn của khoa.'],
   ['xe', 'Chuyến xe', 'Xe đón ở gần nhà vào hôm trước ngày hẹn, đi cùng những người chung tuyến.'],
   ['tam', 'Người trò chuyện', 'Hôm nào nặng lòng, có người thật gọi cho bạn: tham vấn viên, hoặc người từng điều trị cùng bệnh.'],
-  ['gop', 'Nhà hảo tâm', 'Góp phần viện phí còn thiếu, góp suất cơm, hoặc lấy xe nhà đi đón bạn. Hai bên không biết tên nhau.'],
+  ['gop', 'Nhà hảo tâm', 'Góp phần viện phí còn thiếu, góp suất cơm, hoặc lấy xe nhà đi đón bạn. Góp tiền thì hai bên ẩn danh.'],
 ];
 /* năm vai chia hai bên, phòng Công tác xã hội ở giữa.
    Bước 1 tới 5 của người bệnh khớp từng bước với nhân viên, nên mỗi cặp có một sợi chỉ nối ngang. */
