@@ -15,8 +15,8 @@ const parts = (c) => {
   return [
     ['Tiền còn thiếu so với thu nhập 3 tháng', 35, g ? cl(Math.max(g / (c.inc * 3), c.ok ? 0 : c.xoay)) : 0],
     ['Quãng đường và cách đi lại', 20, cl((c.km / 180) * c.di) * (c.ok && c.want.xe && coCho(c) ? 0.2 : 1)],
-    ['Mức nặng lòng tự chấm 0–10', 25, c.dis / 10],
-    ['Từng trễ hẹn, từng nghĩ tới dừng', 20, cl(c.miss * 0.3 + c.stop)],
+    ['Mức nặng lòng, gia đình tự chấm', 25, c.dis / 10],
+    ['Từng trễ hẹn, từng tính bỏ điều trị', 20, cl(c.miss * 0.3 + c.stop)],
   ];
 };
 const risk = (c) => Math.round(parts(c).reduce((s, p) => s + p[1] * p[2], 0));
@@ -46,6 +46,7 @@ const grid = (mv) => {
     const [D, B] = k ? k.to : [idx(d), m];
     g[D][B].s += n;
   });
+  S.gc.forEach((x) => x.ok && (g[x.i][x.m].s += x.n));
   return g;
 };
 const thieu = (g) => g.flat().reduce((s, x) => s + Math.max(0, x.c - x.s), 0),
@@ -76,7 +77,7 @@ const khach = () => [
 ];
 const ghepXe = () => {
   const cho = khach().sort((a, b) => b.r - a.r),
-    xe = S.veh.map((v) => ({ ...v, p: [], s: 0, g: 0 })),
+    xe = S.veh.filter((v) => !v.huy).map((v) => ({ ...v, p: [], s: 0, g: 0 })),
     G = dungMang();
   const con = cho.filter((k) => {
     /* mạng tri thức cho biết xe nào được phép chở, ở đây chỉ còn đếm chỗ */
@@ -89,6 +90,14 @@ const ghepXe = () => {
     return false;
   });
   return { xe, con };
+};
+/* tuyến còn thiếu chỗ, tính cả khi nhân viên chưa bấm xếp xe */
+const thieuXe = () => {
+  const cu = S.ghep;
+  S.ghep = 1;
+  const { con } = ghepXe();
+  S.ghep = cu;
+  return con;
 };
 const sim = () => {
   const cs = S.cases

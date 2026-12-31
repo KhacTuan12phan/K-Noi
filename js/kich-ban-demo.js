@@ -1,15 +1,17 @@
-/* Kịch bản demo 7 bước. */
+/* Câu chuyện của An Tâm, 7 bước. Mỗi bước: màn hình, tên, lời kể, việc chạy, chỗ cuộn tới, giai đoạn, đang xem màn hình của ai. */
 
 const doc = (c) => {
-  c.docs = 1;
+  c.gui = c.docs = 1;
   if (c.choAnh) c.flag = c.choAnh = ''; /* ảnh mới gửi lại, mô phỏng là đã đúng */
   log('SmartReader', `2 ảnh giấy tờ của ${c.id}`, '8 trường, 1 trường dưới 85%');
   if (c.flag) log('Kiểm tra trùng', c.id, 'Ảnh trùng hồ sơ cũ, khóa nút duyệt', 0);
 };
+/* chị Thu xưng em với anh chị, xưng con với người lớn hơn */
+const tuXung = (goi) => (/^(anh|chị)$/.test(goi) ? 'em' : 'con');
 const loiThu = (c) =>
   c.age < 18
-    ? `${hoa(c.nha || 'mẹ')} ${thuong(c.n)} ơi, Thu ở phòng Công tác xã hội đây. ${hoa(c.xung || 'chị')} cứ đưa cháu vào viện đúng hẹn nhé, phần còn lại phòng cùng lo.`
-    : `${c.n} ơi, Thu ở phòng Công tác xã hội đây. ${hoa(c.goi)} cứ vào viện đúng hẹn nhé, phần còn lại phòng cùng lo.`;
+    ? `Dạ ${c.nha || 'mẹ'} ${thuong(c.n)} ơi, ${tuXung(c.xung || 'chị')} là Thu ở phòng Công tác xã hội. ${hoa(c.xung || 'chị')} cứ đưa cháu vào viện đúng hẹn nha, mấy việc còn lại phòng lo cùng ${c.xung || 'chị'}.`
+    : `Dạ ${thuong(c.n)} ơi, ${tuXung(c.goi)} là Thu ở phòng Công tác xã hội. ${hoa(c.goi)} cứ vào viện đúng hẹn nha, mấy việc còn lại phòng lo cùng ${c.goi}.`;
 const duyet = (c) => {
   c.fund = c.want.tien ? quyCho(c) : 0;
   S.quy -= c.fund;
@@ -29,66 +31,89 @@ const gop = (id, v) => {
 };
 const khop = (i) => {
   const p = S.pl[i];
-  if (p.ok) return;
+  if (p.ok || p.huy) return;
   p.ok = 1;
   const c = C(p.id);
   c.hold -= p.v;
   c.got += p.v;
   log('Đối soát', p.id, `Khớp ${fm(p.v)}, xuất biên lai`, 1);
 };
+/* người bệnh đã vào viện: luồng của người bệnh kết thúc ở đây */
+const dongCa = (c) => {
+  if (c.dong) return;
+  c.dong = gio();
+  log('Đóng ca', c.id, 'Đã vào viện đúng hẹn', 1);
+};
+const guiAnh = (c) => {
+  c.gui = 1;
+  c.choAnh = c.choAnh && '';
+  S.chat.push({ w: 'me', t: 'Đã gửi 2 ảnh: bảng kê viện phí, giấy hộ cận nghèo', h: '<small>Ảnh mẫu</small>' }, { w: 'bot', t: 'Dạ con nhận được rồi. Phòng xem giấy tờ xong, chị Thu sẽ gọi cho bà ' + henGoi() + '.' });
+  log('Người bệnh', c.id, 'Gửi 2 ảnh giấy tờ', 1);
+};
 const G = [
   [
     'nguoi-benh',
-    'Hỏi thăm gia đình cháu An Tâm',
-    'Cháu An Tâm 10 tuổi, ung thư cơ, đang ở đợt hóa trị 3 trên 6. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn cho thấy điều bà chưa dám nói với bác sĩ.',
+    'Hỏi thăm gia đình An Tâm',
+    'An Tâm 10 tuổi, ung thư cơ, sắp vào hóa trị đợt 3. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn, và bà nói ra điều chưa dám nói với bác sĩ.',
     () => {
       S.ptab = 'hoi';
       while (S.q < 4) ans([2, 2, 8, 1][S.q]);
     },
+    '',
+    'Người bệnh, bước 1',
+    'Điện thoại của bà ngoại',
   ],
   [
     'ca',
     'Đọc giấy tờ',
-    'Cháu An Tâm lên đầu danh sách cần gọi. AI đọc hai giấy tờ và chỉ đúng một chỗ cần người nhìn lại.',
+    'Gia đình gửi ảnh hai giấy tờ. Máy đọc, có một chỗ mờ nên nhờ nhân viên xem lại bản gốc. An Tâm giờ đứng đầu danh sách cần gọi.',
     () => {
       S.sel = 'KN-0142';
+      if (!hanh().gui) guiAnh(hanh());
       if (!hanh().docs) doc(hanh());
     },
     '#ct .doc',
+    'Nhân viên, bước 2',
+    'Máy của nhân viên',
   ],
   [
     'ca',
-    'Duyệt gói bốn phần',
-    'Rà BHYT trước, rồi mới dùng quỹ. Cơm và xe vào chung một lần duyệt.',
+    'Duyệt gói hỗ trợ',
+    'Chị Thu gọi cho bà, rồi duyệt một lần cả bốn phần. Xem lại bảo hiểm trước, còn thiếu mới dùng tới quỹ.',
     () => {
       const c = hanh();
       S.sel = c.id;
       if (!c.docs) doc(c);
       c.chk = 1;
+      if (goiDang(c.id)) goiDang(c.id).xong = gio();
       if (!c.benOn) {
         c.benOn = 1;
         log('Mạng tri thức', c.giay, 'Quyền lợi chưa dùng, ước tính ' + fm(c.ben), 1);
       }
       if (!c.ok) duyet(c);
     },
-    '#ct',
+    '.pks',
+    'Nhân viên, bước 3',
+    'Máy của nhân viên',
   ],
   [
     'bep',
-    'Dàn lịch bếp 0đ',
-    'Cùng số suất, chỉ đổi ngày nấu, số bữa thiếu giảm hẳn.',
+    'Xếp lại lịch bếp',
+    'Vẫn từng đó suất cơm, chỉ nhờ các bếp đổi ngày nấu. Số suất thiếu trong tuần giảm hẳn.',
     () => {
       if (!S.moves.length) {
         S.moves = danLich();
-        log('Dàn lịch bếp', '23 ca nấu, 14 bữa', `${S.moves.length} đề nghị đổi ca`, 1);
+        log('Dàn lịch bếp', '23 ca nấu, 14 bữa', `${S.moves.length} lần nhờ đổi ngày`, 1);
       }
     },
     '.wk',
+    'Nhân viên, bước 4',
+    'Máy của nhân viên',
   ],
   [
     'xe',
-    'Ghép chuyến xe 0đ',
-    'Một xe gom người từ Bù Đăng lên viện đúng lịch điều trị. Tuyến nào thiếu xe thì hiện ngay.',
+    'Xếp chuyến xe',
+    'Một xe đón các gia đình dọc quốc lộ 14, từ Bù Đăng lên viện, vào hôm trước ngày hẹn. Tuyến nào còn thiếu xe thì thấy ngay.',
     () => {
       S.ghep = 1;
       log(
@@ -99,31 +124,48 @@ const G = [
       );
     },
     '.trip',
+    'Nhân viên, bước 4',
+    'Máy của nhân viên',
   ],
   [
     'nha-hao-tam',
     'Nhà hảo tâm góp phần còn thiếu',
-    'Không ảnh, không tên, không lượt chia sẻ. Chỉ có con số còn thiếu đã được xác minh.',
+    'Một nhà hảo tâm nhận góp đủ phần còn lại. Không có tên, không có ảnh của An Tâm, chỉ có số tiền còn thiếu.',
     () => {
-      S.dtab = 'tien';
       const c = hanh(),
         l = left(c) - c.hold;
       if (c.ok && l > 0) gop(c.id, l);
+      S.ttab = 'toi';
+      S.pl.forEach((p) => (p.ck = 1));
     },
-    '.give',
+    '',
+    'Nhà hảo tâm, bước 2',
+    'Điện thoại của nhà hảo tâm',
   ],
   [
     'vien-phi',
-    'Đối soát và khép vòng',
-    'Bệnh viện nhận tiền thì biên lai mới sinh ra. Mở Báo cáo để xem nguy cơ trước và sau.',
-    () => S.pl.forEach((_, i) => khop(i)),
-    '.stack',
+    'Ra biên lai, đóng ca',
+    'Bệnh viện nhận tiền, nhà hảo tâm có biên lai. Tới ngày hẹn, An Tâm vào viện, nhân viên đóng ca. Xem tiếp Báo cáo để biết nguy cơ đã giảm bao nhiêu.',
+    () => {
+      const c = hanh();
+      S.pl.forEach((_, i) => khop(i));
+      if (c.ok) c.den ||= gio();
+      if (c.ok) dongCa(c);
+    },
+    '',
+    'Nhân viên, bước 5',
+    'Máy của nhân viên',
   ],
 ];
 const guide = () => {
-  const g = G[S.step],
+  const e = $('#guide'),
+    g = G[S.step],
     xong = S.step + (S.ran ? 1 : 0);
-  $('#guide').innerHTML = S.open
-    ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]}</p></div><div class="row">${S.step ? '<button class="b" data-a="prev">Lùi</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Chạy bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
-    : '<div class="g"><b>Câu chuyện của cháu An Tâm</b><button class="b" data-a="hide">Mở</button></div>';
+  if (!S.ke || !khu) return (e.innerHTML = '');
+  /* đang xem phần Về dự án thì chỉ để một lối quay lại */
+  if (khu === 'duan')
+    return (e.innerHTML = `<div class="g"><b>Câu chuyện của An Tâm, bước ${S.step + 1} trên ${G.length}</b><a class="b p" href="#${g[0]}">Quay lại câu chuyện</a></div>`);
+  e.innerHTML = S.open
+    ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><span class="nhan"><i>${g[5]}</i><span>Đang xem ${thuong(g[6])}</span><em>Bước ${S.step + 1} trên ${G.length}</em></span><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]} <a href="#nhat-ky">Máy làm gì ở bước này?</a></p></div><div class="row">${S.step ? '<button class="b" data-a="prev">Quay lại</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Xem bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
+    : '<div class="g"><b>Câu chuyện của An Tâm</b><button class="b" data-a="hide">Mở</button><button class="b" data-a="thoat">Thoát</button></div>';
 };

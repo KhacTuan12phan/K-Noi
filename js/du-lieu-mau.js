@@ -72,6 +72,7 @@ const ca = (
   xoay: 0,
   di: 1,
   stop: 0,
+  gui: 1 /* gia đình đã gửi ảnh giấy tờ */,
   docs: 0,
   chk: 0,
   benOn: 0,
@@ -92,12 +93,22 @@ const ca = (
   choAnh: '' /* giờ đã xin gia đình gửi lại ảnh */,
   lyDo: '',
   moKhoa: '',
+  den: '' /* giờ gia đình báo đã tới viện */,
+  dong: '' /* giờ nhân viên đóng ca */,
   ...x,
 });
 const init = () => ({
   sel: 'KN-0142',
   ptab: 'hoi',
-  dtab: 'tien',
+  tk: null /* người đang đăng nhập: {vai, ten, cach} */,
+  vaiVao: 'tam',
+  dn: { moi: 0, cho: '', ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} } /* đang ở đâu trong trang đăng nhập */,
+  ttab: 'thieu' /* nhà hảo tâm: đang thiếu, hay phần đã góp */,
+  btab: 'thieu' /* bếp: bữa thiếu, lịch của bếp, phát cơm */,
+  xtab: 'thieu' /* xe: tuyến thiếu, chuyến của tôi */,
+  xeXem: '',
+  xongBua: 0,
+  gc: [] /* bữa bếp nhận nấu thêm */,
   nut: '',
   xet: '',
   q: 0,
@@ -111,6 +122,7 @@ const init = () => ({
   goi: [] /* yêu cầu gọi lại từ phía người bệnh */,
   loi: {},
   dap: '',
+  ke: 0 /* đang xem câu chuyện của An Tâm */,
   step: 0,
   ran: 0,
   open: 1,
@@ -164,10 +176,11 @@ const init = () => ({
       2.6,
       'Giấy xác nhận hộ cận nghèo',
       {
+        gui: 0,
         que: 'Quảng Ngãi',
         nha: 'bà ngoại',
         xung: 'bà',
-        canhNha: 'Mẹ nằm một chỗ sau tai nạn. Bà ngoại chăm mẹ, mắt không còn thấy đường. Con tự đi làm thủ tục.',
+        canhNha: 'Mẹ bị tai nạn, nằm một chỗ. Bà ngoại chăm mẹ nhưng mắt không còn thấy đường. An Tâm tự đi làm thủ tục.',
       },
     ),
     ca(
@@ -377,7 +390,7 @@ const init = () => ({
     ),
   ],
   veh: [
-    { id: 'X1', t: 'Xe 16 chỗ', own: 'Nhà xe mẫu A', tuyen: 'QL14', h: 3, seat: 15, nga: 2, ok: 1 },
+    { id: 'X1', t: 'Xe 16 chỗ', own: 'Nhà xe mẫu A', tuyen: 'QL14', h: 3, seat: 15, nga: 2, ok: 1, toi: 1 },
     {
       id: 'X2',
       t: 'Xe 7 chỗ',
@@ -391,15 +404,15 @@ const init = () => ({
   ],
 });
 const EXT = [
-  ['KN-0110', 'Nghĩa Trung', 128, 'QL14', 3, 2, 0, 51],
-  ['KN-0112', 'Bù Đăng', 150, 'QL14', 3, 2, 0, 47],
-  ['KN-0115', 'Phú Giáo', 62, 'QL14', 3, 1, 0, 33],
-  ['KN-0117', 'Đồng Xoài', 93, 'QL14', 3, 2, 1, 58],
-  ['KN-0104', 'Tân Biên', 137, 'QL22', 4, 1, 0, 44],
-  ['KN-0107', 'Vũng Tàu', 97, 'QL51', 5, 2, 0, 40],
-  ['KN-0108', 'Bà Rịa', 75, 'QL51', 5, 1, 0, 29],
-  ['KN-0109', 'Vũng Tàu', 97, 'QL51', 5, 2, 1, 45],
-].map(([id, don, km, tuyen, h, pp, nga, r]) => ({ id, n: id, don, km, tuyen, h, pp, nga, r }));
+  ['KN-0110', 'Chú Bảy', 'Nghĩa Trung', 128, 'QL14', 3, 2, 0, 51],
+  ['KN-0112', 'Dì Tám', 'Bù Đăng', 150, 'QL14', 3, 2, 0, 47],
+  ['KN-0115', 'Anh Phúc', 'Phú Giáo', 62, 'QL14', 3, 1, 0, 33],
+  ['KN-0117', 'Bà Năm', 'Đồng Xoài', 93, 'QL14', 3, 2, 1, 58],
+  ['KN-0104', 'Cô Lài', 'Tân Biên', 137, 'QL22', 4, 1, 0, 44],
+  ['KN-0107', 'Chú Hai', 'Vũng Tàu', 97, 'QL51', 5, 2, 0, 40],
+  ['KN-0108', 'Chị Nga', 'Bà Rịa', 75, 'QL51', 5, 1, 0, 29],
+  ['KN-0109', 'Ông Chín', 'Vũng Tàu', 97, 'QL51', 5, 2, 1, 45],
+].map(([id, n, don, km, tuyen, h, pp, nga, r]) => ({ id, n, don, km, tuyen, h, pp, nga, r }));
 const TUYEN = { QL14: 'Quốc lộ 14 từ Bù Đăng', QL22: 'Quốc lộ 22 từ Tây Ninh', QL51: 'Quốc lộ 51 từ Vũng Tàu' };
 const BEP = [
   { t: 'Bếp Cổng Phụ', mon: ['thường', 'mềm'] },

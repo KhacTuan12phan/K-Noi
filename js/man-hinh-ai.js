@@ -1,10 +1,10 @@
-/* Màn hình Bên trong AI, dành cho giám khảo. */
+/* AI làm việc gì: công nghệ, số đo và phần nào còn mô phỏng. Nằm trong khu Về dự án. */
 
 const TANG = [
-  ['Học máy đọc', 'Biến lời nói, câu trả lời và ảnh giấy tờ thành dữ liệu.', 'Mô hình đọc tín hiệu do nhóm huấn luyện', 'SmartVoice, SmartReader, SmartBot'],
-  ['Mạng ngữ nghĩa suy ra', 'Đi theo các mối nối để tìm quyền lợi, quỹ, bếp, xe. Luôn có đường đi và lý do loại.', '14 loại nút, 18 loại quan hệ, có ngày hiệu lực', 'Lưu trên PostgreSQL'],
-  ['Thuật toán xếp', 'Chỉ chọn trong những gì mạng cho phép, ưu tiên người có nguy cơ cao.', 'Chấm nguy cơ, dàn lịch bếp, ghép xe', 'OR-Tools CP-SAT'],
-  ['Người duyệt', 'Nhân viên xem lý do rồi quyết định. AI không tự duyệt.', 'Nút duyệt khóa tới khi giấy tờ được đối chiếu', 'eKYC cho tài xế'],
+  ['Đọc', 'Mô hình học máy đọc lời nói, câu trả lời và ảnh giấy tờ.', 'Mô hình đọc tín hiệu do nhóm huấn luyện', 'SmartVoice, SmartReader, SmartBot'],
+  ['Xét', 'Mạng tri thức tìm quyền lợi, quỹ, bếp và xe phù hợp. Được hay không đều có lý do.', '14 loại nút, 18 loại quan hệ, có ngày hiệu lực', 'Lưu trên PostgreSQL'],
+  ['Xếp', 'Thuật toán xếp lịch bếp và chỗ trên xe, ai có nguy cơ cao thì xếp trước.', 'Chấm nguy cơ, dàn lịch bếp, ghép xe', 'OR-Tools CP-SAT'],
+  ['Duyệt', 'Nhân viên xem lý do rồi quyết định. Máy không tự duyệt.', 'Nút duyệt khóa tới khi giấy tờ được đối chiếu', 'eKYC cho tài xế'],
 ];
 const DO = [
   ['Nhận ra ý muốn dừng điều trị', 'F1 0,87', 'dò từ khóa 0,45', '56 câu thử'],
@@ -22,11 +22,11 @@ const NHAM = [
 const COT_NHAM = ['Tín hiệu', 'Bắt đúng', 'Báo nhầm', 'Bỏ sót', 'Đúng khi không báo'];
 
 V.ai = () =>
-  H('Bên trong AI', 'Chỗ nào cần AI, chỗ nào dùng luật tính được, và phần nào của prototype là mô phỏng.') +
-  `<section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến Vòng 2</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng ngữ nghĩa của cháu An Tâm</a></p></section>
+  H('AI làm việc gì', 'Việc nào cần AI, việc nào chỉ cần luật tính, và phần nào trong bản chạy thử còn là mô phỏng.') +
+  `<section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến thêm</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng tri thức của An Tâm</a></p></section>
  <section><h2>Kết quả đã đo</h2><table class="stack"><thead><tr><th>Việc</th><th>K-Nối</th><th>So với</th><th>Đo trên</th></tr></thead><tbody>${DO.map((r) => `<tr>${r.map((x, i) => `<td data-l="${['Việc', 'K-Nối', 'So với', 'Đo trên'][i]}">${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Câu thử và tình huống do nhóm tự soạn, chưa có lời người bệnh thật. <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/report.md">Bảng đầy đủ trên GitHub</a>.</p></section>
  <section><h2>AI đọc lời nói sai ở đâu</h2><p>Trong 56 câu thử, mô hình <b>báo nhầm 7/18</b> câu không có tín hiệu và <b>bỏ sót hoàn toàn 7/38</b> câu có tín hiệu. Vì vậy AI chỉ gợi ý, nhân viên gọi xác nhận rồi mới cập nhật hồ sơ.</p><table class="stack"><thead><tr>${COT_NHAM.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${NHAM.map((r) => `<tr>${r.map((x, i) => `<td data-l="${COT_NHAM[i]}">${i ? x : `<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Mỗi dòng đếm đủ 56 câu, một câu có thể mang nhiều tín hiệu. Nhãn chưa được người có chuyên môn rà soát.</p></section>
- <section><h2>Từng bước dùng gì</h2><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
+ <section><h2>Mỗi bước dùng công nghệ gì</h2><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
     [
       'Hỏi thăm',
       'VNPT SmartVoice, SmartBot, mô hình đọc tín hiệu tự huấn luyện',
@@ -84,13 +84,7 @@ V.ai = () =>
     .join(
       '',
     )}</tbody></table><p class="s" style="margin-top:8px">Các mục tiêu là đề xuất, chưa phải kết quả đo.</p></section>
- <section class="cmp"><div><h2>Trợ lý nói thế này</h2><ul class="mv"><li>“Dạ, con ghi lại rồi. Chuyện tiền để phòng cùng tính với bà.”</li><li>“8 trên 10 là nặng lắm. Cảm ơn bà đã nói ra.”</li><li>“Bà cứ đưa cháu vào viện đúng hẹn.”</li><li>“Câu này con không trả lời thay bác sĩ được.”</li></ul></div><div><h2>Trợ lý không nói thế này</h2><ul class="mv"><li>“Cố lên, phải mạnh mẽ chiến đấu!”</li><li>“Còn nhiều người khổ hơn bà.”</li><li>“Con hiểu cảm giác của bà.” Máy thì không trải qua được.</li><li>Đoán bệnh, đoán thuốc, hứa khỏi bệnh.</li></ul></div></section>
+ <section class="cmp"><div><h2>Trợ lý nói thế này</h2><ul class="mv"><li>“Dạ con ghi lại rồi. Chuyện tiền để phòng tính cùng bà.”</li><li>“8 trên 10 là nặng lắm rồi. Con cảm ơn bà đã nói ra.”</li><li>“Bà cứ đưa cháu vào viện đúng hẹn.”</li><li>“Dạ, chuyện thuốc con không dám trả lời thay bác sĩ.”</li></ul></div><div><h2>Trợ lý không nói thế này</h2><ul class="mv"><li>“Cố lên, phải mạnh mẽ chiến đấu!”</li><li>“Còn nhiều người khổ hơn bà.”</li><li>“Con hiểu cảm giác của bà.” Máy chưa từng trải qua thì không nên nói vậy.</li><li>Đoán bệnh, đoán thuốc, hứa khỏi bệnh.</li></ul></div></section>
  <p class="s">Chữ viết tay trong K-Nối chỉ dùng cho lời của người thật. Lời của máy luôn là chữ thường.</p>
- <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm nguy cơ và xếp thứ tự ca</li><li><span>Suy ra quyền lợi BHYT, nguồn tiền, bếp và xe trên <a href="#mang">mạng tri thức</a></span></li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul><p class="s" style="margin-top:10px">Mô hình đọc tín hiệu chạy thật trên máy chủ trong mã nguồn. Trang này chưa gọi máy chủ.</p></div><div><h2>Đang mô phỏng, chờ gắn API</h2><ul class="mv"><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Viết lời giải thích quyền lợi và báo cáo nháp (LLM)</li></ul></div></section>
- <section><h2>Nhật ký xử lý</h2><div class="log">${S.log
-   .slice(0, 20)
-   .map(
-     (l) =>
-       `<div>${l.t} <b>${l.m}</b><span class="tag">${l.r ? 'chạy thật' : 'mô phỏng'}</span><br>${E(l.i)}: ${E(l.o)}</div>`,
-   )
-   .join('')}</div></section>`;
+ <section class="cmp"><div><h2>Chạy thật trong trang này</h2><ul class="mv"><li>Chấm nguy cơ và xếp thứ tự ca</li><li><span>Suy ra quyền lợi BHYT, nguồn tiền, bếp và xe trên <a href="#mang">mạng tri thức</a></span></li><li>Chia quỹ và so sánh hai cách ghép tiền</li><li>Dàn lịch bếp</li><li>Ghép chuyến xe</li><li>Đối soát và số liệu báo cáo</li></ul><p class="s" style="margin-top:10px">Mô hình đọc tín hiệu chạy thật trên máy chủ trong mã nguồn, trang này chưa gọi tới.</p></div><div><h2>Còn mô phỏng, chờ gắn API</h2><ul class="mv"><li>Đọc to câu hỏi (SmartVoice): đã viết xong phần gọi, chờ đặt khóa, tạm phát tệp đọc sẵn</li><li>Chép lời tin thoại (SmartVoice)</li><li>Hiểu câu trả lời tự do (SmartBot)</li><li>Đọc ảnh giấy tờ (SmartReader)</li><li>Xác thực tài xế (eKYC)</li><li>Viết lời giải thích quyền lợi và báo cáo nháp (LLM)</li></ul></div></section>
+ <p class="s"><a href="#nhat-ky">Xem nhật ký xử lý</a> để biết từng thao tác chạy phần nào.</p>`;

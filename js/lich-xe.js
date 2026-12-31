@@ -71,7 +71,7 @@ const tinXe = (v) => {
     hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'),
     ten = d < n ? t[d].t : 'bệnh viện';
   return S.toi[v.id]
-    ? { a: 'Xe đã tới Bệnh viện Ung bướu cơ sở II', b: `${daLen(v)} người đã xuống xe an toàn`, gio: '17:00' }
+    ? { a: 'Xe đã tới Bệnh viện Ung bướu cơ sở II', b: `${daLen(v)} người đã xuống xe`, gio: '17:00' }
     : q >= d
       ? { a: d < n ? `Đang đón khách tại ${ten}` : 'Xe đang vào viện', b: `Giờ đón ${hm(g(d))}`, gio: hm(bay) }
       : { a: `Xe đang tới ${ten}`, b: `Còn ${con} km, tới lúc ${hm(g(d))}`, gio: hm(bay) };
@@ -99,7 +99,7 @@ const lichDon = (v) => {
         .map((k) => hangKhach(v, s, k))
         .join('')}</ul></div></li>`;
     })
-    .join('')}<li class="${toi ? 'xong' : ke ? '' : 'ke'}"><time>17:00</time><div><h3>Bệnh viện Ung bướu cơ sở II</h3>${toi ? `<small>${len} người đã vào khu lưu trú, sẵn sàng cho lịch khám sáng hôm sau.</small>` : `<small>Nghỉ lại một đêm, sáng hôm sau vào khám.</small>`}</div></li></ol>`;
+    .join('')}<li class="${toi ? 'xong' : ke ? '' : 'ke'}"><time>17:00</time><div><h3>Bệnh viện Ung bướu cơ sở II</h3>${toi ? `<small>${len} người đã vào khu lưu trú, sáng hôm sau vào khám.</small>` : `<small>Nghỉ lại một đêm, sáng hôm sau vào khám.</small>`}</div></li></ol>`;
 };
 const bangXe = (v) => {
   const t = tramXe(v),
@@ -116,9 +116,9 @@ const theXe = (v) => {
   const d = tramXe(v).map((s) => TOA[s.t].join(',')),
     q = encodeURIComponent,
     mo = `https://www.google.com/maps/dir/?api=1&origin=${q(d[0])}&destination=${q(VIEN.join(','))}${d[1] ? '&waypoints=' + q(d.slice(1).join('|')) : ''}&travelmode=driving`;
-  return `<article class="trip"><h2>${TUYEN[v.tuyen]}, ${dm(truoc(v.h))}</h2><small>${v.t}, ${v.own}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small>
+  return `<article class="trip"><h2>${TUYEN[v.tuyen]}, ${thuong(dm(truoc(v.h)))}</h2><small>${v.t}, ${v.own}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small>
 <div class="theo-doi"><div class="khung"><div class="ban-do" id="bd-${v.id}" data-k="${v.id}" role="region" aria-label="Bản đồ chuyến xe ${TUYEN[v.tuyen]}"></div><span class="cham">Chạm vào bản đồ để kéo</span><b class="dong-ho" data-gio="${v.id}">${tinXe(v).gio}</b><div class="nut-bd"><button data-a="ngam" data-k="${v.id}" data-v="0">Toàn tuyến</button><button data-a="ngam" data-k="${v.id}" data-v="1">Theo xe</button></div></div><aside id="bang-${v.id}">${bangXe(v)}</aside></div>
-<div class="duoi"><a class="b" href="${mo}" target="_blank" rel="noopener">Mở chỉ đường trong Google Maps</a><small>Vị trí xe trong bản này là mô phỏng. Bản đồ chỉ nhận tọa độ nơi đón, không nhận tên người bệnh.</small></div>
+<div class="duoi"><a class="b" href="${mo}" target="_blank" rel="noopener">Mở chỉ đường trong Google Maps</a><small>Vị trí xe trong bản chạy thử là mô phỏng. Google Maps chỉ nhận điểm đón, không nhận tên ai.</small></div>
 <details><summary>Xem cả lịch đón và điểm danh</summary><div id="lich-${v.id}">${lichDon(v)}</div></details></article>`;
 };
 

@@ -11,6 +11,7 @@ V['doi-ngu'] = () => {
   return (
     H('<span class="ten-doi">Đội ngũ <svg viewBox="0 -30 309 132" role="img" aria-label="K-Nối"><use href="#lk"/></svg></span>', '<b class="tam-long">5 tấm lòng <mark>nhỏ</mark> - 1 tầm nhìn <mark class="to">to</mark></b>') +
     `<div class="doi"><figure class="doi-trai"><div class="doi-anh"><div><img src="img/doi-ngu.jpg" width="411" height="404" alt="Ảnh nhóm K-Nối. Hàng trước từ trái qua: Thanh Giang, Minh Châu, Đường Nghi. Hàng sau từ trái qua: Anh Tuấn, Đình Quang">${c ? `<b class="ghim" style="left:${c.x}%;top:${c.y}%">${c.ten}</b>` : ''}</div></div><figcaption>Có <b>TÂM</b> ắt có <b>TẦM</b></figcaption></figure>
- <ul class="doi-vai">${DOI.map((d, i) => `<li><button data-a="nguoi" data-v="${i}" id="nguoi-${i}" aria-pressed="${S.nguoi === i}"><b>${d.ho} <strong>${d.chuc}</strong></b><span>${d.lo}</span><em>${d.vi}</em></button></li>`).join('')}</ul></div>`
+ <ul class="doi-vai">${DOI.map((d, i) => `<li><button data-a="nguoi" data-v="${i}" id="nguoi-${i}" aria-pressed="${S.nguoi === i}"><b>${d.ho} <strong>${d.chuc}</strong></b><span>${d.lo}</span><em>${d.vi}</em></button></li>`).join('')}</ul></div>
+<section class="y"><div class="y-lon"><svg viewBox="0 -30 309 132" role="img" aria-label="Logo K-Nối"><use href="#lk"/></svg></div><div><h2>Trong chữ <span class="nb">K-Nối</span> có gì</h2><ul>${Y_NGHIA.map(([m, a, b]) => `<li><i>${mieng(...m)}</i><div><h3>${a}</h3><p>${b}</p></div></li>`).join('')}</ul></div></section>`
   );
 };

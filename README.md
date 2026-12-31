@@ -107,11 +107,12 @@ flowchart LR
 | Đối soát | Chạy thật | Chạy thật, khớp mã góp với sao kê, sổ chống sửa |
 | Đọc tín hiệu từ lời người bệnh | Mô phỏng | Chạy thật, mô hình tự huấn luyện |
 | Tìm điều khoản theo câu hỏi tự do | Chưa có | Chạy thật phần tìm điều khoản, chưa có LLM viết câu trả lời |
+| Đọc to câu hỏi (VNPT SmartVoice) | Đã viết phần gọi ở `api/doc-to.js`, chờ khóa. Chưa có khóa thì phát tệp đọc sẵn | Không cần |
 | Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
 | Đọc giấy tờ (VNPT SmartReader) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
 | Hội thoại (VNPT SmartBot), xác thực tài xế (VNPT eKYC) | Mô phỏng | Chưa làm |
 
-Trang web hiện chưa gọi máy chủ. Hai phần chạy độc lập và dùng chung dữ liệu mẫu.
+Trang web hiện chưa gọi máy chủ Python. Hai phần chạy độc lập và dùng chung dữ liệu mẫu.
 
 ## Kết quả đo
 
@@ -162,6 +163,66 @@ python -m ml.evaluate       # đo lại và ghi ml/report.md
 
 GitHub tự chạy kiểm thử mỗi khi có thay đổi trên nhánh `main`.
 
+## Bản tiếng Anh
+
+Nút **VN | EN** nằm ở đầu mọi trang và nhớ lựa chọn cho lần sau. Gửi thẳng bản tiếng Anh: https://knoi.io.vn/?lang=en
+
+- Các màn hình vẫn viết bằng tiếng Việt. Chọn EN thì `js/ngon-ngu.js` thay từng câu theo từ điển `js/tieng-anh.js`, kể cả số (2.140 thành 2,140), tiền và ngày.
+- Sửa một câu tiếng Anh: tìm câu đó trong `js/tieng-anh.js`, sửa vế sau dấu `=>`.
+- Đổi một câu tiếng Việt trên web thì phải sửa vế trước dấu `=>` cho giống hệt, nếu không câu đó sẽ hiện tiếng Việt ở bản EN. Gõ `[...NN.sot]` trong bảng điều khiển của trình duyệt để xem các câu còn sót.
+- Nút đọc to vẫn đọc tiếng Việt, vì người nghe là bà ngoại An Tâm.
+
+## Bật giọng đọc SmartVoice
+
+Nút "Đọc to cho bà nghe" thử lần lượt ba nguồn: VNPT SmartVoice, tệp đọc sẵn trong `giong/`, rồi giọng có sẵn trên máy. Nhật ký xử lý ghi rõ lần đó đọc bằng nguồn nào.
+
+1. Đăng nhập smartvoice.vnpt.vn, vào **Quản lý token**, chọn **Text to Speech**, chép Access Token, Token ID và Token Key.
+2. Thử trên máy trước. Tạo tệp `.env.local` ở thư mục gốc (Git đã bỏ qua tệp này):
+
+   ```
+   KNOI_SMARTVOICE_ACCESS_TOKEN=
+   KNOI_SMARTVOICE_TOKEN_ID=
+   KNOI_SMARTVOICE_TOKEN_KEY=
+   ```
+
+   rồi chạy `node --env-file=.env.local cong-cu/thu-smartvoice.js`. Được thì có tệp `thu-smartvoice.mp3` để nghe.
+3. Vào Vercel, Settings, Environment Variables, thêm đúng ba biến đó, rồi Redeploy.
+4. Mở màn hình người bệnh, bấm đọc, rồi xem Nhật ký xử lý. Có dòng "SmartVoice" kèm nhãn "chạy thật" là xong. Khi đó sửa lại dòng SmartVoice ở `js/man-hinh-ai.js` và bảng trên.
+
+Hai biến tùy chọn: `KNOI_SMARTVOICE_GIONG` (mặc định `female_south`, giọng nữ miền Nam) và `KNOI_SMARTVOICE_TTS_URL` (mặc định `https://api.idg.vnpt.vn/tts-service/v2/standard`; gói cơ bản thì đổi thành `.../v2/grpc`).
+
+Có khóa rồi thì chạy thêm `cong-cu/thu-smartvoice.js --luu` để tạo lại cả bộ tệp dự phòng bằng giọng VNPT.
+
+- Khóa chỉ nằm ở Vercel, trình duyệt không thấy.
+- Hàm chỉ đọc bốn câu hỏi của trợ lý, không nhận chữ tự do, nên không có thông tin người bệnh gửi đi và người ngoài không mượn khóa được.
+- Mỗi câu đọc một lần rồi Vercel giữ lại, đỡ tốn lượt gọi.
+- Phần gọi viết theo tài liệu tích hợp của VNPT, mới thử với SmartVoice giả lập, chưa thử bằng khóa thật.
+
+Tệp đọc sẵn hiện nay tạo bằng Piper với giọng VAIS1000 (CC BY 4.0), không phải giọng VNPT.
+
+## Bật đăng nhập Google
+
+Bấm Google thì hiện bảng chọn tài khoản của Google. Không cần thẻ thanh toán, không cần client secret. **Đã bật ngày 31/12/2026** cho https://knoi.io.vn, dự án Google Cloud `K-Noi` (k-noi-519402). Các bước dưới đây dùng khi cần tạo lại:
+
+1. Vào console.cloud.google.com, tạo dự án, ví dụ `K-Noi`.
+2. Google Auth Platform: điền tên ứng dụng, email hỗ trợ, chọn **External**. Ở mục **Audience**, bấm **Publish app**.
+3. Mục **Clients**, tạo client loại **Web application**. Ở **Authorized JavaScript origins** thêm `https://knoi.io.vn` và `http://localhost:8000` để thử trên máy.
+4. Chép **Client ID** vào `google` trong `js/cau-hinh.js`. Mã này công khai được. Không chép client secret.
+
+Mở tệp HTML thẳng từ máy thì Google không cho đăng nhập, phải mở bằng địa chỉ đã khai ở bước 3.
+
+## Bật mã SMS thật
+
+Mã đang hiện lên như một tin nhắn mẫu. Để SMS chạy thật:
+
+1. Vào console.firebase.google.com, tạo dự án, thêm một ứng dụng Web.
+2. Authentication, Sign-in method: bật **Phone**.
+3. Authentication, Settings: thêm `knoi.io.vn` vào **Authorized domains**, và cho phép **Vietnam** ở **SMS region policy**.
+4. Chuyển dự án sang gói **Blaze** (cần thẻ thanh toán), rồi đặt cảnh báo ngân sách.
+5. Dán cấu hình web vào `js/cau-hinh.js`. Cấu hình này công khai được. Không đưa khóa service account vào kho mã.
+
+Firebase không gửi SMS khi chạy ở `localhost`, nên thử trên knoi.io.vn hoặc bản xem trước của Vercel đã khai ở bước 3. Khi triển khai ở bệnh viện, đổi sang dịch vụ SMS trong nước để số điện thoại người bệnh không ra ngoài.
+
 ## Cấu trúc mã nguồn
 
 ```
@@ -170,6 +231,14 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/tri-thuc.js             Tri thức, sinh từ ontology.json
   js/loi-tinh-toan.js        Lõi tính toán bản web
   js/man-hinh-*.js           Từng màn hình, bắt đầu từ man-hinh-trang-chu.js
+  js/luong.js                Năm vai, năm luồng: định nghĩa từng bước và cách xử lý khi các vai chạm nhau
+  js/cau-hoi.js              Bốn câu hỏi thăm và lời đọc to, dùng chung với api/doc-to.js
+  js/giong-doc.js            Nút đọc to: SmartVoice, tệp đọc sẵn, rồi giọng trên máy
+  api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
+  js/ngon-ngu.js             Bộ chuyển ngữ VN | EN
+  js/tieng-anh.js            Từ điển Việt sang Anh, sửa câu tiếng Anh ở đây
+  js/khu.js                  Mỗi vai một khu màn hình riêng, và khu Về dự án
+  js/nguoi-ve.js             Hình vẽ năm vai ở trang đầu, vẽ bằng SVG
   js/tranh-ve.js             Ô chữ cái đầu tên và ảnh đầu trang
 img/                         Ảnh minh họa do AI tạo, không phải người bệnh thật
 logo/                        Logo nền sáng, nền tối và biểu tượng

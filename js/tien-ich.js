@@ -60,7 +60,7 @@ const henGoi = (x = new Date()) => {
   const d = new Date(x);
   do d.setDate(d.getDate() + 1);
   while (!ngayLam(d));
-  return 'vào sáng ' + dm(d).toLowerCase();
+  return 'vào sáng ' + thuong(dm(d));
 };
 const HL = '31/12/' + (T0.getFullYear() + 1);
 const IC = {

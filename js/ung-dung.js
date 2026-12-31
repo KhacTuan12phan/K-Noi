@@ -7,15 +7,24 @@ let cuon = '', /* chỗ cần cuộn tới sau khi chạy một bước demo tr�
 const NGANG = ['.list', '.chon-nguoi', '.mang-cuon'];
 const dongMenu = () => {
   document.body.classList.remove('mo-menu');
-  $('#nut-menu').setAttribute('aria-expanded', 'false');
+  $('#nut-menu')?.setAttribute('aria-expanded', 'false');
 };
 const draw = () => {
-  const h = location.hash.slice(1),
-    k = V[h] ? h : 'trang-chu',
+  const h = DIA_CHI_CU[location.hash.slice(1)] || location.hash.slice(1),
+    vao = h.startsWith('vao-') && VAO[h.slice(4)] ? h.slice(4) : '';
+  if (vao && vao !== S.vaiVao) {
+    S.vaiVao = vao;
+    S.dn = dnMoi();
+    catTin();
+  }
+  if (vao && S.tk?.vai === vao) return (location.hash = LUONG[vao].o);
+  const k = vao ? 'dang-nhap' : V[h] ? h : 'trang-chu',
     a = document.activeElement?.id,
     y = $('#scr')?.scrollTop,
     same = k === now;
+  khu = khuCua(k);
   const ngang = NGANG.map((x) => $(x)?.scrollLeft);
+  giongDoc.xem(k);
   $('#main').innerHTML = V[k]();
   NGANG.forEach((x, i) => {
     const e = $(x);
@@ -25,36 +34,35 @@ const draw = () => {
   });
   if (!same) dongMenu();
   now = k;
-  document.body.classList.toggle('o-nha', k === 'trang-chu');
-  document.body.classList.toggle('o-doi', k === 'doi-ngu');
-  document.querySelectorAll('.rail a:not(.logo), .day a').forEach((x) => {
-    if (x.hash === '#' + k) {
-      x.setAttribute('aria-current', 'page');
-    } else x.removeAttribute('aria-current');
-  });
-  const b = (id, n) => {
-    const e = $(id);
-    e.textContent = n;
-    e.hidden = !n;
-    e.style.display = n ? '' : 'none';
-  };
-  b('#n-ca', S.cases.filter((c) => (!c.ok && risk(c) >= 65) || goiDang(c.id)).length);
-  b('#n-bep', S.moves.filter((m) => m.st === 'cho').length);
-  b('#n-xe', S.veh.filter((v) => !v.ok).length);
-  b('#n-vp', S.pl.filter((p) => !p.ok).length);
+  veKhung(k);
   guide();
   moBanDo();
+  if (k !== 'dang-nhap') catTin();
+  else {
+    /* tải sẵn để cửa sổ đăng nhập mở ngay khi bấm, không bị trình duyệt chặn */
+    if (that('google')) moGoogle().catch(() => {});
+    if (['sdt', 'facebook'].some(that)) moFirebase().catch(() => {});
+  }
   if (!same) scrollTo(0, 0);
+  if (h === 'vai') $('#vai').scrollIntoView();
   if (a) document.getElementById(a)?.focus({ preventScroll: true });
   if (nho.matches) {
     const tin = k === 'nguoi-benh' && S.ptab === 'hoi' && S.chat.length,
       e = tin && soTin >= 0 && S.chat.length > soTin ? $('#scr > :last-child') : cuon && $(cuon);
     if (e) e.scrollIntoView({ block: tin ? 'end' : 'start' });
+  } else if (cuon && $(cuon)) {
+    /* máy tính: kết quả của bước nằm khuất bên dưới thì cuộn tới cho thấy */
+    const t = $(cuon).getBoundingClientRect().top;
+    if (t > innerHeight * 0.5) scrollBy(0, t - 110);
   }
   soTin = S.chat.length;
   cuon = '';
   const s = $('#scr');
-  if (s) s.scrollTop = k === 'nguoi-benh' && S.ptab === 'hoi' ? s.scrollHeight : same ? y || 0 : 0;
+  if (s && k === 'nguoi-benh' && S.ptab === 'hoi' && S.chat.length) {
+    /* hỏi thăm xong thì dừng ở câu trả lời cuối để đọc được lời đáp; đang báo khẩn thì luôn cho thấy số gọi */
+    const me = S.q > 3 && !goiDang(hanh().id)?.khan && [...s.querySelectorAll('.me')].pop();
+    s.scrollTop = me ? me.offsetTop - s.offsetTop - 12 : s.scrollHeight;
+  } else if (s) s.scrollTop = same ? y || 0 : 0;
 };
 let tm;
 const say = (t) => {
@@ -76,10 +84,69 @@ const datHan = (c, t) => {
 };
 const A = {
   reset() {
-    S = init();
+    S = Object.assign(init(), { tk: S.tk });
     raQuyen();
-    say('Đã đặt lại dữ liệu mẫu');
+    say('Đã trở về dữ liệu ban đầu');
     go('ca');
+  },
+  /* đăng nhập */
+  mxh(d) {
+    if (that(d.v)) return quaMxh(d.v);
+    S.dn.cho = d.v;
+  },
+  vaomau() {
+    vaoVoi(VAO[S.vaiVao].mau, TEN_CACH[S.dn.cho] + ', tên mẫu');
+  },
+  vaothu() {
+    vaoVoi(VAO[S.vaiVao].mau, 'Xem thử');
+  },
+  dnlui() {
+    S.dn.cho = '';
+    S.dn.ma = 0;
+    delete S.dn.o.ma;
+    catTin();
+  },
+  dnmoi(d) {
+    S.dn.moi = +d.v;
+  },
+  nhanma() {
+    const o = O_NHAP[VAO[S.vaiVao].o];
+    if (!o.dung((S.dn.o[VAO[S.vaiVao].o] || '').trim())) return say(o.sai);
+    if (VAO[S.vaiVao].o === 'sdt' && that('sdt')) return guiSms();
+    guiMau();
+  },
+  guilai() {
+    delete S.dn.o.ma;
+    if (VAO[S.vaiVao].o === 'sdt' && that('sdt')) return guiSms();
+    catTin();
+    guiMau();
+  },
+  dienma() {
+    S.dn.o.ma = S.dn.maThu;
+    catTin();
+  },
+  xacma() {
+    const ma = (S.dn.o.ma || '').trim();
+    if (!/^\d{6}$/.test(ma)) return say('Mã gồm 6 số');
+    if (VAO[S.vaiVao].o === 'sdt' && that('sdt')) return kiemSms();
+    if (ma !== S.dn.maThu) return say('Mã chưa đúng, bạn xem lại tin mẫu');
+    vaoVoi(VAO[S.vaiVao].mau, 'Mã 6 số, tên mẫu');
+  },
+  dangky() {
+    const v = VAO[S.vaiVao],
+      o = O_NHAP[v.o],
+      thieu = DK[S.vaiVao].o.find(([x]) => !(S.dn.o[x] || '').trim());
+    if (thieu) return say('Còn thiếu: ' + thuong(thieu[1]));
+    if (!o.dung((S.dn.o[v.o] || '').trim())) return say(o.sai);
+    S.dn.xong = 1;
+  },
+  thoattk() {
+    const v = S.tk.vai;
+    fb?.then(({ auth }) => auth.signOut()).catch(() => {});
+    S.tk = null;
+    S.dn = dnMoi();
+    say('Đã đăng xuất');
+    go('vao-' + v);
   },
   sel(d) {
     S.sel = d.v;
@@ -94,8 +161,9 @@ const A = {
     S.nut = '';
   },
   ke() {
-    S.step = S.ran = 0;
-    S.open = 1;
+    S = Object.assign(init(), { tk: S.tk }); /* luôn kể lại từ đầu, không lẫn thao tác trước đó */
+    raQuyen();
+    S.ke = 1;
     go(G[0][0]);
   },
   gap() {
@@ -104,11 +172,11 @@ const A = {
   },
   nhan(d) {
     S.loi[d.k] = d.v;
-    say('Lời nhắn sẽ tới tay người bệnh');
+    say('Đã gửi lời nhắn cho người bệnh');
   },
   doc() {
     doc(cur());
-    say(cur().flag ? 'Phát hiện điểm cần kiểm tra tay' : 'Đã đọc xong, còn 1 trường cần nhìn lại');
+    say(cur().flag ? 'Giấy tờ này cần kiểm tra lại' : 'Đã đọc xong, còn một chỗ cần xem lại');
   },
   chk() {
     const c = cur(),
@@ -116,7 +184,7 @@ const A = {
     if (!docNgay(t)) return say('Ngày không có thật. Ghi theo dạng ' + HL);
     datHan(c, t);
     c.chk = 1;
-    say('Đã lưu xác nhận của nhân viên');
+    say('Đã ghi là đối chiếu xong');
   },
   suahl() {
     cur().chk = cur().boHan = 0;
@@ -128,23 +196,27 @@ const A = {
   },
   mokhoa() {
     const c = cur();
-    if (c.lyDo.trim().length < 5) return say('Hãy ghi đã kiểm tra thế nào trước khi mở khóa');
+    if (c.lyDo.trim().length < 5) return say('Anh chị ghi lại đã kiểm tra thế nào rồi mới mở khóa');
     c.flag = '';
     c.moKhoa = gio();
     log('Nhân viên', c.id, 'Mở khóa: ' + c.lyDo.trim(), 1);
-    say('Đã mở khóa, có thể xét gói');
+    say('Đã mở khóa, xét gói được rồi');
   },
   xinanh() {
     const c = cur();
     c.docs = c.chk = 0;
+    if (c === hanh()) {
+      c.gui = 0;
+      S.chat.push({ w: 'bot', t: 'Dạ bà ơi, ảnh giấy tờ lần trước chưa dùng được. Bà nhờ An Tâm chụp gửi lại giúp con nha.' });
+    }
     c.choAnh = gio();
     log('Nhân viên', c.id, 'Yêu cầu gia đình gửi lại ảnh', 1);
-    say('Đã ghi yêu cầu gửi lại ảnh');
+    say('Đã nhắn gia đình gửi lại ảnh');
   },
   goixong(d) {
     goiDang(d.v).xong = gio();
     log('Nhân viên', d.v, 'Đã gọi lại cho gia đình', 1);
-    say('Đã ghi nhận cuộc gọi');
+    say('Đã ghi lại cuộc gọi');
   },
   ben() {
     const c = cur();
@@ -154,11 +226,11 @@ const A = {
   },
   ok() {
     duyet(cur());
-    say('Đã duyệt gói cho ' + cur().n);
+    say('Đã duyệt gói cho ' + thuong(cur().n));
   },
   dan() {
     G[3][3]();
-    say(S.moves.length + ' đề nghị đổi ca đã gửi cho bếp');
+    say('Đã gửi ' + S.moves.length + ' lời nhờ đổi ngày cho các bếp');
   },
   undoBep() {
     S.moves = [];
@@ -208,7 +280,7 @@ const A = {
   okxe(d) {
     S.veh.find((v) => v.id === d.v).ok = 1;
     log('eKYC', 'Tài xế xe ' + d.v, 'Khớp giấy tờ');
-    say('Đã nhận xe và ghép lại chuyến');
+    say('Đã nhận xe và xếp lại chuyến');
   },
   khop(d) {
     khop(+d.v);
@@ -230,20 +302,14 @@ const A = {
       /Thuốc|người thật/.test(d.v) ? 'Chuyển người thật' : 'Trả lời từ dữ liệu gói',
     );
   },
+  tieng(d) {
+    NN.chon(d.v);
+  },
   docto() {
-    /* đọc bằng giọng tiếng Việt có sẵn trên máy; vòng 2 thay bằng SmartVoice */
-    const y = window.speechSynthesis,
-      g = y?.getVoices().find((v) => /^vi/i.test(v.lang)),
-      q = Q()[S.q];
-    if (!q) return;
-    if (!g) return say('Máy này chưa có giọng đọc tiếng Việt');
-    const u = new SpeechSynthesisUtterance([S.dap + q.t, ...(q.o || [])].join('. '));
-    u.lang = 'vi-VN';
-    u.voice = g;
-    u.rate = 0.95;
-    y.cancel();
-    y.speak(u);
-    say('Đang đọc câu hỏi');
+    const c = hanh(),
+      d = hen(c.h),
+      hai = (n) => String(n).padStart(2, '0');
+    if (S.q < 4) giongDoc.doc(S.q, S.q ? S.truoc || 0 : 0, `${d.getFullYear()}-${hai(d.getMonth() + 1)}-${hai(d.getDate())}`, dotCua(c)[0]);
   },
   voice() {
     const c = hanh();
@@ -255,7 +321,7 @@ const A = {
       },
       {
         w: 'bot',
-        t: 'Dạ, con nghe rồi. Bà khoan hủy hẹn nhé, con đã báo chị Thu. Chị Thu sẽ gọi cho bà ' + henGoi() + '.',
+        t: 'Dạ con nghe rồi. Bà khoan hủy hẹn nha, con báo chị Thu rồi. Chị sẽ gọi cho bà ' + henGoi() + '.',
       },
     );
     c.stop = 1;
@@ -269,15 +335,31 @@ const A = {
     const e = $('#scr');
     if (e) e.scrollTop = 0;
   },
+  gui() {
+    guiAnh(hanh());
+    say('Đã gửi giấy tờ cho phòng Công tác xã hội');
+  },
+  den() {
+    const c = hanh();
+    c.den = gio();
+    S.chat.push({ w: 'me', t: 'Hai bà cháu tới viện rồi' }, { w: 'bot', t: 'Dạ, con báo chị Thu rồi. Chúc An Tâm đợt này nhẹ nhàng nha.' });
+    log('Người bệnh', c.id, 'Báo đã tới viện', 1);
+    say('Đã báo cho phòng Công tác xã hội');
+  },
+  dongca() {
+    dongCa(cur());
+    say('Đã đóng ca');
+  },
   gop(d) {
     gop(d.k, +d.v);
-    say('Đã ghi nhận, chờ bệnh viện xác nhận');
+    S.ttab = 'toi';
+    say('Đã giữ phần này cho anh chị');
   },
   tin(d) {
     say(d.v);
   },
   gopxe(d) {
-    const k = ghepXe().con.find((x) => x.tuyen === d.v);
+    const k = thieuXe().find((x) => x.tuyen === d.v);
     S.veh.push({
       id: 'X' + (S.veh.length + 1),
       t: 'Xe 7 chỗ',
@@ -287,8 +369,11 @@ const A = {
       seat: 6,
       nga: 1,
       ok: 0,
+      toi: 1,
     });
-    say('Đã gửi đăng ký xe cho phòng Công tác xã hội');
+    S.xeXem = S.veh.at(-1).id;
+    S.xtab = 'toi';
+    say('Cảm ơn anh chị. Phòng Công tác xã hội đã nhận đăng ký xe');
   },
   scan() {
     /* lần lượt: phiếu của An Tâm, bác Tư, ông Sáu, bác Tư quét lại, một phiếu giả */
@@ -299,12 +384,55 @@ const A = {
   mv(d) {
     S.moves[+d.v].st = d.k;
   },
+  gopcom(d) {
+    const [i, m] = d.k.split('-').map(Number);
+    S.gc.push({ i, m, n: +d.v, ok: 0 });
+    S.btab = 'lich';
+    say('Cảm ơn anh chị. Phòng Công tác xã hội sẽ gọi xác nhận');
+  },
+  ck(d) {
+    S.pl[+d.v].ck = 1;
+    say('Cảm ơn anh chị. Đang chờ bệnh viện xác nhận');
+  },
+  xongbua() {
+    S.xongBua = 1;
+    log('Bếp 0đ', 'Báo xong bữa', so(S.scan) + ' phiếu', 1);
+    say('Đã báo xong bữa. Cảm ơn cô chú');
+  },
+  xemxe(d) {
+    S.xeXem = d.v;
+  },
+  chuatoi(d) {
+    S.tre[d.v] = 1;
+    say('Đã báo phòng Công tác xã hội gọi cho gia đình');
+  },
+  toivien(d) {
+    const v = xeTheo(d.v);
+    S.toi[v.id] = 1;
+    S.chay[v.id] = 0;
+    S.viTri[v.id] = tramXe(v).length;
+    log('Xe 0đ', v.t, `Đã đưa ${daLen(v)} người tới viện`, 1);
+    say('Đã báo tới viện. Cảm ơn bác tài');
+  },
+  okcom(d) {
+    S.gc[+d.v].ok = 1;
+    log('Lịch bếp', 'Bếp nhận nấu thêm', so(S.gc[+d.v].n) + ' suất', 1);
+    say('Đã nhận bữa này vào lịch bếp');
+  },
+  /* đổi ý trước khi được xác nhận: phần đó mở lại cho người khác */
+  huy(d) {
+    const x = d.k === 'xe' ? S.veh.find((v) => v.id === d.v) : (d.k === 'com' ? S.gc : S.pl)[+d.v];
+    if (x.ok) return;
+    x.huy = 1;
+    if (d.k === 'tien') C(x.id).hold -= x.v;
+    say('Đã hủy. Phần này mở lại cho người khác góp');
+  },
   copy() {
     navigator.clipboard?.writeText($('#bc').value).then(
-      () => say('Đã chép báo cáo'),
+      () => say('Đã chép thư'),
       () => {
         $('#bc').select();
-        say('Hãy nhấn Ctrl+C để chép');
+        say('Nhấn Ctrl+C để chép');
       },
     );
   },
@@ -337,6 +465,9 @@ const A = {
   hide() {
     S.open = S.open ? 0 : 1;
   },
+  thoat() {
+    S.ke = 0;
+  },
 };
 document.addEventListener('click', (e) => {
   if (document.body.classList.contains('mo-menu') && !e.target.closest('#nut-menu') && (!e.target.closest('.rail') || e.target.closest('.rail a, .rail button'))) dongMenu();
@@ -344,14 +475,20 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const k = b.dataset.a;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu'].includes(k)) draw();
+  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaomau', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
 });
-document.addEventListener('keydown', (e) => e.key === 'Escape' && dongMenu());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') dongMenu();
+  /* gõ xong nhấn Enter thì bấm nút chính của thẻ đăng nhập */
+  if (e.key === 'Enter' && e.target.dataset?.n) $('.the-vao .b.p')?.click();
+});
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.dataset.w) {
     cur().want[t.dataset.w] = t.checked ? 1 : 0;
     draw();
+  } else if (t.id === 'chon-vai') {
+    location.hash = 'vao-' + t.value;
   } else if (t.id === 'share') {
     hanh().share = t.checked ? 1 : 0;
     draw();
@@ -373,6 +510,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'lydo') cur().lyDo = e.target.value;
+  if (e.target.dataset.n) S.dn.o[e.target.dataset.n] = e.target.value;
   if (e.target.id !== 'dis') return;
   const v = +e.target.value;
   $('#disv').textContent = v;
@@ -384,6 +522,7 @@ const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
 const start = (d) => {
   if (d && d.cases && d.goi) S = d;
+  NN.batDau();
   draw();
 };
 if (hot?.ready) hot.ready(start);

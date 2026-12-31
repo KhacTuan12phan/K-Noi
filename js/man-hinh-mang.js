@@ -119,10 +119,9 @@ V.mang = () => {
     chon = het.find((f) => f.id === S.nut) || het.find((f) => f.ok) || het[0],
     goc = [...r.quyen, ...r.nguon].find((f) => f.id === chon.id);
   return (
-    H(
-      'Mạng tri thức',
-      'K-Nối nối giấy tờ, quyền lợi, nguồn tiền, bếp và xe thành một mạng, rồi đi theo từng mối nối. Nhánh nở hoa là dùng được. Nhánh nét đứt là đã loại, có ghi lý do.',
-    ) +
+    (khu === 'phong'
+      ? H('Căn cứ xét hỗ trợ', 'Vì sao người này được hưởng quyền lợi, quỹ, bếp hay chuyến xe đó. Nhánh có hoa là dùng được. Nhánh nét đứt là không, có ghi lý do.', '<a class="b" href="#ca">Về hồ sơ</a>')
+      : H('Mạng tri thức', 'Giấy tờ, quyền lợi, nguồn tiền, bếp và xe được nối thành một mạng. Máy đi theo từng mối nối để tìm phần hỗ trợ phù hợp. Nhánh có hoa là dùng được. Nhánh nét đứt là không, có ghi lý do.')) +
     `<div class="chon-nguoi" role="group" aria-label="Chọn người bệnh">${S.cases
       .map((x) => `<button data-a="sel" data-v="${x.id}" aria-pressed="${x === c}">${mat(MAT[x.id])}<span>${x.n}</span></button>`)
       .join('')}</div>
@@ -131,14 +130,14 @@ V.mang = () => {
    [XET, 'giả sử ' + ngay(XET)],
  ]
    .map((x) => `<button class="b" data-a="xet" data-v="${x[0]}" id="xet-${x[0] || 'hen'}" aria-pressed="${(S.xet || '') === x[0]}">${x[1]}</button>`)
-   .join('')}<small>Bấm ngày cũ để thấy mức hưởng đổi theo luật.</small></div>
+   .join('')}<small>Đổi ngày thì mức hưởng đổi theo luật đang có hiệu lực hôm đó.</small></div>
  <div class="mang-cuon" tabindex="0" role="region" aria-label="Mạng của ${c.n}">${veMang(c, B, chon)}</div>
- <section class="cmp"><div class="vi-sao ${chon.ok ? '' : 'loai'}"><h2>${chon.ok ? 'Vì sao chọn' : 'Vì sao loại'}: ${E(goc?.t || chon.t)}</h2><ol>${chon.d
+ <section class="cmp"><div class="vi-sao ${chon.ok ? '' : 'loai'}"><h2>${chon.ok ? 'Vì sao được' : 'Vì sao không được'}: ${E(goc?.t || chon.t)}</h2><ol>${chon.d
    .filter((h, i) => i === chon.d.findIndex((x) => x.join() === h.join()))
    .map((h) => `<li>${E(G.ten(h[0]))} <b>${TT.relations[h[1]][0]}</b> ${E(G.ten(h[2])[0].toLowerCase() + G.ten(h[2]).slice(1)).replace(/^bHYT/, 'BHYT').replace(/^quốc/, 'Quốc')}</li>`)
    .join('')}${chon.ok ? '' : `<li><b>${E(chon.vi)}</b></li>`}</ol>${goc?.can ? `<p class="s">Căn cứ: <a href="${goc.url}">${goc.can}</a>. Bộ phận BHYT xác nhận trước khi áp dụng.</p>` : ''}</div>
- <div><h2>AI đọc, luật suy, người duyệt</h2><ul class="mv"><li>Học máy đọc lời nói và giấy tờ, rồi biến thành nút trong mạng.</li><li>Luật đi theo các mối nối để suy ra ai được gì. Cùng hồ sơ và cùng ngày thì luôn ra một đáp án.</li><li>Bếp và xe chỉ được chọn trong các nhánh còn lại, nên không xếp nhầm món hay nhầm tuyến.</li><li>Nhân viên xem đường đi rồi mới duyệt.</li></ul></div></section>
- <section class="fig do"><div><b>${G.nut.size}</b><small>nút, thuộc ${Object.keys(TT.node_types).length} loại</small></div><div><b>${G.canh.length}</b><small>mối nối, thuộc ${Object.keys(TT.relations).length} loại quan hệ</small></div><div><b>20/20</b><small>tình huống chọn đúng điều khoản theo ngày khám. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Nhóm tự soạn các tình huống.</small></div></section>
+ ${khu === 'phong' ? '</section>' : `<div><h2>Máy đọc, luật xét, người duyệt</h2><ul class="mv"><li>Mô hình học máy đọc lời nói và giấy tờ, rồi đưa vào mạng.</li><li>Luật đi theo các mối nối để biết ai được gì. Cùng hồ sơ, cùng ngày thì lúc nào cũng ra một đáp án.</li><li>Bếp và xe chỉ được chọn trong các nhánh còn lại, nên không xếp nhầm món hay nhầm tuyến.</li><li>Nhân viên xem lý do rồi mới duyệt.</li></ul></div></section>
+ <section class="fig do"><div><b>${G.nut.size}</b><small>nút, thuộc ${Object.keys(TT.node_types).length} loại</small></div><div><b>${G.canh.length}</b><small>mối nối, thuộc ${Object.keys(TT.relations).length} loại quan hệ</small></div><div><b>20/20</b><small>tình huống chọn đúng điều khoản theo ngày khám. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Các tình huống do nhóm tự soạn.</small></div></section>`}
  <p class="s">Quỹ, bếp và xe là dữ liệu mẫu. Điều khoản BHYT do nhóm tóm tắt, chưa được cán bộ BHYT rà soát.</p>`
   );
 };
