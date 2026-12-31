@@ -5,7 +5,7 @@
 const VAO = {
   tam: { google: 1, o: 'sdt', mau: 'Anh Minh', loi: 'Vào để góp viện phí và xem lại biên lai.' },
   bep: { google: 1, o: 'sdt', mau: 'Cô Sáu, Bếp Cổng Phụ', loi: 'Vào để nhận bữa đang thiếu và quét phiếu cơm.' },
-  xe: { google: 1, o: 'sdt', mau: 'Bác Hòa, Nhà xe mẫu A', loi: 'Vào để nhận tuyến và xem danh sách đón.' },
+  xe: { google: 1, o: 'sdt', mau: 'Bác Hòa, Nhà xe thiện nguyện Miền Đông', loi: 'Vào để nhận tuyến và xem danh sách đón.' },
   benh: {
     o: 'sdt',
     mau: 'Bà ngoại An Tâm',
@@ -33,7 +33,7 @@ const DK = {
   },
   xe: {
     o: [
-      ['ten', 'Tên nhà xe hoặc tên bác tài', 'Nhà xe mẫu A'],
+      ['ten', 'Tên nhà xe hoặc tên bác tài', 'Nhà xe thiện nguyện Miền Đông'],
       ['suc', 'Xe mấy chỗ?', '16'],
     ],
     sau: 'Phòng Công tác xã hội xem giấy tờ xe và bằng lái rồi mới mở phần nhận tuyến.',
@@ -51,11 +51,18 @@ const vaoVoi = (ten, cach, anh = '') => {
   catTin();
   go(LUONG[S.tk.vai].o);
 };
-const NHOM = [
-  ['Tôi cần giúp', ['benh']],
-  ['Tôi muốn giúp', ['tam', 'bep', 'xe']],
-  ['Tôi làm ở bệnh viện', ['phong']],
+/* năm gương mặt để chọn vai: cắt phần đầu từ đúng hình ở trang chủ, tên gọi ngắn cho vừa một hàng */
+const GUONG = { benh: ['Người bệnh', '46 2 124 124'], tam: ['Nhà hảo tâm', '24 7 74 74'], bep: ['Bếp 0đ', '12 0 86 86'], xe: ['Xe 0đ', '26 2 86 86'], phong: ['Nhân viên', '36 6 88 88'] };
+/* ba mảng, cùng tên và cùng thứ tự với khu ba bên ở trang chủ: người nối đứng giữa */
+const MANG = [
+  ['can', 'Bên cần giúp', ['benh']],
+  ['noi', 'Người nối hai bên', ['phong']],
+  ['giup', 'Bên đến giúp', ['tam', 'bep', 'xe']],
 ];
+const matVai = (k) => NGUOI[k].replace(/viewBox="[^"]+"/, `viewBox="${GUONG[k][1]}"`);
+/* chiếc lá của logo, phóng lớn làm nền sau lưng nhân vật */
+const LA_NEN = '<svg class="la-nen" viewBox="18 -4 54 108" aria-hidden="true"><path d="M20.5 49C20 24 36 3 69 -1C65 24 46 43 20.5 50Z"/><path d="M20.5 51C20 76 36 97 69 101C65 76 46 57 20.5 50Z"/></svg>';
+let vaiVe = ''; /* vai vừa vẽ, để chỉ khi đổi vai hình mới nhô lên */
 const HINH_O = {
   sdt: '<path d="M6.500 2.500h7a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 5 16V4a1.500 1.500 0 0 1 1.500-1.500zM9 14.800h2"/>',
   thu: '<path d="M2.500 5h15v10.500h-15zM2.500 5.500l7.500 5.500 7.500-5.500"/>',
@@ -66,7 +73,7 @@ const HINH_O = {
 const oNhap = (k, nhan, goi, loai = 'text', them = '') =>
   `<label class="o-nhap" for="n-${k}"><span>${nhan}</span><i><svg viewBox="0 0 20 20" aria-hidden="true">${HINH_O[k]}</svg><input id="n-${k}" data-n="${k}" type="${loai}" value="${E(S.dn.o[k] || '')}" placeholder="${goi}" ${them}></i></label>`;
 
-/* một thẻ trắng ở giữa: chọn vai, nhập số hoặc email, hoặc vào nhanh bằng Google */
+/* nửa màu có hình của vai đang chọn, nửa trắng là chỗ điền. Đổi vai thì cả trang đổi màu theo. */
 V['dang-nhap'] = () => {
   const k = S.vaiVao,
     v = VAO[k],
@@ -75,19 +82,16 @@ V['dang-nhap'] = () => {
     moi = d.moi && DK[k];
   const thu = `<button class="b vao-thu" data-a="vaothu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.800 10S4.800 4.500 10 4.500 18.200 10 18.200 10 15.200 15.500 10 15.500 1.800 10 1.800 10zM10 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z"/></svg>Vào xem thử ngay</button>`;
   const ten = '<svg class="ten-mui" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const nhanh = v.google
+  const nhanh = that('google')
     ? `<p class="hoac"><span>Hoặc</span></p><button class="b mxh google" data-a="google"><img src="img/google.svg" alt="" width="20" height="20">Tiếp tục với Google</button>`
     : '';
-  const chon = `<label class="o-nhap" for="chon-vai"><span>Bạn là</span><i>${net(LUONG[k].hinh)}<select id="chon-vai">${NHOM.map(([t, ds]) => `<optgroup label="${t}">${ds.map((x) => `<option value="${x}" ${x === k ? 'selected' : ''}>${LUONG[x].ten}${VIEC[x] ? ', ' + VIEC[x] : ''}</option>`).join('')}</optgroup>`).join('')}</select></i></label>`;
-  let dau = ['Đăng nhập tài khoản', 'Bạn cần giúp, hay muốn giúp một tay?'],
+  const mat = (x) => `<label class="${x}"><input type="radio" name="chon-vai" id="v-${x}" value="${x}" ${x === k ? 'checked' : ''}><i>${matVai(x)}</i><span>${GUONG[x][0]}</span></label>`;
+  const chon = `<fieldset class="chon-vai"><legend>Bạn ở bên nào?</legend><div>${MANG.map(([m, t, ds]) => `<div class="mang-${m}${ds.includes(k) ? ' dang' : ''}" role="group" aria-labelledby="mang-${m}"><b id="mang-${m}">${t}</b><p>${ds.map(mat).join('')}</p></div>`).join('')}</div></fieldset>`;
+  let dau = ['Đăng nhập tài khoản', ''],
     b;
   if (d.xong) {
     dau = ['Đăng ký thử xong', `Cảm ơn ${E(d.o.ten || v.mau)}. ${DK[k].xong}`];
     b = `<p class="luu-y"><b>Đây là bản chạy thử.</b> Đăng ký này chưa gửi đi đâu và sẽ không có ai gọi.</p>${thu}`;
-  } else if (d.cho) {
-    dau = ['Tiếp tục với Google', 'Khi chạy thật, cửa sổ của Google mở ra ở bước này. K-Nối không thấy mật khẩu của bạn.'];
-    b = `<p class="luu-y">K-Nối chỉ xin tên, email và ảnh đại diện. Không xem danh bạ, không đọc thư hay tệp.</p>
- <button class="b p" data-a="vaomau">Vào với tên mẫu: ${v.mau}${ten}</button><button class="b lui" data-a="dnlui">Quay lại</button>`;
   } else if (d.ma) {
     const sms = v.o === 'sdt',
       t = sms && that('sdt');
@@ -96,17 +100,20 @@ V['dang-nhap'] = () => {
  <button class="b p" data-a="xacma" ${d.dang ? 'disabled' : ''}>${d.dang ? 'Đang kiểm mã' : 'Vào K-Nối' + ten}</button>
  <p class="doi-the"><button id="gui-lai" data-a="guilai" ${Date.now() - d.luc < 6e4 ? 'disabled' : ''}>Gửi lại mã</button></p><p class="doi-the"><button data-a="dnlui">${sms ? 'Đổi số khác' : 'Đổi email khác'}</button></p>`;
   } else {
-    if (moi) dau = ['Đăng ký tài khoản', DK[k].sau];
-    b = `<div class="hai-the" role="group" aria-label="Đăng nhập hoặc đăng ký"><button data-a="dnmoi" data-v="0" aria-pressed="${!moi}">Đăng nhập</button><button data-a="dnmoi" data-v="1" aria-pressed="${!!moi}" ${DK[k] ? '' : 'disabled'}>Đăng ký mới</button></div>
- ${chon}${moi ? DK[k].o.map(([x, n, g]) => oNhap(x, n, g, 'text', x === 'suc' ? 'inputmode="numeric"' : '')).join('') : ''}${oNhap(v.o, o.nhan, o.go, o.loai, 'autocomplete="off"')}
+    if (moi) dau[0] = 'Đăng ký tài khoản';
+    b = `${chon}${DK[k] ? `<div class="hai-the" role="group" aria-label="Đăng nhập hoặc đăng ký"><button data-a="dnmoi" data-v="0" aria-pressed="${!moi}">Đăng nhập</button><button data-a="dnmoi" data-v="1" aria-pressed="${!!moi}">Đăng ký mới</button></div>` : ''}
+ ${moi ? `<p class="sau-dk">${DK[k].sau}</p>${DK[k].o.map(([x, n, g]) => oNhap(x, n, g, 'text', x === 'suc' ? 'inputmode="numeric"' : '')).join('')}` : ''}${oNhap(v.o, o.nhan, o.go, o.loai, 'autocomplete="off"')}
  <button class="b p" data-a="${moi ? 'dangky' : 'nhanma'}" ${d.dang ? 'disabled' : ''}>${d.dang ? 'Đang gửi mã' : (moi ? 'Gửi đăng ký' : 'Nhận mã đăng nhập') + ten}</button>${v.vi ? `<p class="vi-sao">${v.vi}</p>` : ''}${nhanh}${thu}
- ${DK[k] ? `<p class="doi-the">${moi ? 'Đã có tài khoản? <button data-a="dnmoi" data-v="0">Đăng nhập</button>' : 'Chưa có tài khoản? <button data-a="dnmoi" data-v="1">Đăng ký miễn phí</button>'}</p>` : `<p class="doi-the">${k === 'phong' ? 'Chưa có tài khoản? Hỏi quản trị của bệnh viện.' : 'Số chưa có ở bệnh viện? Hỏi phòng Công tác xã hội.'}</p>`}`;
+ ${DK[k] ? '' : `<p class="doi-the">${k === 'phong' ? 'Chưa có tài khoản? Hỏi quản trị của bệnh viện.' : 'Số chưa có ở bệnh viện? Hỏi phòng Công tác xã hội.'}</p>`}`;
   }
-  return `<div class="vao">${NN.nut()}<section class="the-vao" aria-live="polite"><a class="vao-logo" href="#trang-chu" aria-label="K-Nối, về trang đầu">${LOGO}</a><h1>${dau[0]}</h1><p class="vao-phu">${dau[1]}</p>
+  const doi = vaiVe !== k;
+  vaiVe = k;
+  return `<div class="vao ${k} ${doi ? 'moi-doi' : ''}"><div class="vao-hinh"><a class="vao-logo" href="#trang-chu" aria-label="K-Nối, về trang đầu">${LOGO}</a><p class="vao-mang">${MANG.find((m) => m[2].includes(k))[1]}</p><p class="vao-ten">${LUONG[k].ten}</p><p class="vao-gioi">${LUONG[k].gioi}</p>${LA_NEN}${NGUOI[k]}</div>${NN.nut()}
+ <section class="the-vao" aria-live="polite"><h1>${dau[0]}</h1>${dau[1] ? `<p class="vao-phu">${dau[1]}</p>` : ''}
  ${b}
- <p class="dieu-khoan">Bằng cách tiếp tục, bạn đồng ý với <a href="#rieng-tu">Điều khoản và Quyền riêng tư</a> của K-Nối.<br>${that('sdt') ? 'Số điện thoại chỉ dùng để gửi mã đăng nhập.' : that('google') ? 'Bản chạy thử không lưu thông tin của bạn. Mã qua điện thoại còn là mẫu, xin đừng điền số thật.' : 'Đây là bản chạy thử, xin đừng điền thông tin thật.'}</p></section><a class="ve-dau" href="#trang-chu">Về trang đầu</a></div>`;
+ <p class="dieu-khoan">Bằng cách tiếp tục, bạn đồng ý với <a href="#rieng-tu">Điều khoản và Quyền riêng tư</a> của K-Nối.<br>${that('sdt') ? 'Số điện thoại chỉ dùng để gửi mã đăng nhập.' : that('google') ? 'Bản chạy thử không lưu thông tin của bạn. Mã qua điện thoại còn là mẫu, xin đừng điền số thật.' : 'Đây là bản chạy thử, xin đừng điền thông tin thật.'}</p><a class="ve-dau" href="#trang-chu">Về trang đầu</a></section></div>`;
 };
-const dnMoi = () => ({ moi: 0, cho: '', ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} });
+const dnMoi = () => ({ moi: 0, ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} });
 
 /* cách này có chạy thật với vai đang chọn không */
 const that = (cach) => CAU_HINH.vai.includes(S.vaiVao) && !!(cach === 'google' ? CAU_HINH.google : CAU_HINH.firebase);

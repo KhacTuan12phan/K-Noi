@@ -577,7 +577,7 @@
   {
    "id": "X1",
    "name": "Xe 16 chỗ",
-   "owner": "Nhà xe mẫu A",
+   "owner": "Nhà xe thiện nguyện Miền Đông",
    "route": "QL14",
    "visit_in_days": 3,
    "seats": 15,
@@ -587,7 +587,7 @@
   {
    "id": "X2",
    "name": "Xe 7 chỗ",
-   "owner": "Nhóm lái xe tình nguyện mẫu",
+   "owner": "Nhóm lái xe thiện nguyện Tây Ninh",
    "route": "QL22",
    "visit_in_days": 4,
    "seats": 6,

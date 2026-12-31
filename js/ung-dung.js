@@ -91,17 +91,12 @@ const A = {
   },
   /* đăng nhập */
   google() {
-    if (that('google')) return quaGoogle();
-    S.dn.cho = 1;
-  },
-  vaomau() {
-    vaoVoi(VAO[S.vaiVao].mau, 'Google, tên mẫu');
+    return quaGoogle();
   },
   vaothu() {
     vaoVoi(VAO[S.vaiVao].mau, 'Xem thử');
   },
   dnlui() {
-    S.dn.cho = 0;
     S.dn.ma = 0;
     delete S.dn.o.ma;
     catTin();
@@ -475,7 +470,7 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const k = b.dataset.a;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaomau', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
+  if (!['reset', 'sel', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') dongMenu();
@@ -487,7 +482,7 @@ document.addEventListener('change', (e) => {
   if (t.dataset.w) {
     cur().want[t.dataset.w] = t.checked ? 1 : 0;
     draw();
-  } else if (t.id === 'chon-vai') {
+  } else if (t.name === 'chon-vai') {
     location.hash = 'vao-' + t.value;
   } else if (t.id === 'share') {
     hanh().share = t.checked ? 1 : 0;

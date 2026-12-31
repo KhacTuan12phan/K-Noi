@@ -102,7 +102,7 @@ const init = () => ({
   ptab: 'hoi',
   tk: null /* người đang đăng nhập: {vai, ten, cach} */,
   vaiVao: 'tam',
-  dn: { moi: 0, cho: '', ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} } /* đang ở đâu trong trang đăng nhập */,
+  dn: { moi: 0, ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} } /* đang ở đâu trong trang đăng nhập */,
   ttab: 'thieu' /* nhà hảo tâm: đang thiếu, hay phần đã góp */,
   btab: 'thieu' /* bếp: bữa thiếu, lịch của bếp, phát cơm */,
   xtab: 'thieu' /* xe: tuyến thiếu, chuyến của tôi */,
@@ -390,11 +390,11 @@ const init = () => ({
     ),
   ],
   veh: [
-    { id: 'X1', t: 'Xe 16 chỗ', own: 'Nhà xe mẫu A', tuyen: 'QL14', h: 3, seat: 15, nga: 2, ok: 1, toi: 1 },
+    { id: 'X1', t: 'Xe 16 chỗ', own: 'Nhà xe thiện nguyện Miền Đông', tuyen: 'QL14', h: 3, seat: 15, nga: 2, ok: 1, toi: 1 },
     {
       id: 'X2',
       t: 'Xe 7 chỗ',
-      own: 'Nhóm lái xe tình nguyện mẫu',
+      own: 'Nhóm lái xe thiện nguyện Tây Ninh',
       tuyen: 'QL22',
       h: 4,
       seat: 6,
