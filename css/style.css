@@ -5454,11 +5454,13 @@ header > .tieng + .vao-nut {
 }
 /* trong màn hình làm việc thì thu nút lại còn chữ K, để không che điện thoại và bảng số */
 @media (min-width: 761px) and (max-width: 1500px) {
+  .o-vao #ht-nut,
   .khu-gon #ht-nut,
   .khu-lam #ht-nut {
     padding: 5px;
     right: 16px;
   }
+  .o-vao #ht-nut b,
   .khu-gon #ht-nut b,
   .khu-lam #ht-nut b {
     position: absolute;
