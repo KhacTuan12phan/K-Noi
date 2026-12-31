@@ -7,19 +7,37 @@
 
 > Không ai phải chống chọi với ung thư một mình.
 
-Trợ lý AI cho phòng Công tác xã hội bệnh viện: phát hiện sớm người bệnh ung thư có nguy cơ bỏ điều trị và kết nối họ với đúng nguồn hỗ trợ.
+Trợ lý AI cho phòng Công tác xã hội bệnh viện: nhận ra sớm người bệnh ung thư có nguy cơ bỏ điều trị, rồi gọi thêm người cùng lo viện phí, bữa cơm, chuyến xe và một người trò chuyện.
 
-Đây là prototype bấm được, dự thi VNPT AI Hackathon 2026, Track 1 The Dreamer, đề số 2 (khám chữa bệnh, vận hành bệnh viện, trải nghiệm người bệnh).
+**Xem bản chạy thật:** https://knoi.io.vn ([bản tiếng Anh](https://knoi.io.vn/?lang=en))
 
-**Xem bản chạy thật:** https://knoi.io.vn
+K-Nối đang dự thi VNPT AI Hackathon 2026, Track 1 The Dreamer, đề số 2 (khám chữa bệnh, vận hành bệnh viện, trải nghiệm người bệnh), và đã vào Top 20. Thi xong đội vẫn làm tiếp để bệnh viện dùng được thật.
 
-**Video demo (6 phút 13 giây):** https://www.youtube.com/watch?v=9PoqSR2jt8A
+> Mọi người bệnh, bếp, xe và số tiền trong bản này là dữ liệu mẫu. An Tâm là nhân vật hư cấu. Không nhập thông tin người bệnh thật.
 
-[![Xem video demo K-Nối trên YouTube](https://img.youtube.com/vi/9PoqSR2jt8A/maxresdefault.jpg)](https://www.youtube.com/watch?v=9PoqSR2jt8A)
+**Video:** [bản giới thiệu đầu tiên](https://www.youtube.com/watch?v=9PoqSR2jt8A) (6 phút 13 giây) quay trước khi có năm vai, góp suất cơm, góp xe nhà, câu hỏi mở và khung Hỗ trợ 24/7, nên chưa khớp với trang hiện tại. Video mới sẽ thay vào đây.
 
-Giọng đọc trong video là giọng người thật thu âm.
+## Năm vai, ba mảng
 
-> Mọi người bệnh, bếp, xe và số tiền trong prototype là dữ liệu mẫu. Không nhập thông tin người bệnh thật.
+Vào https://knoi.io.vn, bấm **Đăng nhập**, chọn vai rồi bấm **Vào xem thử ngay**. Mỗi vai có khu riêng và một luồng năm bước.
+
+| Mảng | Vai | Làm gì | Không thấy gì |
+|---|---|---|---|
+| Bên cần giúp | Người bệnh và người nhà | Trả lời bốn câu hỏi thăm, gửi ảnh giấy tờ, nhận phiếu cơm, vé xe và phần viện phí | Điểm ưu tiên, mức nặng lòng, tên người góp |
+| Người nối hai bên | Nhân viên công tác xã hội | Biết ai cần gọi trước, kiểm giấy tờ, duyệt gói, xếp bếp và xe, đóng ca | Tài khoản ngân hàng của người góp |
+| Bên đến giúp | Nhà hảo tâm | Góp lẻ từng lần: viện phí, suất cơm, hoặc một chuyến xe nhà | Tên, ảnh, quê quán, ngày vào viện của người mình góp viện phí |
+| Bên đến giúp | Bếp 0đ | Nhận nấu bữa đang thiếu, đổi ngày khi được nhờ, quét phiếu, báo số suất | Tên bệnh, hoàn cảnh, viện phí của người ăn |
+| Bên đến giúp | Xe 0đ | Nhận tuyến đang thiếu xe, đón khách theo danh sách, báo đã tới viện | Tên bệnh, hoàn cảnh, viện phí của khách |
+
+Mọi việc đều đi qua nhân viên công tác xã hội, và chỉ người này được duyệt. Hai bên không nhắn thẳng cho nhau.
+
+**Ba cách góp của nhà hảo tâm**
+
+- **Viện phí:** góp cho một người, hai bên không biết tên nhau. Tiền vào thẳng tài khoản bệnh viện.
+- **Suất cơm:** góp tiền cho một bữa đang thiếu. Bếp nhận nấu rồi thì bữa đó mới hết thiếu.
+- **Xe nhà:** nhận một tuyến đang thiếu chỗ, phòng xem giấy tờ xe rồi mới xếp khách. Đã góp viện phí cho ai thì không được xếp chở người đó.
+
+**Khung Hỗ trợ 24/7** có ở mọi màn hình. Trợ lý tự động trả lời 25 câu soạn sẵn cho từng vai, bằng tiếng Việt và tiếng Anh. Gặp lời than muốn chết, cấp cứu, muốn bỏ điều trị, hỏi thuốc, hỏi về người khác hay nghi lừa đảo thì dừng câu thường, chỉ tới người thật hoặc 115. Câu nào không hiểu chắc thì nói thật là chưa hiểu. Chữ người dùng gõ không lưu và không gửi đi đâu.
 
 ## Chạy trên máy
 
@@ -37,23 +55,24 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 
 ## Kịch bản demo 7 bước
 
-Ở trang đầu, bấm **Đi cùng cháu An Tâm qua 7 bước**, rồi bấm **Chạy bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
+Ở trang đầu, bấm **Xem câu chuyện của An Tâm**, rồi bấm **Xem bước này** ở thanh dưới cùng để đi hết vòng của một người bệnh mẫu.
 
-| Bước | Màn hình | Điều xảy ra |
-|---|---|---|
-| 1 | Người bệnh | Trả lời bốn câu hỏi ngắn, điểm ưu tiên tăng từ 38 lên 77 |
-| 2 | Người cần giúp | Đọc hai giấy tờ, chỉ ra một trường cần người đối chiếu |
-| 3 | Người cần giúp | Rà quyền lợi BHYT, duyệt gói viện phí, cơm, xe, tinh thần |
-| 4 | Bếp 0đ | Dàn lại lịch nấu, suất thiếu giảm từ 2.140 còn 503 |
-| 5 | Chuyến xe 0đ | Ghép 18/26 người vào hai xe theo tuyến và ngày hẹn |
-| 6 | Nhà hảo tâm | Góp viện phí, góp suất cơm hoặc đăng ký xe nhà. Góp viện phí thì không thấy tên và ảnh người bệnh |
-| 7 | Viện phí | Đối soát, xuất biên lai, so sánh hai cách ghép tiền |
+| Bước | Màn hình | Điều xảy ra | Điểm ưu tiên |
+|---|---|---|---|
+| 1 | Người bệnh | Bà ngoại trả lời bốn câu hỏi ngắn, có một câu hỏi mở về tinh thần | 38 lên 77 |
+| 2 | Người cần giúp | Đọc hai giấy tờ, chỉ ra một trường cần người đối chiếu bản gốc | 77 |
+| 3 | Người cần giúp | Rà quyền lợi BHYT, duyệt một lần viện phí, cơm, xe và người trò chuyện. Còn thiếu 3,5 triệu | 53 |
+| 4 | Lịch bếp 0đ | Nhờ bếp đổi ngày nấu 8 lần, suất thiếu giảm từ 2.140 còn 503 | 53 |
+| 5 | Chuyến xe 0đ | Ghép 18/26 người vào hai xe theo tuyến và ngày hẹn | 41 |
+| 6 | Nhà hảo tâm | Nhận góp đủ phần viện phí còn thiếu, không thấy tên và ảnh người bệnh | 41 |
+| 7 | Viện phí | Bệnh viện khớp mã góp, xuất biên lai, An Tâm vào viện, đóng ca | 33 |
 
 ## Cách K-Nối nói với người bệnh
 
 - **Chữ viết tay chỉ dành cho lời của người thật.** Lời của máy luôn là chữ thường, để người bệnh biết mình đang nói với ai.
 - **Luôn có lối gặp người thật.** Nút "Gặp chị Thu" nằm sẵn trên mọi màn hình của người bệnh.
-- **Ghi nhận bằng việc cụ thể, không hô hào.** Trợ lý nói "Chuyện tiền để phòng cùng tính với bà", không nói "Cố lên".
+- **Ghi nhận bằng việc cụ thể, không hô hào.** Trợ lý nói "Chuyện tiền để phòng tính cùng bà", không nói "Cố lên".
+- **Không bắt tự chấm điểm.** Hỏi "Tuần rồi trong lòng bà thế nào ạ?", bà kể sao cũng được, và được quyền chưa muốn kể.
 - **Mỗi đợt điều trị đã qua là một bông đào nở**, đợt sắp tới là nụ.
 
 Logo cũng theo ý đó: hai chiếc lá ở chữ K là hai bàn tay, dấu nối là trái tim, dấu mũ là mái nhà, chữ i nở một bông đào.
@@ -82,6 +101,23 @@ flowchart LR
 
 Mã nguồn: `server/knoi/graph.py` (NetworkX) và `js/mang-tri-thuc.js`, dùng chung `server/knoi/data/ontology.json`. Kiểm thử bắt hai bản phải cho cùng kết quả trên cả chín ca mẫu.
 
+## Hỏi mở về tinh thần, máy tạm xếp mức
+
+Người đang rối thì khó tự cho mình một con số. K-Nối hỏi một câu mở, máy tạm xếp mức và chỉ ra đúng chữ làm căn cứ, rồi nhân viên gọi và chọn lại cho đúng. Gia đình không thấy mức hay điểm nào.
+
+| Mức | Thang 10 | Máy nghe ra điều gì | Rồi làm gì |
+|---|---|---|---|
+| Không nặng lòng | 0 | Nhẹ nhõm, vui, yên tâm | Hỏi thăm mỗi tuần |
+| Nhẹ | 1 đến 3 | Có lo, có buồn, nhưng thoáng qua hoặc đã đỡ | Hỏi thăm mỗi tuần |
+| Vừa | 4 đến 7 | Lo nghĩ, buồn, khó ngủ, ăn không vô, mệt nản | Nhân viên hỏi thêm khi gọi, giới thiệu người đồng bệnh |
+| Nặng | 8 đến 10 | Thấy quá sức, hết hy vọng, muốn buông; hoặc nhiều dấu cùng lúc, kéo dài | Tham vấn viên gọi trong 24 giờ |
+| Nguy cấp | | Nhắc tới cái chết hoặc làm đau mình | Dừng hỏi, báo khẩn, hiện nút gọi 115 |
+
+- Lời kể chưa đủ thì máy hỏi thêm đúng một lần. Vẫn chưa hiểu thì chuyển nguyên lời cho nhân viên, và tạm tính mức vừa để người đó không bị xếp cuối.
+- Bốn mức theo cách chia của NCCN mà [Bệnh viện Trung ương Quân đội 108](https://yhqs.vn/tcyhqs/article/download/346/260/1090) đã dùng.
+- Thang 0 đến 10 đã kiểm ở [Bệnh viện K](https://pmc.ncbi.nlm.nih.gov/articles/PMC8559463) là thang người bệnh tự chấm, nên mức do máy xếp **không** phải kết quả sàng lọc. Một [nghiên cứu trên 101 người bệnh ung thư ở Hàn Quốc](https://www.jmir.org/2026/1/e91405) cho thấy mô hình ngôn ngữ chấm khá sát bác sĩ nhưng hay chấm cao hơn.
+- Bản này dò cụm từ trong `js/doc-long.js`, chưa phải mô hình AI. Nối VNPT SmartBot thì thay đúng chỗ này, các luật chặn vẫn chạy trước.
+
 ## Kiến trúc
 
 ```mermaid
@@ -106,6 +142,11 @@ flowchart LR
 | Mạng ngữ nghĩa: suy ra quyền lợi, quỹ, bếp, xe | Chạy thật | Chạy thật, kiểm thử khớp với bản web |
 | Đối soát | Chạy thật | Chạy thật, khớp mã góp với sao kê, sổ chống sửa |
 | Đọc tín hiệu từ lời người bệnh | Mô phỏng | Chạy thật, mô hình tự huấn luyện |
+| Tạm xếp mức nặng lòng từ lời kể | Chạy thật, bằng cách dò cụm từ | Chưa có |
+| Khung Hỗ trợ 24/7 | Chạy thật, trả lời câu soạn sẵn. Lời nhắn cho đội chưa gửi đi đâu | Không cần |
+| Góp viện phí, suất cơm, xe nhà | Chạy thật trên dữ liệu mẫu, chưa nhận tiền thật | Có phần viện phí |
+| Đăng nhập Google cho nhà hảo tâm, bếp, xe | Chạy thật | Không cần |
+| Đăng nhập bằng mã SMS | Mô phỏng, mã hiện trên màn hình | Chưa làm |
 | Tìm điều khoản theo câu hỏi tự do | Chưa có | Chạy thật phần tìm điều khoản, chưa có LLM viết câu trả lời |
 | Đọc to câu hỏi (VNPT SmartVoice) | Đã viết phần gọi ở `api/doc-to.js`, chờ khóa. Chưa có khóa thì phát tệp đọc sẵn | Không cần |
 | Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
@@ -118,6 +159,8 @@ Trang web hiện chưa gọi máy chủ Python. Hai phần chạy độc lập v
 
 Đo bằng câu tự soạn, chưa có lời người bệnh thật. Bảng đầy đủ: [server/ml/report.md](server/ml/report.md).
 
+- **Tạm xếp mức nặng lòng:** trên 40 câu lạ soạn bằng AI, xếp đúng 17, chưa hiểu 18 nên phải hỏi thêm, xếp cao hơn 2, thấp hơn 3. Trong đó có 4 lời nguy cấp: nhận ra ngay 1, hỏi thêm 3, không câu nào bị xếp thấp. Đây là số đo trước khi bổ sung luật theo chính 40 câu đó.
+- **Khung Hỗ trợ:** trên 45 câu lạ soạn bằng AI, nhận đúng 8, đưa về lối gặp người thật 34, đáp nhầm 3.
 - **Đọc tín hiệu:** F1 trung bình 0,74, cách dò từ khóa đạt 0,60. Riêng tín hiệu "có ý dừng điều trị" đạt 0,87, so với 0,45.
 - **Tra quyền lợi:** đúng ngay kết quả đầu 0,86 trên 22 câu hỏi. Từ chối đúng cả 6 câu ngoài phạm vi, gồm câu hỏi về liều thuốc.
 - **Chọn đúng điều khoản theo ngày khám:** đi trên mạng ngữ nghĩa đúng 20/20 tình huống tự soạn. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Mạng đúng hết vì luật đã khai đúng, con số này không đo bước đọc giấy tờ.
@@ -142,6 +185,7 @@ Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ
 - **Dàn lịch bếp:** tìm kiếm tham lam. Mỗi vòng chọn một ca nấu và chuyển sang bữa làm giảm số suất thiếu nhiều nhất. Tổng số suất không đổi, bếp có quyền từ chối.
 - **Ghép chuyến xe:** xếp người theo điểm ưu tiên giảm dần, với ràng buộc cùng tuyến, cùng ngày hẹn, đủ ghế và đủ ghế ngả.
 - **Chia tiền:** rà quyền lợi BHYT trước, quỹ bệnh viện sau, nhà hảo tâm cuối cùng.
+- **Góp suất cơm:** giá mẫu 20.000 đồng một suất. Bữa thiếu nhiều nhất hiện trước, ai góp trước thì tính trước khi bếp nhận nấu.
 
 ## Nguyên tắc
 
@@ -149,11 +193,14 @@ Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ
 - Trường nào AI đọc dưới 85% độ chắc thì người phải đối chiếu bản gốc.
 - K-Nối không giữ tiền. Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp.
 - Nhà hảo tâm chỉ thấy hoàn cảnh ẩn danh khi người bệnh đồng ý: không tên, không ảnh, không tỉnh, không ngày vào viện.
+- Giấy thật hay giả thì hỏi lại nơi cấp, máy không tự kết luận. Bước này đội đang bổ sung, trên trang chưa có.
 - K-Nối không chẩn đoán và không kê thuốc.
 
 ## Kiểm thử
 
 ```bash
+node --test cong-cu/*.test.js   # khung Hỗ trợ, mức nặng lòng, giọng đọc, bản tiếng Anh
+
 cd server
 pip install -r requirements-dev.txt
 python -m pytest            # kiểm thử, cần Node.js để so với bản web
@@ -161,7 +208,7 @@ python -m ml.train_signals  # huấn luyện lại mô hình đọc tín hiệu
 python -m ml.evaluate       # đo lại và ghi ml/report.md
 ```
 
-GitHub tự chạy kiểm thử mỗi khi có thay đổi trên nhánh `main`.
+GitHub tự chạy phần kiểm thử Python mỗi khi có thay đổi trên nhánh `main`. Phần `node --test` hiện chạy tay trên máy.
 
 ## Bản tiếng Anh
 
@@ -231,9 +278,13 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/tri-thuc.js             Tri thức, sinh từ ontology.json
   js/loi-tinh-toan.js        Lõi tính toán bản web
   js/man-hinh-*.js           Từng màn hình, bắt đầu từ man-hinh-trang-chu.js
+  js/ung-dung.js             Vẽ màn hình, xử lý thao tác, giữ phiên trong thẻ trình duyệt
+  js/kich-ban-demo.js        Câu chuyện 7 bước của An Tâm
   js/luong.js                Năm vai, năm luồng: định nghĩa từng bước và cách xử lý khi các vai chạm nhau
   js/cau-hoi.js              Bốn câu hỏi thăm và lời đọc to, dùng chung với api/doc-to.js
   js/doc-long.js             Câu hỏi mở về tinh thần: tạm xếp mức nặng lòng từ lời kể, kèm căn cứ
+  js/hoi-dap.js, js/ho-tro.js  Khung Hỗ trợ 24/7: câu hỏi, lời đáp, luật chặn và giao diện
+  js/cau-hinh.js             Mã công khai cho đăng nhập Google và SMS
   js/giong-doc.js            Nút đọc to: SmartVoice, tệp đọc sẵn, rồi giọng trên máy
   api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
   js/ngon-ngu.js             Bộ chuyển ngữ VN | EN
@@ -241,7 +292,9 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/khu.js                  Mỗi vai một khu màn hình riêng, và khu Về dự án
   js/nguoi-ve.js             Hình vẽ năm vai ở trang đầu, vẽ bằng SVG
   js/tranh-ve.js             Ô chữ cái đầu tên và ảnh đầu trang
-img/                         Ảnh minh họa do AI tạo, không phải người bệnh thật
+cong-cu/                     Kiểm thử bản web, công cụ thử khóa SmartVoice
+rieng-tu.html                Điều khoản và quyền riêng tư, bản tĩnh cho Google
+img/                         Ảnh đội ngũ, và ảnh minh họa do AI tạo, không phải người bệnh thật
 logo/                        Logo nền sáng, nền tối và biểu tượng
 server/knoi/                 Máy chủ, Python và FastAPI
   graph.py                   Mạng ngữ nghĩa: suy luận, đường đi, lý do loại
@@ -264,7 +317,15 @@ Các tệp trong `js/` dùng chung biến toàn cục, nên phải nạp đúng 
 
 ## Còn thiếu trước khi dùng thật
 
-- Đăng nhập cho nhân viên và người bệnh. Hiện chỉ có một khóa chung cho nhân viên.
-- Cơ sở dữ liệu. Hiện dữ liệu nằm trong bộ nhớ và mất khi tắt máy chủ.
+- Đăng nhập thật cho nhân viên và người bệnh, có kiểm quyền ở máy chủ. Hiện trang web chỉ chặn vai trên giao diện, máy chủ có một khóa chung cho nhân viên.
+- Cơ sở dữ liệu. Trên web, dữ liệu nằm trong thẻ trình duyệt và mất khi đóng thẻ. Trên máy chủ, dữ liệu nằm trong bộ nhớ và mất khi tắt.
+- Nối trang web với máy chủ, và với VNPT SmartVoice, SmartBot, SmartReader, eKYC.
+- Hỏi nơi cấp để xác minh giấy tờ.
 - Cán bộ BHYT rà lại các điều khoản trong `policies.json` và `ontology.json`.
+- Chuyên gia tâm lý hoặc nhân viên công tác xã hội rà bốn mức nặng lòng và ngưỡng báo khẩn.
 - Câu nói thật của người bệnh, có đồng ý và đã che danh tính, để huấn luyện và đo lại.
+- Một bệnh viện đồng ý chạy thử. Đội chưa ký với bệnh viện nào; đầu năm 2027 đội xin gặp phòng Công tác xã hội để đề xuất chạy thử ở một khoa.
+
+## Đội ngũ
+
+Phan Khắc Anh Tuấn (Founder), Dịp Minh Châu (CEO), Nguyễn Vũ Thanh Giang (CTO), Phạm Đình Quang (COO), Nguyễn Ngọc Đường Nghi (CFO). Xem thêm: https://knoi.io.vn/#doi-ngu
