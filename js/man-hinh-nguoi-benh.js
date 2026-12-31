@@ -120,6 +120,32 @@ const chao = () => {
 };
 /* chữ viết tay chỉ dành cho lời của người thật */
 const tay2 = (k, ten, loi) => `<div class="nguoi">${mat(MAT[k])}<div><small>${ten}</small><p class="viet">${E(loi)}</p></div></div>`;
+/* Cành đào của hai bà cháu: mỗi người đang lo là một bông hoa. Thân cây kéo dài theo số người, gốc ở dưới, ngọn ở trên. */
+const VIEC_NGUOI = { thu: 'goi', bep: 'com', tai: 'xe', ban: 'tam', gop: 'tien' };
+const thanCay = (() => {
+  const T = [],
+    P = [];
+  for (let i = 0; i <= 30; i++) {
+    const t = i / 30,
+      x = 32 + 2.4 * t * Math.sin(t * 11),
+      w = 1.6 + 3.2 * t;
+    T.push(`${(x - w).toFixed(1)} ${(t * 100).toFixed(1)}`);
+    P.unshift(`${(x + w).toFixed(1)} ${(t * 100).toFixed(1)}`);
+  }
+  return `<svg class="cay-goc" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${T.join('L')}L${P.join('L')}Z" fill="var(--go)"/></svg>`;
+})();
+const nhanhHoa = (i, no = 1) => {
+  const k = i % 2 ? 1 : -1,
+    x = (d) => 32 + k * d,
+    re = (a, b) => `<path d="M32 ${a}Q${x(3)} ${a - 11} ${x(b)} ${a - 18}" fill="none" stroke="var(--go)" stroke-width="3" stroke-linecap="round"/>`;
+  return `<svg class="nhanh" viewBox="0 0 64 76" aria-hidden="true">${
+    no
+      ? `${re(46, 11)}<g transform="translate(${x(12)} 23) scale(1.120) rotate(${i * 27})"><use href="#hoa"/></g><use href="#mam" transform="translate(${x(-1)} 67) rotate(${-k * 60}) scale(1.200)"/>`
+      : `${re(34, 11)}<use href="#nu" transform="translate(${x(12)} 15) rotate(${k * 24}) scale(.950)"/><path d="M32 60Q${x(-3)} 50 ${x(-10)} 45" fill="none" stroke="var(--go)" stroke-width="2.500" stroke-linecap="round"/><use href="#nu" transform="translate(${x(-11)} 45) rotate(${-k * 34}) scale(.800)"/>`
+  }</svg>`;
+};
+const canhNguoi = (L, cho) =>
+  `<div class="cay">${thanCay}<ul>${L.map(([k, ten, loi], i) => `<li>${nhanhHoa(i)}<div><div class="cay-ten">${ic(VIEC_NGUOI[k])}<small>${ten}</small></div><p class="viet">${E(loi)}</p></div></li>`).join('')}${cho ? `<li class="cho">${nhanhHoa(L.length, 0)}<p>${cho}</p></li>` : ''}</ul></div>`;
 const tabs = (k, a) =>
   `<nav>${a.map(([v, t]) => `<button data-a="tab" data-k="${k}" data-v="${v}" aria-pressed="${S[k] === v}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${TI[v]}"/></svg>${t}</button>`).join('')}</nav>`;
 /* năm bước của vai bên trái, điện thoại bên phải; dùng cho mọi vai ngoài bệnh viện */
@@ -166,7 +192,7 @@ V['nguoi-benh'] = () => {
       if (c.want.tam) L.push(['ban', c.dis >= 7 ? 'Cô Vân, tham vấn viên' : 'Chị Mai, có con cùng bệnh', c.dis >= 7 ? 'Con sẽ gọi cho bà. Bà không cần chuẩn bị gì đâu ạ.' : 'Con của con xong đợt sáu rồi. Đêm nào khó ngủ thì bà nhắn con.']);
       if (c.got || c.hold) L.push(['gop', 'Một người góp viện phí, xin giấu tên', S.loi[c.id] || 'Gửi An Tâm phần còn thiếu của lần này.']);
     }
-    b = `<h2>${c.ok ? L.length + ' người đang lo cùng hai bà cháu' : 'Có gì bà cứ nhắn chị Thu'}</h2><div class="vong">${L.map((x) => tay2(...x)).join('')}</div>${c.ok ? '' : '<p class="s">Duyệt xong thì cô bếp, bác tài và người trò chuyện cũng hiện ở đây.</p>'}`;
+    b = `<h2>${c.ok ? L.length + ' người đang lo cùng hai bà cháu' : 'Có gì bà cứ nhắn chị Thu'}</h2>${c.ok ? '<p class="s">Mỗi bông hoa là một người.</p>' : ''}${canhNguoi(L, c.ok ? '' : 'Duyệt xong thì cô bếp, bác tài và người trò chuyện cũng hiện ở đây.')}`;
   }
   if (S.ptab === 'rieng')
     b = `<p><b>Chuyện của An Tâm, kể cho ai là do bà quyết định.</b></p><label class="sw"><span>Cho phòng Công tác xã hội xem hồ sơ để xét hỗ trợ<br><small>Cần có thì phòng mới xét được</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh cho nhà hảo tâm, giấu tên<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Bà tắt mục này thì nhà hảo tâm không còn thấy hoàn cảnh của An Tâm nữa. Cơm, xe và tiền từ quỹ bệnh viện vẫn như cũ.</p>`;

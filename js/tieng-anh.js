@@ -628,6 +628,7 @@ Có gì bà cứ nhắn chị Thu => Message Ms. Thu any time
 Chị Thu, phòng Công tác xã hội => Ms. Thu, Social Work Office
 Có gì khó bà cứ nhắn con, không phiền đâu ạ. => If anything is hard, just message me. It's no trouble at all.
 Duyệt xong thì cô bếp, bác tài và người trò chuyện cũng hiện ở đây. => After approval, your cook, driver and counsellor appear here too.
+Mỗi bông hoa là một người. => Each blossom is a person.
 Cô bếp, {} => Cook, {}
 Cô nấu món mềm cho An Tâm nha. Con ăn được nhiêu thì ăn, không cần ráng. => I'm making soft food for An Tâm. Eat as much as you can, no need to force it.
 Bác tài, đón hai bà cháu # => Driver, picking you up at #

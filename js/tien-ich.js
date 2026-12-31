@@ -70,6 +70,7 @@ const IC = {
   com: '<path d="M3 12h20c0 6-4 9-7 9h-6c-3 0-7-3-7-9zM6 12c0-4 3-6 7-6s7 2 7 6M16 4l5-3"/>',
   xe: '<path d="M3 6h16l4 6v7H3zM3 12h20M11 6v6"/><circle cx="8" cy="20" r="2.4"/><circle cx="18" cy="20" r="2.4"/>',
   tam: '<path d="M3 5h20v13H12l-5 4v-4H3zM8 10h10M8 14h6"/>',
+  goi: '<path d="M6 4h4l2 5-2.500 2c1.300 2.800 3 4.500 5.500 5.500l2-2.500 5 2v4c0 1-1 2-2 2C11.500 22 4 14.500 4 6c0-1 1-2 2-2z"/>',
 };
 const ic = (k) =>
   `<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;

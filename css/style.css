@@ -1576,23 +1576,62 @@ section > .nguoi {
   width: 46px;
   border-radius: 18px 6px 18px 6px;
 }
-.vong {
-  display: grid;
+/* cành đào: mỗi người đang lo cho hai bà cháu là một bông hoa */
+.cay {
   position: relative;
+  margin-top: 14px;
 }
-.vong::before {
-  content: '';
+.cay .cay-goc {
   position: absolute;
-  left: 21.500px;
-  top: 30px;
-  bottom: 50px;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--go);
+  left: 0;
+  top: 44px;
+  width: 64px;
+  height: calc(100% - 44px);
 }
-.vong .nguoi {
+.cay ul {
   position: relative;
-  padding: 0 0 18px;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cay li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  min-height: 84px;
+  padding-bottom: 20px;
+}
+.cay .nhanh {
+  display: block;
+  width: 64px;
+  height: 76px;
+  overflow: visible;
+}
+.cay-ten {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: 2px;
+}
+.cay-ten svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  color: var(--cor);
+}
+.cay .viet {
+  margin: 3px 0 0;
+  line-height: 1.5;
+}
+.cay .cho {
+  align-items: center;
+}
+.cay .cho p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 15px;
 }
 /* câu hỏi mở về tinh thần, trên điện thoại của bà */
 #scr > .bot {
