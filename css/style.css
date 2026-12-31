@@ -2068,11 +2068,11 @@ section > .nguoi {
 .bon .noi {
   display: block;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 .bon ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 28px;
   margin-top: 14px;
 }
@@ -2089,6 +2089,14 @@ section > .nguoi {
 }
 .bon li p {
   margin: 6px 0 0;
+}
+@media (max-width: 1080px) {
+  .bon .noi {
+    display: none;
+  }
+  .bon ul {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
 }
 .thu {
   display: grid;

@@ -161,8 +161,8 @@ Theo dõi tới khi vào viện => Follow through to admission
 Góp viện phí, góp suất cơm, hoặc lấy xe nhà đi đón người bệnh. => Help with a bill, pay for meals, or use your own car to pick up patients.
 Biết bữa nào thiếu, nhận nấu, quét phiếu khi phát cơm. => See which meals are short, offer to cook, scan vouchers when serving.
 Biết tuyến nào thiếu xe, đón ai, ở đâu, mấy giờ. => See which routes need a vehicle, whom to pick up, where and when.
-Bốn việc K-Nối lo cùng bạn => Four things K-Nối helps you with
-Có tiền mà không có xe thì vẫn lỡ hẹn. Vì vậy phòng Công tác xã hội xét cả bốn việc trong một lần, bạn không phải đi xin từng nơi. => Money without a ride still means a missed appointment. So the Social Work Office reviews all four together, and you do not have to ask at every door.
+Năm điều K-Nối lo cùng bạn => Five things K-Nối helps you with
+Có tiền mà không có xe thì vẫn lỡ hẹn. Vì vậy phòng Công tác xã hội xét chung một lần, còn thiếu thì mời nhà hảo tâm góp thêm. Bạn không phải đi xin từng nơi. => Money without a ride still means a missed appointment. So the Social Work Office reviews everything together, and invites donors to cover what is missing. You do not have to ask at every door.
 Xem lại bảo hiểm y tế trước, rồi mới dùng quỹ bệnh viện. Còn thiếu thì mời nhà hảo tâm góp. => Health insurance is checked first, then the hospital fund. If there is still a gap, donors are invited to help.
 Bữa cơm => Meals
 Phiếu cơm #đ cho cả người bệnh và người nhà. Bếp nấu món mềm, món nhạt theo lời dặn của khoa. => Free meal vouchers for the patient and the family. Kitchens cook soft or low-salt food as the ward advises.
@@ -1618,5 +1618,5 @@ Tới phần giấy tờ => Go to the documents
 Gọi cho gia đình => Call the family
 Xong => Done
 Xong các việc ở trên thì nút này mở. => This button unlocks once the steps above are done.
-
+Góp phần viện phí còn thiếu, góp suất cơm, hoặc lấy xe nhà đi đón bạn. Hai bên không biết tên nhau. => They cover the rest of a bill, pay for meals, or pick you up in their own car. Neither side learns the other's name.
 `);

@@ -5,6 +5,7 @@ const BON = [
   ['com', 'Bữa cơm', 'Phiếu cơm 0đ cho cả người bệnh và người nhà. Bếp nấu món mềm, món nhạt theo lời dặn của khoa.'],
   ['xe', 'Chuyến xe', 'Xe đón ở gần nhà vào hôm trước ngày hẹn, đi cùng những người chung tuyến.'],
   ['tam', 'Người trò chuyện', 'Hôm nào nặng lòng, có người thật gọi cho bạn: tham vấn viên, hoặc người từng điều trị cùng bệnh.'],
+  ['gop', 'Nhà hảo tâm', 'Góp phần viện phí còn thiếu, góp suất cơm, hoặc lấy xe nhà đi đón bạn. Hai bên không biết tên nhau.'],
 ];
 /* năm vai chia hai bên, phòng Công tác xã hội ở giữa.
    Bước 1 tới 5 của người bệnh khớp từng bước với nhân viên, nên mỗi cặp có một sợi chỉ nối ngang. */
@@ -34,8 +35,8 @@ V['trang-chu'] = () => `<div class="nha">
 </div>
 <section class="vai" id="vai"><h2>Mỗi người lo một phần, không ai phải lo một mình</h2><p>Bấm vào phần của bạn để bắt đầu. Phòng Công tác xã hội đứng giữa, nối người cần với người giúp.</p>
  <div class="ba-ben"><h4>Bên cần giúp</h4>${theBen('benh')}<h4 class="giua">Người nối hai bên</h4>${theBen('phong')}<h4 class="phai">Bên đến giúp</h4><div class="ba-ve">${theVe('tam')}${theVe('bep')}${theVe('xe')}</div></div></section>
-<section class="bon"><h2>Bốn việc K-Nối lo cùng bạn</h2><p>Có tiền mà không có xe thì vẫn lỡ hẹn. Vì vậy phòng Công tác xã hội xét cả bốn việc trong một lần, bạn không phải đi xin từng nơi.</p>
- <svg class="noi" viewBox="0 0 1120 96" aria-hidden="true"><path d="M-10 74C190 88 330 44 560 58S940 70 1130 34L1130 36C940 76 780 70 560 65S190 98-10 84Z" fill="var(--go)"/>${[[60, 80], [345, 60], [630, 61], [915, 59]].map(([x, y], i) => `<path d="M${x - 12} ${y}Q${x - 4} ${y - 14} ${x} ${y - 26}" fill="none" stroke="var(--go)" stroke-width="3.500" stroke-linecap="round"/><g transform="translate(${x} ${y - 30}) scale(1.500) rotate(${i * 21})"><use href="#hoa"/></g>`).join('')}</svg>
+<section class="bon"><h2>Năm điều K-Nối lo cùng bạn</h2><p>Có tiền mà không có xe thì vẫn lỡ hẹn. Vì vậy phòng Công tác xã hội xét chung một lần, còn thiếu thì mời nhà hảo tâm góp thêm. Bạn không phải đi xin từng nơi.</p>
+ <svg class="noi" viewBox="0 0 1120 96" aria-hidden="true"><path d="M-10 74C190 88 330 44 560 58S940 70 1130 34L1130 36C940 76 780 70 560 65S190 98-10 84Z" fill="var(--go)"/>${[[58, 80], [288, 68], [517, 59], [747, 67], [976, 59]].map(([x, y], i) => `<path d="M${x - 12} ${y}Q${x - 4} ${y - 14} ${x} ${y - 26}" fill="none" stroke="var(--go)" stroke-width="3.500" stroke-linecap="round"/><g transform="translate(${x} ${y - 30}) scale(1.500) rotate(${i * 21})"><use href="#hoa"/></g>`).join('')}</svg>
  <ul>${BON.map(([k, t, p]) => `<li><h3>${ic(k)}${t}</h3><p>${p}</p></li>`).join('')}</ul></section>
 <section class="thu"><div class="la-thu"><p>Gửi bạn đang điều trị,</p><p>Chúng mình không dám nói là hiểu hết những đêm bạn mất ngủ. Nhưng tiền viện phí, bữa cơm, đường lên viện là những việc có thể san ra cho nhiều người cùng lo.</p><p>Hôm nào mệt quá, bạn cứ nói. Một câu thôi cũng được, sẽ có người gọi lại cho bạn.</p><p><a href="#doi-ngu">Đội ngũ <span class="nb">K-Nối</span></a></p></div>
  <div><h2>K-Nối xin cam đoan với người bệnh</h2><dl><div><dt>Không lộ tên, không đăng ảnh</dt><dd>Nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu. Bạn không muốn kể thì tắt lúc nào cũng được.</dd></div><div><dt>Người thật quyết định</dt><dd>Máy chỉ đọc giấy tờ và tính toán. Giúp ai, giúp bao nhiêu là do nhân viên công tác xã hội xét.</dd></div><div><dt>Không giữ tiền của ai</dt><dd>Tiền góp vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp, có biên lai.</dd></div><div><dt>Lúc nào cũng gặp được người thật</dt><dd>Màn hình nào của người bệnh cũng có nút gọi nhân viên.</dd></div></dl></div></section>

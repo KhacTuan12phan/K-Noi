@@ -121,7 +121,7 @@ const chao = () => {
 /* chữ viết tay chỉ dành cho lời của người thật */
 const tay2 = (k, ten, loi) => `<div class="nguoi">${mat(MAT[k])}<div><small>${ten}</small><p class="viet">${E(loi)}</p></div></div>`;
 /* Cành đào của hai bà cháu: mỗi người đang lo là một bông hoa. Thân cây kéo dài theo số người, gốc ở dưới, ngọn ở trên. */
-const VIEC_NGUOI = { thu: 'goi', bep: 'com', tai: 'xe', ban: 'tam', gop: 'tien' };
+const VIEC_NGUOI = { thu: 'goi', bep: 'com', tai: 'xe', ban: 'tam', gop: 'gop' };
 const thanCay = (() => {
   const T = [],
     P = [];
