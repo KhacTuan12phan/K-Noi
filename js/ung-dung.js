@@ -5,9 +5,15 @@ let now = '';
 /* Giữ thao tác trong thẻ trình duyệt đang mở: tải lại trang vẫn còn, đóng thẻ là mất, không gửi đi đâu.
    Không giữ phần đang điền ở trang đăng nhập (số điện thoại, mã). Sang ngày mới hoặc khi cấu trúc dữ liệu đổi thì bắt đầu lại. */
 const KHO = 'knoi-phien';
+const BAN_DU_LIEU = 2; /* đổi hình dạng dữ liệu ở bên trong (phần góp, chuyến xe, lịch bếp) thì tăng số này lên */
 const dauKho = () => {
   const d = init();
-  return [T0.toDateString(), Object.keys(d), Object.keys(d.cases[0]), d.cases.map((c) => c.id)].join('|');
+  return [BAN_DU_LIEU, T0.toDateString(), Object.keys(d), Object.keys(d.cases[0]), d.cases.map((c) => c.id)].join('|');
+};
+/* dữ liệu mang từ lần mở trước phải có đủ phần mà bản này cần, thiếu một phần là bỏ */
+const duPhan = (s) => {
+  const d = init();
+  return !!s?.cases?.length && Object.keys(d).every((k) => k === 'dn' || k in s) && Object.keys(d.cases[0]).every((k) => k in s.cases[0]);
 };
 const DAU = dauKho();
 const luuPhien = () => {
@@ -20,7 +26,7 @@ const luuPhien = () => {
 const moPhien = () => {
   try {
     const k = JSON.parse(sessionStorage.getItem(KHO));
-    return k?.dau === DAU ? { ...k.s, dn: dnMoi() } : null;
+    return k?.dau === DAU && duPhan(k.s) ? { ...k.s, dn: dnMoi() } : null;
   } catch {
     return null;
   }
@@ -36,6 +42,18 @@ const dongMenu = () => {
 /* Khu của vai nào thì đăng nhập vai đó mới vào được; câu chuyện của An Tâm đi qua nhiều vai nên không chặn.
    Đây chỉ là chặn trên giao diện, dữ liệu mẫu vẫn nằm trong trang. Dữ liệu thật phải kiểm tra quyền ở máy chủ. */
 const duocVao = (x) => !VAO[x] || !!S.ke || S.tk?.vai === x;
+/* Một màn hình vẽ hỏng thì mở lại từ dữ liệu mẫu ban đầu, vẫn giữ người đang đăng nhập, để không ai bấm mà trang đứng im. */
+const veManHinh = (k) => {
+  try {
+    return V[k]();
+  } catch (loi) {
+    reportError(loi);
+    S = Object.assign(init(), { tk: S.tk, vaiVao: VAO[S.vaiVao] ? S.vaiVao : 'tam', ke: S.ke });
+    raQuyen();
+    say('Trang vừa được làm mới, bạn thao tác lại giúp nha');
+    return V[k]();
+  }
+};
 let veSau = ''; /* màn hình định mở trước khi bị đưa về trang đăng nhập */
 const draw = () => {
   const h = DIA_CHI_CU[location.hash.slice(1)] || location.hash.slice(1),
@@ -61,7 +79,7 @@ const draw = () => {
   khu = duocVao(x) ? x : 'duan'; /* mạng tri thức thuộc cả hai khu, chưa đăng nhập thì xem ở phần Về dự án */
   const ngang = NGANG.map((x) => $(x)?.scrollLeft);
   giongDoc.xem(k);
-  $('#main').innerHTML = V[k]();
+  $('#main').innerHTML = veManHinh(k);
   NGANG.forEach((x, i) => {
     const e = $(x);
     if (!e) return;
@@ -581,9 +599,9 @@ document.addEventListener('input', (e) => {
 addEventListener('hashchange', draw);
 addEventListener('pagehide', luuPhien); /* ghi chú, điểm danh xe: những thao tác không vẽ lại cả trang */
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => S);
+hot?.snapshot?.(() => ({ dau: DAU, s: S }));
 const start = (d) => {
-  const cu = d && d.cases && d.goi ? d : moPhien();
+  const cu = d?.dau === DAU && duPhan(d.s) ? d.s : moPhien();
   if (cu) S = cu;
   NN.batDau();
   draw();

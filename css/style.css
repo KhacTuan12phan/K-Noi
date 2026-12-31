@@ -5514,6 +5514,11 @@ header > .tieng + .vao-nut {
     white-space: nowrap;
     box-shadow: 0 4px 12px -4px #7a2f1880;
   }
+  /* chừa chỗ cho nút, chữ điều khoản không bị che */
+  .o-vao .the-vao .dieu-khoan,
+  .o-vao .the-vao .ve-dau {
+    margin-right: 78px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   #ht {

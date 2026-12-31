@@ -1502,6 +1502,7 @@ Nhà hảo tâm lấy xe nhà đi đón thì thấy như bác tài, và <a>khôn
 <a>Tắt lúc nào cũng được</> việc kể hoàn cảnh cho nhà hảo tâm. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất. => Patients can <a>stop at any time</> sharing their situation with donors. They do not lose meals, rides or money from the hospital fund because of it.
 Vào thẳng <a>tài khoản bệnh viện hoặc quỹ hợp pháp</>. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp. => Straight to <a>the hospital's account or a registered fund</>. K-Nối holds no money and charges neither patients nor donors.
 Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, không gửi về máy chủ của K-Nối. <a>Đóng thẻ là mất.</> Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký. => The prototype keeps information only in this browser tab and sends nothing to a K-Nối server. <a>Closing the tab clears it.</> In the live version, ask the Social Work Office where you signed up to delete your account.
+Trang vừa được làm mới, bạn thao tác lại giúp nha => The page was refreshed, please try that again
 Khung Hỗ trợ # => The Help # box
 Câu bạn gõ <a>không lưu, không gửi đi đâu</>, tải lại trang là hết. Dù vậy bạn đừng gửi tên hay giấy tờ bệnh ở đó. => What you type is <a>not stored and not sent anywhere</>; reloading the page clears it. Even so, please don't send names or medical documents there.
 `);
