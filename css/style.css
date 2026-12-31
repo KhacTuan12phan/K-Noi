@@ -5102,36 +5102,58 @@ header > .tieng + .vao-nut {
   bottom: calc(var(--ke, 0px) + 20px);
   display: flex;
   align-items: center;
-  gap: 11px;
-  min-height: 56px;
-  padding: 5px 20px 5px 6px;
+  gap: 12px;
+  min-height: 62px;
+  padding: 6px 22px 6px 7px;
   border: 0;
-  border-radius: 26px 9px 26px 9px;
-  background: var(--dai-nut);
-  color: #fff;
+  border-radius: 31px 31px 10px 31px;
+  background: var(--ht-mau);
+  color: var(--ht-chu);
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.15;
   cursor: pointer;
   box-shadow:
-    0 0 0 2px #fff,
-    0 14px 30px -10px #0e4a4099;
+    0 0 0 2.5px #fff,
+    0 16px 32px -10px var(--ht-bong);
+}
+:root {
+  --ht-mau: linear-gradient(120deg, #ffd98a, #f7b93e);
+  --ht-chu: #0e4a40;
+  --ht-bong: #7a5206b3;
 }
 #ht-nut:hover {
-  background: #0a5642;
+  filter: saturate(1.12) brightness(1.03);
 }
+/* bóng thoại trắng có chữ K trái tim */
 .ht-k {
+  --kt1: #0e4a40;
+  --kt2: #2f9e78;
+  --kt3: #17785c;
+  --kt4: #e8674a;
   position: relative;
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 20px 6px 20px 6px;
-  background: #0e4a40;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px 25px 25px 8px;
+  background: #fff;
 }
 .ht-k svg {
   width: 23px;
-  height: 31px;
+  height: 32px;
+  margin-left: 2px;
+}
+#ht header .ht-k {
+  width: 46px;
+  height: 46px;
+}
+.ht-mat .duan {
+  --kt1: #fff;
+  --kt2: #a5e0c4;
+  --kt3: #66bd9b;
+  --kt4: #ff9a7d;
 }
 #ht-nut .ht-k::after,
 #ht header small::before {
@@ -5143,11 +5165,12 @@ header > .tieng + .vao-nut {
 }
 #ht-nut .ht-k::after {
   position: absolute;
-  right: -2px;
-  top: -2px;
-  width: 11px;
-  height: 11px;
-  border: 2px solid #0b7a5b;
+  right: -4px;
+  top: -3px;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid #fff;
+  background: #12a35f;
 }
 .mo-ht #ht-nut,
 .mo-menu #ht-nut {
@@ -5452,27 +5475,37 @@ header > .tieng + .vao-nut {
   outline: 3px solid #eeb548;
   outline-offset: 2px;
 }
-/* trong màn hình làm việc thì thu nút lại còn chữ K, để không che điện thoại và bảng số */
+/* trong màn hình làm việc thì nút xếp dọc cho hẹp, không che điện thoại và bảng số; chữ vẫn còn */
 @media (min-width: 761px) and (max-width: 1500px) {
   .o-vao #ht-nut,
   .khu-gon #ht-nut,
   .khu-lam #ht-nut {
-    padding: 5px;
-    right: 16px;
-  }
-  .o-vao #ht-nut b,
-  .khu-gon #ht-nut b,
-  .khu-lam #ht-nut b {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    right: 14px;
+    padding: 6px 6px 8px;
+    flex-direction: column;
+    gap: 5px;
+    width: 72px;
+    min-height: 0;
+    font-size: 13.5px;
+    text-align: center;
+    border-radius: 31px 31px 10px 31px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   #ht {
     animation: ht-len 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  /* chấm xanh tỏa nhẹ ba lần lúc mới vào trang rồi thôi */
+  #ht-nut .ht-k::after {
+    animation: ht-toa 1.6s ease-out 1.2s 3;
+  }
+  @keyframes ht-toa {
+    from {
+      box-shadow: 0 0 0 0 #12a35f99;
+    }
+    to {
+      box-shadow: 0 0 0 13px #12a35f00;
+    }
   }
   #ht-nut:hover .tim {
     animation: ht-dap 0.8s ease-in-out;
@@ -5496,17 +5529,20 @@ header > .tieng + .vao-nut {
 }
 @media (max-width: 760px) {
   #ht-nut {
-    right: 12px;
+    right: 10px;
     bottom: calc(var(--day) + var(--ke, 0px) + 12px);
+    padding: 6px 6px 8px;
+    flex-direction: column;
+    gap: 5px;
+    width: 66px;
     min-height: 0;
-    padding: 5px;
+    font-size: 13px;
+    text-align: center;
+    border-radius: 31px 31px 10px 31px;
   }
-  #ht-nut b {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  #ht-nut .ht-k {
+    width: 46px;
+    height: 46px;
   }
   #ht {
     right: 8px;
