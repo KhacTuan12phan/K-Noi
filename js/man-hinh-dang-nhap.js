@@ -49,7 +49,7 @@ const vaoVoi = (ten, cach, anh = '') => {
   S.dn = dnMoi();
   log('Đăng nhập', LUONG[S.tk.vai].ten, cach, /mẫu|thử/.test(cach) ? 0 : 1);
   catTin();
-  go(LUONG[S.tk.vai].o);
+  go(KHU[S.tk.vai].man.some((m) => m[0] === veSau) ? veSau : LUONG[S.tk.vai].o);
 };
 /* năm gương mặt để chọn vai: cắt phần đầu từ đúng hình ở trang chủ, tên gọi ngắn cho vừa một hàng */
 const GUONG = { benh: ['Người bệnh', '46 2 124 124'], tam: ['Nhà hảo tâm', '24 7 74 74'], bep: ['Bếp 0đ', '12 0 86 86'], xe: ['Xe 0đ', '26 2 86 86'], phong: ['Nhân viên', '36 6 88 88'] };

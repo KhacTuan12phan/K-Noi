@@ -809,6 +809,7 @@ bây giờ => now
 Mã chưa đúng, bạn xem lại tin mẫu => Wrong code, please check the sample message
 Mã chưa đúng, bạn xem lại tin nhắn => Wrong code, please check your messages
 Đã đăng xuất => Signed out
+Bạn đăng nhập đúng vai để vào khu này => Sign in with the right role to open this area
 Email bệnh viện => Hospital email
 Nhân viên không dùng tài khoản Google cá nhân, vì bên trong có hồ sơ người bệnh. => Staff do not use personal Google accounts, because patient files are inside.
 Chưa có tài khoản? Hỏi quản trị của bệnh viện. => No account yet? Ask your hospital administrator.

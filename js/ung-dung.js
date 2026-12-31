@@ -33,6 +33,10 @@ const dongMenu = () => {
   document.body.classList.remove('mo-menu');
   $('#nut-menu')?.setAttribute('aria-expanded', 'false');
 };
+/* Khu của vai nào thì đăng nhập vai đó mới vào được; câu chuyện của An Tâm đi qua nhiều vai nên không chặn.
+   Đây chỉ là chặn trên giao diện, dữ liệu mẫu vẫn nằm trong trang. Dữ liệu thật phải kiểm tra quyền ở máy chủ. */
+const duocVao = (x) => !VAO[x] || !!S.ke || S.tk?.vai === x;
+let veSau = ''; /* màn hình định mở trước khi bị đưa về trang đăng nhập */
 const draw = () => {
   const h = DIA_CHI_CU[location.hash.slice(1)] || location.hash.slice(1),
     vao = h.startsWith('vao-') && VAO[h.slice(4)] ? h.slice(4) : '';
@@ -46,7 +50,15 @@ const draw = () => {
     a = document.activeElement?.id,
     y = $('#scr')?.scrollTop,
     same = k === now;
-  khu = khuCua(k);
+  const x = khuCua(k);
+  if (!duocVao(x) && k !== 'mang') {
+    veSau = k;
+    history.replaceState(null, '', '#vao-' + x);
+    say('Bạn đăng nhập đúng vai để vào khu này');
+    return draw();
+  }
+  if (k !== 'dang-nhap') veSau = '';
+  khu = duocVao(x) ? x : 'duan'; /* mạng tri thức thuộc cả hai khu, chưa đăng nhập thì xem ở phần Về dự án */
   const ngang = NGANG.map((x) => $(x)?.scrollLeft);
   giongDoc.xem(k);
   $('#main').innerHTML = V[k]();
@@ -497,6 +509,7 @@ const A = {
   },
   thoat() {
     S.ke = 0;
+    if (!duocVao(khu)) location.hash = 'trang-chu';
   },
 };
 document.addEventListener('click', (e) => {
