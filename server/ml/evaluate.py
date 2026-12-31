@@ -32,13 +32,19 @@ def _scores(predicted: list[set[str]], truth: list[set[str]]) -> dict:
             "precision": round(tp / (tp + fp), 2) if tp + fp else 0.0,
             "recall": round(tp / (tp + fn), 2) if tp + fn else 0.0,
             "f1": round(f1, 2),
+            "tp": tp, "fp": fp, "fn": fn, "tn": len(truth) - tp - fp - fn,
         }
         f1s.append(f1)
     quiet = [p for p, t in zip(predicted, truth) if not t]
+    needy = [p for p, t in zip(predicted, truth) if t]
     return {
         "labels": out,
         "macro_f1": round(statistics.mean(f1s), 3),
         "false_alarm_rate": round(sum(bool(p) for p in quiet) / len(quiet), 2),
+        "false_alarms": sum(bool(p) for p in quiet),
+        "quiet": len(quiet),
+        "missed": sum(not p for p in needy),
+        "needy": len(needy),
     }
 
 
@@ -198,6 +204,22 @@ def markdown(r: dict) -> str:
         f"| **Trung bình** | | | **{vn(m['macro_f1'])}** | **{vn(b['macro_f1'])}** |",
         "",
         f"Tỷ lệ báo nhầm trên câu không có tín hiệu: mô hình {vn(m['false_alarm_rate'])}, dò từ khóa {vn(b['false_alarm_rate'])}.",
+        "",
+        "### Ma trận nhầm lẫn của mô hình",
+        "",
+        f"Mỗi dòng đếm đủ {s['test_size']} câu. Một câu có thể mang nhiều tín hiệu.",
+        "",
+        "| Tín hiệu | Bắt đúng (TP) | Báo nhầm (FP) | Bỏ sót (FN) | Đúng khi không báo (TN) |",
+        "|---|---|---|---|---|",
+        *(
+            f"| {name} | {c['tp']} | {c['fp']} | {c['fn']} | {c['tn']} |"
+            for name, c in ((name, m["labels"][key]) for key, name in signals.LABELS.items())
+        ),
+        "",
+        f"- Báo nhầm: {m['false_alarms']}/{m['quiet']} câu không có tín hiệu bị báo có ít nhất một tín hiệu.",
+        f"- Bỏ sót hoàn toàn: {m['missed']}/{m['needy']} câu có tín hiệu nhưng mô hình không báo gì.",
+        "",
+        "Số câu còn ít và nhãn chưa được người có chuyên môn rà soát.",
         "",
         "## Tra cứu quyền lợi",
         "",

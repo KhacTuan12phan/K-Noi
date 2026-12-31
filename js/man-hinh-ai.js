@@ -8,15 +8,24 @@ const TANG = [
 ];
 const DO = [
   ['Nhận ra ý muốn dừng điều trị', 'F1 0,87', 'dò từ khóa 0,45', '56 câu thử'],
-  ['Đọc cả bốn tín hiệu, tính trung bình', 'F1 0,74', 'dò từ khóa 0,60', '56 câu thử, còn báo nhầm 39% câu không có tín hiệu'],
+  ['Đọc cả bốn tín hiệu, tính trung bình', 'F1 0,74', 'dò từ khóa 0,60', '56 câu thử, còn báo nhầm 7/18 câu không có tín hiệu (39%)'],
   ['Chọn đúng điều khoản theo ngày khám', '20/20', 'tìm theo chữ 12/20', '20 tình huống, chưa tính lỗi đọc giấy tờ'],
   ['Dàn lịch bếp', '98,7%', 'lời giải tối ưu 100%', '60 lịch ngẫu nhiên, cùng số lần đổi ca'],
 ];
+/* Lấy từ server/ml/report.md, đo lại thì sửa theo. Thứ tự: bắt đúng, báo nhầm, bỏ sót, đúng khi không báo. */
+const NHAM = [
+  ['Thiếu tiền điều trị', 8, 3, 6, 39],
+  ['Khó đi lại', 10, 5, 1, 40],
+  ['Đang nặng lòng', 7, 4, 3, 42],
+  ['Có ý dừng điều trị', 10, 1, 2, 43],
+];
+const COT_NHAM = ['Tín hiệu', 'Bắt đúng', 'Báo nhầm', 'Bỏ sót', 'Đúng khi không báo'];
 
 V.ai = () =>
   H('Bên trong AI', 'Chỗ nào cần AI, chỗ nào dùng luật tính được, và phần nào của prototype là mô phỏng.') +
   `<section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến Vòng 2</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng ngữ nghĩa của cháu An Tâm</a></p></section>
  <section><h2>Kết quả đã đo</h2><table class="stack"><thead><tr><th>Việc</th><th>K-Nối</th><th>So với</th><th>Đo trên</th></tr></thead><tbody>${DO.map((r) => `<tr>${r.map((x, i) => `<td data-l="${['Việc', 'K-Nối', 'So với', 'Đo trên'][i]}">${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Câu thử và tình huống do nhóm tự soạn, chưa có lời người bệnh thật. <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/report.md">Bảng đầy đủ trên GitHub</a>.</p></section>
+ <section><h2>AI đọc lời nói sai ở đâu</h2><p>Trong 56 câu thử, mô hình <b>báo nhầm 7/18</b> câu không có tín hiệu và <b>bỏ sót hoàn toàn 7/38</b> câu có tín hiệu. Vì vậy AI chỉ gợi ý, nhân viên gọi xác nhận rồi mới cập nhật hồ sơ.</p><table class="stack"><thead><tr>${COT_NHAM.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${NHAM.map((r) => `<tr>${r.map((x, i) => `<td data-l="${COT_NHAM[i]}">${i ? x : `<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Mỗi dòng đếm đủ 56 câu, một câu có thể mang nhiều tín hiệu. Nhãn chưa được người có chuyên môn rà soát.</p></section>
  <section><h2>Từng bước dùng gì</h2><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
     [
       'Hỏi thăm',
