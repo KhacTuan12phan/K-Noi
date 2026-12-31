@@ -78,9 +78,12 @@ V['dang-nhap'] = () => {
     moi = d.moi && DK[k];
   const thu = `<button class="b vao-thu" data-a="vaothu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.800 10S4.800 4.500 10 4.500 18.200 10 18.200 10 15.200 15.500 10 15.500 1.800 10 1.800 10zM10 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z"/></svg>Vào xem thử ngay</button>`;
   const ten = '<svg class="ten-mui" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const nhanh = v.cach.length
-    ? `<p class="hoac"><span>Hoặc tiếp tục nhanh bằng</span></p><div class="hang-mxh">${v.cach
-        .map((c) => `<button class="b mxh ${c}" data-a="mxh" data-v="${c}"><img src="img/${c}.svg" alt="" width="20" height="20">${TEN_CACH[c]}</button>`)
+  /* Facebook chỉ hiện khi đã bật thật: Meta bắt xác minh doanh nghiệp mới cho người ngoài đội đăng nhập */
+  const cach = v.cach.filter((c) => c !== 'facebook' || that(c)),
+    mot = cach.length === 1;
+  const nhanh = cach.length
+    ? `<p class="hoac"><span>${mot ? 'Hoặc' : 'Hoặc tiếp tục nhanh bằng'}</span></p><div class="hang-mxh${mot ? ' mot' : ''}">${cach
+        .map((c) => `<button class="b mxh ${c}" data-a="mxh" data-v="${c}"><img src="img/${c}.svg" alt="" width="20" height="20">${mot ? 'Tiếp tục với ' : ''}${TEN_CACH[c]}</button>`)
         .join('')}</div>`
     : '';
   const chon = `<label class="o-nhap" for="chon-vai"><span>Bạn là</span><i>${net(LUONG[k].hinh)}<select id="chon-vai">${NHOM.map(([t, ds]) => `<optgroup label="${t}">${ds.map((x) => `<option value="${x}" ${x === k ? 'selected' : ''}>${LUONG[x].ten}${VIEC[x] ? ', ' + VIEC[x] : ''}</option>`).join('')}</optgroup>`).join('')}</select></i></label>`;
@@ -269,7 +272,7 @@ const demLui = () => {
 
 V['rieng-tu'] = () =>
   H('Điều khoản và quyền riêng tư', 'Bản nháp cho bản chạy thử. Trước khi dùng với người thật, bệnh viện và người có chuyên môn pháp lý cần duyệt.') +
-  `<section class="chu-dai"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><p>Với Google hoặc Facebook: tên, email và ảnh đại diện. Với số điện thoại: chính số đó. K-Nối không thấy mật khẩu, không lấy danh sách bạn bè hay danh bạ, không tự đăng bài.</p>
+  `<section class="chu-dai"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><p>Với Google: tên, email và ảnh đại diện. Với số điện thoại: chính số đó. K-Nối không thấy mật khẩu, không lấy danh sách bạn bè hay danh bạ, không tự đăng bài.</p>
 <h2>Ai thấy thông tin của ai</h2><p>Nhà hảo tâm không thấy tên, ảnh, quê quán hay ngày vào viện của người bệnh. Bếp chỉ thấy mã phiếu, số suất và loại món. Bác tài chỉ thấy tên gọi, điểm đón và loại ghế. Người bệnh không biết ai đã góp. Nhân viên công tác xã hội thấy hồ sơ để xét hỗ trợ.</p>
 <h2>Người bệnh tự quyết định</h2><p>Người bệnh tắt việc kể hoàn cảnh cho nhà hảo tâm lúc nào cũng được. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p>
 <h2>Tiền góp</h2><p>Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p>

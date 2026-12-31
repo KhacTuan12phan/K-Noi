@@ -211,6 +211,10 @@ Bấm Google thì hiện bảng chọn tài khoản của Google. Không cần t
 
 Mở tệp HTML thẳng từ máy thì Google không cho đăng nhập, phải mở bằng địa chỉ đã khai ở bước 3.
 
+## Nút Facebook đang ẩn
+
+Meta chỉ cho người ngoài đội đăng nhập khi ứng dụng gắn với doanh nghiệp đã xác minh. Có xác minh rồi thì mở Facebook trong Firebase, đổi `facebook: true` trong `js/cau-hinh.js`, nút sẽ tự hiện lại.
+
 ## Bật mã SMS thật
 
 Mã đang hiện lên như một tin nhắn mẫu. Để SMS chạy thật:

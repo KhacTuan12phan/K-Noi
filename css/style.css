@@ -4536,3 +4536,6 @@ header > .tieng + .vao-nut {
   object-fit: cover;
   vertical-align: middle;
 }
+.hang-mxh.mot {
+  grid-template-columns: minmax(0, 1fr);
+}
