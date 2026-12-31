@@ -68,6 +68,19 @@ const theLong = (c) => {
           : '<p>Anh chị gọi thấy khác thì chọn lại.</p>';
   return `<section class="long-nv" aria-label="Mức nặng lòng"><div class="ln-troi">${troi(ro ? c.dis : 5)}</div><div class="ln-chu"><h2>${ro ? `<small>${ten}</small> Mức ${thuong(MUC_LONG[m].t)}` : L.thoi ? 'Gia đình chưa muốn kể' : 'Máy chưa hiểu lời này'}</h2>${loi}</div><div class="bon-muc" role="group" aria-label="Chọn mức nặng lòng, thang 10">${MUC_LONG.map((x, i) => `<button class="m${i} ${ro && !L?.xn && i === m ? 'goi-y' : ''}" data-a="long" data-v="${i}" aria-pressed="${!!L?.xn && L.chon === i}"><b>${x.t}</b><small>${x.k}</small></button>`).join('')}</div><small class="ln-ghi">Thang 10. Máy chỉ gợi ý để biết nên gọi ai trước, không phải chẩn đoán.</small></section>`;
 };
+/* Việc còn thiếu trước khi duyệt, đặt ngay trên nút duyệt và bấm được tại chỗ, để không ai phải đoán vì sao nút đang khóa.
+   toi: bấm xong thì đưa tới chỗ đó; giu: bấm xong thì giữ nguyên chỗ đang đứng. */
+const truocDuyet = (c, chan) => {
+  const goi = goiDang(c.id),
+    nut = (a, chu, them) => `<button class="b" data-a="${a}" ${them}>${chu}</button>`,
+    viec = [
+      [c.docs, 'Đọc giấy tờ', c.gui ? nut('doc', 'Đọc 2 giấy tờ', 'data-toi="#ct .doc"') : '<small>Đang chờ gia đình gửi ảnh</small>'],
+      [c.docs && c.chk && !c.flag && !chan, 'Đối chiếu bản gốc', c.docs ? nut('toigiay', c.flag ? 'Xem chỗ cần kiểm tra' : 'Tới phần giấy tờ', `data-toi="${c.flag ? '#ct .warn' : '#ct .doc'}"`) : ''],
+      ...(S.goi.some((g) => g.id === c.id) ? [[!goi, 'Gọi cho gia đình', goi ? nut('goixong', 'Đã gọi xong', `data-v="${c.id}" data-giu="[data-a=ok]"`) : '']] : []),
+    ],
+    con = viec.filter((v) => !v[0]).length;
+  return `<div class="truoc-duyet"><b>Còn ${con} việc trước khi duyệt</b><ul>${viec.map(([xong, ten, n]) => `<li class="${xong ? 'xong' : ''}"><i>${xong ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.200 3.200L13 4.800"/></svg>' : ''}</i><span>${ten}</span>${xong ? '<small>Xong</small>' : n}</li>`).join('')}</ul></div>`;
+};
 V.ca = () => {
   const L = [...S.cases].sort((a, b) => risk(b) - risk(a)),
     c = cur(),
@@ -99,6 +112,7 @@ V.ca = () => {
     baoHan = han
       ? `<div class="warn"><b>Giấy hết hạn trước ngày vào viện</b><p>Giấy ghi hiệu lực đến ${E(c.hl)}, ngày vào viện là ${dm(hen(c.h))}. ${c.boHan ? 'Đã chọn xét gói mà không tính quyền lợi theo giấy này.' : 'Anh chị có thể xin giấy mới, sửa lại ngày nếu máy đọc sai, hoặc xét gói mà không tính quyền lợi theo giấy này.'}</p>${c.ok || c.boHan ? '' : '<button class="b" data-a="bohan">Xét gói, không tính quyền lợi này</button>'}</div>`
       : '';
+  const duDuyet = c.docs && c.chk && !c.flag && !chan && !goiDang(c.id);
   const GIAY = ` <section><div class="row sp"><h2>Giấy tờ</h2>${c.docs || !c.gui ? '' : `<button class="b p" data-a="doc">Đọc 2 giấy tờ</button>`}</div>${
       c.docs
         ? `<table class="doc"><thead><tr><th>Trường</th><th>Máy đọc được</th><th style="text-align:right">Độ chắc chắn</th></tr></thead><tbody>${[
@@ -131,7 +145,8 @@ V.ca = () => {
  ${tick('xe', 'Chuyến xe 0đ', c.km < 50 ? 'Không cần xe' : c.di < 1 ? 'Đã có người đưa' : myx ? myx.t + ', ' + pickup(c.km) : vx ? 'Còn chỗ trên xe ' + thuong(vx.t).replace('xe ', '') : 'Chưa có xe', c.km < 50 ? 'Nhà gần viện.' : (vx ? `Đón ở ${c.don}, ${thuong(dm(truoc(c.h)))}, tới viện lúc 17:00. Có sẵn phiếu cơm chiều.` : `${TUYEN[c.tuyen]} chưa có xe ${thuong(dm(truoc(c.h)))}. Đang gọi nhà xe.`) + (c.nga ? ' Cần ghế ngả.' : ''))}
  ${tick('tam', 'Người trò chuyện', tam[0], tam[1])}</div>
  ${c.ok ? tay2('thu', 'Lời nhắn đã gửi kèm', c.note || loiThu(c)) : `<label class="viet-kem"><span>Lời nhắn gửi kèm. Đây là câu gợi ý, anh chị sửa lại theo ý mình.</span><textarea class="viet" id="note" rows="2">${E(c.note || loiThu(c))}</textarea></label>`}
- <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${c.docs && c.chk && !c.flag && !chan && !goiDang(c.id) ? '' : 'disabled'}>Duyệt gói cho ${thuong(c.n)}</button><small>${c.flag && c.docs ? 'Đang khóa vì giấy tờ cần kiểm tra lại.' : chan && c.chk ? 'Đang khóa vì giấy hết hạn.' : c.docs && c.chk ? (goiDang(c.id) ? 'Gọi cho gia đình trước, bấm Đã gọi xong rồi mới duyệt.' : 'Máy chỉ gợi ý, anh chị là người quyết định.') : 'Cần đọc và đối chiếu giấy tờ trước.'}</small>`}</div></section>`;
+ ${c.ok || duDuyet ? '' : truocDuyet(c, chan)}
+ <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${duDuyet ? '' : 'disabled'}>Duyệt gói cho ${thuong(c.n)}</button><small>${duDuyet ? 'Máy chỉ gợi ý, anh chị là người quyết định.' : 'Xong các việc ở trên thì nút này mở.'}</small>`}</div></section>`;
   const DONG = ` <section><h2>Kết thúc ca</h2>${c.dong ? `<p><b>Đã đóng ca lúc ${c.dong}.</b> ${hoa(thuong(c.n))} đã vào viện đúng hẹn.</p>` : `<div class="row"><button class="b p" data-a="dongca">Đã vào viện, đóng ca</button><small>${c.den ? `Gia đình báo đã tới viện lúc ${c.den}.` : `Bấm khi người bệnh đã vào viện. Hẹn ${thuong(dm(hen(c.h)))}.`}</small></div>`}</section>`;
   return (
     H('Người cần giúp', `${S.cases.length} người có hẹn vào viện trong 5 ngày tới. Ai có điểm ưu tiên hỗ trợ cao nhất thì xếp trên cùng để gọi trước.`) +

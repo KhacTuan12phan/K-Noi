@@ -274,6 +274,8 @@ const A = {
     log('Nhân viên', c.id, 'Yêu cầu gia đình gửi lại ảnh', 1);
     say('Đã nhắn gia đình gửi lại ảnh');
   },
+  /* chỉ để đưa tới phần giấy tờ, xem data-toi ở chỗ bắt cú bấm */
+  toigiay() {},
   goixong(d) {
     goiDang(d.v).xong = gio();
     log('Nhân viên', d.v, 'Đã gọi lại cho gia đình', 1);
@@ -571,9 +573,13 @@ document.addEventListener('click', (e) => {
   if (document.body.classList.contains('mo-menu') && !e.target.closest('#nut-menu') && (!e.target.closest('.rail') || e.target.closest('.rail a, .rail button'))) dongMenu();
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled) return;
-  const k = b.dataset.a;
+  const k = b.dataset.a,
+    { toi, giu } = b.dataset,
+    cao = giu && $(giu)?.getBoundingClientRect().top;
   A[k](b.dataset);
   if (!['reset', 'sel', 'xemhs', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
+  if (toi) $(toi)?.scrollIntoView({ block: 'center' });
+  else if (giu && $(giu)) scrollBy(0, $(giu).getBoundingClientRect().top - cao);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') dongMenu();

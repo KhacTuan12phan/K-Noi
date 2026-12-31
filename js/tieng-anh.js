@@ -342,8 +342,6 @@ Duyệt gói cho {} => Approve support for {}
 Đã duyệt gói cho {} => Support approved for {}
 Gói đã duyệt. => Package approved.
 Theo dõi phần còn thiếu => Track what is still needed
-Cần đọc và đối chiếu giấy tờ trước. => Read and check the documents first.
-Gọi cho gia đình trước, bấm Đã gọi xong rồi mới duyệt. => Call the family first and press Call done, then approve.
 Máy chỉ gợi ý, anh chị là người quyết định. => The software only suggests. You decide.
 Kết thúc ca => Close the case
 Đã vào viện, đóng ca => Admitted, close case
@@ -358,7 +356,6 @@ Anh chị đã kiểm tra thế nào? => How did you check it?
 Đã kiểm tra, mở khóa => Checked, unlock
 Xin gia đình gửi lại ảnh => Ask for new photos
 Đã nhắn gia đình gửi lại ảnh => Asked the family for new photos
-Đang khóa vì giấy tờ cần kiểm tra lại. => Locked until the documents are checked again.
 Ghi vài chữ về cách kiểm tra trước khi mở khóa => Add a few words on how you checked before unlocking
 Đã mở khóa, lý do nằm trong nhật ký => Unlocked, the reason is in the log
 Ngày không có thật. Ghi theo dạng # => That date does not exist. Use the form #=
@@ -1321,7 +1318,6 @@ Anh chị có thể xin giấy mới, sửa lại ngày nếu máy đọc sai, h
 Xét gói, không tính quyền lợi này => Review without this cover
 Giấy hết hạn, xét gói không tính quyền lợi theo giấy => Document expired, package reviewed without its cover
 Còn thiếu $. Người bệnh chưa cho kể hoàn cảnh với nhà hảo tâm. => $ still needed. The patient has not agreed to share their situation with donors.
-Đang khóa vì giấy hết hạn. => Locked because the document has expired.
 <a>Đang chờ gia đình gửi lại ảnh.</> Đã nhắn lúc #. Có ảnh mới thì bấm Đọc # giấy tờ. => <a>Waiting for the family to send new photos.</> Asked at #1. When they arrive, press Read #2 documents.
 <a>Đã mở khóa lúc #.</> Lý do: {} => <a>Unlocked at #.</> Reason: {}
 Các bếp đã trả lời hết. => All kitchens have answered.
@@ -1612,4 +1608,14 @@ Dạ có ạ, K-Nối không dừng ở cuộc thi. Năm người trong đội �
 Dạ, không có gì ạ. Anh chị cần gì thêm cứ hỏi em ạ. => You're welcome. Ask me anything else you need.
 Dạ, em chào anh chị ạ. Anh chị cần hỏi gì cứ nhắn em ạ. => Hello. Ask me anything you need.
 Dạ vâng ạ. Anh chị cần gì thêm cứ hỏi em ạ. => Of course. Ask me anything else you need.
+--- Việc còn thiếu trước khi duyệt gói
+Còn # việc trước khi duyệt => # [thing|things] left before you can approve
+Đang chờ gia đình gửi ảnh => Waiting for the family's photos
+Đối chiếu bản gốc => Check against the original
+Xem chỗ cần kiểm tra => See what needs checking
+Tới phần giấy tờ => Go to the documents
+Gọi cho gia đình => Call the family
+Xong => Done
+Xong các việc ở trên thì nút này mở. => This button unlocks once the steps above are done.
+
 `);
