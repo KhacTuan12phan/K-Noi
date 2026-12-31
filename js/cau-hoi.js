@@ -28,7 +28,7 @@ const dap = (n, i) =>
     ['', 'Dạ con ghi lại rồi. Phần còn thiếu để phòng tính cùng bà. ', 'Dạ con ghi lại rồi. Chuyện tiền để phòng tính cùng bà. '],
     ['', 'Dạ, đi xe khách lúc cháu đang mệt thì cực lắm. Để phòng tìm xe cho hai bà cháu. ', 'Dạ, để phòng tìm xe cho hai bà cháu. '],
     /* 0 tới 3 là mức máy tạm xếp, không nói mức cho bà nghe; 4 là bà chưa muốn kể; 5 là máy chưa hiểu */
-    ['', '', 'Dạ con ghi lại rồi. Chị Thu sẽ hỏi thăm bà thêm. ', 'Dạ, con cảm ơn bà đã nói ra. Chị Thu sẽ gọi nói chuyện với bà. ', 'Dạ không sao đâu bà. Khi nào muốn nói thì bà bấm Gặp chị Thu. ', 'Dạ, con chuyển nguyên lời bà cho chị Thu. '],
+    ['', '', 'Dạ con ghi lại rồi. Chị Thu sẽ hỏi thăm bà thêm. ', 'Dạ, con cảm ơn bà đã nói ra. Chị Thu sẽ gọi nói chuyện với bà. ', 'Dạ không sao đâu bà. Khi nào muốn nói thì bà bấm Gặp chị Thu. ', 'Dạ, con chưa hiểu hết nên chuyển nguyên lời bà cho chị Thu. Thấy không ổn thì bà gọi 115, hoặc nhờ người thân qua liền nha. '],
   ][n]?.[i] || '';
 
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
