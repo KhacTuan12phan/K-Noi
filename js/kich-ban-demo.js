@@ -75,7 +75,7 @@ const G = [
       if (!hanh().docs) doc(hanh());
     },
     '#ct .doc',
-    'Nhân viên, bước 2',
+    'Nhân viên CTXH, bước 2',
     'Máy của nhân viên',
   ],
   [
@@ -96,7 +96,7 @@ const G = [
       if (!c.ok) duyet(c);
     },
     '.pks',
-    'Nhân viên, bước 3',
+    'Nhân viên CTXH, bước 3',
     'Máy của nhân viên',
   ],
   [
@@ -110,7 +110,7 @@ const G = [
       }
     },
     '.wk',
-    'Nhân viên, bước 4',
+    'Nhân viên CTXH, bước 4',
     'Máy của nhân viên',
   ],
   [
@@ -127,7 +127,7 @@ const G = [
       );
     },
     '.trip',
-    'Nhân viên, bước 4',
+    'Nhân viên CTXH, bước 4',
     'Máy của nhân viên',
   ],
   [
@@ -157,7 +157,7 @@ const G = [
       if (c.ok) dongCa(c);
     },
     '',
-    'Nhân viên, bước 5',
+    'Nhân viên CTXH, bước 5',
     'Máy của nhân viên',
   ],
 ];

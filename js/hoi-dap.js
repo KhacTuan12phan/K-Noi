@@ -137,8 +137,8 @@ const HOI_DAP = {
     {
       id: 'benh-vien',
       h: 'Bệnh viện muốn dùng thử?',
-      d: 'Dạ vâng ạ, đội đang tìm một khoa để chạy thử. Anh chị xem phần Nhân viên trước, thấy hợp thì để lại lời nhắn cho đội giúp em ạ.',
-      di: ['#vao-phong', 'Xem phần Nhân viên'],
+      d: 'Dạ vâng ạ, đội đang tìm một khoa để chạy thử. Anh chị xem phần Nhân viên CTXH trước, thấy hợp thì để lại lời nhắn cho đội giúp em ạ.',
+      di: ['#vao-phong', 'Xem phần Nhân viên CTXH'],
       tu: ['bệnh viện', 'khoa', 'áp dụng', 'phòng công tác xã hội muốn', 'his', 'triển khai ở', 'bệnh viện muốn', 'dùng thử', 'triển khai', 'hợp tác', 'thí điểm', 'kết nối his', 'pilot', 'partner'],
     },
   ],

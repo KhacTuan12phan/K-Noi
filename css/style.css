@@ -3172,13 +3172,53 @@ section > .nguoi {
   font-weight: 600;
   line-height: 1.3;
 }
-@media (max-width: 940px) {
-  .mo nav {
-    display: none;
-  }
+.mo nav,
+.mo nav a {
+  flex: none;
 }
 .mo nav a {
   white-space: nowrap;
+}
+.mo header > a:first-child {
+  flex: none;
+}
+.mo header .tieng {
+  margin-left: auto;
+}
+/* màn hình hẹp dần: thu logo và khoảng cách, chữ trong menu không đè lên nhau; hẹp nữa thì dùng các thẻ vai bên dưới */
+@media (max-width: 1330px) {
+  .mo header {
+    gap: 20px;
+  }
+  .mo header > .tieng + .vao-nut {
+    margin-left: 0;
+  }
+  .mo nav a {
+    padding-inline: 11px;
+  }
+  .lon {
+    height: 72px;
+  }
+}
+@media (max-width: 1200px) {
+  .mo header {
+    gap: 14px;
+  }
+  .mo nav {
+    gap: 0;
+  }
+  .mo nav a {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .lon {
+    height: 60px;
+  }
+}
+@media (max-width: 1050px) {
+  .mo nav {
+    display: none;
+  }
 }
 .doi-trai {
   margin: 0;
