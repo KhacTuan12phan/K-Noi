@@ -8,6 +8,8 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hoa = (s) => s[0].toUpperCase() + s.slice(1),
   thuong = (s) => s[0].toLowerCase() + s.slice(1),
   tenNha = (c) => (c.nha ? `${thuong(c.n)} và ${c.nha}` : (c.age < 18 ? 'mẹ ' : '') + thuong(c.n));
+/* "Anh Minh" đứng giữa câu thành "anh Minh"; tên riêng thì giữ nguyên */
+const goiThuong = (t) => (/^(Anh|Chị|Cô|Chú|Bác|Ông|Bà|Dì) /.test(t) ? thuong(t) : t);
 const so = (x) => Math.round(x).toLocaleString('vi-VN');
 const fm = (x) =>
   x <= 0

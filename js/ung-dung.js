@@ -395,7 +395,23 @@ const A = {
   gop(d) {
     gop(d.k, +d.v);
     S.ttab = 'toi';
+    S.tloai = 'tien';
     say('Đã giữ phần này cho anh chị');
+  },
+  gopsuat(d) {
+    const [i, m] = d.k.split('-').map(Number);
+    gopTienCom(i, m, +d.v);
+    S.ttab = 'toi';
+    S.tloai = 'com';
+    say('Đã giữ phần này cho anh chị');
+  },
+  /* xe nhà đi một chuyến: phòng xem giấy tờ xong mới xếp khách, y như xe của nhà xe */
+  xenha(d) {
+    const k = thieuXe().find((x) => x.tuyen === d.k);
+    S.veh.push({ id: 'X' + (S.veh.length + 1), t: `Xe ${d.v} chỗ`, own: S.tk?.vai === 'tam' ? S.tk.ten : VAO.tam.mau, tuyen: d.k, h: k.h, seat: d.v - 1, nga: 1, ok: 0, nha: 1 });
+    S.ttab = 'toi';
+    S.tloai = 'xe';
+    say('Cảm ơn anh chị. Phòng Công tác xã hội đã nhận đăng ký xe');
   },
   tin(d) {
     say(d.v);
@@ -453,11 +469,13 @@ const A = {
     S.toi[v.id] = 1;
     S.chay[v.id] = 0;
     S.viTri[v.id] = tramXe(v).length;
-    log('Xe 0đ', v.t, `Đã đưa ${daLen(v)} người tới viện`, 1);
-    say('Đã báo tới viện. Cảm ơn bác tài');
+    log(v.nha ? 'Nhà hảo tâm' : 'Xe 0đ', v.t, `Đã đưa ${daLen(v)} người tới viện`, 1);
+    say(v.nha ? 'Đã báo tới viện. Cảm ơn anh chị' : 'Đã báo tới viện. Cảm ơn bác tài');
   },
   okcom(d) {
-    S.gc[+d.v].ok = 1;
+    const x = S.gc[+d.v];
+    x.ok = 1;
+    chiaChoBep(x.i, x.m, x.n);
     log('Lịch bếp', 'Bếp nhận nấu thêm', so(S.gc[+d.v].n) + ' suất', 1);
     say('Đã nhận bữa này vào lịch bếp');
   },
@@ -466,7 +484,7 @@ const A = {
     const x = d.k === 'xe' ? S.veh.find((v) => v.id === d.v) : (d.k === 'com' ? S.gc : S.pl)[+d.v];
     if (x.ok) return;
     x.huy = 1;
-    if (d.k === 'tien') C(x.id).hold -= x.v;
+    if (d.k === 'tien' && x.id) C(x.id).hold -= x.v;
     say('Đã hủy. Phần này mở lại cho người khác góp');
   },
   copy() {

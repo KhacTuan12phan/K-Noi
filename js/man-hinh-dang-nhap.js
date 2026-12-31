@@ -3,7 +3,7 @@
 
 /* cách vào của từng vai. Màn hình có hồ sơ người bệnh thì không dùng tài khoản Google cá nhân. */
 const VAO = {
-  tam: { google: 1, o: 'sdt', mau: 'Anh Minh', loi: 'Vào để góp viện phí và xem lại biên lai.' },
+  tam: { google: 1, o: 'sdt', mau: 'Anh Minh', loi: 'Vào để góp viện phí, suất cơm, hoặc đăng ký xe nhà.' },
   bep: { google: 1, o: 'sdt', mau: 'Cô Sáu, Bếp Cổng Phụ', loi: 'Vào để nhận bữa đang thiếu và quét phiếu cơm.' },
   xe: { google: 1, o: 'sdt', mau: 'Bác Hòa, Nhà xe thiện nguyện Miền Đông', loi: 'Vào để nhận tuyến và xem danh sách đón.' },
   benh: {
@@ -19,10 +19,9 @@ const VAO = {
     vi: 'Nhân viên không dùng tài khoản Google cá nhân, vì bên trong có hồ sơ người bệnh.',
   },
 };
-const VIEC = { tam: 'góp viện phí', bep: 'nấu cơm', xe: 'đưa đón' };
 /* điều cần biết thêm khi đăng ký mới, chỉ dành cho bên đến giúp */
 const DK = {
-  tam: { o: [['ten', 'Anh chị muốn được gọi là gì?', 'Anh Minh']], sau: 'Đăng ký xong là góp được ngay. Người bệnh không biết tên anh chị.', xong: 'Khi chạy thật, anh chị góp được ngay sau bước này.' },
+  tam: { o: [['ten', 'Anh chị muốn được gọi là gì?', 'Anh Minh']], sau: 'Đăng ký xong là góp tiền được ngay. Có xe nhà thì phòng xem giấy tờ xe trước. Người bệnh không biết ai đã góp tiền.', xong: 'Khi chạy thật, anh chị góp được ngay sau bước này.' },
   bep: {
     o: [
       ['ten', 'Tên bếp', 'Bếp Cổng Phụ'],
@@ -260,7 +259,7 @@ const demLui = () => {
 V['rieng-tu'] = () =>
   H('Điều khoản và quyền riêng tư', 'Bản nháp cho bản chạy thử. Trước khi dùng với người thật, bệnh viện và người có chuyên môn pháp lý cần duyệt.') +
   `<section class="chu-dai"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><p>Với Google: tên, email và ảnh đại diện. Với số điện thoại: chính số đó. K-Nối không thấy mật khẩu, không lấy danh bạ, không đọc thư hay tệp, không tự đăng bài.</p>
-<h2>Ai thấy thông tin của ai</h2><p>Nhà hảo tâm không thấy tên, ảnh, quê quán hay ngày vào viện của người bệnh. Bếp chỉ thấy mã phiếu, số suất và loại món. Bác tài chỉ thấy tên gọi, điểm đón và loại ghế. Người bệnh không biết ai đã góp. Nhân viên công tác xã hội thấy hồ sơ để xét hỗ trợ.</p>
+<h2>Ai thấy thông tin của ai</h2><p>Nhà hảo tâm không thấy tên, ảnh, quê quán hay ngày vào viện của người bệnh. Bếp chỉ thấy mã phiếu, số suất và loại món. Bác tài chỉ thấy tên gọi, điểm đón và loại ghế. Nhà hảo tâm lấy xe nhà đi đón thì chỉ thấy như bác tài, và không được xếp chở người mình đã góp viện phí. Người bệnh không biết ai đã góp. Nhân viên công tác xã hội thấy hồ sơ để xét hỗ trợ.</p>
 <h2>Người bệnh tự quyết định</h2><p>Người bệnh tắt việc kể hoàn cảnh cho nhà hảo tâm lúc nào cũng được. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p>
 <h2>Tiền góp</h2><p>Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p>
 <h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác trong bản chạy thử chỉ nằm trong thẻ trình duyệt này, đóng thẻ là mất.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này để tải lại trang không mất, đóng thẻ là mất. Không gửi về máy chủ của K-Nối.'} Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>`;

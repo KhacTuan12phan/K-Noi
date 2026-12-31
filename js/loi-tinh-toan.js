@@ -51,6 +51,20 @@ const grid = (mv) => {
 };
 const thieu = (g) => g.flat().reduce((s, x) => s + Math.max(0, x.c - x.s), 0),
   du = (g) => g.flat().reduce((s, x) => s + Math.max(0, x.s - x.c), 0);
+/* Góp suất cơm là góp tiền gạo, thức ăn; vẫn phải có bếp nhận nấu thì bữa đó mới hết thiếu.
+   p.com = {i: ngày, m: bữa, n: số suất, nau: số suất đã có bếp nhận nấu} */
+const gopCom = () => S.pl.filter((p) => p.com && !p.huy);
+/* số suất đã có người góp tiền mà chưa có bếp nấu; chac: chỉ tính khoản bệnh viện đã nhận */
+const comChoBep = (i, m, chac = 0) => gopCom().filter((p) => p.com.i === i && p.com.m === m && (!chac || p.ok)).reduce((s, p) => s + p.com.n - p.com.nau, 0);
+const thieuCom = () => grid(S.moves).flatMap((d, i) => d.map((x, m) => ({ i, m, c: x.c, n: x.c - x.s }))).filter((x) => x.n > 0);
+/* bếp vừa được nhận nấu n suất: dùng khoản góp trước, ai góp trước tính trước */
+const chiaChoBep = (i, m, n) =>
+  gopCom().forEach((p) => {
+    if (p.com.i !== i || p.com.m !== m) return;
+    const v = Math.min(n, p.com.n - p.com.nau);
+    p.com.nau += v;
+    n -= v;
+  });
 const danLich = () => {
   const mv = [];
   for (let k = 0; k < 14; k++) {
@@ -75,6 +89,8 @@ const khach = () => [
     .map((c) => ({ ...c, r: risk({ ...c, ok: 0 }), tam: !c.ok })),
   ...EXT,
 ];
+/* đã góp viện phí cho ai thì không được xếp chở người đó, để hai bên vẫn không biết nhau */
+const daGopCho = (v, k) => !!v.nha && S.pl.some((p) => !p.huy && p.id === k.id);
 const ghepXe = () => {
   const cho = khach().sort((a, b) => b.r - a.r),
     xe = S.veh.filter((v) => !v.huy).map((v) => ({ ...v, p: [], s: 0, g: 0 })),
@@ -82,7 +98,7 @@ const ghepXe = () => {
   const con = cho.filter((k) => {
     /* mạng tri thức cho biết xe nào được phép chở, ở đây chỉ còn đếm chỗ */
     const duoc = xeCua('case:' + k.id, G).filter((x) => x.ok).map((x) => x.id),
-      v = S.ghep && xe.find((v) => duoc.includes('vehicle:' + v.id) && v.s + k.pp <= v.seat && v.g + k.nga <= v.nga);
+      v = S.ghep && xe.find((v) => duoc.includes('vehicle:' + v.id) && v.s + k.pp <= v.seat && v.g + k.nga <= v.nga && !daGopCho(v, k));
     if (!v) return true;
     v.p.push(k);
     v.s += k.pp;

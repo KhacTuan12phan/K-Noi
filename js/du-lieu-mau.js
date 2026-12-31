@@ -104,6 +104,7 @@ const init = () => ({
   vaiVao: 'tam',
   dn: { moi: 0, ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} } /* đang ở đâu trong trang đăng nhập */,
   ttab: 'thieu' /* nhà hảo tâm: đang thiếu, hay phần đã góp */,
+  tloai: 'tien' /* nhà hảo tâm đang xem cách góp nào: tien, com, xe */,
   btab: 'thieu' /* bếp: bữa thiếu, lịch của bếp, phát cơm */,
   xtab: 'thieu' /* xe: tuyến thiếu, chuyến của tôi */,
   xeXem: '',
@@ -445,5 +446,7 @@ const CA = [
   [1, 5, 0, 250],
   [0, 5, 1, 200],
 ];
+/* giá mẫu một suất cơm. Tham khảo: Quỹ Từ Tâm Đắk Lắk kêu gọi 18.000 đồng một suất trên MoMo. */
+const GIA_COM = 2e4;
 const CAU = [300, 520, 540, 530, 510, 460, 340];
 let S = init();

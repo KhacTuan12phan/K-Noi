@@ -2,12 +2,12 @@
 
 /* năm vai, năm luồng: định nghĩa lấy từ luong.js */
 V.luong = () =>
-  H('Năm vai, năm luồng', 'Người bệnh ở bên cần giúp. Nhà hảo tâm, bếp và xe ở bên đến giúp. Nhân viên công tác xã hội dùng chính, đứng giữa nối hai bên. Mỗi việc chỉ thuộc một vai.') +
+  H('Năm vai, năm luồng', 'Người bệnh ở bên cần giúp. Nhà hảo tâm, bếp và xe ở bên đến giúp. Nhân viên công tác xã hội dùng chính, đứng giữa nối hai bên. Nhà hảo tâm góp lẻ từng lần, còn bếp và nhà xe làm đều theo lịch.') +
   `<div class="cac-luong">${['benh', 'phong', 'tam', 'bep', 'xe']
     .map((k) => {
       const x = LUONG[k];
       return `<article class="luong ${k}"><header>${net(x.hinh)}<div><h2>${x.ten}</h2><small>${{ benh: 'Bên cần giúp', phong: 'Dùng chính, nối hai bên' }[k] || 'Bên đến giúp'}</small></div><a class="b" href="#${x.o}">Mở màn hình</a></header>
- <p><b>Bắt đầu khi:</b> ${thuong(x.mo)}.</p><ol>${x.buoc.map(([t, p]) => `<li><b>${t}</b><span>${p}</span></li>`).join('')}</ol><p><b>Kết thúc khi:</b> ${thuong(x.dong)}.</p><p><b>Không thấy:</b> ${thuong(x.khong)}.</p></article>`;
+ <p><b>Bắt đầu khi:</b> ${thuong(x.mo)}.</p><ol>${x.buoc.map(([t, p]) => `<li><b>${t}</b><span>${p}</span></li>`).join('')}</ol>${(x.them || []).map(([t, p]) => `<p><b>${t}:</b> ${p}</p>`).join('')}<p><b>Kết thúc khi:</b> ${thuong(x.dong)}.</p><p><b>Không thấy:</b> ${thuong(x.khong)}.</p></article>`;
     })
     .join('')}<article class="luong moi-xem"><h2>Muốn xem cả năm vai làm việc với nhau?</h2><p>Câu chuyện của An Tâm đi qua 7 bước, từ lúc hỏi thăm tới lúc vào viện. Mỗi bước ghi rõ đang ở màn hình của ai.</p><button class="b p" data-a="ke">Xem câu chuyện của An Tâm</button></article></div>
  <section><h2>Khi các vai chạm nhau</h2><table class="stack va-cham"><thead><tr><th>Tình huống</th><th>Giữa ai với ai</th><th>K-Nối xử lý</th><th>Trên web</th></tr></thead><tbody>${CHAM.map(([a, b, c, d]) => `<tr><td data-l="Tình huống"><b>${a}</b></td><td data-l="Giữa ai">${b}</td><td data-l="Xử lý">${c}</td><td data-l="Trên web">${d ? 'Đã có' : 'Chưa có'}</td></tr>`).join('')}</tbody></table></section>`;

@@ -29,10 +29,12 @@ const gop = (id, v) => {
   C(id).hold += v;
   S.pl.push({ id, v, ok: 0, t: gio(), ma: maMoi('GOP') });
 };
+const gopTienCom = (i, m, n) => S.pl.push({ com: { i, m, n, nau: 0 }, v: n * GIA_COM, ok: 0, t: gio(), ma: maMoi('GOP') });
 const khop = (i) => {
   const p = S.pl[i];
   if (p.ok || p.huy) return;
   p.ok = 1;
+  if (p.com) return log('Đối soát', 'Góp suất cơm', `Khớp ${fm(p.v)}, xuất biên lai`, 1);
   const c = C(p.id);
   c.hold -= p.v;
   c.got += p.v;
@@ -136,6 +138,7 @@ const G = [
         l = left(c) - c.hold;
       if (c.ok && l > 0) gop(c.id, l);
       S.ttab = 'toi';
+      S.tloai = 'tien';
       S.pl.forEach((p) => (p.ck = 1));
     },
     '',

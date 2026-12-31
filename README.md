@@ -46,7 +46,7 @@ Mở http://localhost:8000 để xem giao diện, http://localhost:8000/docs đ�
 | 3 | Người cần giúp | Rà quyền lợi BHYT, duyệt gói viện phí, cơm, xe, tinh thần |
 | 4 | Bếp 0đ | Dàn lại lịch nấu, suất thiếu giảm từ 2.140 còn 503 |
 | 5 | Chuyến xe 0đ | Ghép 18/26 người vào hai xe theo tuyến và ngày hẹn |
-| 6 | Nhà hảo tâm | Góp phần viện phí còn thiếu, không thấy tên và ảnh người bệnh |
+| 6 | Nhà hảo tâm | Góp viện phí, góp suất cơm hoặc đăng ký xe nhà. Góp viện phí thì không thấy tên và ảnh người bệnh |
 | 7 | Viện phí | Đối soát, xuất biên lai, so sánh hai cách ghép tiền |
 
 ## Cách K-Nối nói với người bệnh

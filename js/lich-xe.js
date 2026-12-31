@@ -107,16 +107,18 @@ const bangXe = (v) => {
     x = tinXe(v),
     toi = S.toi[v.id];
   return `<p class="tt"><b data-tt="a">${x.a}</b><span data-tt="b">${x.b}</span></p>
-<div class="tai">${mat(MAT.tai)}<div><b>Tài xế tình nguyện</b><small>${v.t}, ${v.own}</small></div></div>
+<div class="tai">${mat(MAT.tai)}<div><b>Tài xế tình nguyện</b><small>${v.t}, ${chuXe(v)}</small></div></div>
 <p class="dem"><b>${daLen(v)}/${v.s}</b> người đã lên xe</p>
 ${s ? `<h3>Đón tại ${s.t}</h3><ul>${s.p.map((k) => hangKhach(v, s, k)).join('')}</ul>` : `<p>${toi ? 'Mọi người nghỉ tại khu lưu trú, sáng hôm sau vào khám.' : 'Đã đón đủ, xe đang về viện.'}</p>`}
 <button class="b p chay" id="chay-${v.id}" data-a="chay" data-k="${v.id}">${toi ? 'Xem lại chuyến xe' : S.chay[v.id] === 1 ? 'Tạm dừng' : 'Cho xe chạy thử'}</button>`;
 };
+/* xe nhà mang tên người góp, có thể là tên tự gõ hoặc tên từ Google nên phải lọc ký tự lạ */
+const chuXe = (v) => (v.nha ? 'xe nhà của ' + E(goiThuong(v.own)) : v.own);
 const theXe = (v) => {
   const d = tramXe(v).map((s) => TOA[s.t].join(',')),
     q = encodeURIComponent,
     mo = `https://www.google.com/maps/dir/?api=1&origin=${q(d[0])}&destination=${q(VIEN.join(','))}${d[1] ? '&waypoints=' + q(d.slice(1).join('|')) : ''}&travelmode=driving`;
-  return `<article class="trip"><h2>${TUYEN[v.tuyen]}, ${thuong(dm(truoc(v.h)))}</h2><small>${v.t}, ${v.own}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small>
+  return `<article class="trip"><h2>${TUYEN[v.tuyen]}, ${thuong(dm(truoc(v.h)))}</h2><small>${v.t}, ${chuXe(v)}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small>
 <div class="theo-doi"><div class="khung"><div class="ban-do" id="bd-${v.id}" data-k="${v.id}" role="region" aria-label="Bản đồ chuyến xe ${TUYEN[v.tuyen]}"></div><span class="cham">Chạm vào bản đồ để kéo</span><b class="dong-ho" data-gio="${v.id}">${tinXe(v).gio}</b><div class="nut-bd"><button data-a="ngam" data-k="${v.id}" data-v="0">Toàn tuyến</button><button data-a="ngam" data-k="${v.id}" data-v="1">Theo xe</button></div></div><aside id="bang-${v.id}">${bangXe(v)}</aside></div>
 <div class="duoi"><a class="b" href="${mo}" target="_blank" rel="noopener">Mở chỉ đường trong Google Maps</a><small>Vị trí xe trong bản chạy thử là mô phỏng. Google Maps chỉ nhận điểm đón, không nhận tên ai.</small></div>
 <details><summary>Xem cả lịch đón và điểm danh</summary><div id="lich-${v.id}">${lichDon(v)}</div></details></article>`;

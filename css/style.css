@@ -3530,6 +3530,37 @@ main,
 .chon-xe {
   margin-bottom: 14px;
 }
+/* ba cách góp của nhà hảo tâm */
+.chon-gop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.chon-gop button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 11px 4px 9px;
+  border: 1.5px solid #f0dcb0;
+  border-radius: 20px 6px 20px 6px;
+  background: #fff;
+  color: #4d5a55;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.chon-gop svg {
+  width: 26px;
+  height: 26px;
+}
+.chon-gop button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: var(--bo);
+  color: var(--forest);
+}
 .chon-xe .b[aria-pressed='true'] {
   border-color: var(--leaf);
   background: var(--mint);

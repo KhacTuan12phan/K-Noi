@@ -159,6 +159,11 @@ V.bep = () => {
     `<div class="fig"><div><b class="${t ? 'hi' : ''}">${so(t)}</b><small>suất còn thiếu trong 7 ngày tới</small></div><div><b>${so(du(g))}</b><small>suất nấu dư</small></div><div><b>${so(CA.reduce((s, x) => s + x[3], 0))}</b><small>suất ba bếp nấu trong tuần</small></div></div>
  <div class="row" style="margin-bottom:20px">${S.moves.length ? `<button class="b" data-a="undoBep">Trở về lịch cũ</button><small>Theo lịch cũ, tuần này thiếu ${so(t0)} suất.${w ? ` Còn ${w} lời nhờ đang chờ bếp trả lời.` : ' Các bếp đã trả lời hết.'}</small>` : `<button class="b p" data-a="dan">Xếp lại lịch nấu</button><small>Tổng số suất giữ nguyên, chỉ nhờ bếp đổi ngày và bữa.</small>`}</div>
  ${S.gc.map((x, i) => (x.ok || x.huy ? '' : `<div class="note row sp" style="margin-bottom:16px"><span><b>Có bếp nhận nấu thêm:</b> ${so(x.n)} suất, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}. Giấy an toàn thực phẩm còn hạn.</span><button class="b p" data-a="okcom" data-v="${i}">Đưa vào lịch</button></div>`)).join('')}
+ ${thieuCom()
+   .map((x) => [x, comChoBep(x.i, x.m, 1)])
+   .filter(([, n]) => n)
+   .map(([x, n]) => `<div class="note" style="margin-bottom:16px"><b>Đã có tiền cho ${so(n)} suất</b>, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}, chưa có bếp nhận nấu. Bữa này đang nằm đầu màn hình của bếp.</div>`)
+   .join('')}
  <section class="wk"><div><b>Ngày</b><b>Bữa trưa</b><b>Bữa chiều</b></div>${g.map((d, i) => `<div><b>${dm(at(i + 1))}</b>${d.map(cell).join('')}</div>`).join('')}</section>
  ${
    S.moves.length
@@ -194,7 +199,7 @@ V.xe = () => {
    .filter((v) => !v.ok && !v.huy)
    .map(
      (v) =>
-       `<div class="note row sp"><span><b>Có xe mới đăng ký:</b> ${v.t}, ${thuong(TUYEN[v.tuyen])}, ${thuong(dm(truoc(v.h)))}. Giấy tờ tài xế khớp, đăng kiểm còn hạn.</span><button class="b p" data-a="okxe" data-v="${v.id}">Nhận xe này</button></div>`,
+       `<div class="note row sp"><span><b>${v.nha ? 'Có xe nhà đăng ký' : 'Có xe mới đăng ký'}:</b> ${v.nha ? `${v.t} của ${E(goiThuong(v.own))}` : v.t}, ${thuong(TUYEN[v.tuyen])}, ${thuong(dm(truoc(v.h)))}. ${v.nha ? 'Bằng lái khớp, đăng kiểm và bảo hiểm xe còn hạn.' : 'Giấy tờ tài xế khớp, đăng kiểm còn hạn.'}</span><button class="b p" data-a="okxe" data-v="${v.id}">Nhận xe này</button></div>`,
    )
    .join('')}
  <div class="row" style="margin-bottom:18px">${S.ghep ? '<button class="b" data-a="unghep">Xếp lại từ đầu</button><small>Người có điểm ưu tiên cao được xếp trước, rồi mới tính số ghế và ghế ngả.</small>' : `<button class="b p" data-a="ghep">Xếp xe cho ${khach().length} gia đình</button><small>Đã có ${S.veh.filter((v) => v.ok).length} xe nhận chạy. Xếp xong sẽ thấy xe trên bản đồ và điểm danh được từng người.</small>`}</div>
@@ -208,7 +213,7 @@ V.xe = () => {
          )
          .join(
            '',
-         )}</ul>${S.ghep ? '<p class="s" style="margin-top:10px">Tuyến thiếu xe đã hiện ở màn hình Xe 0đ, mục Tuyến thiếu xe.</p>' : ''}`
+         )}</ul>${S.ghep ? '<p class="s" style="margin-top:10px">Tuyến thiếu xe đã hiện ở màn hình của Xe 0đ và của nhà hảo tâm có xe nhà.</p>' : ''}`
      : '<p>Mọi gia đình đã có chỗ.</p>'
  }</section>
  <section><h2>Trước khi xe chạy</h2><ul class="mv"><li>Khoa điều trị xác nhận người bệnh đủ sức đi đường</li><li>Bác tài chỉ biết tên gọi, điểm đón và loại ghế, không biết bệnh</li><li>Quá 15 phút chưa thấy khách ở điểm đón thì phòng gọi cho gia đình</li></ul></section>`
@@ -222,7 +227,7 @@ V['vien-phi'] = () => {
       'Tiền góp vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. Ở đây chỉ đối chiếu từng khoản.',
     ) +
     `<div class="fig"><div><b>${fm(S.quy)}</b><small>quỹ bệnh viện còn lại</small></div><div><b>${fm(S.cases.filter((c) => c.ok).reduce((t, c) => t + left(c), 0))}</b><small>còn thiếu ở các ca đã duyệt</small></div><div><b>${S.pl.filter((p) => !p.ok && !p.huy).length}</b><small>khoản chờ kế toán xác nhận</small></div></div>
- <section><h2>Đối chiếu từng khoản</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ${p.id}, lúc ${p.t}<br><small>Nội dung chuyển khoản: ${p.ma}</small></span>${p.huy ? '<span><b>Người góp đã hủy</b></span>' : p.ok ? `<span><b>Đã khớp</b><br><small>Biên lai BL-${String(1041 + i)}</small></span>` : `<button class="b p" data-a="khop" data-v="${i}">Bệnh viện đã nhận tiền</button>`}</li>`).join('')}</ul>` : '<p>Chưa có khoản mới. Nhà hảo tâm góp thì khoản đó hiện ở đây để kế toán đối chiếu.</p>'}</section>`
+ <section><h2>Đối chiếu từng khoản</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ${p.com ? `${so(p.com.n)} suất cơm ${GH[p.com.m]} ${thuong(dm(at(p.com.i + 1)))}` : p.id}, lúc ${p.t}<br><small>Nội dung chuyển khoản: ${p.ma}</small>${p.com ? '<br><small>Chỉ dùng cho suất ăn, không trộn với viện phí</small>' : ''}</span>${p.huy ? '<span><b>Người góp đã hủy</b></span>' : p.ok ? `<span><b>Đã khớp</b><br><small>Biên lai BL-${String(1041 + i)}</small></span>` : `<button class="b p" data-a="khop" data-v="${i}">Bệnh viện đã nhận tiền</button>`}</li>`).join('')}</ul>` : '<p>Chưa có khoản mới. Nhà hảo tâm góp thì khoản đó hiện ở đây để kế toán đối chiếu.</p>'}</section>`
   );
 };
 
@@ -240,6 +245,7 @@ const rep = () => {
     b: S.cases.reduce((s, c) => s + (c.benOn ? c.ben : 0), 0),
     d: o.filter((c) => !left(c)).length,
     v: o.filter((c) => c.dong).length,
+    cm: gopCom().filter((p) => p.ok).reduce((s, p) => s + p.com.n, 0),
   };
 };
 V['bao-cao'] = () => {
@@ -263,7 +269,7 @@ V['bao-cao'] = () => {
 
 Đến ${thuong(dm(T0))}, phòng Công tác xã hội đã duyệt gói hỗ trợ cho ${r.o.length} người bệnh ung thư, trong đó ${r.d} người đã đủ viện phí cho đợt điều trị này.
 
-Quỹ bệnh viện đã chi ${fm(r.f)}, nhà hảo tâm góp ${fm(r.g)}.${r.b ? ` Rà lại bảo hiểm y tế, chúng tôi tìm thêm được khoảng ${fm(r.b)} quyền lợi, đang chờ xác nhận.` : ''} Các bếp 0đ đã nhận nấu ${so(r.su)} suất cơm${r.ng ? `, và các chuyến xe 0đ có chỗ cho ${r.ng} người bệnh và người nhà` : ''}.
+Quỹ bệnh viện đã chi ${fm(r.f)}, nhà hảo tâm góp ${fm(r.g)}.${r.cm ? ` Nhà hảo tâm góp thêm tiền cho ${so(r.cm)} suất cơm.` : ''}${r.b ? ` Rà lại bảo hiểm y tế, chúng tôi tìm thêm được khoảng ${fm(r.b)} quyền lợi, đang chờ xác nhận.` : ''} Các bếp 0đ đã nhận nấu ${so(r.su)} suất cơm${r.ng ? `, và các chuyến xe 0đ có chỗ cho ${r.ng} người bệnh và người nhà` : ''}.
 
 Khoản nào cũng có biên lai để đối chiếu. Tên người bệnh được giữ kín, đúng như chúng tôi đã hứa với họ.
 
