@@ -5094,7 +5094,14 @@ header > .tieng + .vao-nut {
   }
 }
 
-/* khung Hỗ trợ 24/7 */
+/* khung Hỗ trợ 24/7. Màu bình minh: kem, đào, hồng, cùng một bông hoa đào như trên cành của An Tâm */
+:root {
+  --ht-mau: linear-gradient(100deg, #fff1dc, #ffd0b0 55%, #ffb09c);
+  --ht-tron: radial-gradient(circle at 32% 24%, #fffaf0, #ffd9b8 55%, #ffb39c);
+  --ht-chu: #0e4a40;
+  --ht-phu: #35564d;
+  --ht-bong: #7a2f1890;
+}
 #ht-nut {
   position: fixed;
   z-index: 5;
@@ -5102,30 +5109,31 @@ header > .tieng + .vao-nut {
   bottom: calc(var(--ke, 0px) + 20px);
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 62px;
-  padding: 6px 22px 6px 7px;
+  gap: 13px;
+  padding: 7px 25px 7px 7px;
   border: 0;
-  border-radius: 31px 31px 10px 31px;
+  border-radius: 40px;
   background: var(--ht-mau);
   color: var(--ht-chu);
   font: inherit;
-  font-size: 17px;
-  line-height: 1.15;
+  text-align: left;
   cursor: pointer;
   box-shadow:
-    0 0 0 2.5px #fff,
-    0 16px 32px -10px var(--ht-bong);
+    0 0 0 2px #ffffffd9,
+    0 14px 30px -12px var(--ht-bong),
+    0 3px 8px -3px #7a2f1840;
 }
-:root {
-  --ht-mau: linear-gradient(120deg, #ffd98a, #f7b93e);
-  --ht-chu: #0e4a40;
-  --ht-bong: #7a5206b3;
+#ht-nut b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
 }
-#ht-nut:hover {
-  filter: saturate(1.12) brightness(1.03);
+#ht-nut small {
+  display: block;
+  color: var(--ht-phu);
+  font-size: 13.5px;
+  line-height: 1.3;
 }
-/* bóng thoại trắng có chữ K trái tim */
 .ht-k {
   --kt1: #0e4a40;
   --kt2: #2f9e78;
@@ -5135,19 +5143,32 @@ header > .tieng + .vao-nut {
   display: grid;
   place-items: center;
   flex: none;
-  width: 50px;
-  height: 50px;
-  border-radius: 25px 25px 25px 8px;
-  background: #fff;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fffdf9;
 }
 .ht-k svg {
-  width: 23px;
-  height: 32px;
-  margin-left: 2px;
+  width: 26px;
+  height: 37px;
+  margin-left: 3px;
+}
+.ht-k .ht-hoa {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  overflow: visible;
 }
 #ht header .ht-k {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
+}
+#ht header .ht-k > svg:first-child {
+  width: 23px;
+  height: 33px;
 }
 .ht-mat .duan {
   --kt1: #fff;
@@ -5155,26 +5176,9 @@ header > .tieng + .vao-nut {
   --kt3: #66bd9b;
   --kt4: #ff9a7d;
 }
-#ht-nut .ht-k::after,
-#ht header small::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #5fe0a4;
-}
-#ht-nut .ht-k::after {
-  position: absolute;
-  right: -4px;
-  top: -3px;
-  width: 14px;
-  height: 14px;
-  border: 2.5px solid #fff;
-  background: #12a35f;
-}
 .mo-ht #ht-nut,
 .mo-menu #ht-nut {
-  display: none;
+  visibility: hidden; /* không dùng display để bông hoa khỏi nở lại mỗi lần đóng khung */
 }
 #ht {
   position: fixed;
@@ -5203,8 +5207,8 @@ header > .tieng + .vao-nut {
   align-items: center;
   gap: 13px;
   padding: 14px 12px 14px 18px;
-  background: var(--dai-nut);
-  color: #fff;
+  background: var(--ht-mau);
+  color: var(--ht-chu);
 }
 #ht header div {
   flex: 1;
@@ -5216,23 +5220,24 @@ header > .tieng + .vao-nut {
   line-height: 1.25;
 }
 #ht header small {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #d7f3e6;
+  display: block;
+  color: var(--ht-phu);
   font-size: 13.5px;
 }
 #ht header button {
+  display: grid;
+  place-items: center;
+  padding: 0;
   width: 44px;
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #ffffff24;
+  background: #ffffff8c;
   color: inherit;
   cursor: pointer;
 }
 #ht header button:hover {
-  background: #ffffff40;
+  background: #fff;
 }
 #ht header button svg,
 .ht-hai svg,
@@ -5475,41 +5480,57 @@ header > .tieng + .vao-nut {
   outline: 3px solid #eeb548;
   outline-offset: 2px;
 }
-/* trong màn hình làm việc thì nút xếp dọc cho hẹp, không che điện thoại và bảng số; chữ vẫn còn */
+/* trong màn hình làm việc thì nút thu lại thành mặt trời nhỏ, chữ nằm ngay dưới, để không che điện thoại và bảng số */
 @media (min-width: 761px) and (max-width: 1500px) {
-  .o-vao #ht-nut,
-  .khu-gon #ht-nut,
-  .khu-lam #ht-nut {
-    right: 14px;
-    padding: 6px 6px 8px;
-    flex-direction: column;
-    gap: 5px;
-    width: 72px;
-    min-height: 0;
-    font-size: 13.5px;
-    text-align: center;
-    border-radius: 31px 31px 10px 31px;
+  :is(.o-vao, .khu-gon, .khu-lam) #ht-nut {
+    right: 12px;
+    display: grid;
+    justify-items: center;
+    gap: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 34px 34px 16px 16px;
+  }
+  :is(.o-vao, .khu-gon, .khu-lam) #ht-nut small {
+    display: none;
+  }
+  :is(.o-vao, .khu-gon, .khu-lam) #ht-nut .ht-k {
+    width: 60px;
+    height: 60px;
+    background: var(--ht-tron);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 12px 24px -10px var(--ht-bong);
+  }
+  :is(.o-vao, .khu-gon, .khu-lam) #ht-nut b {
+    position: relative;
+    margin-top: -8px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px -4px #7a2f1880;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   #ht {
     animation: ht-len 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
   }
-  /* chấm xanh tỏa nhẹ ba lần lúc mới vào trang rồi thôi */
-  #ht-nut .ht-k::after {
-    animation: ht-toa 1.6s ease-out 1.2s 3;
+  /* bông hoa nở một lần lúc mới vào trang; chạm vào nút thì khẽ xoay */
+  #ht-nut .ht-hoa {
+    animation: ht-no 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.9s backwards;
+    transition: transform 0.6s ease-out;
   }
-  @keyframes ht-toa {
+  #ht-nut:hover .ht-hoa {
+    transform: rotate(72deg);
+  }
+  @keyframes ht-no {
     from {
-      box-shadow: 0 0 0 0 #12a35f99;
+      transform: scale(0) rotate(-140deg);
     }
-    to {
-      box-shadow: 0 0 0 13px #12a35f00;
-    }
-  }
-  #ht-nut:hover .tim {
-    animation: ht-dap 0.8s ease-in-out;
-    transform-box: fill-box;
   }
   @keyframes ht-len {
     from {
@@ -5517,32 +5538,40 @@ header > .tieng + .vao-nut {
       transform: translateY(18px);
     }
   }
-  @keyframes ht-dap {
-    30%,
-    70% {
-      opacity: 0.55;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
 }
 @media (max-width: 760px) {
   #ht-nut {
-    right: 10px;
     bottom: calc(var(--day) + var(--ke, 0px) + 12px);
-    padding: 6px 6px 8px;
-    flex-direction: column;
-    gap: 5px;
-    width: 66px;
-    min-height: 0;
-    font-size: 13px;
-    text-align: center;
-    border-radius: 31px 31px 10px 31px;
+    right: 8px;
+    display: grid;
+    justify-items: center;
+    gap: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 34px 34px 16px 16px;
+  }
+  #ht-nut small {
+    display: none;
   }
   #ht-nut .ht-k {
-    width: 46px;
-    height: 46px;
+    width: 54px;
+    height: 54px;
+    background: var(--ht-tron);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 12px 24px -10px var(--ht-bong);
+  }
+  #ht-nut b {
+    position: relative;
+    margin-top: -8px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px -4px #7a2f1880;
   }
   #ht {
     right: 8px;

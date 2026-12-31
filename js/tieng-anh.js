@@ -1376,6 +1376,7 @@ Người xác nhận => Confirmed by
 --- Khung hỗ trợ
 Hỗ trợ # => Help #
 Đóng khung hỗ trợ => Close the help box
+Bạn cần gì cứ hỏi => Ask us anything
 Trợ lý tự động, trả lời ngay => Automatic, answers at once
 Nguy cấp, gọi # => Emergency: call #=
 Gặp người thật => Reach a person

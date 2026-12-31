@@ -3,6 +3,7 @@
 
 /* chữ K có trái tim, cùng nét với biểu tượng của K-Nối */
 const K_TIM = '<svg viewBox="-2 -4 76 108" aria-hidden="true"><rect width="18" height="100" rx="9" fill="var(--kt1)"/><path d="M20.5 49C20 24 36 3 69 -1C65 24 46 43 20.5 50Z" fill="var(--kt2)"/><path d="M20.5 51C20 76 36 97 69 101C65 76 46 57 20.5 50Z" fill="var(--kt3)"/><g class="tim" fill="var(--kt4)" transform="translate(51 50) scale(1.300)"><path d="M0 0Q7.700 -.4 15.300 1A7.300 7.300 0 1 0 10.400 -11.300Q5.900 -5 0 0Z"/><path d="M0 0Q5.900 5 10.400 11.300A7.300 7.300 0 1 0 15.300 -1Q7.700 .4 0 0Z"/><path d="M0 0L17-5V5Z"/></g></svg>';
+const HOA_NHO = '<svg class="ht-hoa" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#hoa"/></svg>';
 const HO_TRO = (() => {
   const VAI = ['benh', 'tam', 'bep', 'xe', 'phong'];
   let mo = 0,
@@ -15,12 +16,12 @@ const HO_TRO = (() => {
   nut.type = 'button';
   nut.setAttribute('aria-controls', 'ht');
   nut.setAttribute('aria-expanded', 'false');
-  nut.innerHTML = `<span class="ht-k">${K_TIM}</span><b>Hỗ trợ 24/7</b>`; /* cỡ gọn thì chữ xuống hai dòng, không giấu đi */
+  nut.innerHTML = `<span class="ht-k">${K_TIM}${HOA_NHO}</span><span><b>Hỗ trợ 24/7</b><small>Bạn cần gì cứ hỏi</small></span>`; /* cỡ gọn vẫn giữ chữ "Hỗ trợ 24/7" */
   o.id = 'ht';
   o.hidden = true;
   o.setAttribute('role', 'dialog');
   o.setAttribute('aria-label', 'Hỗ trợ 24/7');
-  o.innerHTML = `<header><span class="ht-k">${K_TIM}</span><div><b>Hỗ trợ 24/7</b><small>Trợ lý tự động, trả lời ngay</small></div><button type="button" data-ht="dong" aria-label="Đóng khung hỗ trợ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header>
+  o.innerHTML = `<header><span class="ht-k">${K_TIM}${HOA_NHO}</span><div><b>Hỗ trợ 24/7</b><small>Trợ lý tự động, trả lời ngay</small></div><button type="button" data-ht="dong" aria-label="Đóng khung hỗ trợ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header>
 <div class="ht-hai"><a href="tel:115"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.500 4L7.500 8.500c1 2 2 3 4 4L13 10.500l4 1.500v3c0 1-1 2-2 2C8.500 16.500 3.500 11.500 3 5c0-1 1-2 2-2z"/></svg>Nguy cấp, gọi 115</a><button type="button" data-ht="nguoi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 9.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM3.500 17c.5-3.500 3-5 6.500-5s6 1.500 6.500 5"/></svg>Gặp người thật</button></div>
 <div class="ht-tin" role="log" aria-live="polite" tabindex="0" aria-label="Các câu đã hỏi và trả lời"></div>
 <div class="ht-goi" role="group" aria-label="Câu hay hỏi"></div>
