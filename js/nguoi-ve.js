@@ -10,6 +10,9 @@ const NGUOI = (() => {
     dau = (x, y, rx = 20, ry = 23, m = da) => `<ellipse cx="${x - rx}" cy="${y + 2}" rx="3.500" ry="5" fill="${daDam}"/><ellipse cx="${x + rx}" cy="${y + 2}" rx="3.500" ry="5" fill="${daDam}"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${m}"/>`,
     co = (x, y) => `<path d="M${x - 9} ${y}h18v14q-9 9-18 0z" fill="${daDam}"/>`,
     vai = (x, y, w, h, m) => `<path d="M${x - w} ${y + h}C${x - w} ${y + h * 0.3} ${x - w * 0.62} ${y} ${x} ${y}S${x + w} ${y + h * 0.3} ${x + w} ${y + h}Z" fill="${m}"/>`;
+  /* logo thật của K-Nối trên ngực trái: bác tài thêu chỉ sáng, cô bếp là miếng vải trắng may lên tạp dề */
+  const AO_TOI = '--k1:#fff;--k2:#ffb49e;--k3:#c4f0da;--k4:#93dcbb',
+    AO_SANG = '--k1:#0e4a40;--k2:#e8674a;--k3:#2f9e78;--k4:#17785c';
   const khung = (w, h, b) => `<svg class="nguoi-ve" viewBox="0 0 ${w} ${h}" aria-hidden="true">${b}</svg>`;
   return {
     /* bà nhắm mắt vì không còn thấy đường, quàng khăn rằn; An Tâm đội mũ len, cầm nhành đào */
@@ -48,13 +51,14 @@ const NGUOI = (() => {
       <g transform="rotate(8 108 82)"><path d="M90 52h34v54l-5.700-4-5.600 4-5.700-4-5.700 4-5.600-4-5.700 4z" fill="#fff"/><path d="M97 78h20M97 85h20M97 92h12" stroke="#d9cdbb" stroke-width="2.600" stroke-linecap="round"/><path d="M107 72c-5-3-7-5.500-7-8 0-3.500 5-4.500 7-1.300 2-3.200 7-2.200 7 1.300 0 2.500-2 5-7 8z" fill="#e8674a"/></g>
       <path d="M84 130c0-12 4-20 10-26l12 6c-4 6-6 12-6 20z" fill="#0b3d34"/><ellipse cx="101" cy="105" rx="9" ry="8" fill="${da}"/>`,
     ),
-    /* cô bếp trao tô cơm nóng, hơi bốc lên thành trái tim */
+    /* cô bếp trao tô cơm nóng, hơi bốc lên thành trái tim; tạp dề có logo */
     bep: khung(
       140,
       130,
-      `${co(56, 64)}${vai(56, 80, 48, 50, '#fff')}<path d="M40 88q16 10 32 0v42H40z" fill="#e8674a"/><path d="M42 90L50 78M70 90l-8-12" stroke="#e8674a" stroke-width="4"/><ellipse cx="56" cy="47" rx="23.500" ry="22" fill="#3a2f2b"/><circle cx="79" cy="65" r="8" fill="#3a2f2b"/><path d="M75 61q5-2 8 2" fill="none" stroke="#5d4c45" stroke-width="1.500" stroke-linecap="round"/>${dau(56, 47, 20, 23)}<circle cx="35.5" cy="55.500" r="1.900" fill="#eeb548"/><circle cx="76.5" cy="55.500" r="1.900" fill="#eeb548"/>
+      `${co(56, 64)}${vai(56, 80, 48, 50, '#fff')}<path d="M38 88q18 10 36 0v42H38z" fill="#e8674a"/><path d="M40.200 90L50 78M71.800 90L62 78" stroke="#e8674a" stroke-width="4"/><ellipse cx="56" cy="47" rx="23.500" ry="22" fill="#3a2f2b"/><circle cx="79" cy="65" r="8" fill="#3a2f2b"/><path d="M75 61q5-2 8 2" fill="none" stroke="#5d4c45" stroke-width="1.500" stroke-linecap="round"/>${dau(56, 47, 20, 23)}<circle cx="35.5" cy="55.500" r="1.900" fill="#eeb548"/><circle cx="76.5" cy="55.500" r="1.900" fill="#eeb548"/>
       <path d="M36 38C28 32 28 16 40 14c4-10 28-10 32 0 12 2 12 18 4 24-6-3-13-4-20-4s-14 1-20 4z" fill="#fff"/><path d="M47 11q-2 6 0 12M65 11q2 6 0 12" fill="none" stroke="#d9e8e1" stroke-width="1.600" stroke-linecap="round"/><path d="M35.5 41c0-6 9-9.500 20.500-9.500s20.500 3.500 20.500 9.500c-6-2.500-13-3.500-20.500-3.500s-14.500 1-20.500 3.500z" fill="#cfe8dc"/><path transform="translate(56 24.5) scale(0.92)" d="M0 5c-5-3.200-7.200-5.800-7.200-8.400 0-3.700 5.200-4.700 7.200-1.300 2-3.400 7.200-2.400 7.200 1.300C7.200-.8 5 1.800 0 5z" fill="#e8674a"/>
       ${mat2(56, 50)}<path d="M44.5 44.500q3.500-2.200 7-.4M60.5 44.100q3.500-1.800 7 .4" fill="none" stroke="#6a5048" stroke-width="1.300" stroke-linecap="round"/>${cuoi(56, 59, 6)}${ma(56, 57, 12.500)}
+      <rect x="53.500" y="95.500" width="18.600" height="10.200" rx="2.400" fill="#fff"/><g transform="translate(55 99.1) scale(0.0511)" style="${AO_SANG}"><use href="#lk"/></g>
       <path d="M96 66q-5-5 0-10M116 66q5-5 0-10" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".85"/><path transform="translate(106 58) scale(1.5)" d="M0 5c-5-3.200-7.200-5.800-7.200-8.400 0-3.700 5.200-4.700 7.200-1.300 2-3.400 7.200-2.400 7.200 1.300C7.200-.8 5 1.800 0 5z" fill="#e8674a"/>
       <path d="M85 90c0-13 9-19 21-19s21 6 21 19z" fill="#fffaf0"/><path d="M92 80q3-3 6-1M104 76q3-2 6 0M99 85q3-2 5 0" fill="none" stroke="#ecdfc8" stroke-width="1.500" stroke-linecap="round"/><path d="M110 90c-1-8 4-13 13-12 4 3 5 7 4.500 12z" fill="#2f9e78"/><circle cx="115" cy="81" r="5" fill="#fff"/><circle cx="115" cy="81" r="2.700" fill="#eeb548"/><path d="M86 90c0-5 3-9 7-10 3 2 4 6 3 10z" fill="#e8874a"/>
       <path d="M81 89h50c0 14-9 24-19 25h-12c-10-1-19-11-19-25z" fill="#0e4a40"/><rect x="79" y="87" width="54" height="5.500" rx="2.700" fill="#17785c"/><path d="M85 98.5q21 6 42 0" fill="none" stroke="#6fc3a0" stroke-width="2.200" stroke-linecap="round"/>
@@ -68,8 +72,9 @@ const NGUOI = (() => {
       <path d="M50.500 34c-1.500 5-1 9 0 13 2-2 3-6 3-10zM89.500 34c1.500 5 1 9 0 13-2-2-3-6-3-10z" fill="#4a4340"/><path d="M49 35C47 16 56 7 70 7s23 9 21 28c-6-3-13-4.500-21-4.500S55 32 49 35z" fill="#0e4a40"/><path d="M70 7v24M58 10c-3 6-4 13-3.500 21M82 10c3 6 4 13 3.500 21" fill="none" stroke="#0a3a32" stroke-width="1.200"/><circle cx="70" cy="7" r="2.200" fill="#0a3a32"/><circle cx="70" cy="20" r="6" fill="#fff"/><path d="M70 24c-3-1.900-4.300-3.500-4.300-5 0-2.200 3.100-2.800 4.300-.8 1.200-2 4.300-1.400 4.300.8 0 1.500-1.300 3.100-4.300 5z" fill="#e8674a"/>
       <path d="M52 39.500c5-3.500 11-5 18-5s13 1.500 18 5l-1 3c-5-3-11-4.200-17-4.200s-12 1.200-17 4.200z" fill="#c98f6b" opacity=".45"/><path d="M45.500 38C49 31.500 59 28 70 28s21 3.500 24.500 10c.8 1.700-.8 3.200-2.600 2.600C85 37.800 78 36.500 70 36.500s-15 1.300-21.900 4.100c-1.800.6-3.400-.9-2.600-2.600z" fill="#0b3329"/>
       ${mat2(70, 48)}<path d="M58.500 42.800q3.500-1.600 7 0M74.500 42.800q3.500-1.600 7 0" fill="none" stroke="#4a4340" stroke-width="1.800" stroke-linecap="round"/>${ma(70, 54.500, 12.500)}<path d="M70 54.500c-3-2.200-7-1.500-9.500 2.500 3.500 1.400 7 1.200 9.500-.3 2.500 1.500 6 1.700 9.500.3-2.500-4-6.500-4.700-9.500-2.500z" fill="#5d534f"/>${cuoi(70, 60.500, 4)}
-      <circle cx="70" cy="128" r="30" fill="none" stroke="#1d2b2a" stroke-width="7"/><path d="M44 126h52" stroke="#1d2b2a" stroke-width="6"/><circle cx="70" cy="126" r="8" fill="#e8674a"/>
-      <ellipse cx="45" cy="111" rx="9" ry="8" fill="#e9b993"/><ellipse cx="95" cy="111" rx="9" ry="8" fill="#e9b993"/>`,
+      <g transform="translate(83.5 92) scale(0.0647)" style="${AO_TOI}"><use href="#lk"/></g>
+      <circle cx="70" cy="132" r="30" fill="none" stroke="#1d2b2a" stroke-width="7"/><path d="M44 129h52" stroke="#1d2b2a" stroke-width="6"/><circle cx="70" cy="129" r="8" fill="#e8674a"/>
+      <ellipse cx="45" cy="115" rx="9" ry="8" fill="#e9b993"/><ellipse cx="95" cy="115" rx="9" ry="8" fill="#e9b993"/>`,
     ),
   };
 })();
