@@ -205,7 +205,7 @@ Tệp đọc sẵn hiện nay tạo bằng Piper với giọng VAIS1000 (CC BY 4
 Bấm Google thì hiện bảng chọn tài khoản của Google. Không cần thẻ thanh toán, không cần client secret. **Đã bật ngày 31/12/2026** cho https://knoi.io.vn, dự án Google Cloud `K-Noi` (k-noi-519402). Các bước dưới đây dùng khi cần tạo lại:
 
 1. Vào console.cloud.google.com, tạo dự án, ví dụ `K-Noi`.
-2. Google Auth Platform: điền tên ứng dụng, email hỗ trợ, chọn **External**. Ở mục **Audience**, bấm **Publish app**.
+2. Google Auth Platform: điền tên ứng dụng, email hỗ trợ, chọn **External**. Ở **Branding** ghi trang chủ `https://knoi.io.vn` và trang riêng tư `https://knoi.io.vn/rieng-tu.html` (Google không nhận đường dẫn có dấu #). Ở **Audience** bấm **Publish app**.
 3. Mục **Clients**, tạo client loại **Web application**. Ở **Authorized JavaScript origins** thêm `https://knoi.io.vn` và `http://localhost:8000` để thử trên máy.
 4. Chép **Client ID** vào `google` trong `js/cau-hinh.js`. Mã này công khai được. Không chép client secret.
 
