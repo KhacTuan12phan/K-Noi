@@ -6,7 +6,7 @@ const test = require('node:test'),
   fs = require('fs'),
   path = require('path'),
   vm = require('vm');
-const { timDap, HOI_DAP, CHAN } = vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'hoi-dap.js'), 'utf8') + '\n;({ timDap, HOI_DAP, CHAN })');
+const { timDap, HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC } = vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'hoi-dap.js'), 'utf8') + '\n;({ timDap, HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC })');
 const la = (cau, vai) => {
   const r = timDap(cau, vai);
   return r.c?.id || r.loai;
@@ -256,6 +256,7 @@ test('câu thường ngày tìm đúng lời đáp', () => {
     'benh-vien': ['bệnh viện muốn hợp tác thí điểm'],
     'la-gi': ['K-Nối là gì', 'giới thiệu về trang này'],
     khac: ['khác gì kêu gọi trên mạng'],
+    'sau-thi': ['thi xong có làm tiếp không', 'dự án này chỉ để thi hả', 'khi nào triển khai thật', 'sau cuộc thi thì sao'],
     'that-mo-phong': ['phần nào chạy thật', 'có dùng VNPT không, chạy thật hay mô phỏng'],
     doi: ['ai làm ra trang này', 'đội ngũ gồm ai'],
     nguoi: ['tôi muốn gặp người thật', 'cho xin hotline', 'liên hệ sao'],
@@ -272,4 +273,18 @@ test('mỗi câu trên nút phải ra đúng lời đáp của nó', () => {
   for (const ds of Object.values(HOI_DAP)) for (const x of ds) assert.ok(x.d.length < 330, x.id + ' quá dài');
   const ids = [...Object.values(HOI_DAP).flat(), ...CHAN].map((x) => x.id);
   assert.equal(new Set(ids).size, ids.length);
+});
+test('chào hỏi, cảm ơn thì đáp lễ phép, không đẩy tới 115', () => {
+  const B = { chao: ['chào em', 'xin chào', 'hello', 'alo'], 'cam-on': ['cảm ơn em nhiều nha', 'cảm ơn', 'thank you so much', 'cam on em'], vang: ['dạ', 'ok em', 'vâng ạ', 'hiểu rồi'] };
+  for (const [id, ds] of Object.entries(B)) for (const c of ds) assert.equal(la(c), id, c);
+  /* có thể là lời nguy: không được đáp như chào hỏi thường */
+  for (const c of ['tạm biệt mọi người', 'cảm ơn mọi người đã thương tôi', 'chào mọi người tôi đi đây', 'cảm ơn đời']) assert.ok(!XA_GIAO.some((x) => x.id === la(c)), c);
+});
+test('lời đáp nào cũng dạ thưa, xưng em, gọi anh chị', () => {
+  const L = [...Object.values(HOI_DAP).flat(), ...CHAN, ...XA_GIAO].map((x) => x.d);
+  for (const d of [...L, KHONG_CHAC]) {
+    assert.match(d, /^Dạ/, d);
+    assert.match(d, /(ạ|nha)\.$/, d);
+    assert.doesNotMatch(d, /(^|[ .])[Bb]ạn /, d);
+  }
 });

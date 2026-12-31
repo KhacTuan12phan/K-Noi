@@ -16,7 +16,7 @@ const HO_TRO = (() => {
   nut.type = 'button';
   nut.setAttribute('aria-controls', 'ht');
   nut.setAttribute('aria-expanded', 'false');
-  nut.innerHTML = `<span class="ht-k">${K_TIM}${HOA_NHO}</span><span><b>Hỗ trợ 24/7</b><small>Bạn cần gì cứ hỏi</small></span>`; /* cỡ gọn vẫn giữ chữ "Hỗ trợ 24/7" */
+  nut.innerHTML = `<span class="ht-k">${K_TIM}${HOA_NHO}</span><span><b>Hỗ trợ 24/7</b><small>Anh chị cứ hỏi ạ</small></span>`; /* cỡ gọn vẫn giữ chữ "Hỗ trợ 24/7" */
   o.id = 'ht';
   o.hidden = true;
   o.setAttribute('role', 'dialog');
@@ -25,17 +25,17 @@ const HO_TRO = (() => {
 <div class="ht-hai"><a href="tel:115"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.500 4L7.500 8.500c1 2 2 3 4 4L13 10.500l4 1.500v3c0 1-1 2-2 2C8.500 16.500 3.500 11.500 3 5c0-1 1-2 2-2z"/></svg>Nguy cấp, gọi 115</a><button type="button" data-ht="nguoi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 9.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM3.500 17c.5-3.500 3-5 6.500-5s6 1.500 6.500 5"/></svg>Gặp người thật</button></div>
 <div class="ht-tin" role="log" aria-live="polite" tabindex="0" aria-label="Các câu đã hỏi và trả lời"></div>
 <div class="ht-goi" role="group" aria-label="Câu hay hỏi"></div>
-<form class="ht-nhap"><input id="ht-chu" autocomplete="off" maxlength="300" placeholder="Bạn muốn hỏi gì?" aria-label="Bạn muốn hỏi gì?"><button aria-label="Gửi câu hỏi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10L17 3.500 13 17l-3.500-5.200zM9.500 11.800L17 3.500"/></svg></button></form>
-<p class="ht-ghi">Máy trả lời từ câu soạn sẵn. Bạn đừng gửi tên hay giấy tờ bệnh ở đây.</p>`;
+<form class="ht-nhap"><input id="ht-chu" autocomplete="off" maxlength="300" placeholder="Anh chị muốn hỏi gì ạ?" aria-label="Anh chị muốn hỏi gì ạ?"><button aria-label="Gửi câu hỏi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10L17 3.500 13 17l-3.500-5.200zM9.500 11.800L17 3.500"/></svg></button></form>
+<p class="ht-ghi">Máy trả lời từ câu soạn sẵn. Anh chị đừng gửi tên hay giấy tờ bệnh ở đây ạ.</p>`;
   document.body.append(nut, o);
 
   const tim = (q) => o.querySelector(q),
     cauHoi = (id) => Object.values(HOI_DAP).flat().find((x) => x.id === id);
   const nutCau = (x) => `<button type="button" data-ht="cau" data-v="${x.id}">${x.h}</button>`;
   const matHang = () =>
-    `<div class="ht-mat" role="group" aria-label="Bạn hỏi về phần nào?">${VAI.map((k) => `<button type="button" class="${k}" data-ht="vai" data-v="${k}" aria-pressed="${vai === k}"><i>${matVai(k)}</i><span>${GUONG[k][0]}</span></button>`).join('')}<button type="button" class="duan" data-ht="vai" data-v="duan" aria-pressed="${vai === 'duan'}"><i>${K_TIM}</i><span>Về K-Nối</span></button></div>`;
+    `<div class="ht-mat" role="group" aria-label="Anh chị hỏi về phần nào?">${VAI.map((k) => `<button type="button" class="${k}" data-ht="vai" data-v="${k}" aria-pressed="${vai === k}"><i>${matVai(k)}</i><span>${GUONG[k][0]}</span></button>`).join('')}<button type="button" class="duan" data-ht="vai" data-v="duan" aria-pressed="${vai === 'duan'}"><i>${K_TIM}</i><span>Về K-Nối</span></button></div>`;
   const oNhan = () =>
-    `<form class="ht-nhan"><label>Tên hoặc cách xưng hô<input name="ten" autocomplete="off" maxlength="60"></label><label>Số điện thoại hoặc email<input name="so" autocomplete="off" maxlength="80"></label><label>Lời nhắn<textarea name="chu" rows="2" maxlength="500"></textarea></label><small>Bản chạy thử chưa gửi lời nhắn đi đâu, xin đừng điền số thật.</small><button class="b p">Để lại lời nhắn</button></form>`;
+    `<form class="ht-nhan"><label>Tên hoặc cách xưng hô<input name="ten" autocomplete="off" maxlength="60"></label><label>Số điện thoại hoặc email<input name="so" autocomplete="off" maxlength="80"></label><label>Lời nhắn<textarea name="chu" rows="2" maxlength="500"></textarea></label><small>Bản chạy thử chưa gửi lời nhắn đi đâu, anh chị đừng điền số thật ạ.</small><button class="b p">Để lại lời nhắn</button></form>`;
   const veTin = (m) =>
     m.w === 'toi'
       ? `<div class="ht-toi">${E(m.t)}</div>`
@@ -55,7 +55,7 @@ const HO_TRO = (() => {
     if (tin.length > 1) h.scrollTop = (gap || (e.previousElementSibling.className === 'ht-toi' ? e.previousElementSibling : e)).offsetTop - 10;
   };
   const dap = (x) => tin.push({ w: 'may', t: x.d, di: x.di, goi: x.goi, im: CHAN.includes(x) });
-  const gapNguoi = () => tin.push({ w: 'may', t: 'Bạn hoặc người nhà đang điều trị thì gặp phòng Công tác xã hội của bệnh viện, ở đó có người thật trong giờ làm việc. Muốn nhắn đội K-Nối thì bạn viết vào đây.', nhan: 1 });
+  const gapNguoi = () => tin.push({ w: 'may', t: 'Dạ vâng ạ. Anh chị hoặc người nhà đang điều trị thì gặp phòng Công tác xã hội của bệnh viện, ở đó có người thật trong giờ làm việc. Muốn nhắn đội K-Nối thì anh chị viết vào đây ạ.', nhan: 1 });
   const hoi = (chu) => {
     tin.push({ w: 'toi', t: chu });
     const r = timDap(chu, vai);
@@ -63,7 +63,7 @@ const HO_TRO = (() => {
     else if (r.loai === 'nguoi') gapNguoi();
     else {
       tin.push({ w: 'may', t: KHONG_CHAC, goi: 1, im: 1 });
-      if (r.L) tin.push({ w: 'may', t: 'Hay là bạn muốn hỏi một trong mấy câu này?', L: r.L, im: 1 });
+      if (r.L) tin.push({ w: 'may', t: 'Dạ, hay anh chị muốn hỏi một trong mấy câu này ạ?', L: r.L, im: 1 });
     }
   };
   const bat = (x) => {
@@ -73,7 +73,7 @@ const HO_TRO = (() => {
     document.body.classList.toggle('mo-ht', !!x);
     if (x) {
       const k = HOI_DAP[khu] ? khu : '';
-      if (!tin.length) tin.push({ w: 'may', t: 'Chào bạn, mình là trợ lý tự động của đội K-Nối. Bạn muốn hỏi về phần nào?', mat: 1 });
+      if (!tin.length) tin.push({ w: 'may', t: 'Dạ, em chào anh chị ạ. Em là trợ lý tự động của đội K-Nối. Anh chị muốn hỏi về phần nào ạ?', mat: 1 });
       if (k && k !== khuCu) vai = k;
       khuCu = k;
       ve();
@@ -91,7 +91,7 @@ const HO_TRO = (() => {
     if (ht === 'vai') {
       vai = v;
       tin = tin.filter((m) => !m.mat);
-      tin.push({ w: 'may', t: 'Bạn bấm một câu bên dưới, hoặc gõ câu của mình. Muốn đổi phần thì chọn lại ở đây.', mat: 1 });
+      tin.push({ w: 'may', t: 'Dạ vâng ạ. Anh chị bấm một câu bên dưới, hoặc gõ câu của mình. Muốn đổi phần thì chọn lại ở đây ạ.', mat: 1 });
     }
     if (ht === 'cau') {
       const x = cauHoi(v);
@@ -119,7 +119,7 @@ const HO_TRO = (() => {
     /* lời nhắn cũng có thể là lời kêu cứu, nên vẫn qua luật chặn */
     const r = timDap(chu, vai);
     if (r.loai === 'chan') dap(r.c);
-    tin.push({ w: 'may', t: 'Cảm ơn bạn. Đây là bản chạy thử nên lời nhắn chưa gửi đi đâu và chưa có ai gọi lại. Cần giúp thật thì bạn tới phòng Công tác xã hội của bệnh viện đang điều trị.' });
+    tin.push({ w: 'may', t: 'Dạ, em cảm ơn anh chị ạ. Đây là bản chạy thử nên lời nhắn chưa gửi đi đâu và chưa có ai gọi lại. Cần giúp thật thì anh chị tới phòng Công tác xã hội của bệnh viện đang điều trị ạ.' });
     ve();
   });
   document.addEventListener('keydown', (e) => e.key === 'Escape' && mo && bat(0));
