@@ -405,7 +405,7 @@ const A = {
     S.veh.push({
       id: 'X' + (S.veh.length + 1),
       t: 'Xe 7 chỗ',
-      own: 'Nhà hảo tâm mẫu',
+      own: 'Nhà xe thiện nguyện Miền Đông',
       tuyen: d.v,
       h: k.h,
       seat: 6,
