@@ -1,28 +1,25 @@
-/* Đăng nhập theo vai. Không có ô mật khẩu ở bất cứ đâu: hoặc Google, Facebook, hoặc mã 6 số gửi tới điện thoại, email.
+/* Đăng nhập theo vai. Không có ô mật khẩu ở bất cứ đâu: hoặc Google, hoặc mã 6 số gửi tới điện thoại, email.
    Có mã trong cau-hinh.js thì Google và SMS chạy thật. Chưa có thì mô phỏng: mã ngẫu nhiên hiện lên như một tin nhắn, có ghi là tin mẫu. */
 
-/* cách vào của từng vai. Màn hình có hồ sơ người bệnh thì không dùng tài khoản mạng xã hội cá nhân. */
+/* cách vào của từng vai. Màn hình có hồ sơ người bệnh thì không dùng tài khoản Google cá nhân. */
 const VAO = {
-  tam: { cach: ['google', 'facebook'], o: 'sdt', mau: 'Anh Minh', loi: 'Vào để góp viện phí và xem lại biên lai.' },
-  bep: { cach: ['google', 'facebook'], o: 'sdt', mau: 'Cô Sáu, Bếp Cổng Phụ', loi: 'Vào để nhận bữa đang thiếu và quét phiếu cơm.' },
-  xe: { cach: ['google', 'facebook'], o: 'sdt', mau: 'Bác Hòa, Nhà xe mẫu A', loi: 'Vào để nhận tuyến và xem danh sách đón.' },
+  tam: { google: 1, o: 'sdt', mau: 'Anh Minh', loi: 'Vào để góp viện phí và xem lại biên lai.' },
+  bep: { google: 1, o: 'sdt', mau: 'Cô Sáu, Bếp Cổng Phụ', loi: 'Vào để nhận bữa đang thiếu và quét phiếu cơm.' },
+  xe: { google: 1, o: 'sdt', mau: 'Bác Hòa, Nhà xe mẫu A', loi: 'Vào để nhận tuyến và xem danh sách đón.' },
   benh: {
-    cach: [],
     o: 'sdt',
     mau: 'Bà ngoại An Tâm',
     loi: 'Dùng số điện thoại đã ghi ở bệnh viện. Người nhà vào giúp bằng số của mình cũng được.',
-    vi: 'Ở đây không dùng Google hay Facebook, để chuyện bệnh của gia đình được kín đáo.',
+    vi: 'Ở đây không đăng nhập qua Google, để chuyện bệnh của gia đình được kín đáo.',
   },
   phong: {
-    cach: [],
     o: 'thu',
     mau: 'Chị Thu',
     loi: 'Dùng email bệnh viện cấp. Quản trị của bệnh viện mở tài khoản cho anh chị.',
-    vi: 'Nhân viên không dùng Google hay Facebook cá nhân, vì bên trong có hồ sơ người bệnh.',
+    vi: 'Nhân viên không dùng tài khoản Google cá nhân, vì bên trong có hồ sơ người bệnh.',
   },
 };
 const VIEC = { tam: 'góp viện phí', bep: 'nấu cơm', xe: 'đưa đón' };
-const TEN_CACH = { google: 'Google', facebook: 'Facebook' };
 /* điều cần biết thêm khi đăng ký mới, chỉ dành cho bên đến giúp */
 const DK = {
   tam: { o: [['ten', 'Anh chị muốn được gọi là gì?', 'Anh Minh']], sau: 'Đăng ký xong là góp được ngay. Người bệnh không biết tên anh chị.', xong: 'Khi chạy thật, anh chị góp được ngay sau bước này.' },
@@ -69,7 +66,7 @@ const HINH_O = {
 const oNhap = (k, nhan, goi, loai = 'text', them = '') =>
   `<label class="o-nhap" for="n-${k}"><span>${nhan}</span><i><svg viewBox="0 0 20 20" aria-hidden="true">${HINH_O[k]}</svg><input id="n-${k}" data-n="${k}" type="${loai}" value="${E(S.dn.o[k] || '')}" placeholder="${goi}" ${them}></i></label>`;
 
-/* một thẻ trắng ở giữa: chọn vai, nhập số hoặc email, hoặc vào nhanh bằng Google, Facebook */
+/* một thẻ trắng ở giữa: chọn vai, nhập số hoặc email, hoặc vào nhanh bằng Google */
 V['dang-nhap'] = () => {
   const k = S.vaiVao,
     v = VAO[k],
@@ -78,13 +75,8 @@ V['dang-nhap'] = () => {
     moi = d.moi && DK[k];
   const thu = `<button class="b vao-thu" data-a="vaothu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.800 10S4.800 4.500 10 4.500 18.200 10 18.200 10 15.200 15.500 10 15.500 1.800 10 1.800 10zM10 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z"/></svg>Vào xem thử ngay</button>`;
   const ten = '<svg class="ten-mui" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  /* Facebook chỉ hiện khi đã bật thật: Meta bắt xác minh doanh nghiệp mới cho người ngoài đội đăng nhập */
-  const cach = v.cach.filter((c) => c !== 'facebook' || that(c)),
-    mot = cach.length === 1;
-  const nhanh = cach.length
-    ? `<p class="hoac"><span>${mot ? 'Hoặc' : 'Hoặc tiếp tục nhanh bằng'}</span></p><div class="hang-mxh${mot ? ' mot' : ''}">${cach
-        .map((c) => `<button class="b mxh ${c}" data-a="mxh" data-v="${c}"><img src="img/${c}.svg" alt="" width="20" height="20">${mot ? 'Tiếp tục với ' : ''}${TEN_CACH[c]}</button>`)
-        .join('')}</div>`
+  const nhanh = v.google
+    ? `<p class="hoac"><span>Hoặc</span></p><button class="b mxh google" data-a="google"><img src="img/google.svg" alt="" width="20" height="20">Tiếp tục với Google</button>`
     : '';
   const chon = `<label class="o-nhap" for="chon-vai"><span>Bạn là</span><i>${net(LUONG[k].hinh)}<select id="chon-vai">${NHOM.map(([t, ds]) => `<optgroup label="${t}">${ds.map((x) => `<option value="${x}" ${x === k ? 'selected' : ''}>${LUONG[x].ten}${VIEC[x] ? ', ' + VIEC[x] : ''}</option>`).join('')}</optgroup>`).join('')}</select></i></label>`;
   let dau = ['Đăng nhập tài khoản', 'Bạn cần giúp, hay muốn giúp một tay?'],
@@ -93,8 +85,8 @@ V['dang-nhap'] = () => {
     dau = ['Đăng ký thử xong', `Cảm ơn ${E(d.o.ten || v.mau)}. ${DK[k].xong}`];
     b = `<p class="luu-y"><b>Đây là bản chạy thử.</b> Đăng ký này chưa gửi đi đâu và sẽ không có ai gọi.</p>${thu}`;
   } else if (d.cho) {
-    dau = ['Tiếp tục với ' + TEN_CACH[d.cho], `Khi chạy thật, cửa sổ của ${TEN_CACH[d.cho]} mở ra ở bước này. K-Nối không thấy mật khẩu của bạn.`];
-    b = `<p class="luu-y">K-Nối chỉ xin tên, email và ảnh đại diện. Không xin danh sách bạn bè, không tự đăng bài.</p>
+    dau = ['Tiếp tục với Google', 'Khi chạy thật, cửa sổ của Google mở ra ở bước này. K-Nối không thấy mật khẩu của bạn.'];
+    b = `<p class="luu-y">K-Nối chỉ xin tên, email và ảnh đại diện. Không xem danh bạ, không đọc thư hay tệp.</p>
  <button class="b p" data-a="vaomau">Vào với tên mẫu: ${v.mau}${ten}</button><button class="b lui" data-a="dnlui">Quay lại</button>`;
   } else if (d.ma) {
     const sms = v.o === 'sdt',
@@ -117,7 +109,7 @@ V['dang-nhap'] = () => {
 const dnMoi = () => ({ moi: 0, cho: '', ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} });
 
 /* cách này có chạy thật với vai đang chọn không */
-const that = (cach) => CAU_HINH.vai.includes(S.vaiVao) && (cach === 'google' ? !!CAU_HINH.google : !!CAU_HINH.firebase && !!CAU_HINH.bat[cach]);
+const that = (cach) => CAU_HINH.vai.includes(S.vaiVao) && !!(cach === 'google' ? CAU_HINH.google : CAU_HINH.firebase);
 const cheSo = (t) => t.replace(/\D/g, '').replace(/^(\d{3})\d+(\d{3})$/, '$1 *** $2');
 let fb, /* Firebase đã mở */
   phien; /* lần gửi mã gần nhất, dùng để kiểm mã */
@@ -142,8 +134,6 @@ const LOI_DN = {
   'auth/billing-not-enabled': 'Chưa bật thanh toán cho dịch vụ gửi tin nhắn',
   'auth/unauthorized-domain': 'Địa chỉ web này chưa được khai trong Firebase',
   'auth/captcha-check-failed': 'Chưa kiểm tra được trình duyệt, bạn tải lại trang',
-  'auth/popup-blocked': 'Trình duyệt chặn cửa sổ mới, bạn cho phép rồi bấm lại',
-  'auth/popup-closed-by-user': 'Bạn đã đóng cửa sổ đăng nhập',
   'auth/network-request-failed': 'Mạng đang yếu, bạn thử lại',
   'google/popup_failed_to_open': 'Trình duyệt chặn cửa sổ mới, bạn cho phép rồi bấm lại',
   'google/popup_closed': 'Bạn đã đóng cửa sổ đăng nhập',
@@ -223,16 +213,6 @@ const quaGoogle = async () => {
     baoLoi(e);
   }
 };
-const quaMxh = async (c) => {
-  if (c === 'google') return quaGoogle();
-  try {
-    const { A, auth } = await moFirebase(),
-      r = await A.signInWithPopup(auth, new A.FacebookAuthProvider());
-    vaoVoi(r.user.displayName || r.user.email || TEN_CACH[c], TEN_CACH[c]);
-  } catch (e) {
-    baoLoi(e);
-  }
-};
 /* bản chạy thử: mã ngẫu nhiên hiện lên như tin nhắn vừa tới, luôn ghi rõ là tin mẫu */
 let choTin;
 const guiMau = () => {
@@ -272,7 +252,7 @@ const demLui = () => {
 
 V['rieng-tu'] = () =>
   H('Điều khoản và quyền riêng tư', 'Bản nháp cho bản chạy thử. Trước khi dùng với người thật, bệnh viện và người có chuyên môn pháp lý cần duyệt.') +
-  `<section class="chu-dai"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><p>Với Google: tên, email và ảnh đại diện. Với số điện thoại: chính số đó. K-Nối không thấy mật khẩu, không lấy danh sách bạn bè hay danh bạ, không tự đăng bài.</p>
+  `<section class="chu-dai"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><p>Với Google: tên, email và ảnh đại diện. Với số điện thoại: chính số đó. K-Nối không thấy mật khẩu, không lấy danh bạ, không đọc thư hay tệp, không tự đăng bài.</p>
 <h2>Ai thấy thông tin của ai</h2><p>Nhà hảo tâm không thấy tên, ảnh, quê quán hay ngày vào viện của người bệnh. Bếp chỉ thấy mã phiếu, số suất và loại món. Bác tài chỉ thấy tên gọi, điểm đón và loại ghế. Người bệnh không biết ai đã góp. Nhân viên công tác xã hội thấy hồ sơ để xét hỗ trợ.</p>
 <h2>Người bệnh tự quyết định</h2><p>Người bệnh tắt việc kể hoàn cảnh cho nhà hảo tâm lúc nào cũng được. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p>
 <h2>Tiền góp</h2><p>Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p>

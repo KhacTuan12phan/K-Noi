@@ -3896,11 +3896,6 @@ main,
   height: 1px;
   background: #e1e6e4;
 }
-.hang-mxh {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
 .the-vao .mxh {
   border-color: #d3dad7;
   border-radius: 14px;
@@ -3908,9 +3903,6 @@ main,
 }
 .the-vao .mxh:hover {
   background: #f6f8f7;
-}
-.the-vao .mxh.facebook {
-  color: #1666d6;
 }
 .the-vao .vao-thu {
   margin-top: 12px;
@@ -4536,6 +4528,6 @@ header > .tieng + .vao-nut {
   object-fit: cover;
   vertical-align: middle;
 }
-.hang-mxh.mot {
-  grid-template-columns: minmax(0, 1fr);
+.doi-the {
+  text-wrap: balance;
 }

@@ -41,7 +41,7 @@ const draw = () => {
   else {
     /* tải sẵn để cửa sổ đăng nhập mở ngay khi bấm, không bị trình duyệt chặn */
     if (that('google')) moGoogle().catch(() => {});
-    if (['sdt', 'facebook'].some(that)) moFirebase().catch(() => {});
+    if (that('sdt')) moFirebase().catch(() => {});
   }
   if (!same) scrollTo(0, 0);
   if (h === 'vai') $('#vai').scrollIntoView();
@@ -90,18 +90,18 @@ const A = {
     go('ca');
   },
   /* đăng nhập */
-  mxh(d) {
-    if (that(d.v)) return quaMxh(d.v);
-    S.dn.cho = d.v;
+  google() {
+    if (that('google')) return quaGoogle();
+    S.dn.cho = 1;
   },
   vaomau() {
-    vaoVoi(VAO[S.vaiVao].mau, TEN_CACH[S.dn.cho] + ', tên mẫu');
+    vaoVoi(VAO[S.vaiVao].mau, 'Google, tên mẫu');
   },
   vaothu() {
     vaoVoi(VAO[S.vaiVao].mau, 'Xem thử');
   },
   dnlui() {
-    S.dn.cho = '';
+    S.dn.cho = 0;
     S.dn.ma = 0;
     delete S.dn.o.ma;
     catTin();

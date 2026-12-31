@@ -8,6 +8,5 @@ const CAU_HINH = {
      Ví dụ: { apiKey: '...', authDomain: 'ten-du-an.firebaseapp.com', projectId: 'ten-du-an', appId: '...' } */
   firebase: null,
   phienBan: '13.5.1',
-  bat: { sdt: true, facebook: false } /* cách nào đã mở trong Firebase thì để true */,
   vai: ['tam', 'bep', 'xe'] /* người bệnh và nhân viên không đăng nhập qua Google */,
 };
