@@ -256,10 +256,21 @@ const demLui = () => {
   dem = setInterval(ve, 500);
 };
 
+/* ai thấy gì, không thấy gì: cùng nội dung với mục "Không thấy" của từng vai ở luong.js */
+const AI_THAY = [
+  ['tam', ['Độ tuổi', 'Vùng', 'Bệnh', 'Số tiền còn thiếu'], ['Tên', 'Ảnh', 'Quê quán', 'Ngày vào viện']],
+  ['bep', ['Mã phiếu', 'Số suất', 'Loại món'], ['Tên bệnh', 'Hoàn cảnh', 'Viện phí']],
+  ['xe', ['Tên gọi', 'Điểm đón', 'Loại ghế'], ['Tên bệnh', 'Hoàn cảnh', 'Viện phí']],
+  ['benh', ['Phiếu cơm, vé xe của mình', 'Phần viện phí đã lo'], ['Ai đã góp tiền', 'Điểm ưu tiên']],
+  ['phong', ['Hồ sơ để xét hỗ trợ'], ['Tài khoản ngân hàng của người góp']],
+];
+const dsNhan = (c, L) => `<ul class="nhan-ds ${c}">${L.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 V['rieng-tu'] = () =>
   H('Điều khoản và quyền riêng tư', 'Bản nháp cho bản chạy thử. Trước khi dùng với người thật, bệnh viện và người có chuyên môn pháp lý cần duyệt.') +
-  `<section class="chu-dai"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><p>Với Google: tên, email và ảnh đại diện. Với số điện thoại: chính số đó. K-Nối không thấy mật khẩu, không lấy danh bạ, không đọc thư hay tệp, không tự đăng bài.</p>
-<h2>Ai thấy thông tin của ai</h2><p>Nhà hảo tâm không thấy tên, ảnh, quê quán hay ngày vào viện của người bệnh. Bếp chỉ thấy mã phiếu, số suất và loại món. Bác tài chỉ thấy tên gọi, điểm đón và loại ghế. Nhà hảo tâm lấy xe nhà đi đón thì chỉ thấy như bác tài, và không được xếp chở người mình đã góp viện phí. Người bệnh không biết ai đã góp. Nhân viên công tác xã hội thấy hồ sơ để xét hỗ trợ.</p>
-<h2>Người bệnh tự quyết định</h2><p>Người bệnh tắt việc kể hoàn cảnh cho nhà hảo tâm lúc nào cũng được. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p>
-<h2>Tiền góp</h2><p>Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p>
-<h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác trong bản chạy thử chỉ nằm trong thẻ trình duyệt này, đóng thẻ là mất.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này để tải lại trang không mất, đóng thẻ là mất. Không gửi về máy chủ của K-Nối.'} Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>`;
+  `<div class="rt">
+<section class="rt-lay"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><div><div><h3>Có lấy</h3>${dsNhan('co', ['Tên', 'Email', 'Ảnh đại diện', 'Hoặc số điện thoại'])}</div><div><h3>Không lấy</h3>${dsNhan('khong', ['Mật khẩu', 'Danh bạ', 'Thư và tệp', 'Quyền đăng bài'])}</div></div></section>
+<section class="rt-thay"><h2>Ai thấy thông tin của ai</h2><div class="rt-dau" aria-hidden="true"><span></span><span>Thấy</span><span>Không thấy</span></div>${AI_THAY.map(([k, co, khong]) => `<article class="${k}"><h3><i>${matVai(k)}</i>${LUONG[k].ten}</h3><div><b>Thấy</b>${dsNhan('co', co)}</div><div><b>Không thấy</b>${dsNhan('khong', khong)}</div></article>`).join('')}<p>Nhà hảo tâm lấy xe nhà đi đón thì thấy như bác tài, và <b>không được xếp chở người mình đã góp viện phí</b>.</p></section>
+<section class="rt-o hong"><h2>Người bệnh tự quyết định</h2><p><b>Tắt lúc nào cũng được</b> việc kể hoàn cảnh cho nhà hảo tâm. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p></section>
+<section class="rt-o vang"><h2>Tiền góp</h2><p>Vào thẳng <b>tài khoản bệnh viện hoặc quỹ hợp pháp</b>. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p></section>
+<section class="rt-o troi"><h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác chỉ nằm trong thẻ trình duyệt này.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, không gửi về máy chủ của K-Nối.'} <b>Đóng thẻ là mất.</b> Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>
+<section class="rt-o xanh"><h2>Khung Hỗ trợ 24/7</h2><p>Câu bạn gõ <b>không lưu, không gửi đi đâu</b>, tải lại trang là hết. Dù vậy bạn đừng gửi tên hay giấy tờ bệnh ở đó.</p></section></div>`;

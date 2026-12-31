@@ -142,7 +142,7 @@ const NN = (() => {
 
   const nho = new Map();
   const dich = (t) => {
-    const g = t.replace(/\s+/g, ' ').trim();
+    const g = t.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim(); /* \u2060: dấu giữ chữ K-Nối trên một dòng */
     if (!g || g.length > 1500 || !/[\p{L}\d]/u.test(g)) return t; /* dài hơn thế là chữ người dùng dán vào */
     if (!nho.has(g)) {
       if (nho.size > 4000) nho.clear();
@@ -290,6 +290,7 @@ const NN = (() => {
     bat(l);
     $('#toast').classList.remove('on');
     draw();
+    if (typeof HO_TRO !== 'undefined') HO_TRO.ve();
   };
   const nut = () =>
     `<span class="tieng" role="group" aria-label="Ngôn ngữ">${[

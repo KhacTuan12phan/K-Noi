@@ -72,6 +72,7 @@ const veKhung = (k) => {
   b.toggle('o-doi', k === 'doi-ngu');
   b.toggle('o-vao', k === 'dang-nhap');
   b.toggle('khu-gon', !!x?.gon);
+  b.toggle('khu-lam', khu === 'phong');
   b.toggle('dang-ke', !!S.ke && !!x);
   if (!x) return ['#tren', '#menu', '#day'].forEach((e) => ($(e).innerHTML = ''));
   const lk = (m, ten) => {
