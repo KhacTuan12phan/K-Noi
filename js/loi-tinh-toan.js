@@ -15,7 +15,7 @@ const parts = (c) => {
   return [
     ['Tiền còn thiếu so với thu nhập 3 tháng', 35, g ? cl(Math.max(g / (c.inc * 3), c.ok ? 0 : c.xoay)) : 0],
     ['Quãng đường và cách đi lại', 20, cl((c.km / 180) * c.di) * (c.ok && c.want.xe && coCho(c) ? 0.2 : 1)],
-    ['Mức nặng lòng, gia đình tự chấm', 25, c.dis / 10],
+    [c.long?.xn ? 'Mức nặng lòng, nhân viên đã chọn' : 'Mức nặng lòng, máy tạm xếp', 25, c.dis / 10],
     ['Từng trễ hẹn, từng tính bỏ điều trị', 20, cl(c.miss * 0.3 + c.stop)],
   ];
 };
@@ -149,7 +149,7 @@ const xinGoi = (id, ly, khan = 0) => {
     if (khan) g.khan = 1;
   }
 };
-/* Mức nặng lòng từ 9, hoặc từ 7 kèm ý định dừng, thì báo khẩn. Ngưỡng này cần chuyên gia tâm lý duyệt. */
+/* Lời nói nguy cấp tính là 10. Mức nặng lòng từ 9, hoặc từ 7 kèm ý định dừng, thì báo khẩn. Ngưỡng này cần chuyên gia tâm lý duyệt. */
 const canKhan = (c) => c.dis >= 9 || (c.dis >= 7 && c.stop >= 1);
 /* Bếp quét phiếu: chỉ nhận phiếu có thật, đã duyệt phần cơm, và chưa nhận suất của bữa này. */
 const quetPhieu = (ma) => {

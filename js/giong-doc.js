@@ -38,13 +38,13 @@ const giongDoc = (() => {
     y.speak(u);
     return true;
   };
-  const doc = async (q, truoc, ngay, dot) => {
+  const doc = async (q, truoc, ngay, dot, them = 0) => {
     if (dang) return dung();
     dung();
     const l = luot,
       viec = `Đọc to câu ${q + 1} trên 4`,
-      ma = `${q}-${dap(q - 1, truoc) ? truoc : 0}`,
-      hoi = new URLSearchParams(q ? { q, truoc: ma.split('-')[1] } : { q, ngay, dot });
+      ma = them ? `${q}-them` : `${q}-${dap(q - 1, truoc) ? truoc : 0}`,
+      hoi = new URLSearchParams(them ? { q, them } : q ? { q, truoc: ma.split('-')[1] } : { q, ngay, dot });
     cau = q;
     doi(1);
     /* tạo và phát ngay trong lần bấm này, vì điện thoại chỉ cho phát tiếng khi có người bấm */
@@ -65,7 +65,7 @@ const giongDoc = (() => {
       }
     }
     may.pause();
-    if (bangMay(loiDoc(q, truoc, ngay, dot))) {
+    if (bangMay(loiDoc(q, truoc, ngay, dot, them))) {
       doi(2);
       return log('Giọng trên máy', viec, 'SmartVoice chưa trả lời, dùng giọng có sẵn trên máy', 0);
     }

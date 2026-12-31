@@ -15,7 +15,8 @@ const GOC = path.join(__dirname, '..', 'giong');
 const boCau = () => {
   const b = [['0-0', loiDoc(0, 0, '', 3)]];
   for (const q of [1, 2, 3])
-    for (let i = 0; i <= (q === 3 ? 10 : 2); i++) if (!i || dap(q - 1, i)) b.push([`${q}-${i}`, loiDoc(q, i)]);
+    for (let i = 0; i <= (q === 3 ? 5 : 2); i++) if (!i || dap(q - 1, i)) b.push([`${q}-${i}`, loiDoc(q, i)]);
+  b.push(['2-them', loiDoc(2, 0, '', 0, 1)]);
   return b;
 };
 

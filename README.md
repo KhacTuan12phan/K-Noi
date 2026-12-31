@@ -134,7 +134,7 @@ Chưa tốt: mô hình còn báo nhầm 39% số câu không có tín hiệu, v�
 |---|---|---|
 | Tiền còn thiếu | 35 | So với thu nhập ba tháng của gia đình |
 | Quãng đường | 20 | Theo số km tới viện (180 km là đủ điểm) và cách đi lại |
-| Tinh thần | 25 | Mức nặng lòng người bệnh tự chấm, 0 đến 10 |
+| Tinh thần | 25 | Mức nặng lòng trên thang 10, máy tạm xếp từ lời kể (`js/doc-long.js`), nhân viên gọi rồi chọn lại |
 | Nguy cơ bỏ hẹn | 20 | Số lần trễ hẹn và ý định dừng điều trị |
 
 Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ liệu của bệnh viện.
@@ -233,6 +233,7 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/man-hinh-*.js           Từng màn hình, bắt đầu từ man-hinh-trang-chu.js
   js/luong.js                Năm vai, năm luồng: định nghĩa từng bước và cách xử lý khi các vai chạm nhau
   js/cau-hoi.js              Bốn câu hỏi thăm và lời đọc to, dùng chung với api/doc-to.js
+  js/doc-long.js             Câu hỏi mở về tinh thần: tạm xếp mức nặng lòng từ lời kể, kèm căn cứ
   js/giong-doc.js            Nút đọc to: SmartVoice, tệp đọc sẵn, rồi giọng trên máy
   api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
   js/ngon-ngu.js             Bộ chuyển ngữ VN | EN

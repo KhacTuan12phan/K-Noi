@@ -124,7 +124,7 @@ const HOI_DAP = {
     {
       id: 'diem',
       h: 'Điểm ưu tiên tính ra sao?',
-      d: 'Cộng bốn phần: tiền còn thiếu, đường đi, mức nặng lòng gia đình tự chấm, và lần từng trễ hẹn. Điểm chỉ để biết nên gọi ai trước, không phải xác suất bỏ điều trị. Giúp thế nào là do nhân viên quyết định.',
+      d: 'Cộng bốn phần: tiền còn thiếu, đường đi, mức nặng lòng qua lời kể, và lần từng trễ hẹn. Điểm chỉ để biết nên gọi ai trước, không phải xác suất bỏ điều trị. Giúp thế nào là do nhân viên quyết định.',
       di: ['#ai', 'Xem máy làm việc gì'],
       tu: ['xếp trước', 'trước người kia', 'dựa vào đâu', 'công bằng', 'điểm', 'ưu tiên', 'ai trước', 'điểm ưu tiên', 'tính điểm', 'chấm điểm', 'thang điểm', 'ai được giúp trước', 'xếp thứ tự', 'priority score', 'score'],
     },

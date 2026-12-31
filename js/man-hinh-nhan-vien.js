@@ -51,6 +51,23 @@ const theGoi = () => {
       }).join('')}</section>`
     : '';
 };
+/* Mức nặng lòng: máy tạm xếp và chỉ ra đúng chữ làm căn cứ, nhân viên gọi rồi chọn lại */
+const theLong = (c) => {
+  const L = c.long,
+    ro = !L || L.xn || L.m !== null,
+    m = mucLong(c.dis),
+    ten = L?.xn ? 'Nhân viên đã chọn' : L && !L.truoc ? 'Máy tạm xếp' : 'Theo lần hỏi thăm trước';
+  const loi = L?.xn
+    ? `<p>Chọn lúc ${L.xn}.${L.m !== null && L.m !== L.chon ? ` Máy đã xếp mức ${thuong(MUC_LONG[L.m].t)}.` : ''}</p>`
+    : L?.thoi
+      ? '<p>Anh chị hỏi thăm khi gọi rồi chọn mức.</p>'
+      : !ro
+        ? '<p>Anh chị đọc lời kể ở trên rồi chọn mức. Trong lúc chờ, điểm tạm tính ở mức vừa.</p>'
+        : L
+          ? `<p class="can"><span>Căn cứ:</span> ${L.can.map(([n, t]) => `<span><b>“${E(t)}”</b> (${n})</span>`).join(' ')}</p>`
+          : '<p>Anh chị gọi thấy khác thì chọn lại.</p>';
+  return `<section class="long-nv" aria-label="Mức nặng lòng"><div class="ln-troi">${troi(ro ? c.dis : 5)}</div><div class="ln-chu"><h2>${ro ? `<small>${ten}</small> Mức ${thuong(MUC_LONG[m].t)}` : L.thoi ? 'Gia đình chưa muốn kể' : 'Máy chưa hiểu lời này'}</h2>${loi}</div><div class="bon-muc" role="group" aria-label="Chọn mức nặng lòng, thang 10">${MUC_LONG.map((x, i) => `<button class="m${i} ${ro && !L?.xn && i === m ? 'goi-y' : ''}" data-a="long" data-v="${i}" aria-pressed="${!!L?.xn && L.chon === i}"><b>${x.t}</b><small>${x.k}</small></button>`).join('')}</div><small class="ln-ghi">Thang 10. Máy chỉ gợi ý để biết nên gọi ai trước, không phải chẩn đoán.</small></section>`;
+};
 V.ca = () => {
   const L = [...S.cases].sort((a, b) => risk(b) - risk(a)),
     c = cur(),
@@ -67,7 +84,7 @@ V.ca = () => {
     c.dis >= 7
       ? [
           'Tham vấn viên gọi trong 24 giờ',
-          'Gia đình tự chấm nặng lòng từ 7 trở lên, nên cần người thật gọi.',
+          'Lời kể cho thấy đang rất nặng lòng, nên cần người thật gọi.',
         ]
       : c.dis >= 4
         ? ['Giới thiệu người đồng bệnh', 'Người từng điều trị cùng bệnh, đã được phòng hướng dẫn cách trò chuyện.']
@@ -125,6 +142,7 @@ V.ca = () => {
     }).join('')}</div>
  <div id="ct"><div class="hs ${dotCua(c) ? '' : 'mot'}">${mat(MAT[c.id])}<div><h2>${c.n}, ${c.age} tuổi</h2><p>${c.dx[0].toUpperCase() + c.dx.slice(1)}, ${c.dot}</p><dl><div><dt>Hẹn vào viện</dt><dd>${dm(hen(c.h))}</dd></div><div><dt>Đón ở</dt><dd>${c.que ? c.don : c.tinh}, ${c.km} km</dd></div>${c.que ? `<div><dt>Quê</dt><dd>${c.que}</dd></div>` : ''}<div><dt>Số người đi</dt><dd>${c.pp} người</dd></div><div><dt>Mã hồ sơ</dt><dd>${c.id}</dd></div>${c.canhNha ? `<div class="rong"><dt>Hoàn cảnh</dt><dd>${c.canhNha}</dd></div>` : ''}</dl></div>${dotCua(c) ? `<figure>${canh(c)}<figcaption>Đã xong ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</figcaption></figure>` : ''}</div>
  ${c.noi.length ? `<figure class="noi-ra"><blockquote class="viet">${c.noi.map((x) => `<span>${E(x)}</span>`).join(' ')}</blockquote><figcaption>Lời của ${tenNha(c)}, ghi lại khi hỏi thăm</figcaption></figure>` : ''}
+ ${theLong(c)}
  <div class="rk ${r >= 65 ? 'cao' : ''}"><div class="rk1"><span>Điểm ưu tiên hỗ trợ (thử nghiệm)</span><b>${r}</b><small>trên 100, mức ${muc(r)}</small></div><div><div class="rkb" aria-hidden="true">${P.map((p, i) => `<i class="k${i}" style="width:${p[1] * p[2]}%"></i>`).join('')}</div><ul>${P.map((p, i) => `<li><i class="k${i}"></i><span>${p[0]}</span><b>${Math.round(p[1] * p[2])}<small>/${p[1]}</small></b></li>`).join('')}</ul></div></div>
  <ol class="steps">${nm.map((n, i) => `<li class="${i < buoc ? 'ok' : ''}">${n}</li>`).join('')}</ol>
  ${c.docs && c.flag ? `<div class="warn"><b>Giấy tờ cần kiểm tra lại</b><p>${c.flag} Nút duyệt đang tạm khóa. Anh chị gọi hỏi gia đình trước, có thể họ gửi nhầm ảnh.</p><label class="viet-kem"><span>Anh chị đã kiểm tra thế nào?</span><textarea id="lydo" rows="2">${E(c.lyDo)}</textarea></label><div class="row" style="margin-top:12px"><button class="b p" data-a="mokhoa">Đã kiểm tra, mở khóa</button><button class="b" data-a="xinanh">Xin gia đình gửi lại ảnh</button></div></div>` : ''}

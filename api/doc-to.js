@@ -5,7 +5,8 @@
    (smartvoice.vnpt.vn/docs). Chưa gọi thử với khóa thật thì xem README, mục SmartVoice.
 
    GET /api/doc-to?q=0&ngay=2027-01-04&dot=3
-   GET /api/doc-to?q=1&truoc=2 */
+   GET /api/doc-to?q=1&truoc=2
+   GET /api/doc-to?q=2&them=1 */
 
 const { loiDoc } = require('../js/cau-hoi.js');
 
@@ -64,7 +65,7 @@ module.exports = async (req, res) => {
   const p = new URL(req.url, 'http://knoi').searchParams,
     so = (k, m) => (p.has(k) ? Number(p.get(k)) : m),
     ngay = p.get('ngay') || '',
-    text = loiDoc(so('q', NaN), so('truoc', 0), ngay, so('dot', 0)),
+    text = loiDoc(so('q', NaN), so('truoc', 0), ngay, so('dot', 0), so('them', 0)),
     xa = ngay ? (Date.parse(ngay) - Date.now()) / 864e5 : 0;
   const loi = (ma, chu) => {
     res.statusCode = ma;

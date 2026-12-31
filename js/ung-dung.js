@@ -5,7 +5,7 @@ let now = '';
 /* Giữ thao tác trong thẻ trình duyệt đang mở: tải lại trang vẫn còn, đóng thẻ là mất, không gửi đi đâu.
    Không giữ phần đang điền ở trang đăng nhập (số điện thoại, mã). Sang ngày mới hoặc khi cấu trúc dữ liệu đổi thì bắt đầu lại. */
 const KHO = 'knoi-phien';
-const BAN_DU_LIEU = 2; /* đổi hình dạng dữ liệu ở bên trong (phần góp, chuyến xe, lịch bếp) thì tăng số này lên */
+const BAN_DU_LIEU = 3; /* đổi hình dạng dữ liệu ở bên trong (phần góp, chuyến xe, lịch bếp) thì tăng số này lên */
 const dauKho = () => {
   const d = init();
   return [BAN_DU_LIEU, T0.toDateString(), Object.keys(d), Object.keys(d.cases[0]), d.cases.map((c) => c.id)].join('|');
@@ -102,8 +102,9 @@ const draw = () => {
   if (a) document.getElementById(a)?.focus({ preventScroll: true });
   if (nho.matches) {
     const tin = k === 'nguoi-benh' && S.ptab === 'hoi' && S.chat.length,
-      e = tin && soTin >= 0 && S.chat.length > soTin ? $('#scr > :last-child') : cuon && $(cuon);
-    if (e) e.scrollIntoView({ block: tin ? 'end' : 'start' });
+      mo = tin && $('.ke') && [...document.querySelectorAll('#scr > .bot')].pop() /* câu hỏi mở dài: cho thấy câu hỏi trước */,
+      e = tin && soTin >= 0 && S.chat.length > soTin ? mo || $('#scr > :last-child') : cuon && $(cuon);
+    if (e) e.scrollIntoView({ block: tin && !mo ? 'end' : 'start' });
   } else if (cuon && $(cuon)) {
     /* máy tính: kết quả của bước nằm khuất bên dưới thì cuộn tới cho thấy */
     const t = $(cuon).getBoundingClientRect().top;
@@ -114,7 +115,7 @@ const draw = () => {
   const s = $('#scr');
   if (s && k === 'nguoi-benh' && S.ptab === 'hoi' && S.chat.length) {
     /* hỏi thăm xong thì dừng ở câu trả lời cuối để đọc được lời đáp; đang báo khẩn thì luôn cho thấy số gọi */
-    const me = S.q > 3 && !goiDang(hanh().id)?.khan && [...s.querySelectorAll('.me')].pop();
+    const me = $('.ke') ? [...s.querySelectorAll('.bot')].pop() : S.q > 3 && !goiDang(hanh().id)?.khan && [...s.querySelectorAll('.me')].pop();
     s.scrollTop = me ? me.offsetTop - s.offsetTop - 12 : s.scrollHeight;
   } else if (s) s.scrollTop = same ? y || 0 : 0;
   luuPhien();
@@ -349,8 +350,26 @@ const A = {
   ans(d) {
     ans(+d.v);
   },
-  dis() {
-    ans(+$('#dis').value);
+  /* câu hỏi mở về tinh thần: tin thoại mẫu, lời gõ, hoặc chưa muốn kể */
+  kemau(d) {
+    keLong(LOI_MAU[d.v]);
+  },
+  guike() {
+    const t = S.loiKe.trim();
+    if (t) return keLong(t);
+    say('Bà chưa gõ gì, hoặc bấm Bà chưa muốn kể');
+    $('#loi-ke').focus();
+  },
+  kethoi() {
+    keLong('');
+  },
+  /* nhân viên gọi rồi, chọn lại mức nặng lòng cho đúng */
+  long(d) {
+    const c = cur(),
+      m = +d.v;
+    c.long = { ...(c.long || { m: mucLong(c.dis), can: [], thoi: 0, cap: 0, truoc: 1 }), chon: m, xn: gio() };
+    if (mucLong(c.dis) !== m) c.dis = MUC_LONG[m].v;
+    log('Xếp mức nặng lòng', c.id, `Nhân viên chọn mức ${thuong(MUC_LONG[m].t)}`, 1);
   },
   ask(d) {
     S.chat.push({ w: 'me', t: d.v }, { w: 'bot', t: ask[d.v]() });
@@ -369,7 +388,7 @@ const A = {
     const c = hanh(),
       d = hen(c.h),
       hai = (n) => String(n).padStart(2, '0');
-    if (S.q < 4) giongDoc.doc(S.q, S.q ? S.truoc || 0 : 0, `${d.getFullYear()}-${hai(d.getMonth() + 1)}-${hai(d.getDate())}`, dotCua(c)[0]);
+    if (S.q < 4) giongDoc.doc(S.q, S.q ? S.truoc || 0 : 0, `${d.getFullYear()}-${hai(d.getMonth() + 1)}-${hai(d.getDate())}`, dotCua(c)[0], S.them);
   },
   voice() {
     const c = hanh();
@@ -590,11 +609,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('input', (e) => {
   if (e.target.id === 'lydo') cur().lyDo = e.target.value;
   if (e.target.dataset.n) S.dn.o[e.target.dataset.n] = e.target.value;
-  if (e.target.id !== 'dis') return;
-  const v = +e.target.value;
-  $('#disv').textContent = v;
-  $('#troi').innerHTML = troi(v);
-  $('#lo').textContent = LONG(v);
+  if (e.target.id === 'loi-ke') S.loiKe = e.target.value;
 });
 addEventListener('hashchange', draw);
 addEventListener('pagehide', luuPhien); /* ghi chú, điểm danh xe: những thao tác không vẽ lại cả trang */

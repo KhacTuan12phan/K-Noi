@@ -59,7 +59,7 @@ const G = [
     'An Tâm 10 tuổi, ung thư cơ, sắp vào hóa trị đợt 3. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn, và bà nói ra điều chưa dám nói với bác sĩ.',
     () => {
       S.ptab = 'hoi';
-      while (S.q < 4) ans([2, 2, 8, 1][S.q]);
+      while (S.q < 4) S.q === 2 ? keLong(LOI_MAU[2]) : ans([2, 2, 0, 1][S.q]);
     },
     '',
     'Người bệnh, bước 1',
@@ -87,6 +87,7 @@ const G = [
       S.sel = c.id;
       if (!c.docs) doc(c);
       c.chk = 1;
+      if (c.long && !c.long.xn) Object.assign(c.long, { chon: mucLong(c.dis), xn: gio() }); /* chị Thu gọi rồi, thấy đúng mức máy xếp */
       if (goiDang(c.id)) goiDang(c.id).xong = gio();
       if (!c.benOn) {
         c.benOn = 1;
