@@ -276,6 +276,7 @@ const DE_CHUNG = ['sống', 'chịu đựng', 'chịu nổi', 'buông', 'tiếp 
 /* Dò từ khóa không thể hiểu hết cách người ta nói lúc khổ tâm. Vì vậy câu nào không khớp chắc thì không đáp,
    mà nói thật là chưa hiểu và chỉ ngay lối tới người thật (KHONG_CHAC). Đây mới là lưới an toàn chính, không phải danh sách CHAN. */
 const KHONG_CHAC = 'Dạ, em chưa hiểu chắc câu này nên không dám đoán ạ. Nếu anh chị hoặc người nhà đang thấy không ổn, anh chị gọi 115 hoặc tới bệnh viện gần nhất. Muốn có người thật nghe mình nói, anh chị gặp phòng Công tác xã hội của bệnh viện đang điều trị ạ.';
+const TEN_API = ['api', 'ekyc', 'smartbot', 'smart bot', 'smartvoice', 'smart voice', 'smartreader', 'smart reader'];
 /* trả về {loai: 'chan' | 'xa-giao' | 'dap' | 'nguoi' | 'goi-y' | 'khong', c: câu đáp, L: các câu gần giống}. vai: đang đứng ở khu nào, để phá thế hòa. */
 const timDap = (chu, vai = '') => {
   const cau = tachTieng(chu),
@@ -287,6 +288,8 @@ const timDap = (chu, vai = '') => {
     return x.tu.some(co) && cau.every((c) => chu.some((k) => k.w === c.w || (c.kd && k.b === c.b)));
   });
   if (x) return { loai: 'xa-giao', c: x };
+  /* nhắc tên API thì đáp thẳng bảng phân việc: hỏi tự do, SmartBot hay kể vòng vo về dự án */
+  if (TEN_API.some(co)) return { loai: 'dap', c: HOI_DAP.duan.find((x) => x.id === 'bon-api'), phu: 1 };
   const L = Object.entries(HOI_DAP)
     .flatMap(([k, ds]) =>
       ds.map((x) => {
