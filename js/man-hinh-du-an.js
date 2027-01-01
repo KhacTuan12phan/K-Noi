@@ -34,7 +34,8 @@ V['vi-sao'] = () => {
 V['nhat-ky'] = () =>
   H('Nhật ký xử lý', 'Mỗi thao tác ở các màn hình để lại một dòng ở đây, kèm ghi chú đã chạy thật hay còn mô phỏng.') +
   `<div class="note">Điểm ưu tiên hỗ trợ của An Tâm lúc này: <b>${risk(hanh())}/100</b>. Chỉ nhân viên thấy điểm này, gia đình không thấy.</div>
- <section><div class="log">${S.log
+ ${demApi()}
+ <section><h2>Từng thao tác</h2><div class="log">${S.log
    .slice(0, 30)
-   .map((l) => `<div>${l.t} <b>${l.m}</b><span class="tag">${l.r ? 'chạy thật' : 'mô phỏng'}</span><br>${E(l.i)}: ${E(l.o)}</div>`)
+   .map((l) => `<div>${l.t} <b>${API_VNPT.some((a) => a.ten === l.m) ? 'VNPT ' : ''}${l.m}</b><span class="tag">${l.r ? 'chạy thật' : 'mô phỏng'}</span><br>${E(l.i)}: ${E(l.o)}</div>`)
    .join('')}</div></section>`;

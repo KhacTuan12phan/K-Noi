@@ -60,7 +60,10 @@ const CAO = 52,
   HO = 8,
   CACH = 26;
 
-const veMang = (c, B, chon) => {
+/* nhãn nhỏ: dịch vụ VNPT nào đưa thông tin này vào */
+const nhanDv = (G, id) => G.boi(id).map((e) => `<i class="dv">${G.ten(e[0]).replace('VNPT ', '')}</i>`).join('');
+
+const veMang = (c, B, chon, G) => {
   const vt = {},
     o = [];
   let y = 0;
@@ -102,11 +105,19 @@ const veMang = (c, B, chon) => {
     .join('')}</svg><div class="goc" style="top:${goc.y}px">${mat(MAT[c.id])}<b>${c.n}</b><small>${c.age} tuổi, ${c.que ? 'quê ' + c.que : c.tinh}</small></div>${o
     .map(([cot, x, lop]) => {
       const p = `style="left:${COT[cot][0]}%;width:${COT[cot][1]}%;top:${vt[x.id].y - CAO / 2}px"`;
-      if (cot !== 'phai') return `<div class="nut ${lop}" ${p}><small>${E(x.tren)}</small><span>${E(x.t)}</span></div>`;
+      if (cot !== 'phai') return `<div class="nut ${lop}" ${p}><small>${E(x.tren)}</small><span>${E(x.t)}</span>${nhanDv(G, x.id)}</div>`;
       if (x.trung) return `<div class="ket trung" ${p}><b>${E(x.t)}</b><small>${E(x.phu)}</small></div>`;
-      return `<button class="ket ${lop} ${x.ok ? 'no' : 'bo'}" id="n-${E(x.id)}" data-a="nut" data-v="${E(x.id)}" aria-pressed="${x === chon}" ${p}>${x.ok ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#hoa"/></svg>' : ''}<b>${/^Hết hiệu/.test(x.vi) ? `<s>${E(x.t)}</s>` : E(x.t)}</b><small>${E(x.phu)}</small></button>`;
+      return `<button class="ket ${lop} ${x.ok ? 'no' : 'bo'}" id="n-${E(x.id)}" data-a="nut" data-v="${E(x.id)}" aria-pressed="${x === chon}" ${p}>${x.ok ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#hoa"/></svg>' : ''}<b>${/^Hết hiệu/.test(x.vi) ? `<s>${E(x.t)}</s>` : E(x.t)}</b><small>${E(x.phu)}</small>${nhanDv(G, x.id)}</button>`;
     })
     .join('')}</div>`;
+};
+
+/* dịch vụ VNPT nào góp thông tin cho kết luận đang xem */
+const dvCua = (G, f) => {
+  const L = [...new Set([f.id, ...f.d.flatMap((h) => [h[0], h[2]])])].flatMap((id) => (G.nut.has(id) ? G.boi(id) : []));
+  return L.length
+    ? `<h3>API VNPT góp thông tin</h3><ul class="mv dv-gop">${L.map((e) => `<li><b>${G.ten(e[0])}</b> ${TT.relations[e[1]][0]}: ${E(G.ten(e[2]))}</li>`).join('')}</ul><p class="s">API chỉ đưa thông tin vào. Được hay không là do luật xét và nhân viên duyệt.</p>`
+    : '';
 };
 
 V.mang = () => {
@@ -131,12 +142,13 @@ V.mang = () => {
  ]
    .map((x) => `<button class="b" data-a="xet" data-v="${x[0]}" id="xet-${x[0] || 'hen'}" aria-pressed="${(S.xet || '') === x[0]}">${x[1]}</button>`)
    .join('')}<small>Đổi ngày thì mức hưởng đổi theo luật đang có hiệu lực hôm đó.</small></div>
- <div class="mang-cuon" tabindex="0" role="region" aria-label="Mạng của ${c.n}">${veMang(c, B, chon)}</div>
+ <div class="mang-cuon" tabindex="0" role="region" aria-label="Mạng của ${c.n}">${veMang(c, B, chon, G)}</div>
  <section class="cmp"><div class="vi-sao ${chon.ok ? '' : 'loai'}"><h2>${chon.ok ? 'Vì sao được' : 'Vì sao không được'}: ${E(goc?.t || chon.t)}</h2><ol>${chon.d
    .filter((h, i) => i === chon.d.findIndex((x) => x.join() === h.join()))
    .map((h) => `<li>${E(G.ten(h[0]))} <b>${TT.relations[h[1]][0]}</b> ${E(G.ten(h[2])[0].toLowerCase() + G.ten(h[2]).slice(1)).replace(/^bHYT/, 'BHYT').replace(/^quốc/, 'Quốc')}</li>`)
-   .join('')}${chon.ok ? '' : `<li><b>${E(chon.vi)}</b></li>`}</ol>${goc?.can ? `<p class="s">Căn cứ: <a href="${goc.url}">${goc.can}</a>. Bộ phận BHYT xác nhận trước khi áp dụng.</p>` : ''}</div>
+   .join('')}${chon.ok ? '' : `<li><b>${E(chon.vi)}</b></li>`}</ol>${dvCua(G, chon)}${goc?.can ? `<p class="s">Căn cứ: <a href="${goc.url}">${goc.can}</a>. Bộ phận BHYT xác nhận trước khi áp dụng.</p>` : ''}</div>
  ${khu === 'phong' ? '</section>' : `<div><h2>Máy đọc, luật xét, người duyệt</h2><ul class="mv"><li>Mô hình học máy đọc lời nói và giấy tờ, rồi đưa vào mạng.</li><li>Luật đi theo các mối nối để biết ai được gì. Cùng hồ sơ, cùng ngày thì lúc nào cũng ra một đáp án.</li><li>Bếp và xe chỉ được chọn trong các nhánh còn lại, nên không xếp nhầm món hay nhầm tuyến.</li><li>Nhân viên xem lý do rồi mới duyệt.</li></ul></div></section>
+ <section><h2>Bốn API VNPT nằm ở đâu trong mạng</h2><table class="stack"><thead><tr><th>API</th><th>Đưa gì vào mạng</th><th>Ai chốt</th><th>Mối nối</th></tr></thead><tbody>${API_VNPT.map((a) => `<tr><td data-l="API"><b>VNPT ${a.ten}</b></td><td data-l="Đưa gì vào mạng">${a.mang}</td><td data-l="Ai chốt">${a.chot}</td><td data-l="Mối nối">${G.canh.filter((e) => e[0] === 'service:' + a.k).length}</td></tr>`).join('')}</tbody></table><p class="s">Mỗi API đọc một thứ khác nhau, không thứ gì bị hai API cùng đọc. <a href="#ai">Xem mỗi API làm gì và không làm gì</a></p></section>
  <section class="fig do"><div><b>${G.nut.size}</b><small>nút, thuộc ${Object.keys(TT.node_types).length} loại</small></div><div><b>${G.canh.length}</b><small>mối nối, thuộc ${Object.keys(TT.relations).length} loại quan hệ</small></div><div><b>20/20</b><small>tình huống chọn đúng điều khoản theo ngày khám. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Các tình huống do nhóm tự soạn.</small></div></section>`}
  <p class="s">Quỹ, bếp và xe là dữ liệu mẫu. Điều khoản BHYT do nhóm tóm tắt, chưa được cán bộ BHYT rà soát.</p>`
   );

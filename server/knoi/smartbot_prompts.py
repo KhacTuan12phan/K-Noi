@@ -190,7 +190,7 @@ def syllables(text: str) -> set[str]:
 
 def about(role: str, text: str) -> list[list[str]]:
     """Hỏi về chính dự án thì kèm phần giới thiệu."""
-    return facts()["duan"] if role != "duan" and re.search(r"k[\s-]?n[ốo]i|nhóm|đội", text.lower()) else []
+    return facts()["duan"] if role != "duan" and re.search(r"k[\s-]?n[ốo]i|nhóm|đội|api|vnpt|ekyc|smart", text.lower()) else []
 
 
 def relevant(role: str, text: str) -> list[tuple[str, list[str]]]:

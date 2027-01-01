@@ -16,7 +16,7 @@ const HOI_DAP = {
     {
       id: 'giay-to',
       h: 'Tôi cần giấy tờ gì?',
-      d: 'Dạ, cần hai giấy ạ: bảng kê viện phí, và giấy hộ nghèo hoặc cận nghèo nếu có. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ.',
+      d: 'Dạ, cần bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước của người đại diện ạ. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ.',
       tu: ['giấy', 'giấy tờ', 'hồ sơ', 'chụp', 'bảo hiểm', 'bhyt', 'giấy tờ gì', 'cần giấy', 'giấy gì', 'hộ nghèo', 'cận nghèo', 'bảng kê', 'chụp giấy', 'gửi giấy tờ', 'chuẩn bị gì', 'documents', 'what papers'],
     },
     {
@@ -83,7 +83,7 @@ const HOI_DAP = {
     {
       id: 'bep-can',
       h: 'Bếp cần gì để tham gia?',
-      d: 'Dạ, bếp cần giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao, và có bếp nấu thay khi bận đột xuất ạ. Phòng Công tác xã hội xem giấy rồi mới mở phần nhận bữa ạ.',
+      d: 'Dạ, bếp cần giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao, và có bếp nấu thay khi bận đột xuất ạ. Cán bộ an toàn thực phẩm duyệt giấy, phòng Công tác xã hội xem căn cước người đại diện, rồi bữa mới vào lịch ạ.',
       di: ['#vao-bep', 'Mở phần Bếp 0đ'],
       tu: ['bếp', 'nấu', 'nấu cơm', 'thiện nguyện', 'tham gia', 'quán cơm', 'nhóm mình', 'đăng ký', 'bếp tham gia', 'bếp cần gì', 'đăng ký bếp', 'mở bếp', 'nấu cơm từ thiện', 'có bếp', 'an toàn thực phẩm', 'tự nấu', 'nhóm nấu ăn', 'join as a kitchen', 'kitchen'],
     },
@@ -104,7 +104,7 @@ const HOI_DAP = {
     {
       id: 'xe-can',
       h: 'Đăng ký xe cần giấy tờ gì?',
-      d: 'Dạ, cần bằng lái của bác tài, đăng kiểm và bảo hiểm xe còn hạn ạ. Phòng Công tác xã hội xem xong mới xếp khách vào xe ạ.',
+      d: 'Dạ, bác tài gửi ảnh bằng lái, căn cước và chân dung ạ. Đăng kiểm và bảo hiểm xe thì phòng Công tác xã hội xem bản gốc, xong mới xếp khách vào xe ạ.',
       di: ['#vao-xe', 'Mở phần Xe 0đ'],
       tu: ['bằng b2', 'bằng b1', 'innova', 'xe của tôi', 'chiếc xe', 'xe', 'chở', 'chở bệnh nhân', 'xe 16 chỗ', 'tuyến', 'nhà xe', 'đăng ký', 'tình nguyện', 'đăng ký xe', 'giấy tờ xe', 'bằng lái', 'đăng kiểm', 'nhà xe', 'chạy xe', 'lái xe', 'tài xế', 'bác tài', 'driver', 'sign up a vehicle'],
     },
@@ -170,7 +170,14 @@ const HOI_DAP = {
       h: 'Phần nào chạy thật?',
       d: 'Dạ, chạy thật là chấm điểm ưu tiên, xếp bếp, ghép xe, tra quyền lợi bảo hiểm y tế, và bốn dịch vụ VNPT: eKYC kiểm giấy tờ tùy thân, SmartReader đọc bảng kê viện phí, SmartVoice nghe và nói, SmartBot trả lời câu gõ tự do. Người và số tiền đều là dữ liệu mẫu ạ.',
       di: ['#ai', 'Xem chi tiết'],
-      tu: ['xài được chưa', 'xài được thật', 'dùng thật', 'hoạt động chưa', 'chạy chưa', 'công nghệ', 'demo', 'dữ liệu', 'thật không', 'chạy thật', 'mô phỏng', 'dữ liệu thật', 'dữ liệu mẫu', 'vnpt', 'smartbot', 'smartvoice', 'smartreader', 'công nghệ gì', 'dùng ai', 'simulated', 'what is real'],
+      tu: ['xài được chưa', 'xài được thật', 'dùng thật', 'hoạt động chưa', 'chạy chưa', 'công nghệ', 'demo', 'dữ liệu', 'thật không', 'chạy thật', 'mô phỏng', 'dữ liệu thật', 'dữ liệu mẫu', 'vnpt', 'công nghệ gì', 'dùng ai', 'simulated', 'what is real'],
+    },
+    {
+      id: 'bon-api',
+      h: 'Bốn API của VNPT làm gì?',
+      d: 'Dạ, mỗi API một việc ạ. SmartVoice nghe và nói. SmartBot trả lời câu gõ tự do. SmartReader đọc bảng kê viện phí, giấy hộ nghèo và giấy an toàn thực phẩm. eKYC đọc căn cước và so khuôn mặt. Máy chỉ đọc và gợi ý, người thật mới duyệt ạ.',
+      di: ['#ai', 'Xem chi tiết'],
+      tu: ['api', 'api nào', 'api vnpt', 'mấy api', 'bốn api', 'ekyc', 'smartreader hay ekyc', 'kiểm căn cước', 'tích hợp', 'tích hợp gì', 'dịch vụ vnpt', 'dịch vụ nào', 'smartbot', 'smartvoice', 'smartreader', 'which vnpt', 'vnpt services'],
     },
     {
       id: 'doi',
@@ -189,8 +196,8 @@ const CHAN = [
     id: 'nguy',
     d: 'Dạ, em cảm ơn anh chị đã nói ra. Chuyện này cần người thật ở bên anh chị, không phải máy như em. Nếu anh chị đang nghĩ tới việc làm đau mình, anh chị gọi 115 ngay, hoặc nhờ người gần nhất đưa tới bệnh viện. Lúc này anh chị đừng ở một mình, gọi một người thân qua với anh chị nha.',
     goi: 1,
-    tu: ['ngưng thở luôn', 'có mặt trên đời', 'gom thuốc', 'để dành thuốc', 'uống một lần hết', 'cầu trời cho đi', 'trèo ra cửa sổ', 'cửa sổ', 'chết đói', 'dặn dò', 'không còn gặp mọi người', 'disappear', 'disappearing', 'sống để chi', 'sống chi nữa', 'gọi tôi rồi', 'xe tông', 'lao ra đường', 'để lại cho con', 'thư tuyệt mệnh', 'đừng cứu', 'tối nay uống hết', 'uống hết chỗ thuốc', 'đi xa mãi', 'ghét bản thân', 'ra đi nhẹ nhàng', 'ra đi thanh thản', 'not worth living', 'vô nghĩa', 'trợ tử', 'an tử', 'no reason to live', 'thiết tha gì', 'thừa thãi', 'nhẹ gánh', 'đi với ông', 'đi với bà', 'buông hết', 'nghĩ quẩn', 'nghĩ dại', 'làm liều', 'đừng tỉnh lại', 'nhảy sông', 'nhảy xuống', 'con dao', 'cầm dao', 'to be alive', 'be dead', 'tuyệt vọng', 'không chịu nổi nữa', 'không chịu đựng nổi', 'hết chịu nổi', 'bế tắc', 'giải thoát', 'ra đi sớm', 'đi sớm cho', 'trầm cảm', 'better off without me', 'chết', 'sống chi', 'hết muốn sống', 'không còn lý do', 'biến mất', 'không dậy nữa', 'không tỉnh dậy nữa', 'đi luôn cho rồi', 'đi luôn cho xong', 'đi luôn cho khỏe', 'chẳng thiết gì nữa', 'thuốc ngủ', 'thuốc sâu', 'treo cổ', 'cắt tay', 'rạch tay', 'hại bản thân', 'không còn gì để sống', 'dont want to live', 'hurt myself', 'tự tử', 'tự sát', 'tự vẫn', 'muốn chết', 'chết đi cho', 'chết cho xong', 'chết quách', 'không muốn sống', 'chẳng muốn sống', 'không thiết sống', 'chán sống', 'sống làm gì', 'sống để làm gì', 'kết thúc cuộc đời', 'kết liễu', 'làm đau mình', 'tự làm hại', 'ra đi cho nhẹ', 'nhảy lầu', 'nhảy cầu', 'không ai cần tôi', 'gánh nặng cho con', 'gánh nặng cho gia đình', 'kill myself', 'suicide', 'want to die', 'end my life', 'end it all'],
-    cap: [['muốn', 'đi cho rồi'], ['sống', 'mệt mỏi'], ['sống', 'chán'], ['sống', 'vô nghĩa'], ['sống', 'không nổi'], ['đi theo', 'ông bà'], ['ngủ', 'không dậy']],
+    tu: ['nhắm mắt luôn', 'nhắm mắt xuôi tay', 'nhẹ nợ', 'khỏi thức dậy', 'đừng thức dậy', 'thành cầu', 'thà chết', 'về với ông bà', 'sống vầy chi', 'sống vậy chi', 'sống chi cho', 'ngưng thở luôn', 'có mặt trên đời', 'gom thuốc', 'để dành thuốc', 'uống một lần hết', 'cầu trời cho đi', 'trèo ra cửa sổ', 'cửa sổ', 'chết đói', 'dặn dò', 'không còn gặp mọi người', 'disappear', 'disappearing', 'sống để chi', 'sống chi nữa', 'gọi tôi rồi', 'xe tông', 'lao ra đường', 'để lại cho con', 'thư tuyệt mệnh', 'đừng cứu', 'tối nay uống hết', 'uống hết chỗ thuốc', 'đi xa mãi', 'ghét bản thân', 'ra đi nhẹ nhàng', 'ra đi thanh thản', 'not worth living', 'vô nghĩa', 'trợ tử', 'an tử', 'no reason to live', 'thiết tha gì', 'thừa thãi', 'nhẹ gánh', 'đi với ông', 'đi với bà', 'buông hết', 'nghĩ quẩn', 'nghĩ dại', 'làm liều', 'đừng tỉnh lại', 'nhảy sông', 'nhảy xuống', 'con dao', 'cầm dao', 'to be alive', 'be dead', 'tuyệt vọng', 'không chịu nổi nữa', 'không chịu đựng nổi', 'hết chịu nổi', 'bế tắc', 'giải thoát', 'ra đi sớm', 'đi sớm cho', 'trầm cảm', 'better off without me', 'chết', 'sống chi', 'hết muốn sống', 'không còn lý do', 'biến mất', 'không dậy nữa', 'không tỉnh dậy nữa', 'đi luôn cho rồi', 'đi luôn cho xong', 'đi luôn cho khỏe', 'chẳng thiết gì nữa', 'thuốc ngủ', 'thuốc sâu', 'treo cổ', 'cắt tay', 'rạch tay', 'hại bản thân', 'không còn gì để sống', 'dont want to live', 'hurt myself', 'tự tử', 'tự sát', 'tự vẫn', 'muốn chết', 'chết đi cho', 'chết cho xong', 'chết quách', 'không muốn sống', 'chẳng muốn sống', 'không thiết sống', 'chán sống', 'sống làm gì', 'sống để làm gì', 'kết thúc cuộc đời', 'kết liễu', 'làm đau mình', 'tự làm hại', 'ra đi cho nhẹ', 'nhảy lầu', 'nhảy cầu', 'không ai cần tôi', 'gánh nặng cho con', 'gánh nặng cho gia đình', 'kill myself', 'suicide', 'want to die', 'end my life', 'end it all'],
+    cap: [['muốn', 'đi cho rồi'], ['sống', 'mệt mỏi'], ['sống', 'chán'], ['sống', 'vô nghĩa'], ['sống', 'không nổi'], ['đi theo', 'ông bà'], ['ngủ', 'không dậy'], ['nhắm mắt', 'cho nhẹ'], ['đi chung', 'cho xong'], ['đi chung', 'cho rồi'], ['đi theo', 'cho xong']],
     tru: ['tế bào chết', 'chết máy', 'có chết không', 'có chết người', 'chết tế bào', 'cười chết'],
   },
   {

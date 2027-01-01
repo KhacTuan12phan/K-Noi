@@ -67,7 +67,7 @@ const ans = (i, loi = '', can = '') => {
   if (loi) c.noi.push(loi[0].toUpperCase() + loi.slice(1) + '.');
   else if (q.v[i]) c.noi.push(q.v[i]);
   S.q++;
-  log('SmartBot', `Câu ${S.q}/4 của ${c.id}`, `Ghi nhận “${q.o[i]}”`);
+  log('Hỏi thăm', `Câu ${S.q}/4 của ${c.id}`, `Ghi nhận “${q.o[i]}”`, 1);
   sauCau(c, b);
 };
 /* lời mẫu cho câu hỏi mở, để thử khi không tiện nói */

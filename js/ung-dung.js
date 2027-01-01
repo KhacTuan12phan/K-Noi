@@ -95,6 +95,7 @@ const draw = () => {
   if (k === 'tin-nhan' && $('#nt-dong')) $('#nt-dong').scrollTop = 1e6;
   guide();
   moBanDo();
+  hoiNoiApi();
   if (k !== 'dang-nhap') catTin();
   else {
     /* tải sẵn để cửa sổ đăng nhập mở ngay khi bấm, không bị trình duyệt chặn */

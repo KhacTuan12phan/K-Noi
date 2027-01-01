@@ -141,6 +141,7 @@ const HO_TRO = (() => {
       /* người bệnh, người nhà đang nặng lòng thì chỉ thêm lối nhắn cho chị Thu */
       tamsu = vai === 'benh' && docLong(chu).m >= 2,
       chuaRo = /chưa (?:nói )?rõ|(?:chưa|không) có (?:\S+ )?thông tin|not (?:sure|have)/i.test(j?.text || '');
+    if (j && !j.urgent) log('SmartBot', 'Hỏi đáp', j.text ? 'Trả lời được, không ghi lại nội dung' : 'Câu trả lời không đạt, không đưa lên', 1);
     const ra = [];
     if (j?.urgent) {
       const c = CHAN.find((x) => x.id === (j.urgent === 'y_te' ? 'cap-cuu' : 'nguy'));

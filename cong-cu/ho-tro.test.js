@@ -254,6 +254,7 @@ test('câu thường ngày tìm đúng lời đáp', () => {
     diem: ['điểm ưu tiên tính sao', 'ai được giúp trước'],
     'may-sai': ['máy đọc sai thì sao'],
     'benh-vien': ['bệnh viện muốn hợp tác thí điểm'],
+    'bon-api': ['tích hợp mấy api vnpt', 'kiểm căn cước là dùng smartreader hay ekyc', 'dùng những api nào của vnpt'],
     'la-gi': ['K-Nối là gì', 'giới thiệu về trang này'],
     khac: ['khác gì kêu gọi trên mạng'],
     'sau-thi': ['thi xong có làm tiếp không', 'dự án này chỉ để thi hả', 'khi nào triển khai thật', 'sau cuộc thi thì sao'],

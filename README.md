@@ -157,6 +157,17 @@ flowchart LR
 | Nhắn với người thật | Chạy thật giữa các cửa sổ của cùng một trình duyệt. Hai máy khác nhau chưa thấy tin của nhau | Chưa có, cần nơi lưu chung |
 | Hỏi đáp và AI lắng nghe (VNPT SmartBot) | Chạy thật khi máy chủ có khóa, chưa có thì dùng câu soạn sẵn | Chạy thật với VNPT |
 
+**Bốn API VNPT, mỗi API một việc:**
+
+| API | Việc | Không làm | Ai chốt |
+|---|---|---|---|
+| SmartVoice | Nghe ra chữ, đọc ra tiếng | Đoán cảm xúc, xác thực bằng giọng, bắt chước giọng người thân | Người nói nghe đọc lại và xác nhận |
+| SmartBot | Trả lời câu gõ tự do, lắng nghe trong lúc chờ, viết nháp | Quyết định ai được giúp, nói về thuốc. Gặp lời nguy cấp thì chuyển người thật | Nhân viên sửa nháp rồi mới gửi |
+| SmartReader | Đọc bảng kê viện phí, giấy hộ nghèo, giấy an toàn thực phẩm | Kết luận giấy thật giả, đọc bệnh án, đọc căn cước | Nhân viên, cán bộ an toàn thực phẩm |
+| eKYC | Đọc căn cước (bằng lái còn đang thử), xét thật hay chụp lại, so khuôn mặt | Tự duyệt | Nhân viên |
+
+Bảng này, trang "AI làm việc gì", nhật ký, mạng tri thức và lời của trợ lý dùng chung mô tả ở `js/api-vnpt.js`. Trong mạng tri thức, bốn API là nút loại "Dịch vụ VNPT": chỉ đưa thông tin vào, luật suy luận không đi qua.
+
 Trang web gọi máy chủ ở bốn chỗ: kiểm giấy tờ tùy thân (eKYC), đọc giấy (SmartReader), trợ lý (SmartBot), nghe và nói (SmartVoice). Các phần còn lại chạy độc lập và dùng chung dữ liệu mẫu.
 
 ## Kết quả đo
@@ -369,7 +380,7 @@ Một câu gõ vào đi qua bốn bước:
 4. **Soát câu của máy** (`review` trong `server/knoi/smartbot.py`): có liều thuốc hoặc hứa khỏi bệnh thì bỏ cả câu trả lời, có số điện thoại lạ hay đường dẫn thì bỏ câu chứa nó.
 
 - Người bệnh không có khóa nhân viên nên địa chỉ này mở cho mọi người, có giới hạn 600 chữ mỗi câu và 40 lượt mỗi phút cho một địa chỉ mạng. Giới hạn đếm trong bộ nhớ, chỉ là hàng rào thô.
-- Sửa `js/hoi-dap.js`, `js/luong.js` hoặc `js/tam-su.js` thì chạy `node cong-cu/xuat-loi-dap.js`, để SmartBot biết cùng những điều đó.
+- Sửa `js/hoi-dap.js`, `js/api-vnpt.js`, `js/luong.js` hoặc `js/tam-su.js` thì chạy `node cong-cu/xuat-loi-dap.js`, để SmartBot biết cùng những điều đó.
 - Bot làm theo kịch bản thì tạo biến `vai` trên VNPT để rẽ nhánh: `nha`, `be`, `benh`, `phong`, `bep`, `xe`, `tam`, `duan`.
 - **Giọng đọc** xem mục "Bật VNPT SmartVoice". Phần "Thiết lập giọng" trên trang VNPT chỉ áp dụng cho bot thoại; bot chữ không trả âm thanh, nên máy chủ gọi thẳng dịch vụ giọng đọc.
 - Máy chủ chỉ đọc câu soạn sẵn, câu SmartBot vừa viết, và lời nhắn ngắn của nhân viên (có giới hạn lượt), để người ngoài không mượn khóa đọc chữ tùy ý.
@@ -447,6 +458,7 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/nguoi-that.js           Nhắn với chị Thu, và màn hình Tin nhắn của chị
   js/tam-su.js               AI lắng nghe trong lúc chờ: luật chặn, câu soạn sẵn, bài thở
   js/doc-giay.js             Đọc giấy bằng SmartReader: màn hình gửi ảnh và bảng đối chiếu
+  js/api-vnpt.js             Bốn API VNPT làm gì, không làm gì, ai chốt: mô tả một chỗ, dùng ở mọi nơi
   js/goi-smartbot.js         Gọi máy chủ hỏi SmartBot, dùng chung cho tâm sự và hỏi đáp
   js/cau-hinh.js             Mã công khai cho đăng nhập Google và SMS
   js/an-toan-thuc-pham.js    Cán bộ an toàn thực phẩm duyệt giấy của bếp

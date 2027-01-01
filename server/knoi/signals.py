@@ -27,13 +27,14 @@ LABELS = {
     "dung": "Có ý dừng điều trị",
 }
 
-URGENT_MEDICAL = (
-    "khó thở", "sốt cao", "chảy máu", "ngất", "co giật", "đau ngực", "nôn ra máu", "lơ mơ", "hôn mê",
-)
-URGENT_DISTRESS = (
-    "không muốn sống", "hổng muốn sống", "không thiết sống", "chẳng thiết sống", "muốn chết",
-    "chết cho xong", "kết thúc cuộc đời", "sống làm gì nữa", "tự tử", "tự sát",
-)
+
+@lru_cache
+def urgent_phrases() -> dict:
+    """Cùng danh sách với web (CHAN trong js/hoi-dap.js), chép bằng cong-cu/xuat-loi-dap.js.
+    Gõ, nói hay gọi thẳng máy chủ thì một lời nguy cấp đều bị chặn như nhau."""
+    rules = json.loads((DATA_DIR / "urgent_phrases.json").read_text(encoding="utf-8"))
+    rules["tinh_than"]["tu"] += ["hổng muốn sống", "chẳng thiết sống"]  # giọng miền Nam, web bắt bằng cụm khác
+    return rules
 
 
 def features(text: str) -> dict[str, float]:
@@ -73,12 +74,15 @@ def urgent(text: str) -> str | None:
     typed_plain = strip_accents(text) == normalize(text)
     padded = f" {' '.join(words(text))} "
 
-    def has(phrases: tuple[str, ...]) -> bool:
-        return any(f" {strip_accents(p) if typed_plain else normalize(p)} " in padded for p in phrases)
+    def has(phrase: str) -> bool:
+        return f" {strip_accents(phrase) if typed_plain else normalize(phrase)} " in padded
 
-    if has(URGENT_DISTRESS):
-        return "tinh_than"
-    return "y_te" if has(URGENT_MEDICAL) else None
+    for kind in ("tinh_than", "y_te"):
+        rule = urgent_phrases()[kind]
+        hit = any(map(has, rule["tu"])) or any(all(map(has, pair)) for pair in rule["cap"])
+        if hit and not any(map(has, rule["tru"])):
+            return kind
+    return None
 
 
 def analyse(text: str) -> dict:

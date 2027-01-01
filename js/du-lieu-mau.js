@@ -146,8 +146,8 @@ const init = () => ({
     {
       t: '08:05',
       m: 'SmartVoice',
-      i: 'Cuộc gọi hỏi thăm KN-0135, 2 phút 10 giây',
-      o: 'Bản chép lời, 3 ý chính',
+      i: 'Hỏi thăm KN-0135 bằng giọng',
+      o: 'Chép lời bốn câu trả lời',
       r: 0,
     },
     {

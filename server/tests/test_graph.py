@@ -149,7 +149,18 @@ def test_api_reason(monkeypatch):
     old = client.post(f"/api/cases/{HANH}/reason", json={"on": "2025-12-20"}).json()
     assert old["extra_benefit"] == 1_950_000
     assert client.post("/api/cases/KHONG-CO/reason", json={}).status_code == 404
-    assert client.get("/api/network").json()["relations"] == 18
+    assert client.get("/api/network").json()["relations"] == 22
 
     monkeypatch.setenv("KNOI_STAFF_KEY", "khoa")
     assert client.post(f"/api/cases/{HANH}/reason", json={}).status_code == 401
+
+
+def test_vnpt_services_bring_facts_in_but_decide_nothing(net):
+    services = [n for n, d in net.g.nodes(data=True) if d["kind"] == "service"]
+    assert sorted(services) == ["service:ekyc", "service:smartbot", "service:smartreader", "service:smartvoice"]
+    assert all(net.g.out_degree(n) for n in services) and not any(net.g.in_degree(n) for n in services)
+    # SmartReader và eKYC không đọc chung thứ gì
+    reads = {t for t, _ in net.out("service:smartreader", "reads")}
+    assert reads.isdisjoint(t for t, _ in net.out("service:ekyc", "verifies"))
+    found = [*net.entitlements(HANH), *net.sources(HANH), *net.kitchens(HANH), *net.vehicles(HANH)]
+    assert not any("service:" in hop.source + hop.target for f in found for hop in f.path)

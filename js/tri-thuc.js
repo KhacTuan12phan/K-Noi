@@ -16,7 +16,8 @@ const TT = {
     "day": "Ngày hẹn",
     "vehicle": "Chuyến xe",
     "signal": "Tín hiệu từ lời nói",
-    "support": "Việc cần lo"
+    "support": "Việc cần lo",
+    "service": "Dịch vụ VNPT"
   },
   "relations": {
     "has_paper": [
@@ -110,6 +111,33 @@ const TT = {
     "calls_for": [
       "cần",
       "signal",
+      "support"
+    ],
+    "reads": [
+      "đọc",
+      "service",
+      [
+        "paper",
+        "cost"
+      ]
+    ],
+    "hears": [
+      "nghe ra",
+      "service",
+      "signal"
+    ],
+    "verifies": [
+      "kiểm người đứng tên",
+      "service",
+      [
+        "vehicle",
+        "kitchen",
+        "source"
+      ]
+    ],
+    "covers": [
+      "trực trong lúc chờ",
+      "service",
       "support"
     ]
   },
@@ -292,5 +320,50 @@ const TT = {
     "QL14": "Quốc lộ 14 từ Bù Đăng",
     "QL22": "Quốc lộ 22 từ Tây Ninh",
     "QL51": "Quốc lộ 51 từ Vũng Tàu"
+  },
+  "services": {
+    "smartvoice": {
+      "label": "VNPT SmartVoice",
+      "links": {
+        "hears": [
+          "signal:tien",
+          "signal:di_lai",
+          "signal:tinh_than",
+          "signal:dung"
+        ]
+      }
+    },
+    "smartbot": {
+      "label": "VNPT SmartBot",
+      "links": {
+        "covers": [
+          "support:counselling",
+          "support:call"
+        ]
+      }
+    },
+    "smartreader": {
+      "label": "VNPT SmartReader",
+      "links": {
+        "reads": [
+          "paper:Giấy xác nhận hộ nghèo",
+          "paper:Giấy xác nhận hộ cận nghèo",
+          "cost:copay",
+          "cost:selfpay"
+        ]
+      }
+    },
+    "ekyc": {
+      "label": "VNPT eKYC",
+      "links": {
+        "verifies": [
+          "source:nha-hao-tam"
+        ]
+      },
+      "every": [
+        "vehicle",
+        "kitchen"
+      ]
+    }
   }
 };

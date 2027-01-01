@@ -6,7 +6,7 @@
   ],
   [
    "Tôi cần giấy tờ gì?",
-   "Dạ, cần hai giấy ạ: bảng kê viện phí, và giấy hộ nghèo hoặc cận nghèo nếu có. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ."
+   "Dạ, cần bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước của người đại diện ạ. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ."
   ],
   [
    "Dùng K-Nối có mất tiền không?",
@@ -58,7 +58,7 @@
  "bep": [
   [
    "Bếp cần gì để tham gia?",
-   "Dạ, bếp cần giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao, và có bếp nấu thay khi bận đột xuất ạ. Phòng Công tác xã hội xem giấy rồi mới mở phần nhận bữa ạ."
+   "Dạ, bếp cần giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao, và có bếp nấu thay khi bận đột xuất ạ. Cán bộ an toàn thực phẩm duyệt giấy, phòng Công tác xã hội xem căn cước người đại diện, rồi bữa mới vào lịch ạ."
   ],
   [
    "Phòng nhờ đổi ngày mà bếp bận?",
@@ -76,7 +76,7 @@
  "xe": [
   [
    "Đăng ký xe cần giấy tờ gì?",
-   "Dạ, cần bằng lái của bác tài, đăng kiểm và bảo hiểm xe còn hạn ạ. Phòng Công tác xã hội xem xong mới xếp khách vào xe ạ."
+   "Dạ, bác tài gửi ảnh bằng lái, căn cước và chân dung ạ. Đăng kiểm và bảo hiểm xe thì phòng Công tác xã hội xem bản gốc, xong mới xếp khách vào xe ạ."
   ],
   [
    "Có người mệt trên xe thì sao?",
@@ -127,8 +127,28 @@
    "Dạ, chạy thật là chấm điểm ưu tiên, xếp bếp, ghép xe, tra quyền lợi bảo hiểm y tế, và bốn dịch vụ VNPT: eKYC kiểm giấy tờ tùy thân, SmartReader đọc bảng kê viện phí, SmartVoice nghe và nói, SmartBot trả lời câu gõ tự do. Người và số tiền đều là dữ liệu mẫu ạ."
   ],
   [
+   "Bốn API của VNPT làm gì?",
+   "Dạ, mỗi API một việc ạ. SmartVoice nghe và nói. SmartBot trả lời câu gõ tự do. SmartReader đọc bảng kê viện phí, giấy hộ nghèo và giấy an toàn thực phẩm. eKYC đọc căn cước và so khuôn mặt. Máy chỉ đọc và gợi ý, người thật mới duyệt ạ."
+  ],
+  [
    "Ai làm ra K-Nối?",
    "Dạ, đội K-Nối có năm người ạ: Khắc Anh Tuấn, Minh Châu, Thanh Giang, Đình Quang và Đường Nghi. Mỗi người lo một phần, và sẽ cùng làm tiếp sau cuộc thi ạ."
+  ],
+  [
+   "VNPT SmartVoice làm gì?",
+   "Nghe và nói: Đọc to câu hỏi thăm, phiếu hỗ trợ và điểm đón theo xe; Chép lời bà nói thành chữ, đọc lại cho bà xác nhận; Gõ giúp vào ô nhắn tin bằng giọng nói. Không đoán cảm xúc qua giọng, không dùng giọng để xác thực, không bắt chước giọng người thân. Người nói nghe đọc lại và xác nhận."
+  ],
+  [
+   "VNPT SmartBot làm gì?",
+   "Trả lời câu gõ tự do: Trả lời theo từng vai ở mục Hỏi đáp; Lắng nghe trong lúc chờ chị Thu; Viết nháp lời nhắn cho nhân viên. Không quyết định ai được giúp, không nói về thuốc. Gặp lời nguy cấp thì chuyển người thật. Nhân viên sửa bản nháp rồi mới gửi."
+  ],
+  [
+   "VNPT SmartReader làm gì?",
+   "Đọc giấy, không phải giấy tùy thân: Bảng kê viện phí; Giấy hộ nghèo, hộ cận nghèo; Giấy an toàn thực phẩm của bếp. Không kết luận giấy thật hay giả, không đọc bệnh án, không đọc căn cước. Nhân viên đối chiếu bản gốc; giấy của bếp do cán bộ an toàn thực phẩm duyệt."
+  ],
+  [
+   "VNPT eKYC làm gì?",
+   "Kiểm đúng người: Đọc căn cước; bằng lái còn đang thử; Xét giấy tờ và chân dung là thật hay chụp lại; So khuôn mặt với ảnh trên giấy tờ. Không tự duyệt ai. Chỉ dùng cho người đại diện gia đình, người góp từ 5 triệu, đại diện bếp và người lái xe. Nhân viên xem cảnh báo và bản gốc rồi mới xác minh."
   ]
  ]
 }

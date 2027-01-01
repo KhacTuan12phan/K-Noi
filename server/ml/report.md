@@ -49,7 +49,7 @@ Số câu còn ít và nhãn chưa được người có chuyên môn rà soát.
 
 Mạng nhận loại giấy tờ, hai cách kia nhận câu hỏi. Mạng đúng hết là do luật được khai đúng, nên con số này đo cái giá của việc chỉ tìm theo chữ, không đo chất lượng đọc giấy tờ. Sai sót khi dùng thật sẽ đến từ bước đọc giấy tờ và bước nhập điều khoản.
 
-Mạng của dữ liệu mẫu có 75 nút, 127 cạnh, 14 loại nút, 18 loại quan hệ. Dựng mạng cho 1.000 ca mất 21 ms, suy luận một ca mất 0,7 ms trên máy đo.
+Mạng của dữ liệu mẫu có 80 nút, 144 cạnh, 15 loại nút, 22 loại quan hệ (gồm 4 nút dịch vụ VNPT, không tham gia suy luận). Dựng mạng cho 1.000 ca mất 21 ms, suy luận một ca mất 0,7 ms trên máy đo.
 
 ## Dàn lịch bếp
 

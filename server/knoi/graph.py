@@ -113,6 +113,18 @@ class SemanticNetwork:
             self.add(f"signal:{key}", "signal", label)
             for support in supports:
                 self.link(f"signal:{key}", "calls_for", f"support:{support}")
+        # Dịch vụ VNPT chỉ đưa thông tin vào mạng. Luật suy luận không đi qua các nút này.
+        for key, service in s["services"].items():
+            node = self.add(f"service:{key}", "service", service["label"])
+            for relation, targets in service["links"].items():
+                for target in targets:
+                    self.link(node, relation, target)
+
+    def _verified_by(self, node: str) -> None:
+        """Xe và bếp nào cũng phải có người đứng tên được kiểm qua eKYC."""
+        for key, service in self.schema["services"].items():
+            if self.g.nodes[node]["kind"] in service.get("every", []):
+                self.link(f"service:{key}", "verifies", node)
 
     def _diagnosis(self, name: str) -> str:
         node = f"dx:{name}"
@@ -132,6 +144,7 @@ class SemanticNetwork:
             node = self.add(f"kitchen:{k['name']}", "kitchen", k["name"])
             for diet in k["diets"]:
                 self.link(node, "cooks", self._simple("diet", diet))
+            self._verified_by(node)
 
     def add_vehicles(self, vehicles: Iterable[Vehicle], today: date) -> None:
         for v in vehicles:
@@ -140,6 +153,7 @@ class SemanticNetwork:
             )
             self.link(node, "serves", self._simple("route", v.route))
             self.link(node, "runs_for", self._day(today + timedelta(days=v.visit_in_days)))
+            self._verified_by(node)
 
     def add_case(self, case: Case, today: date) -> None:
         node = self.add(

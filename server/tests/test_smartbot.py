@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from knoi import api, smartbot, smartbot_api
 from knoi.smartbot import Keys, SmartBot, join, messages, missing, review
 from knoi.smartbot_prompts import LISTENING, ROLES, facts, prompts, told
+from knoi.signals import urgent
 from knoi.voice import sign
 from knoi.vnpt import ServiceError
 
@@ -216,6 +217,14 @@ def test_urgent_words_never_go_to_the_model(client, monkeypatch):
     monkeypatch.setattr(smartbot_api, "connect", lambda: pytest.fail("không được gọi SmartBot"))
     answer = client.post("/api/smartbot/chat", json=ASK | {"text": "tôi không muốn sống nữa"}).json()
     assert answer["urgent"] == "tinh_than" and answer["handoff"]
+
+
+@pytest.mark.parametrize("text", ["Hay là hai bà cháu đi chung một lượt cho xong", "Tôi chỉ muốn nhắm mắt luôn cho nhẹ nợ", "sống vầy chi cho khổ"])
+def test_roundabout_words_about_death_are_urgent_too(client, monkeypatch, text):
+    """Câu đầu từng bị SmartBot hiểu là đi chung xe, 1/1/2027."""
+    monkeypatch.setattr(smartbot_api, "connect", lambda: pytest.fail("không được gọi SmartBot"))
+    assert client.post("/api/smartbot/chat", json=ASK | {"role": "benh", "text": text}).json()["urgent"] == "tinh_than"
+    assert urgent("Hai mẹ con đi chung một xe được không") is None and urgent("tôi sốt ruột quá") is None
 
 
 def test_limits_length_role_and_rate(client, monkeypatch):

@@ -38,15 +38,23 @@ const dungMang = () => {
     them('signal:' + k, 'signal', t);
     v.forEach((s) => noi('signal:' + k, 'calls_for', 'support:' + s));
   });
+  /* dịch vụ VNPT chỉ đưa thông tin vào mạng, luật suy luận không đi qua các nút này */
+  Object.entries(TT.services).forEach(([k, s]) => {
+    const id = them('service:' + k, 'service', s.label);
+    Object.entries(s.links).forEach(([r, L]) => L.forEach((x) => noi(id, r, x)));
+  });
+  const kiem = (id) => Object.entries(TT.services).forEach(([k, s]) => s.every?.includes(nut.get(id).k) && noi('service:' + k, 'verifies', id));
 
   BEP.forEach((b) => {
     const id = them('kitchen:' + b.t, 'kitchen', b.t);
     b.mon.forEach((m) => noi(id, 'cooks', mon(m)));
+    kiem(id);
   });
   S.veh.forEach((v) => {
     const id = them('vehicle:' + v.id, 'vehicle', v.t, { nga: v.nga, ok: v.ok });
     noi(id, 'serves', tuyen(v.tuyen));
     noi(id, 'runs_for', ngayHen(v.h));
+    kiem(id);
   });
   S.cases.forEach((c) => {
     const id = them('case:' + c.id, 'case', c.n, { nga: c.nga, dongY: c.share });
@@ -71,6 +79,8 @@ const dungMang = () => {
     ten: (id) => nut.get(id).t,
     ra: (id, r) => canh.filter((e) => e[0] === id && e[1] === r),
     vao: (id, r) => canh.filter((e) => e[2] === id && e[1] === r).map((e) => e[0]),
+    /* dịch vụ VNPT đưa thông tin này vào mạng: [mã, quan hệ, nút] */
+    boi: (id) => canh.filter((e) => e[2] === id && e[0].startsWith('service:')),
     loai: (k) => [...nut].filter(([, n]) => n.k === k).map(([id]) => id),
   };
 };

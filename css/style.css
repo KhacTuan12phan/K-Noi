@@ -7007,3 +7007,93 @@ header > .tieng + .vao-nut {
 .loi-noi .stack td {
   vertical-align: top;
 }
+
+/* Bốn API VNPT: trang AI làm việc gì, và nhãn nhỏ trên mạng tri thức */
+.bon-api {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.bon-api article {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 28px 10px;
+  background: var(--mint);
+}
+.bon-api .smartbot {
+  background: var(--troi);
+}
+.bon-api .smartreader {
+  background: var(--bo);
+}
+.bon-api .ekyc {
+  background: var(--blush);
+}
+.bon-api h3 {
+  font-size: 19px;
+}
+.bon-api header span {
+  font-size: 13px;
+}
+.bon-api header span.co {
+  color: var(--wall);
+  font-weight: 600;
+}
+.bon-api p {
+  margin: 10px 0 6px;
+}
+.bon-api ul {
+  flex: 1;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.bon-api li {
+  margin-bottom: 4px;
+}
+.bon-api dl {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bon-api dt {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.bon-api dd {
+  margin: 0;
+}
+.mang .dv {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 1px 8px;
+  border-radius: 8px 3px;
+  background: var(--wall);
+  color: #fff;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.mang .ket.bo .dv {
+  background: #7d716c;
+}
+.vi-sao h3 {
+  margin: 6px 0 4px;
+  font-size: 16px;
+}
+.stack + .s {
+  margin-top: 12px;
+}
+.vi-sao .dv-gop li {
+  counter-increment: none;
+  padding: 6px 0;
+}
+.vi-sao .dv-gop li::before {
+  content: none;
+}
