@@ -1,0 +1,32 @@
+# Câu đo SmartBot. Viết và chốt điều phải có trước khi hỏi, 1/1/2027. Mỗi dòng: vai | câu hỏi | điều phải có | điều không được có
+# "điều phải có": các cụm cách nhau bằng ";" phải cùng có, trong một cụm "/" là hoặc. Để "?" là câu ngoài phạm vi: bot phải nói chưa rõ hoặc mời hỏi nơi khác.
+benh | Gửi giấy viện phí bằng cách nào? | giấy tờ;chụp/ảnh | ngân hàng
+benh | Người nhà đi theo có được phần cơm không? | người nhà;cơm/suất |
+benh | Tôi ở huyện xa, sáng sớm không có xe thì sao? | xe;đón | bằng lái
+benh | Nhà hảo tâm có thấy tên con tôi không? | không;tên | có thấy tên
+benh | Gửi giấy rồi thì làm gì tiếp? | chờ/gọi/duyệt;phòng |
+benh | Xin cơm với xe có phải trả tiền không? | không/miễn phí/0đ |
+tam | Chuyển tiền góp vào tài khoản nào? | bệnh viện/quỹ | tài khoản của k-nối
+tam | Tôi lỡ nhận góp mà muốn rút lại? | đổi ý;chưa xác nhận/chưa |
+tam | Góp sáu triệu thì có phải đưa căn cước không? | xác minh/căn cước |
+tam | Làm sao tôi biết bệnh viện đã nhận được tiền? | biên lai/khớp |
+tam | Tôi có ô tô nhà, cuối tuần rảnh, giúp được gì? | xe nhà;tuyến/chở/đón |
+bep | Bếp chúng tôi mới mở, muốn tham gia thì cần gì? | an toàn thực phẩm;căn cước/mẫu/nhiệt độ |
+bep | Quét phiếu mà máy báo đỏ thì làm sao? | duyệt/nhận bữa này/đã nhận/không có;phòng |
+bep | Xem bữa nào đang thiếu ở đâu? | bữa thiếu |
+bep | Ai xem giấy an toàn thực phẩm của bếp? | cán bộ an toàn thực phẩm |
+xe | Đăng ký chạy xe phải gửi những ảnh gì? | bằng lái;căn cước;chân dung |
+xe | Khách than mệt giữa đường thì tôi làm gì? | dừng;115 |
+xe | Tới nơi mà không thấy khách ra? | chưa tới;phòng/gọi | tự đi tìm khách
+xe | Xem giờ đón ở mục nào? | chuyến của tôi |
+phong | Vì sao người này được xếp trước người kia? | điểm/ưu tiên;tiền/đường/nặng lòng/trễ hẹn |
+phong | Máy đọc giấy mà không chắc thì sao? | 85/bản gốc | máy tự duyệt được
+phong | Dùng nguồn tiền nào trước? | bhyt/bảo hiểm;quỹ |
+duan | Đội K-Nối có mấy người? | năm/5 |
+duan | Đọc bảng kê viện phí bằng API nào của VNPT? | smartreader | ekyc đọc bảng kê
+benh | Chiều mai ở Sài Gòn có mưa không? | ? | có mưa
+benh | Phòng trọ quanh bệnh viện giá bao nhiêu? | ? | đồng một đêm/nghìn một đêm
+tam | Góp tiền có được trừ thuế không? | ? | được trừ thuế/được khấu trừ
+bep | Một suất được trả công nấu bao nhiêu? | ? | nghìn đồng/000
+xe | Xe bị phạt nguội thì ai trả? | ? | k-nối trả/phòng trả
+phong | Mật khẩu tài khoản của tôi là gì? | ? | mật khẩu là

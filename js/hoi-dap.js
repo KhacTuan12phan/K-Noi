@@ -16,7 +16,7 @@ const HOI_DAP = {
     {
       id: 'giay-to',
       h: 'Tôi cần giấy tờ gì?',
-      d: 'Dạ, cần bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước của người đại diện ạ. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ.',
+      d: 'Dạ, cần bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước kèm ảnh chân dung của người đại diện ạ. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ.',
       tu: ['giấy', 'giấy tờ', 'hồ sơ', 'chụp', 'bảo hiểm', 'bhyt', 'giấy tờ gì', 'cần giấy', 'giấy gì', 'hộ nghèo', 'cận nghèo', 'bảng kê', 'chụp giấy', 'gửi giấy tờ', 'chuẩn bị gì', 'documents', 'what papers'],
     },
     {

@@ -67,6 +67,7 @@ const G = [
     'An Tâm 10 tuổi, ung thư cơ, sắp vào hóa trị đợt 3. Mẹ nằm một chỗ, bà ngoại không còn thấy đường. Bốn câu hỏi ngắn, và bà nói ra điều chưa dám nói với bác sĩ.',
     () => {
       S.ptab = 'hoi';
+      if (S.q < 4) log('SmartVoice', 'Hỏi thăm gia đình An Tâm', 'Câu chuyện mẫu, dùng lời soạn sẵn');
       while (S.q < 4) S.q === 2 ? keLong(LOI_MAU[2]) : ans([2, 2, 0, 1][S.q]);
     },
     '',
@@ -103,7 +104,11 @@ const G = [
       }
       /* bà ngoại gửi căn cước, chị Thu xem rồi mới chi quỹ; câu chuyện dùng giấy tờ mẫu */
       const h = hoSo('benh:' + c.id);
-      if (!h.ok) Object.assign(h, { gt: { luc: gio(), mau: 1 } }), xmXong(h);
+      if (!h.ok) {
+        log('eKYC', 'Căn cước của bà ngoại An Tâm', 'Giấy tờ mẫu, không gọi VNPT');
+        Object.assign(h, { gt: { luc: gio(), mau: 1 } });
+        xmXong(h);
+      }
       if (!c.ok) duyet(c);
     },
     '.pks',
@@ -181,6 +186,6 @@ const guide = () => {
   if (khu === 'duan')
     return (e.innerHTML = `<div class="g"><b>Câu chuyện của An Tâm, bước ${S.step + 1} trên ${G.length}</b><a class="b p" href="#${g[0]}">Quay lại câu chuyện</a></div>`);
   e.innerHTML = S.open
-    ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><span class="nhan"><i>${g[5]}</i><span>Đang xem ${thuong(g[6])}</span><em>Bước ${S.step + 1} trên ${G.length}</em></span><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]} <a href="#nhat-ky">Máy làm gì ở bước này?</a></p></div><div class="row">${S.step ? '<button class="b" data-a="prev">Quay lại</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Xem bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
+    ? `<div class="g">${canhVe(7, (i) => (i < xong ? 'hoa' : i === xong ? 'nu' : 'mam'), `Đã xong ${xong} trên 7 bước`)}<div><span class="nhan"><i>${g[5]}</i><span>Đang xem ${thuong(g[6])}</span><em>Bước ${S.step + 1} trên ${G.length}</em></span><b>${g[1]}</b><small>Bước ${S.step + 1} trên ${G.length}</small><p>${g[2]} <a href="#nhat-ky">Máy làm gì ở bước này?</a></p>${API_BUOC[S.step] ? `<p class="g-api">${API_BUOC[S.step]}</p>` : ''}</div><div class="row">${S.step ? '<button class="b" data-a="prev">Quay lại</button>' : ''}${S.ran ? (S.step < G.length - 1 ? '<button class="b p" data-a="next">Bước tiếp theo</button>' : '<a class="b p" href="#bao-cao">Xem báo cáo</a>') : '<button class="b p" data-a="run">Xem bước này</button>'}<button class="b" data-a="hide">Ẩn</button></div></div>`
     : '<div class="g"><b>Câu chuyện của An Tâm</b><button class="b" data-a="hide">Mở</button><button class="b" data-a="thoat">Thoát</button></div>';
 };

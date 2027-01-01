@@ -41,6 +41,17 @@ const API_VNPT = [
   },
 ];
 
+/* mỗi bước trong câu chuyện của An Tâm (js/kich-ban-demo.js) dùng API nào. Câu chuyện chạy bằng dữ liệu mẫu, không gọi VNPT */
+const API_BUOC = [
+  'VNPT SmartVoice đọc câu hỏi và chép lời bà',
+  'VNPT SmartReader đọc bảng kê và giấy hộ cận nghèo',
+  'VNPT eKYC kiểm căn cước của bà',
+  '',
+  'VNPT SmartVoice đọc điểm đón cho bác tài',
+  'VNPT eKYC kiểm người góp khi tổng từ 5 triệu',
+  '',
+];
+
 /* máy chủ đang nối dịch vụ nào: hỏi một lần cho mỗi lần mở trang. 1 đã nối, 0 chưa nối, thiếu là đang hỏi */
 const NOI_API = {};
 const hoiNoiApi = () => {

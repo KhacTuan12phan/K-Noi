@@ -13,7 +13,7 @@ const LUONG = {
     khong: 'Điểm ưu tiên, tên người góp',
     buoc: [
       ['Trả lời hỏi thăm', 'Bốn câu ngắn về tiền, xe và tinh thần. Người nhà trả lời giúp cũng được.'],
-      ['Gửi ảnh giấy tờ', 'Bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước của người đại diện.'],
+      ['Gửi ảnh giấy tờ', 'Bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước kèm ảnh chân dung của người đại diện.'],
       ['Chờ phòng gọi và xét', 'Có người thật gọi hỏi thêm, rồi báo kết quả.'],
       ['Nhận hỗ trợ', 'Phiếu cơm, vé xe, phần viện phí và người trò chuyện.'],
       ['Vào viện đúng hẹn', 'Tới viện thì báo một tiếng. Đợt sau bắt đầu lại từ bước 1.'],
@@ -81,7 +81,7 @@ const LUONG = {
     khong: 'Tên bệnh, hoàn cảnh, viện phí của khách',
     buoc: [
       ['Xem tuyến thiếu xe', 'Tuyến nào, ngày nào, còn bao nhiêu người chưa có chỗ.'],
-      ['Đăng ký xe', 'Nhận một tuyến, gửi ảnh bằng lái và căn cước.'],
+      ['Đăng ký xe', 'Nhận một tuyến, gửi ảnh bằng lái, căn cước và chân dung.'],
       ['Chờ phòng xác nhận', 'Phòng xem giấy tờ xe, rồi xếp khách vào xe.'],
       ['Đón khách', 'Tới từng điểm đón, ai lên xe thì chạm để đánh dấu.'],
       ['Tới viện, báo xong', 'Phòng Công tác xã hội biết khách đã tới nơi.'],

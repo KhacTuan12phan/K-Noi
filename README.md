@@ -124,11 +124,15 @@ Người đang rối thì khó tự cho mình một con số. K-Nối hỏi mộ
 
 ```mermaid
 flowchart LR
-  A[Người bệnh<br>nói hoặc nhắn] --> V[SmartVoice<br>chép lời]
-  V --> P[Che số giấy tờ,<br>điện thoại, tên]
-  P --> T[Đọc tín hiệu:<br>tiền, đi lại, tinh thần, ý dừng]
+  A[Người bệnh nói] --> V[VNPT SmartVoice<br>chép lời, đọc lại]
+  V --> T[Luật đọc tín hiệu:<br>tiền, đi lại, tinh thần, ý dừng]
+  A2[Mọi vai gõ câu hỏi] --> L{Luật chặn:<br>nguy cấp, thuốc}
+  L -->|bình thường| B[VNPT SmartBot<br>trả lời, viết nháp]
+  L -->|nguy cấp| N
   T --> N{{Nhân viên<br>xác nhận}}
-  G[Giấy tờ] --> R[SmartReader] --> N
+  B -->|bản nháp| N
+  G[Bảng kê, giấy hộ nghèo] --> R[VNPT SmartReader<br>đọc chữ] --> N
+  C[Căn cước, chân dung] --> E[VNPT eKYC<br>kiểm đúng người] --> N
   N --> K[Chấm điểm ưu tiên]
   N --> Q[(Mạng ngữ nghĩa:<br>quyền lợi, quỹ, bếp, xe)]
   K --> D[Bếp, xe, viện phí]
@@ -225,7 +229,7 @@ python -m ml.train_signals  # huấn luyện lại mô hình đọc tín hiệu
 python -m ml.evaluate       # đo lại và ghi ml/report.md
 ```
 
-GitHub tự chạy phần kiểm thử Python mỗi khi có thay đổi trên nhánh `main`. Phần `node --test` hiện chạy tay trên máy.
+GitHub tự chạy toàn bộ kiểm thử, cả Python lẫn Node.js, mỗi khi có thay đổi trên nhánh `main`.
 
 ## Bản tiếng Anh
 
