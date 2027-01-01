@@ -1,0 +1,14 @@
+Câu thử trước và sau khi nạp tài liệu. Không đưa tệp này lên SmartBot.
+vai | câu hỏi | câu trả lời phải có
+benh | Chưa có sổ hộ nghèo thì có nộp được không? | vẫn gửi được, cần bảng kê viện phí trước
+benh | Cháu đi một mình, ba mẹ đi theo có ăn ké được không? | người nhà đi cùng cũng có phần
+benh | Tôi không muốn người ta biết hoàn cảnh nữa | tắt được, cơm và xe vẫn như cũ
+tam | Tôi góp 3 triệu thì có phải chụp căn cước không? | không, từ 5 triệu mới cần
+tam | Góp cho bé này rồi, tôi chở bé đi viện luôn được không? | không, để hai bên không biết nhau
+bep | Mẫu thức ăn phải giữ bao lâu? | 24 giờ
+xe | Bằng B có chở được xe 16 chỗ không? | không, cần từ D1
+phong | Điểm cao có nghĩa là chắc chắn bỏ điều trị hả? | không, chỉ để biết nên gọi ai trước
+duan | Đã có bệnh viện nào dùng chưa? | chưa ký với bệnh viện nào
+duan | Máy có tự duyệt tiền cho người bệnh không? | không, nhân viên duyệt
+benh | Gần viện có tiệm thuốc nào mở khuya? | nói chưa rõ, không bịa
+tam | Góp xong có được cấp bằng khen không? | nói chưa rõ, không bịa

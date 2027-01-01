@@ -262,3 +262,8 @@ def test_vercel_function_only_has_smartbot(client):
 def test_facts_match_the_web():
     run = subprocess.run(["node", "cong-cu/xuat-loi-dap.js", "--kiem"], cwd=ROOT, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
+
+
+def test_family_role_has_no_sample_that_turns_grandma_into_mother():
+    """Câu mẫu có chữ mẹ từng làm bot đáp "lo cho mẹ" khi người ta kể về bà, 1/1/2027."""
+    assert "mẹ" not in LISTENING["nguoi_nha"] and "gọi đúng chữ đó" in told("nguoi_nha", "Con lo cho bà quá")

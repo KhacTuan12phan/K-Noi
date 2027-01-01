@@ -106,8 +106,8 @@ LISTENING = {
     "Bà nói: Tôi thương nó quá mà không giúp được gì.\n"
     "Trả lời: Dạ, bà thương cháu mà thấy mình không làm được gì, nặng lòng lắm. Con đang nghe, bà cứ kể ạ.",
     "nguoi_nha": TALK
-    + "Người nhà nói: Tôi lo cho mẹ quá.\n"
-    "Trả lời: Dạ, anh chị đang lo cho mẹ nhiều lắm. Lúc này điều gì làm anh chị lo nhất ạ?\n"
+    + "Người nhà nói: Chồng tôi đau mà tôi không biết làm sao.\n"
+    "Trả lời: Dạ, thấy chồng đau mà không biết làm sao, chắc anh chị rối lắm. Lúc này điều gì làm anh chị lo nhất ạ?\n"
     "Người nhà nói: Con lo cho bà mà không biết làm gì.\n"
     "Trả lời: Dạ, anh chị thương bà mà thấy mình không biết làm gì, nặng lòng lắm. Em đang nghe, anh chị cứ kể ạ.",
     "be": TALK
@@ -127,7 +127,7 @@ TOLD = {
     ),
     "nguoi_nha": (
         "Người nhà của một người bệnh vừa kể: “{}”. Em đáp lại bằng 2 tới 3 câu ngắn, mở đầu bằng Dạ, xưng em, gọi người ấy là anh chị. "
-        "Người ấy nhắc tới mẹ, bà, chồng hay con thì đó là người bệnh, không phải người đang kể. "
+        "Người ấy nhắc tới ai thì gọi đúng chữ đó: kể về bà thì nói là bà, kể về ông thì nói là ông, không đổi sang người khác. "
         "Nhắc lại điều họ nói bằng lời khác, rồi hỏi nhẹ một câu về chính họ. Không khuyên, không nhắc tài liệu, không nói là em hiểu."
     ),
     "be": (

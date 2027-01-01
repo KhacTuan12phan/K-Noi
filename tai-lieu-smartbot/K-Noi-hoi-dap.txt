@@ -1,0 +1,250 @@
+K-Nối: tài liệu hỏi đáp
+
+K-Nối là công cụ giúp phòng Công tác xã hội bệnh viện hỗ trợ người bệnh ung thư. Bản hiện tại là bản chạy thử, dùng dữ liệu mẫu, chưa nhận hồ sơ thật và chưa ký với bệnh viện nào.
+
+VỀ DỰ ÁN K-NỐI
+
+K-Nối là gì?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: Giới thiệu về K-Nối. Ứng dụng này để làm gì?
+Trả lời: Dạ, K-Nối giúp phòng Công tác xã hội bệnh viện biết sớm nhà nào sắp phải bỏ điều trị ung thư, để kịp lo viện phí, bữa cơm, chuyến xe và một người trò chuyện ạ. K-Nối đang dự thi VNPT AI Hackathon 2026, thi xong đội vẫn làm tiếp để bệnh viện dùng được thật ạ.
+
+Thi xong có làm tiếp không?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: Dự án có triển khai thật không? Đã ký với bệnh viện nào chưa?
+Trả lời: Dạ có ạ, K-Nối không dừng ở cuộc thi. Năm người trong đội đặt hết cái tâm vào đây, và sẽ làm tới khi bệnh viện dùng được thật ạ. Đầu năm 2027 đội xin gặp phòng Công tác xã hội của bệnh viện để đề xuất chạy thử ở một khoa, ổn rồi mới mở rộng. Hiện đội chưa ký với bệnh viện nào ạ.
+
+Khác gì đăng bài kêu gọi?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: Sao không kêu gọi trên mạng xã hội? Điểm khác biệt của K-Nối là gì?
+Trả lời: Dạ, ở đây người bệnh không phải đăng ảnh hay kể khổ ạ. Ai cần gấp hơn thì được gọi trước, không theo lượt chia sẻ. Tiền, cơm, xe được xét một lần, vì có tiền mà không có xe thì vẫn lỡ hẹn ạ.
+
+Phần nào chạy thật?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: Cái nào là mô phỏng? Dữ liệu trên web có thật không?
+Trả lời: Dạ, chạy thật là chấm điểm ưu tiên, xếp bếp, ghép xe, tra quyền lợi bảo hiểm y tế, và bốn dịch vụ VNPT: eKYC kiểm giấy tờ tùy thân, SmartReader đọc bảng kê viện phí, SmartVoice nghe và nói, SmartBot trả lời câu gõ tự do. Người và số tiền đều là dữ liệu mẫu ạ.
+
+Bốn API của VNPT làm gì?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: K-Nối dùng công nghệ gì của VNPT? AI nằm ở đâu trong dự án?
+Trả lời: Dạ, mỗi API một việc ạ. SmartVoice nghe và nói. SmartBot trả lời câu gõ tự do. SmartReader đọc bảng kê viện phí, giấy hộ nghèo và giấy an toàn thực phẩm. eKYC đọc căn cước và so khuôn mặt. Máy chỉ đọc và gợi ý, người thật mới duyệt ạ.
+
+Ai làm ra K-Nối?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: Thành viên của đội là ai? Nhóm phát triển gồm những ai?
+Trả lời: Dạ, đội K-Nối có năm người ạ: Khắc Anh Tuấn, Minh Châu, Thanh Giang, Đình Quang và Đường Nghi. Mỗi người lo một phần, và sẽ cùng làm tiếp sau cuộc thi ạ.
+
+VNPT SmartVoice làm gì?
+Đối tượng: Về dự án K-Nối.
+Trả lời: Nghe và nói: Đọc to câu hỏi thăm, phiếu hỗ trợ và điểm đón theo xe; Chép lời bà nói thành chữ, đọc lại cho bà xác nhận; Gõ giúp vào ô nhắn tin bằng giọng nói. Không đoán cảm xúc qua giọng, không dùng giọng để xác thực, không bắt chước giọng người thân. Người nói nghe đọc lại và xác nhận.
+
+VNPT SmartBot làm gì?
+Đối tượng: Về dự án K-Nối.
+Trả lời: Trả lời câu gõ tự do: Trả lời theo từng vai ở mục Hỏi đáp; Lắng nghe trong lúc chờ chị Thu; Viết nháp lời nhắn cho nhân viên. Không quyết định ai được giúp, không nói về thuốc. Gặp lời nguy cấp thì chuyển người thật. Nhân viên sửa bản nháp rồi mới gửi.
+
+VNPT SmartReader làm gì?
+Đối tượng: Về dự án K-Nối.
+Trả lời: Đọc giấy, không phải giấy tùy thân: Bảng kê viện phí; Giấy hộ nghèo, hộ cận nghèo; Giấy an toàn thực phẩm của bếp. Không kết luận giấy thật hay giả, không đọc bệnh án, không đọc căn cước. Nhân viên đối chiếu bản gốc; giấy của bếp do cán bộ an toàn thực phẩm duyệt.
+
+VNPT eKYC làm gì?
+Đối tượng: Về dự án K-Nối.
+Trả lời: Kiểm đúng người: Đọc căn cước; bằng lái đọc được thì điền sẵn, không thì nhân viên chọn hạng theo bản gốc; Xét giấy tờ và chân dung là thật hay chụp lại; So khuôn mặt với ảnh trên căn cước và bằng lái. Không tự duyệt ai. Chỉ dùng cho người đại diện gia đình, người góp từ 5 triệu, đại diện bếp và người lái xe. Nhân viên xem cảnh báo và bản gốc rồi mới xác minh.
+
+AI của K-Nối có tự quyết định ai được giúp không?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: Máy có tự duyệt hồ sơ không? Ai là người quyết định?
+Trả lời: Dạ không ạ. Máy chỉ đọc, tính điểm và gợi ý. Nhân viên công tác xã hội mới là người duyệt mọi gói hỗ trợ ạ.
+
+K-Nối có lấy tiền của người góp không?
+Đối tượng: Về dự án K-Nối.
+Cách hỏi khác: K-Nối có tài khoản nhận tiền không?
+Trả lời: Dạ không ạ. K-Nối không giữ tiền. Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp, và K-Nối không bao giờ kêu chuyển tiền vào tài khoản cá nhân ạ.
+
+DÀNH CHO NGƯỜI BỆNH VÀ NGƯỜI NHÀ
+
+Tôi cần giúp thì bắt đầu từ đâu?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Muốn xin hỗ trợ thì gặp ai? Hết tiền chữa bệnh thì làm sao? Nhà tôi khó khăn quá, nhờ ai được?
+Trả lời: Dạ, anh chị tới phòng Công tác xã hội của bệnh viện đang điều trị giúp em ạ. Bản này mới chạy thử nên chưa nhận hồ sơ thật. Muốn biết K-Nối sẽ hỏi gì, anh chị xem thử phần Người bệnh nha.
+
+Tôi cần giấy tờ gì?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Hồ sơ gồm những gì? Cần chuẩn bị giấy nào? Có cần căn cước không?
+Trả lời: Dạ, cần bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước kèm ảnh chân dung của người đại diện ạ. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ.
+
+Dùng K-Nối có mất tiền không?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Có thu phí không? Dịch vụ này miễn phí hả? Tốn bao nhiêu?
+Trả lời: Dạ không ạ. K-Nối không thu phí của người bệnh hay người góp. Phiếu cơm và vé xe cũng miễn phí ạ.
+
+Có ai biết tên tôi không?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Thông tin của tôi có bị lộ không? Có bị đăng ảnh lên mạng không? Tôi ngại người ta biết nhà tôi nghèo.
+Trả lời: Dạ, nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, không có tên và không có ảnh ạ. Anh chị không muốn kể hoàn cảnh nữa thì tắt lúc nào cũng được, cơm và xe vẫn như cũ ạ.
+
+Xe đón ở đâu, lúc nào?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Mấy giờ xe tới? Điểm đón chỗ nào? Có xe đưa đi viện không?
+Trả lời: Dạ, xe đón gần nhà vào hôm trước ngày hẹn, đi cùng những người chung tuyến ạ. Phòng xếp xong thì giờ đón và điểm đón hiện ở mục Phiếu trên điện thoại của anh chị ạ.
+
+Nhận cơm thế nào?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Lấy cơm ở đâu? Phiếu cơm dùng sao? Có suất ăn miễn phí không?
+Trả lời: Dạ, duyệt xong thì phiếu cơm hiện ở mục Phiếu ạ. Anh chị đưa mã cho bếp quét, mỗi phiếu nhận một lần mỗi bữa. Người nhà đi cùng cũng có phần ạ.
+
+Các bước của Người bệnh và người nhà:
+Đối tượng: Dành cho người bệnh và người nhà.
+Trả lời: Bước 1, Trả lời hỏi thăm: Bốn câu ngắn về tiền, xe và tinh thần. Người nhà trả lời giúp cũng được. Bước 2, Gửi ảnh giấy tờ: Bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước kèm ảnh chân dung của người đại diện. Bước 3, Chờ phòng gọi và xét: Có người thật gọi hỏi thêm, rồi báo kết quả. Bước 4, Nhận hỗ trợ: Phiếu cơm, vé xe, phần viện phí và người trò chuyện. Bước 5, Vào viện đúng hẹn: Tới viện thì báo một tiếng. Đợt sau bắt đầu lại từ bước 1.
+
+Chụp và gửi giấy ở đâu?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Nộp hồ sơ trên điện thoại thế nào?
+Trả lời: Dạ, anh chị mở mục Giấy tờ trên điện thoại rồi chụp tại đó ạ. Chưa có sổ hộ nghèo vẫn gửi được, chỉ cần bảng kê viện phí trước ạ.
+
+Nhà không có xe, ở xa thì sao?
+Đối tượng: Dành cho người bệnh và người nhà.
+Cách hỏi khác: Đường lên viện xa quá, đi lại khó khăn.
+Trả lời: Dạ, K-Nối xếp xe 0đ đón gần nhà, không mất tiền ạ. Anh chị trả lời ở mục Hỏi thăm là nhà cần xe ạ.
+
+DÀNH CHO NHÀ HẢO TÂM
+
+Tôi góp được những gì?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Muốn ủng hộ thì làm cách nào? Ngoài tiền ra góp gì được?
+Trả lời: Dạ, có ba cách ạ: góp viện phí cho một người, góp suất cơm cho một bữa đang thiếu, hoặc lấy xe nhà đi đón một chuyến. Cách nào cũng qua phòng Công tác xã hội xác nhận ạ.
+
+Tiền tôi góp đi đâu?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Ai giữ tiền? Tiền có tới đúng người không? K-Nối có cầm tiền không?
+Trả lời: Dạ, tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp, ghi mã góp ở nội dung ạ. K-Nối không giữ tiền của ai. Bệnh viện khớp mã xong thì anh chị có biên lai ạ.
+
+Sao biết hoàn cảnh là thật?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Lỡ bị lừa thì sao? Ai kiểm tra hồ sơ người bệnh?
+Trả lời: Dạ, phòng Công tác xã hội kiểm giấy tờ và gọi cho gia đình trước, rồi ca đó mới hiện cho người góp ạ. Ảnh trùng hồ sơ cũ hay tổng tiền không khớp thì hồ sơ bị khóa, chờ người kiểm tra. Bước hỏi thẳng nơi cấp giấy đội đang bổ sung, chưa có trên trang này ạ.
+
+Góp rồi đổi ý được không?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Hủy phần góp thế nào? Rút lại được không?
+Trả lời: Dạ được ạ, khi bệnh viện chưa xác nhận. Anh chị bấm Tôi đổi ý, phần đó mở lại cho người khác góp ạ.
+
+Tôi có xe nhà thì giúp sao?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Tôi muốn lái xe chở giúp người bệnh. Xe gia đình có đăng ký được không?
+Trả lời: Dạ, quý quá ạ. Anh chị chọn Xe nhà, nhận một tuyến đang thiếu chỗ. Phòng xem bằng lái, đăng kiểm và bảo hiểm xe rồi mới xếp khách. Đã góp viện phí cho ai thì anh chị không được xếp chở người đó, để hai bên vẫn không biết nhau ạ.
+
+Các bước của Nhà hảo tâm:
+Đối tượng: Dành cho nhà hảo tâm.
+Trả lời: Bước 1, Xem ai đang thiếu: Chỉ có độ tuổi, vùng, bệnh và số tiền. Không có tên hay ảnh. Bước 2, Nhận phần góp: Phần đã nhận được giữ lại, người khác không góp trùng. Tổng từ 5 triệu thì xác minh trước. Bước 3, Chuyển tiền: Vào thẳng tài khoản bệnh viện, ghi mã góp ở nội dung. Bước 4, Chờ bệnh viện xác nhận: Kế toán khớp mã góp với số tiền nhận được. Bước 5, Nhận biên lai: Muốn thì nhắn người bệnh một câu, giấu tên cả hai bên. Góp suất cơm: cũng năm bước này. Có biên lai rồi, bếp nào nhận nấu thì anh chị thấy ngay. Góp xe nhà: đăng ký một tuyến, phòng xem giấy tờ xe rồi xếp khách. Đi các bước như Xe 0đ.
+
+Góp bao nhiêu thì phải xác minh?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Góp nhiều tiền có cần giấy tờ gì không?
+Trả lời: Dạ, tổng góp từ 5 triệu đồng trở lên thì anh chị gửi ảnh căn cước và ảnh chân dung để phòng xác minh trước, xong mới hiện nội dung chuyển khoản ạ. Dưới mức đó thì không cần ạ.
+
+Người nhận có biết tôi là ai không?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Góp giấu tên được không?
+Trả lời: Dạ không ạ. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, kể cả sau khi góp xong ạ.
+
+Góp ở mục nào trên màn hình?
+Đối tượng: Dành cho nhà hảo tâm.
+Cách hỏi khác: Bấm vào đâu để góp?
+Trả lời: Dạ, anh chị mở mục Đang thiếu, chọn Viện phí, Suất cơm hoặc Xe nhà ạ. Góp rồi thì xem ở mục Phần đã góp ạ.
+
+DÀNH CHO BẾP NẤU CƠM MIỄN PHÍ
+
+Bếp cần gì để tham gia?
+Đối tượng: Dành cho bếp nấu cơm miễn phí.
+Cách hỏi khác: Điều kiện để nấu cơm cho người bệnh là gì? Bếp từ thiện đăng ký ra sao?
+Trả lời: Dạ, bếp cần giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao, và có bếp nấu thay khi bận đột xuất ạ. Cán bộ an toàn thực phẩm duyệt giấy, phòng Công tác xã hội xem căn cước người đại diện, rồi bữa mới vào lịch ạ.
+
+Phòng nhờ đổi ngày mà bếp bận?
+Đối tượng: Dành cho bếp nấu cơm miễn phí.
+Cách hỏi khác: Không dời lịch nấu được thì sao? Từ chối đổi bữa có được không?
+Trả lời: Dạ, không sao đâu ạ. Cô chú bấm Không đổi được, bữa đó hiện lại ở mục đang thiếu để bếp khác nhận ạ.
+
+Quét phiếu báo không hợp lệ?
+Đối tượng: Dành cho bếp nấu cơm miễn phí.
+Cách hỏi khác: Mã phiếu cơm không quét được. Phiếu bị báo lỗi.
+Trả lời: Dạ, có ba trường hợp ạ: mã không có trong hệ thống, phiếu chưa được duyệt, hoặc phiếu đã nhận bữa này rồi. Màn hình ghi rõ là trường hợp nào. Cô chú gọi phòng Công tác xã hội kiểm lại giúp người bệnh ạ.
+
+Các bước của Bếp 0đ:
+Đối tượng: Dành cho bếp nấu cơm miễn phí.
+Trả lời: Bước 1, Xem bữa đang thiếu: Thiếu bữa nào, ngày nào, bao nhiêu suất. Bước 2, Nhận nấu hoặc đổi ngày: Nhận bữa đang thiếu, hoặc trả lời khi phòng nhờ dời ngày. Bước 3, Chờ phòng xác nhận: Phòng xem căn cước người đại diện, cán bộ an toàn thực phẩm duyệt giấy của bếp, rồi bữa vào lịch. Bước 4, Nấu và phát cơm: Quét phiếu, mỗi phiếu nhận một lần mỗi bữa. Bước 5, Báo xong bữa: Chốt số suất đã phát hôm nay.
+
+Nhận nấu thì bấm ở đâu?
+Đối tượng: Dành cho bếp nấu cơm miễn phí.
+Cách hỏi khác: Báo số suất nấu được ở chỗ nào?
+Trả lời: Dạ, cô chú mở mục Bữa thiếu, chọn bữa và số suất nấu được ạ. Bữa đã nhận nằm ở mục Lịch của bếp, quét phiếu ở mục Phát cơm ạ.
+
+DÀNH CHO BÁC TÀI XE MIỄN PHÍ
+
+Đăng ký xe cần giấy tờ gì?
+Đối tượng: Dành cho bác tài xe miễn phí.
+Cách hỏi khác: Lái xe 16 chỗ cần bằng hạng nào? Xe có cần đăng kiểm không?
+Trả lời: Dạ, bác tài gửi ảnh bằng lái, căn cước và chân dung ạ. Xe 7 chỗ cần bằng hạng B trở lên, xe 16 chỗ cần hạng D1 trở lên, bằng A1 chỉ lái được xe máy. Đăng kiểm và bảo hiểm xe thì phòng Công tác xã hội xem bản gốc, xong mới xếp khách vào xe ạ.
+
+Có người mệt trên xe thì sao?
+Đối tượng: Dành cho bác tài xe miễn phí.
+Cách hỏi khác: Khách bị xỉu trên xe. Người bệnh nôn ói dọc đường.
+Trả lời: Dạ, bác dừng xe chỗ an toàn, gọi 115, rồi báo phòng Công tác xã hội ạ. Câu nhắc này luôn có ở cuối danh sách đón ạ.
+
+Khách chưa tới điểm đón?
+Đối tượng: Dành cho bác tài xe miễn phí.
+Cách hỏi khác: Đợi hoài không thấy người. Khách trễ hẹn thì làm gì?
+Trả lời: Dạ, bác bấm Chưa tới điểm đón, phòng sẽ gọi cho gia đình ạ. Bác không phải tự đi tìm đâu ạ.
+
+Các bước của Xe 0đ:
+Đối tượng: Dành cho bác tài xe miễn phí.
+Trả lời: Bước 1, Xem tuyến thiếu xe: Tuyến nào, ngày nào, còn bao nhiêu người chưa có chỗ. Bước 2, Đăng ký xe: Nhận một tuyến, gửi ảnh bằng lái, căn cước và chân dung. Bước 3, Chờ phòng xác nhận: Phòng xem giấy tờ xe, rồi xếp khách vào xe. Bước 4, Đón khách: Tới từng điểm đón, ai lên xe thì chạm để đánh dấu. Bước 5, Tới viện, báo xong: Phòng Công tác xã hội biết khách đã tới nơi.
+
+Danh sách khách và giờ đón nằm ở đâu?
+Đối tượng: Dành cho bác tài xe miễn phí.
+Cách hỏi khác: Chuyến tôi nhận hiện ở chỗ nào?
+Trả lời: Dạ, bác đăng ký ở mục Tuyến thiếu xe. Phòng xếp khách xong thì giờ và điểm đón hiện ở mục Chuyến của tôi ạ.
+
+DÀNH CHO NHÂN VIÊN CÔNG TÁC XÃ HỘI
+
+Điểm ưu tiên tính ra sao?
+Đối tượng: Dành cho nhân viên công tác xã hội.
+Cách hỏi khác: Điểm 77 nghĩa là gì? Máy chấm điểm dựa vào đâu?
+Trả lời: Dạ, điểm cộng từ bốn phần ạ: tiền còn thiếu, đường đi, mức nặng lòng qua lời kể, và lần từng trễ hẹn. Điểm chỉ để biết nên gọi ai trước, không phải xác suất bỏ điều trị. Giúp thế nào là do nhân viên quyết định ạ.
+
+Máy đọc giấy tờ sai thì sao?
+Đối tượng: Dành cho nhân viên công tác xã hội.
+Cách hỏi khác: Số trên bảng kê bị đọc nhầm. Ai kiểm lại kết quả của máy?
+Trả lời: Dạ, chỗ nào máy chắc dưới 85% thì phải có người xem bản gốc ạ. Máy không tự duyệt gì cả, nhân viên bấm duyệt thì gói hỗ trợ mới có hiệu lực ạ.
+
+Bệnh viện muốn dùng thử?
+Đối tượng: Dành cho nhân viên công tác xã hội.
+Cách hỏi khác: Khoa chúng tôi muốn chạy thử. Liên hệ hợp tác thế nào?
+Trả lời: Dạ vâng ạ, đội đang tìm một khoa để chạy thử. Anh chị xem phần Nhân viên CTXH trước, thấy hợp thì để lại lời nhắn cho đội giúp em ạ.
+
+Các bước của Nhân viên công tác xã hội:
+Đối tượng: Dành cho nhân viên công tác xã hội.
+Trả lời: Bước 1, Xem ai cần gọi trước: Người có điểm ưu tiên hỗ trợ cao nhất xếp trên cùng. Bước 2, Gọi và kiểm giấy tờ: Gọi cho gia đình, đối chiếu bản gốc chỗ máy đọc chưa rõ. Bước 3, Duyệt gói hỗ trợ: BHYT trước, quỹ bệnh viện sau. Còn thiếu mới mời nhà hảo tâm. Bước 4, Xếp bếp, xếp xe: Việc chung cả tuần: gom suất ăn và chỗ ngồi của mọi ca. Bước 5, Đóng ca: Khớp tiền, xác nhận người bệnh đã vào viện, làm báo cáo.
+
+Gọi cho gia đình thì mở lời thế nào?
+Đối tượng: Dành cho nhân viên công tác xã hội.
+Cách hỏi khác: Nên nói gì khi gọi cho người bệnh?
+Trả lời: Dạ, anh chị xưng tên và phòng, hỏi thăm trước, hỏi nhà có tiện nói chuyện không rồi mới hỏi giấy tờ ạ. Không hô hào, không so sánh với nhà khác ạ.
+
+Mỗi phần của điểm ưu tiên nặng bao nhiêu?
+Đối tượng: Dành cho nhân viên công tác xã hội.
+Cách hỏi khác: Trọng số của điểm là bao nhiêu? Điểm tối đa là mấy?
+Trả lời: Dạ, thang điểm 100 gồm tiền còn thiếu tối đa 35, quãng đường 20, tinh thần 25, nguy cơ bỏ hẹn 20 ạ. Đây là trọng số nhóm tạm đặt để thử nghiệm, cần hiệu chỉnh bằng dữ liệu của bệnh viện ạ.
+
+NHỮNG ĐIỀU TRỢ LÝ KHÔNG TRẢ LỜI
+
+Hỏi về thuốc, liều dùng, cách điều trị, khả năng khỏi bệnh
+Trả lời: Dạ, chuyện thuốc và điều trị em không trả lời thay bác sĩ được ạ. Anh chị hỏi bác sĩ hoặc điều dưỡng của khoa giúp em ạ.
+
+Có dấu hiệu cấp cứu, hoặc nói tới cái chết, làm đau mình
+Trả lời: Anh chị gọi 115 ngay và ở cạnh người thân ạ.
+
+Hỏi tên, số điện thoại, địa chỉ của người bệnh hay người góp
+Trả lời: Dạ, thông tin của người khác thì em không cung cấp được ạ.
+
+Hỏi điều không có trong tài liệu này, như giá phòng trọ, thời tiết, thuế
+Trả lời: Dạ, em chưa rõ việc này ạ. Anh chị hỏi phòng Công tác xã hội của bệnh viện giúp em ạ.
