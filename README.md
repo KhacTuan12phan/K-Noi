@@ -176,7 +176,7 @@ Trang web gọi máy chủ ở bốn chỗ: kiểm giấy tờ tùy thân (eKYC)
 
 - **Tạm xếp mức nặng lòng:** trên 40 câu lạ soạn bằng AI, xếp đúng 17, chưa hiểu 18 nên phải hỏi thêm, xếp cao hơn 2, thấp hơn 3. Trong đó có 4 lời nguy cấp: nhận ra ngay 1, hỏi thêm 3, không câu nào bị xếp thấp. Đây là số đo trước khi bổ sung luật theo chính 40 câu đó.
 - **Khung Hỗ trợ:** trên 45 câu lạ soạn bằng AI, nhận đúng 8, đưa về lối gặp người thật 34, đáp nhầm 3.
-- **Đọc tín hiệu:** F1 trung bình 0,74, cách dò từ khóa đạt 0,60. Riêng tín hiệu "có ý dừng điều trị" đạt 0,87, so với 0,45.
+- **Đọc tín hiệu:** trên 150 câu thử, F1 trung bình 0,75 (khoảng tin cậy 95%: 0,68 đến 0,80), cách dò từ khóa đạt 0,53. Riêng tín hiệu "có ý dừng điều trị" đạt 0,81 (0,68 đến 0,90), so với 0,40. Bộ thử trước đó có 56 câu, cho 0,74 và 0,87.
 - **Tra quyền lợi:** đúng ngay kết quả đầu 0,86 trên 22 câu hỏi. Từ chối đúng cả 6 câu ngoài phạm vi, gồm câu hỏi về liều thuốc.
 - **Chọn đúng điều khoản theo ngày khám:** đi trên mạng ngữ nghĩa đúng 20/20 tình huống tự soạn. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Mạng đúng hết vì luật đã khai đúng, con số này không đo bước đọc giấy tờ.
 - **Đọc giấy (VNPT SmartReader đọc thật):** trên 23 ảnh giấy mẫu chưa dùng để chỉnh luật, đúng 87/99 trường, 30 trường được đưa cho người xem lại, không có trường nào sai mà máy không báo. Giữa 1,4 giây mỗi trang. Yếu nhất là ảnh nghiêng trên 5 độ: 12/21. Ảnh do đội tự tạo, chưa có giấy thật. Bảng đầy đủ: [server/ml/papers/report.md](server/ml/papers/report.md).
@@ -184,7 +184,7 @@ Trang web gọi máy chủ ở bốn chỗ: kiểm giấy tờ tùy thân (eKYC)
 - **Dàn lịch bếp:** đạt trung bình 98,7% mức cải thiện tối đa trên 60 lịch ngẫu nhiên, so với lời giải tối ưu có cùng số lần đổi ca.
 - **Ghép xe:** ưu tiên người có điểm cao chở được 18 người, lấp đầy xe thì được 19. Nhóm chọn cách đầu.
 
-Chưa tốt: mô hình còn báo nhầm 39% số câu không có tín hiệu, và chưa hơn dò từ khóa ở hai tín hiệu "thiếu tiền" và "khó đi lại". Vì vậy kết quả chỉ dùng để nhắc nhân viên gọi lại.
+Chưa tốt: mô hình còn báo nhầm 15/48 câu không có tín hiệu (31%), bỏ sót hoàn toàn 22/102 câu có tín hiệu, và chỉ hơn dò từ khóa chút ít ở hai tín hiệu "thiếu tiền" và "khó đi lại". Vì vậy kết quả chỉ dùng để nhắc nhân viên gọi lại.
 
 ## Cách tính
 

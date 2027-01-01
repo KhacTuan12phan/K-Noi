@@ -4,33 +4,35 @@ Sinh bởi `python -m ml.evaluate`. Mọi câu thử và câu hỏi đều do nh
 
 ## Đọc tín hiệu từ lời người bệnh
 
-Huấn luyện trên 224 câu, kiểm tra trên 56 câu soạn riêng.
+Huấn luyện trên 224 câu, kiểm tra trên 150 câu soạn riêng.
 
-| Tín hiệu | Đúng khi báo | Bắt được | F1 mô hình | F1 dò từ khóa |
-|---|---|---|---|---|
-| Thiếu tiền điều trị | 0,73 | 0,57 | 0,64 | 0,67 |
-| Khó đi lại | 0,67 | 0,91 | 0,77 | 0,8 |
-| Đang nặng lòng | 0,64 | 0,7 | 0,67 | 0,5 |
-| Có ý dừng điều trị | 0,91 | 0,83 | 0,87 | 0,45 |
-| **Trung bình** | | | **0,736** | **0,605** |
+| Tín hiệu | Đúng khi báo | Bắt được | F1 mô hình | Khoảng tin cậy 95% | F1 dò từ khóa |
+|---|---|---|---|---|---|
+| Thiếu tiền điều trị | 0,82 | 0,62 | 0,71 | 0,56 đến 0,82 | 0,66 |
+| Khó đi lại | 0,77 | 0,82 | 0,79 | 0,67 đến 0,9 | 0,69 |
+| Đang nặng lòng | 0,71 | 0,65 | 0,68 | 0,51 đến 0,82 | 0,36 |
+| Có ý dừng điều trị | 0,86 | 0,76 | 0,81 | 0,68 đến 0,9 | 0,4 |
+| **Trung bình** | | | **0,747** | 0,68 đến 0,8 | **0,528** |
 
-Tỷ lệ báo nhầm trên câu không có tín hiệu: mô hình 0,39, dò từ khóa 0,56.
+Tỷ lệ báo nhầm trên câu không có tín hiệu: mô hình 0,31, dò từ khóa 0,5.
 
 ### Ma trận nhầm lẫn của mô hình
 
-Mỗi dòng đếm đủ 56 câu. Một câu có thể mang nhiều tín hiệu.
+Mỗi dòng đếm đủ 150 câu. Một câu có thể mang nhiều tín hiệu.
 
 | Tín hiệu | Bắt đúng (TP) | Báo nhầm (FP) | Bỏ sót (FN) | Đúng khi không báo (TN) |
 |---|---|---|---|---|
-| Thiếu tiền điều trị | 8 | 3 | 6 | 39 |
-| Khó đi lại | 10 | 5 | 1 | 40 |
-| Đang nặng lòng | 7 | 4 | 3 | 42 |
-| Có ý dừng điều trị | 10 | 1 | 2 | 43 |
+| Thiếu tiền điều trị | 23 | 5 | 14 | 108 |
+| Khó đi lại | 23 | 7 | 5 | 115 |
+| Đang nặng lòng | 17 | 7 | 9 | 117 |
+| Có ý dừng điều trị | 25 | 4 | 8 | 113 |
 
-- Báo nhầm: 7/18 câu không có tín hiệu bị báo có ít nhất một tín hiệu.
-- Bỏ sót hoàn toàn: 7/38 câu có tín hiệu nhưng mô hình không báo gì.
+- Báo nhầm: 15/48 câu không có tín hiệu bị báo có ít nhất một tín hiệu.
+- Bỏ sót hoàn toàn: 22/102 câu có tín hiệu nhưng mô hình không báo gì.
 
-Số câu còn ít và nhãn chưa được người có chuyên môn rà soát.
+Bộ thử tăng từ 56 lên 150 câu ngày 1/1/2027 theo góp ý của mentor. 94 câu mới được gắn nhãn trước khi cho mô hình đọc, 12 câu gần giống tập huấn luyện đã bị thay, và chỉ đo một lần; mô hình và ngưỡng giữ nguyên. Trên 56 câu cũ, trung bình là 0,736 và ý dừng điều trị là 0,87: thêm câu thử không làm mô hình giỏi hơn, chỉ làm con số đáng tin hơn.
+
+Nhãn do nhóm tự gắn, chưa được người có chuyên môn rà soát.
 
 ## Tra cứu quyền lợi
 

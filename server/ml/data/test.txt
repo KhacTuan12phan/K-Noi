@@ -55,3 +55,98 @@ di_lai,tinh_than | Mỗi lần đi xe đường dài là tôi lo tới phát ố
 - | Nhờ chị in lại giúp tôi tờ hẹn.
 - | Có xe của nhóm thiện nguyện đón, tôi yên tâm.
 - | Không có gì khó khăn đâu em.
+# 94 câu thêm ngày 1/1/2027 theo góp ý của mentor. Gắn nhãn xong mới cho mô hình đọc, đo một lần, không sửa câu theo kết quả.
+tien | Cái xe máy tôi cầm rồi mà cũng chỉ đủ nửa tháng thuốc.
+tien | Lương công nhân của em có sáu triệu, lo sao cho xuể tiền thuốc.
+tien | Hóa đơn cô đưa dài quá, tôi coi xong chưa biết kiếm đâu ra.
+tien | Chị cho tôi khất tiền viện phí tới cuối tháng được không?
+tien | Mấy chỉ vàng cưới tôi cũng bán hết rồi.
+tien | Vé số bữa được bữa không, lấy gì mà đóng tạm ứng.
+tien | Con tôi mới thất nghiệp, tháng này trong nhà không còn đồng nào.
+tien | nha em ngheo lam khong co tien dong vien phi
+tien | Nghe báo số tiền đợt này mà tôi choáng.
+tien | Ruộng năm nay mất mùa, tôi chưa có khoản nào để dành.
+tien | Tui hỏi vay khắp xóm mà chưa ai cho mượn.
+tien | Thuốc ngoài danh mục mắc quá, hổng biết kham nổi mấy đợt.
+tien | Hai đứa nhỏ còn đi học, tiền chữa bệnh thì cứ đội lên.
+tien | Có quỹ nào giúp được phần tôi còn nợ bệnh viện không cô?
+di_lai | Nhà tôi trên rẫy, ra tới lộ lớn đã mất hai tiếng.
+di_lai | Tôi say xe nặng, lần nào đi cũng ói dọc đường.
+di_lai | Chồng tôi đi biển, không có ai đưa tôi lên viện.
+di_lai | Mùa nước lũ, ghe không qua được, tôi chưa biết đi cách nào.
+di_lai | Từ Đắk Nông xuống đây phải chuyển hai chặng xe.
+di_lai | Chân tôi yếu, leo lên xe khách không nổi.
+di_lai | o xa qua khong biet di bang gi len benh vien
+di_lai | Xe ôm người ta không dám chở vì bà cụ không ngồi vững.
+di_lai | Tui ở cù lao, phải canh đò mới qua sông được.
+di_lai | Hẹn bảy giờ sáng mà chuyến xe sớm nhất tám giờ mới tới.
+di_lai | Ba tôi phải nằm suốt, xe thường không chở được.
+di_lai | Bữa đó không có chuyến nào chạy về hướng bệnh viện hết.
+tinh_than | Tôi cứ nằm nhìn trần nhà tới sáng.
+tinh_than | Mấy hôm nay tôi bỏ cơm, trong người cứ bần thần.
+tinh_than | Con gái út mới lên ba, nghĩ tới nó là tôi nghẹn.
+tinh_than | Đi đâu cũng giấu, tôi ngại người ta nhìn cái đầu trọc.
+tinh_than | Nói ra thì sợ nhà lo, nên tôi nuốt hết vào lòng.
+tinh_than | may nay em hay khoc mot minh
+tinh_than | Tui rầu thúi ruột mà không biết tỏ cùng ai.
+tinh_than | Cứ nghe tới chữ tái khám là tay tôi run.
+tinh_than | Không khí trong nhà nặng nề, ai cũng im lặng.
+tinh_than | Tôi cáu gắt với mẹ rồi lại ân hận cả ngày.
+tinh_than | Từ bữa chị giường bên mất, tôi ám ảnh hoài.
+tinh_than | Cả nhà vì tôi mà cực, tôi áy náy không yên.
+dung | Chắc đây là lần cuối tôi lên viện.
+dung | Ông nhà tôi cất hết thuốc vô tủ, nói không uống nữa.
+dung | Thầy lang bảo uống lá là khỏi, tôi tính khỏi vô hóa chất.
+dung | Đợt hai em rút tên được không chị, em không theo nữa.
+dung | Bà nói già rồi, trị làm chi cho cực.
+dung | Giấy cam kết từ chối hóa trị ký ở đâu, tôi ký.
+dung | nghi luon khong vo thuoc nua
+dung | Con tôi nhất quyết không chịu nhập viện lại.
+dung | Tui định ở nhà luôn, tới đâu hay tới đó.
+dung | Để ăn Tết xong rồi tính, đợt này tôi không lên.
+dung | Tôi hủy lịch xạ tuần sau rồi.
+dung | Mổ thì được chứ truyền hóa chất thì tôi không làm nữa.
+dung | Tôi đang cân nhắc có nên chữa tiếp hay không.
+tien,dung | Túi rỗng rồi, tôi đưa má về nhà luôn chứ không trị nữa.
+tien,dung | Bán đất thì con cái ở đâu, thôi tôi nghỉ chữa.
+tien,dung | khong co tien nen em tinh khong di dot nay
+tien,dung | Một mũi bằng cả năm làm ruộng, tôi bỏ thôi cô ơi.
+tien,di_lai | Thuê xe cấp cứu về quê bốn triệu, tôi lấy đâu ra.
+tien,di_lai | Tiền thuốc đã thiếu mà mỗi lần lên viện phải đi ba trăm cây số.
+tien,di_lai | Không có xe riêng, mà đi taxi thì tôi không có tiền.
+tien,tinh_than | Chủ nợ gọi suốt, đêm nào tôi cũng giật mình.
+tien,tinh_than | Tôi khóc vì không lo nổi viện phí cho con.
+tinh_than,dung | Tôi mệt mỏi lắm rồi, cho tôi dừng ở đây.
+tinh_than,dung | Đau khổ vậy đủ rồi, tôi không muốn vô thuốc thêm lần nào.
+di_lai,dung | Lên xuống cực quá nên bác tính bỏ tái khám.
+di_lai,dung | Không ai chở thì thôi, tôi ở nhà không đi nữa.
+- | Tiền tạm ứng con gái tôi đóng hồi sáng rồi.
+- | Bác sĩ dặn mai nhịn ăn sáng đúng không cô?
+- | Tôi không bỏ đợt nào đâu, cô khỏi lo.
+- | Cháu nội tôi học gần đó nên sáng nào cũng ghé chở tôi.
+- | Bữa nay cháu cười suốt, ăn hết tô phở.
+- | Chị ơi, giấy ra viện lấy ở quầy nào?
+- | Bảo hiểm trả hết rồi, tôi không phải đóng thêm.
+- | Chủ nhật em đưa mẹ lên, xe cơ quan cho mượn.
+- | Hồi đầu tôi cũng sợ, giờ thì thấy bình thường.
+- | bac van khoe cam on chau
+- | Thuốc hôm trước còn nguyên vỉ vì bác sĩ đổi toa.
+- | Giờ này căn tin còn bán cháo không em?
+- | Con trai tôi chở đi được, khỏi cần xếp xe.
+- | Đợt sau tôi vẫn vô đúng hẹn.
+- | Hôm qua cả phòng hát cho nhau nghe, vui lắm.
+- | Mật khẩu wifi khoa mình là gì vậy em?
+- | Tôi muốn điều trị tới cùng.
+- | Phòng bệnh hơi nóng, nhờ em bật giùm cái quạt.
+- | Viện phí đợt này quỹ lo cho tôi rồi, tôi mừng lắm.
+- | Tui khỏe re, mai vô thuốc tiếp.
+- | Em gửi chị ảnh căn cước của mẹ em rồi nhé.
+- | Lúc trước tính nghỉ, giờ tôi quyết theo tới cùng.
+- | Chuyến hôm rồi êm ru, tôi ngủ một mạch tới viện.
+- | mai may gio kham vay chi
+- | Mẹ tôi ngủ được rồi, đỡ lo nhiều.
+- | Chị Thu có ở phòng không em?
+- | Máy cũ hư, từ nay gọi cho tôi qua số của con dâu nhé.
+- | Cháu thích vẽ, cho cháu xin hộp màu được không?
+- | Hôm nay lấy máu không đau như tôi tưởng.
+- | Dạ em nghe rồi, em sẽ mang giấy lên.

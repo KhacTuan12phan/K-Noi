@@ -8,9 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from knoi import funding, graph, kitchen, rides, risk
+from knoi import funding, graph, kitchen, rides, risk, signals
 from knoi.models import load_sample
 
+ROOT = Path(__file__).resolve().parents[2]
 FRIDAY = 5
 TODAY = date(2026, 12, 25)  # đúng thứ Sáu này, web_core.cjs cũng đặt như vậy
 
@@ -76,3 +77,21 @@ def test_semantic_network(web, data, key, on):
                 for f in net.reason(case.id, on)[kind]
             ]
         assert mine == web["reason"][key][case.id]
+
+
+def test_measured_figures_on_the_web_match_the_report():
+    """Đo lại mà quên sửa trang thì test này báo."""
+    page = (ROOT / "js" / "man-hinh-ai.js").read_text(encoding="utf-8")
+    s = json.loads((ROOT / "server" / "ml" / "report.json").read_text(encoding="utf-8"))["signals"]
+    model, vn = s["model"], lambda v: f"{v:.2f}".replace(".", ",")
+    for key, name in signals.LABELS.items():
+        c = model["labels"][key]
+        assert f"['{name}', {c['tp']}, {c['fp']}, {c['fn']}, {c['tn']}]" in page
+    for f1, words, key in (
+        (model["labels"]["dung"]["f1"], s["keywords"]["labels"]["dung"]["f1"], "dung"),
+        (model["macro_f1"], s["keywords"]["macro_f1"], "macro"),
+    ):
+        low, high = s["interval_95"][key]
+        assert f"'F1 {vn(f1)}', 'dò từ khóa {vn(words)}', '{s['test_size']} câu thử, khoảng tin cậy 95%: {vn(low)} đến {vn(high)}" in page
+    assert f"báo nhầm {model['false_alarms']}/{model['quiet']}</b>" in page
+    assert f"bỏ sót hoàn toàn {model['missed']}/{model['needy']}</b>" in page

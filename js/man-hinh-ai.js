@@ -7,17 +7,17 @@ const TANG = [
   ['Duyệt', 'Nhân viên xem lý do rồi quyết định. Máy không tự duyệt.', 'VNPT eKYC kiểm người đứng tên. Nút duyệt khóa tới khi giấy tờ được đối chiếu', 'Hỏi thẳng nơi cấp giấy'],
 ];
 const DO = [
-  ['Nhận ra ý muốn dừng điều trị', 'F1 0,87', 'dò từ khóa 0,45', '56 câu thử'],
-  ['Đọc cả bốn tín hiệu, tính trung bình', 'F1 0,74', 'dò từ khóa 0,60', '56 câu thử, còn báo nhầm 7/18 câu không có tín hiệu (39%)'],
+  ['Nhận ra ý muốn dừng điều trị', 'F1 0,81', 'dò từ khóa 0,40', '150 câu thử, khoảng tin cậy 95%: 0,68 đến 0,90'],
+  ['Đọc cả bốn tín hiệu, tính trung bình', 'F1 0,75', 'dò từ khóa 0,53', '150 câu thử, khoảng tin cậy 95%: 0,68 đến 0,80. Còn báo nhầm 15/48 câu không có tín hiệu (31%)'],
   ['Chọn đúng điều khoản theo ngày khám', '20/20', 'tìm theo chữ 12/20', '20 tình huống, chưa tính lỗi đọc giấy tờ'],
   ['Dàn lịch bếp', '98,7%', 'lời giải tối ưu 100%', '60 lịch ngẫu nhiên, cùng số lần đổi ca'],
 ];
 /* Lấy từ server/ml/report.md, đo lại thì sửa theo. Thứ tự: bắt đúng, báo nhầm, bỏ sót, đúng khi không báo. */
 const NHAM = [
-  ['Thiếu tiền điều trị', 8, 3, 6, 39],
-  ['Khó đi lại', 10, 5, 1, 40],
-  ['Đang nặng lòng', 7, 4, 3, 42],
-  ['Có ý dừng điều trị', 10, 1, 2, 43],
+  ['Thiếu tiền điều trị', 23, 5, 14, 108],
+  ['Khó đi lại', 23, 7, 5, 115],
+  ['Đang nặng lòng', 17, 7, 9, 117],
+  ['Có ý dừng điều trị', 25, 4, 8, 113],
 ];
 /* mức | thang 10 | máy nghe ra điều gì | rồi làm gì. Khớp với js/doc-long.js */
 const BANG_LONG = [
@@ -34,8 +34,8 @@ V.ai = () =>
   H('AI làm việc gì', 'Việc nào cần AI, việc nào chỉ cần luật tính, và phần nào trong bản chạy thử còn là mô phỏng.') +
   `<section><h2>Bốn API VNPT, mỗi API một việc</h2><p>Cả bốn đã tích hợp và gọi qua máy chủ của K-Nối, khóa không nằm ở trình duyệt.</p>${bonApi()}<p class="s">SmartReader và eKYC cùng đọc chữ trên ảnh nhưng không chồng nhau: giấy tùy thân thuộc eKYC, giấy còn lại thuộc SmartReader. SmartBot nghĩ câu trả lời bằng chữ, SmartVoice chỉ đọc câu đó lên.</p></section>
  <section><h2>Bốn tầng, từ lời nói tới gói hỗ trợ</h2><ol class="tang">${TANG.map((t) => `<li><h3>${t[0]}</h3><p>${t[1]}</p><dl><dt>Đã chạy</dt><dd>${t[2]}</dd><dt>Dự kiến thêm</dt><dd>${t[3]}</dd></dl></li>`).join('')}</ol><p style="margin-top:16px"><a href="#mang">Xem mạng tri thức của An Tâm</a></p></section>
- <section><h2>Kết quả đã đo</h2><table class="stack"><thead><tr><th>Việc</th><th>K-Nối</th><th>So với</th><th>Đo trên</th></tr></thead><tbody>${DO.map((r) => `<tr>${r.map((x, i) => `<td data-l="${['Việc', 'K-Nối', 'So với', 'Đo trên'][i]}">${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Câu thử và tình huống do nhóm tự soạn, chưa có lời người bệnh thật. <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/report.md">Bảng đầy đủ trên GitHub</a>.</p></section>
- <section><h2>AI đọc lời nói sai ở đâu</h2><p>Trong 56 câu thử, mô hình <b>báo nhầm 7/18</b> câu không có tín hiệu và <b>bỏ sót hoàn toàn 7/38</b> câu có tín hiệu. Vì vậy AI chỉ gợi ý, nhân viên gọi xác nhận rồi mới cập nhật hồ sơ.</p><table class="stack"><thead><tr>${COT_NHAM.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${NHAM.map((r) => `<tr>${r.map((x, i) => `<td data-l="${COT_NHAM[i]}">${i ? x : `<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Mỗi dòng đếm đủ 56 câu, một câu có thể mang nhiều tín hiệu. Nhãn chưa được người có chuyên môn rà soát.</p></section>
+ <section><h2>Kết quả đã đo</h2><table class="stack"><thead><tr><th>Việc</th><th>K-Nối</th><th>So với</th><th>Đo trên</th></tr></thead><tbody>${DO.map((r) => `<tr>${r.map((x, i) => `<td data-l="${['Việc', 'K-Nối', 'So với', 'Đo trên'][i]}"${i === 1 ? ' style="white-space:nowrap"' : ''}>${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Câu thử và tình huống do nhóm tự soạn, chưa có lời người bệnh thật. Khoảng tin cậy 95% cho biết con số có thể xê dịch tới đâu nếu thử bằng câu khác; càng nhiều câu thử thì khoảng này càng hẹp. <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/report.md">Bảng đầy đủ trên GitHub</a>.</p></section>
+ <section><h2>AI đọc lời nói sai ở đâu</h2><p>Trong 150 câu thử, mô hình <b>báo nhầm 15/48</b> câu không có tín hiệu và <b>bỏ sót hoàn toàn 22/102</b> câu có tín hiệu. Vì vậy AI chỉ gợi ý, nhân viên gọi xác nhận rồi mới cập nhật hồ sơ.</p><table class="stack"><thead><tr>${COT_NHAM.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${NHAM.map((r) => `<tr>${r.map((x, i) => `<td data-l="${COT_NHAM[i]}">${i ? x : `<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s" style="margin-top:8px">Mỗi dòng đếm đủ 150 câu, một câu có thể mang nhiều tín hiệu. Nhãn chưa được người có chuyên môn rà soát.</p></section>
  <section><h2>Hỏi mở, máy tạm xếp mức, người chọn lại</h2><p>Người đang rối thì khó tự cho mình một con số. K-Nối hỏi một câu mở, gia đình kể sao cũng được. Máy tạm xếp mức và chỉ ra đúng chữ làm căn cứ, rồi nhân viên gọi và chọn lại cho đúng. Gia đình không thấy mức hay điểm nào.</p><table class="stack"><thead><tr>${COT_LONG.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${BANG_LONG.map((r) => `<tr>${r.map((x, i) => `<td data-l="${COT_LONG[i]}">${i ? x : `<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="margin-top:14px"><b>Đo thử trên 40 câu lạ:</b> xếp đúng 17 câu, chưa hiểu 18 câu nên hỏi thêm hoặc chuyển nguyên lời cho nhân viên, xếp cao hơn 2 câu, thấp hơn 3 câu. Trong đó có 4 lời nguy cấp: máy nhận ra ngay 1, còn 3 câu phải hỏi thêm, không câu nào bị xếp thấp. Bản này mới dò cụm từ, nối SmartBot rồi sẽ đo lại.</p><p class="s" style="margin-top:8px">Câu thử soạn bằng AI, chưa có lời người bệnh thật. Bốn mức theo cách chia mà <a href="https://yhqs.vn/tcyhqs/article/download/346/260/1090">Bệnh viện Trung ương Quân đội 108</a> đã dùng. Trong <a href="https://www.jmir.org/2026/1/e91405">nghiên cứu trên 101 người bệnh ung thư ở Hàn Quốc</a>, mô hình ngôn ngữ chấm khá sát bác sĩ nhưng hay chấm cao hơn, và nhóm tác giả chưa coi đó là đủ để dùng trong lâm sàng. Thang 10 đã kiểm ở <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8559463">Bệnh viện K</a> là thang người bệnh tự chấm, nên mức do máy xếp không được coi là kết quả sàng lọc.</p></section>
  <section><h2>Mỗi bước dùng công nghệ gì</h2><table class="stack"><thead><tr><th>Bước</th><th>Công nghệ</th><th>Vào và ra</th><th>Khi AI không chắc</th><th>Mục tiêu đo ở MVP</th></tr></thead><tbody>${[
     [

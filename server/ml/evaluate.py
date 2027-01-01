@@ -48,6 +48,21 @@ def _scores(predicted: list[set[str]], truth: list[set[str]]) -> dict:
     }
 
 
+def _intervals(predicted: list[set[str]], truth: list[set[str]], rounds: int = 2000) -> dict:
+    """Khoảng tin cậy 95% của F1: bốc lại tập thử có hoàn lại nhiều lần. Ít câu thử thì khoảng này rộng."""
+    rng, n, draws = random.Random(7), len(truth), {"macro": [], **{k: [] for k in signals.LABELS}}
+    for _ in range(rounds):
+        pick = [rng.randrange(n) for _ in range(n)]
+        f1s = []
+        for label in signals.LABELS:
+            hit = sum(label in predicted[i] and label in truth[i] for i in pick)
+            wrong = sum((label in predicted[i]) != (label in truth[i]) for i in pick)
+            f1s.append(2 * hit / (2 * hit + wrong) if hit else 0.0)
+            draws[label].append(f1s[-1])
+        draws["macro"].append(statistics.mean(f1s))
+    return {k: [round(sorted(v)[int(rounds * q)], 2) for q in (0.025, 0.975)] for k, v in draws.items()}
+
+
 def eval_signals() -> dict:
     rows = load("test.txt")
     truth = [t for _, t in rows]
@@ -58,6 +73,7 @@ def eval_signals() -> dict:
         "test_size": len(rows),
         "model": _scores(model, truth),
         "keywords": _scores(baseline, truth),
+        "interval_95": _intervals(model, truth),
     }
 
 
@@ -184,6 +200,10 @@ def vn(value: float) -> str:
 def markdown(r: dict) -> str:
     s, p, n, k, x = r["signals"], r["policy"], r["network"], r["kitchen"], r["rides"]
     m, b = s["model"], s["keywords"]
+
+    def span(key: str) -> str:
+        return " đến ".join(vn(v) for v in s["interval_95"][key])
+
     lines = [
         "# Kết quả đo",
         "",
@@ -194,14 +214,14 @@ def markdown(r: dict) -> str:
         "",
         f"Huấn luyện trên {s['train_size']} câu, kiểm tra trên {s['test_size']} câu soạn riêng.",
         "",
-        "| Tín hiệu | Đúng khi báo | Bắt được | F1 mô hình | F1 dò từ khóa |",
-        "|---|---|---|---|---|",
+        "| Tín hiệu | Đúng khi báo | Bắt được | F1 mô hình | Khoảng tin cậy 95% | F1 dò từ khóa |",
+        "|---|---|---|---|---|---|",
     ]
     for key, name in signals.LABELS.items():
         a = m["labels"][key]
-        lines.append(f"| {name} | {vn(a['precision'])} | {vn(a['recall'])} | {vn(a['f1'])} | {vn(b['labels'][key]['f1'])} |")
+        lines.append(f"| {name} | {vn(a['precision'])} | {vn(a['recall'])} | {vn(a['f1'])} | {span(key)} | {vn(b['labels'][key]['f1'])} |")
     lines += [
-        f"| **Trung bình** | | | **{vn(m['macro_f1'])}** | **{vn(b['macro_f1'])}** |",
+        f"| **Trung bình** | | | **{vn(m['macro_f1'])}** | {span('macro')} | **{vn(b['macro_f1'])}** |",
         "",
         f"Tỷ lệ báo nhầm trên câu không có tín hiệu: mô hình {vn(m['false_alarm_rate'])}, dò từ khóa {vn(b['false_alarm_rate'])}.",
         "",
@@ -219,7 +239,11 @@ def markdown(r: dict) -> str:
         f"- Báo nhầm: {m['false_alarms']}/{m['quiet']} câu không có tín hiệu bị báo có ít nhất một tín hiệu.",
         f"- Bỏ sót hoàn toàn: {m['missed']}/{m['needy']} câu có tín hiệu nhưng mô hình không báo gì.",
         "",
-        "Số câu còn ít và nhãn chưa được người có chuyên môn rà soát.",
+        "Bộ thử tăng từ 56 lên 150 câu ngày 1/1/2027 theo góp ý của mentor. 94 câu mới được gắn nhãn trước khi cho mô hình đọc, 12 câu gần giống "
+        "tập huấn luyện đã bị thay, và chỉ đo một lần; mô hình và ngưỡng giữ nguyên. Trên 56 câu cũ, trung bình là 0,736 và ý dừng điều trị là 0,87: "
+        "thêm câu thử không làm mô hình giỏi hơn, chỉ làm con số đáng tin hơn.",
+        "",
+        "Nhãn do nhóm tự gắn, chưa được người có chuyên môn rà soát.",
         "",
         "## Tra cứu quyền lợi",
         "",
@@ -239,7 +263,7 @@ def markdown(r: dict) -> str:
         "Mạng nhận loại giấy tờ, hai cách kia nhận câu hỏi. Mạng đúng hết là do luật được khai đúng, nên con số này đo cái giá của việc "
         "chỉ tìm theo chữ, không đo chất lượng đọc giấy tờ. Sai sót khi dùng thật sẽ đến từ bước đọc giấy tờ và bước nhập điều khoản.",
         "",
-        f"Mạng của dữ liệu mẫu có {n['size']['nodes']} nút, {n['size']['edges']} cạnh, {n['size']['node_types']} loại nút, {n['size']['relations']} loại quan hệ. "
+        f"Mạng của dữ liệu mẫu có {n['size']['nodes']} nút, {n['size']['edges']} cạnh, {n['size']['node_types']} loại nút, {n['size']['relations']} loại quan hệ (gồm 4 nút dịch vụ VNPT, không tham gia suy luận). "
         f"Dựng mạng cho 1.000 ca mất {n['build_1000_cases_ms']} ms, suy luận một ca mất {vn(n['reason_one_case_ms'])} ms trên máy đo.",
         "",
         "## Dàn lịch bếp",

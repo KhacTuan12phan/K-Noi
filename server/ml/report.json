@@ -1,98 +1,120 @@
 {
   "signals": {
     "train_size": 224,
-    "test_size": 56,
+    "test_size": 150,
     "model": {
       "labels": {
         "tien": {
-          "precision": 0.73,
-          "recall": 0.57,
-          "f1": 0.64,
-          "tp": 8,
-          "fp": 3,
-          "fn": 6,
-          "tn": 39
+          "precision": 0.82,
+          "recall": 0.62,
+          "f1": 0.71,
+          "tp": 23,
+          "fp": 5,
+          "fn": 14,
+          "tn": 108
         },
         "di_lai": {
-          "precision": 0.67,
-          "recall": 0.91,
-          "f1": 0.77,
-          "tp": 10,
-          "fp": 5,
-          "fn": 1,
-          "tn": 40
+          "precision": 0.77,
+          "recall": 0.82,
+          "f1": 0.79,
+          "tp": 23,
+          "fp": 7,
+          "fn": 5,
+          "tn": 115
         },
         "tinh_than": {
-          "precision": 0.64,
-          "recall": 0.7,
-          "f1": 0.67,
-          "tp": 7,
-          "fp": 4,
-          "fn": 3,
-          "tn": 42
+          "precision": 0.71,
+          "recall": 0.65,
+          "f1": 0.68,
+          "tp": 17,
+          "fp": 7,
+          "fn": 9,
+          "tn": 117
         },
         "dung": {
-          "precision": 0.91,
-          "recall": 0.83,
-          "f1": 0.87,
-          "tp": 10,
-          "fp": 1,
-          "fn": 2,
-          "tn": 43
+          "precision": 0.86,
+          "recall": 0.76,
+          "f1": 0.81,
+          "tp": 25,
+          "fp": 4,
+          "fn": 8,
+          "tn": 113
         }
       },
-      "macro_f1": 0.736,
-      "false_alarm_rate": 0.39,
-      "false_alarms": 7,
-      "quiet": 18,
-      "missed": 7,
-      "needy": 38
+      "macro_f1": 0.747,
+      "false_alarm_rate": 0.31,
+      "false_alarms": 15,
+      "quiet": 48,
+      "missed": 22,
+      "needy": 102
     },
     "keywords": {
       "labels": {
         "tien": {
-          "precision": 0.69,
-          "recall": 0.64,
-          "f1": 0.67,
-          "tp": 9,
-          "fp": 4,
-          "fn": 5,
-          "tn": 38
+          "precision": 0.7,
+          "recall": 0.62,
+          "f1": 0.66,
+          "tp": 23,
+          "fp": 10,
+          "fn": 14,
+          "tn": 103
         },
         "di_lai": {
-          "precision": 0.71,
-          "recall": 0.91,
-          "f1": 0.8,
-          "tp": 10,
-          "fp": 4,
-          "fn": 1,
-          "tn": 41
+          "precision": 0.7,
+          "recall": 0.68,
+          "f1": 0.69,
+          "tp": 19,
+          "fp": 8,
+          "fn": 9,
+          "tn": 114
         },
         "tinh_than": {
-          "precision": 0.43,
-          "recall": 0.6,
-          "f1": 0.5,
-          "tp": 6,
-          "fp": 8,
-          "fn": 4,
-          "tn": 38
+          "precision": 0.34,
+          "recall": 0.38,
+          "f1": 0.36,
+          "tp": 10,
+          "fp": 19,
+          "fn": 16,
+          "tn": 105
         },
         "dung": {
           "precision": 0.5,
-          "recall": 0.42,
-          "f1": 0.45,
-          "tp": 5,
-          "fp": 5,
-          "fn": 7,
-          "tn": 39
+          "recall": 0.33,
+          "f1": 0.4,
+          "tp": 11,
+          "fp": 11,
+          "fn": 22,
+          "tn": 106
         }
       },
-      "macro_f1": 0.605,
-      "false_alarm_rate": 0.56,
-      "false_alarms": 10,
-      "quiet": 18,
-      "missed": 10,
-      "needy": 38
+      "macro_f1": 0.528,
+      "false_alarm_rate": 0.5,
+      "false_alarms": 24,
+      "quiet": 48,
+      "missed": 38,
+      "needy": 102
+    },
+    "interval_95": {
+      "macro": [
+        0.68,
+        0.8
+      ],
+      "tien": [
+        0.56,
+        0.82
+      ],
+      "di_lai": [
+        0.67,
+        0.9
+      ],
+      "tinh_than": [
+        0.51,
+        0.82
+      ],
+      "dung": [
+        0.68,
+        0.9
+      ]
     }
   },
   "policy": {
@@ -111,11 +133,11 @@
     "text_with_dates_changed": 10,
     "network": 20,
     "size": {
-      "nodes": 75,
-      "edges": 127,
-      "node_types": 14,
-      "node_types_used": 14,
-      "relations": 18
+      "nodes": 80,
+      "edges": 144,
+      "node_types": 15,
+      "node_types_used": 15,
+      "relations": 22
     },
     "build_1000_cases_ms": 21,
     "reason_one_case_ms": 0.7
