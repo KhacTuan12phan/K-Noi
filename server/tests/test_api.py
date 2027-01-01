@@ -84,9 +84,6 @@ def test_message_is_masked_before_analysis(client):
     assert body["signals"][0]["signal"] == "tien"
 
 
-def test_voice_is_labelled_simulated(client):
-    voice = client.post("/api/voice", files={"file": ("a.wav", b"abc")}).json()
-    assert voice["simulated"]
 
 
 def test_plans(client):
@@ -113,3 +110,10 @@ def test_risk_of_distance_stays_until_there_is_a_seat(client):
     before = next(c for c in client.get("/api/cases").json() if c["id"] == "KN-0125")
     after = client.post("/api/cases/KN-0125/approve", json={"reviewer": "Chị Thu"}).json()
     assert distance(after) == distance(before) > 0
+
+
+def test_browser_rechecks_web_files(client):
+    """Thiếu no-cache thì sửa web xong, trình duyệt vẫn chạy bản đã lưu."""
+    for path in ("/", "/js/man-hinh-doi-tac.js", "/css/style.css"):
+        assert client.get(path).headers["cache-control"] == "no-cache"
+    assert "cache-control" not in client.get("/api/smartbot/status").headers

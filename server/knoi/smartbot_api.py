@@ -12,17 +12,14 @@ from collections import defaultdict, deque
 from functools import lru_cache
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from . import smartbot, smartbot_voice
+from . import smartbot, voice
 from .signals import urgent
 
 PER_ADDRESS = 40  # lượt mỗi phút; cả khoa có thể chung một địa chỉ wifi
 OVERALL = 240
-PERSON_TEXT = 400  # lời chị Thu nhắn, đọc to cho người không thấy đường
-PERSON_PER_ADDRESS = 10
-PERSON_OVERALL = 60
 
 
 class Limiter:
@@ -55,20 +52,9 @@ class Question(BaseModel):
     lang: Literal["vi", "en"] = "vi"
 
 
-class Spoken(BaseModel):
-    text: str = Field(min_length=1, max_length=smartbot_voice.MAX_TEXT)
-    voice: str = Field("", max_length=64, description="Chữ ký đi kèm câu trả lời của /chat. Câu soạn sẵn thì bỏ trống")
-    person: bool = Field(False, description="Lời của nhân viên nhắn cho người bệnh: không có chữ ký nên chỉ nhận câu ngắn, ít lượt")
-
-
 @lru_cache(maxsize=4)
 def service(keys: smartbot.Keys) -> smartbot.SmartBot:
     return smartbot.SmartBot(keys)
-
-
-@lru_cache(maxsize=4)
-def reader(keys: smartbot.Keys) -> smartbot_voice.Reader:
-    return smartbot_voice.Reader(keys)
 
 
 def current_keys() -> smartbot.Keys:
@@ -82,8 +68,8 @@ def connect() -> smartbot.SmartBot:
     return service(current_keys())
 
 
-def check_limit(request: Request, kind: str, each: int = PER_ADDRESS, total: int = OVERALL) -> None:
-    if not limiter.allow(f"{kind} {address(request)}", each) or not limiter.allow(kind, total):
+def check_limit(request: Request) -> None:
+    if not limiter.allow(address(request), PER_ADDRESS) or not limiter.allow("*", OVERALL):
         raise HTTPException(429, "Nhiều người đang hỏi cùng lúc, thử lại sau một phút")
 
 
@@ -107,7 +93,7 @@ def chat(question: Question, request: Request) -> dict:
     found = urgent(question.text)
     if found:
         return {"text": "", "urgent": found, "handoff": True, "blocked": "", "voice": ""}
-    check_limit(request, "chat")
+    check_limit(request)
     # Tên người bệnh mẫu không rời máy chủ. Phân biệt chữ hoa, vì "an tâm" còn là một từ thường.
     text = question.text.replace("An Tâm", "cháu")
     bot = connect()
@@ -117,16 +103,5 @@ def chat(question: Question, request: Request) -> dict:
         "urgent": None,
         "handoff": reply.handoff,
         "blocked": reply.blocked,
-        "voice": smartbot_voice.sign(bot.keys, reply.text) if reply.text else "",
+        "voice": voice.sign(bot.keys, reply.text) if reply.text else "",
     }
-
-
-@router.post("/voice", summary="Đọc to một câu trả lời", response_class=Response)
-def voice(spoken: Spoken, request: Request) -> Response:
-    """Giọng VNPT nữ miền Bắc, đọc sách, bản Nâng cao. Trả về tệp mp3."""
-    keys = current_keys()
-    known = smartbot_voice.may_read(keys, spoken.text, spoken.voice)
-    if not known and not (spoken.person and len(spoken.text) <= PERSON_TEXT):
-        raise HTTPException(403, "Chỉ đọc câu trả lời của trợ lý và lời nhắn ngắn của nhân viên")
-    check_limit(request, "voice") if known else check_limit(request, "person", PERSON_PER_ADDRESS, PERSON_OVERALL)
-    return Response(reader(keys).read(spoken.text), media_type="audio/mpeg", headers={"Cache-Control": "no-store"})

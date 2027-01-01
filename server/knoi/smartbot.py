@@ -153,6 +153,8 @@ HOTLINE = re.compile(r"(?<![\d.])(?:1[89]00[ .-]?\d{2,4}(?:[ .-]?\d{2,4})?|(?:\+
 # Câu của máy tra cứu, không phải của người đang nghe. Người đang buồn mà gặp câu này thì lạnh lòng.
 LOOKUP = re.compile(r"tài liệu|dữ liệu|(?:chưa|không) (?:có|tìm thấy) (?:\w+ )?thông tin|dịch vụ|^chào bạn|\bbạn (?:có|cần|muốn|đang|hãy|vui lòng|nên|cứ)\b", re.IGNORECASE)
 SOURCE = re.compile(r"(?:tài liệu|dữ liệu|văn bản)\s+(?:\w+\s+){0,3}(?:cung cấp|được cung cấp)", re.IGNORECASE)
+# Khung hỏi đáp: câu đúng nhưng bot chen thêm chữ của máy tra cứu, chỉ bỏ mấy chữ đó
+ASIDE = re.compile(r"(?:\s|^)(?:theo|dựa (?:trên|vào)|trong) (?:các )?(?:thông tin|tài liệu|dữ liệu)(?: \w+)? (?:hiện có|hiện tại|hiện nay)(?: của em)?,?", re.IGNORECASE)
 LINK = re.compile(r"https?://|www\.", re.IGNORECASE)
 
 
@@ -160,6 +162,8 @@ def review(text: str, role: str) -> Reply:
     """Soát câu của máy trước khi người dùng thấy. Mô hình có thể quên lời dặn, phần này thì không."""
     text = re.sub(r"<br\s*/?>|\\n", "\n", text, flags=re.IGNORECASE)
     text = re.sub(r"</?[a-zA-Z][^>]*>|[*_`#]+|^\s*[-•]\s+", "", text, flags=re.MULTILINE)
+    if role not in LISTENING:
+        text = re.sub(r"(^|[.!?]\s+)(\w)", lambda m: m[1] + m[2].upper(), ASIDE.sub("", text).strip())
     if DOSE.search(text):
         return Reply("", blocked="thuoc")
     if PROMISE.search(text):
@@ -191,7 +195,7 @@ class SmartBot:
             "bot_id": self.keys.bot_id,
             "sender_id": f"knoi-{session}",
             "session_id": f"{role}-{session}",
-            "text": told(role, mask(text)[0]),
+            "text": told(role, mask(text)[0], english),
             "input_channel": "livechat",
             # cho bot làm theo kịch bản: tạo biến "vai" trên VNPT thì rẽ nhánh được theo vai
             "metadata": {"button_variables": [{"variableName": "vai", "value": role}]},

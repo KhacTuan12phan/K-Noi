@@ -6,14 +6,13 @@ from datetime import date
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Query, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import __version__, funding, graph, kitchen, policy, privacy, rides, risk, signals, vnpt
+from . import __version__, funding, graph, kitchen, policy, privacy, rides, risk, signals
 from .ekyc_api import (
-    MAX_UPLOAD,
     Back,
     Front,
     Kind,
@@ -29,6 +28,7 @@ from .models import Case, Vehicle
 from .reader_api import router as reader_router
 from .smartbot_api import router as smartbot_router
 from .store import NotFound, Store
+from .voice_api import router as voice_router
 
 WEB = Path(__file__).resolve().parents[2]
 
@@ -42,6 +42,7 @@ add_error_handlers(app)
 app.include_router(ekyc_router)
 app.include_router(smartbot_router)
 app.include_router(reader_router)
+app.include_router(voice_router)
 
 
 @app.exception_handler(NotFound)
@@ -211,16 +212,6 @@ def analyse_message(body: Message) -> dict:
     return {"text": text, "masked": masked, **signals.analyse(text)}
 
 
-@app.post("/api/voice", tags=["AI"])
-async def analyse_voice(file: Annotated[UploadFile, File()]) -> dict:
-    """Chép lời tin thoại rồi đọc tín hiệu. Mô phỏng khi chưa cấu hình SmartVoice."""
-    audio = await file.read(MAX_UPLOAD + 1)
-    if len(audio) > MAX_UPLOAD:
-        raise HTTPException(413, "Tệp quá 10 MB")
-    transcript = vnpt.voice_service().transcribe(audio)
-    return {"simulated": transcript.simulated, **analyse_message(Message(text=transcript.text))}
-
-
 @app.post("/api/policies/search", tags=["AI"])
 def search_policy(body: Message) -> dict:
     """Tra quyền lợi BHYT và công tác xã hội. Không có nguồn thì không trả lời."""
@@ -353,10 +344,20 @@ def ledger() -> dict:
 
 
 if (WEB / "index.html").exists():
+    @app.middleware("http")
+    async def always_fresh(request, call_next):
+        """Trình duyệt hỏi lại trước khi dùng tệp đã lưu. Thiếu dòng này thì sửa web xong vẫn thấy bản cũ."""
+        answer = await call_next(request)
+        if not request.url.path.startswith("/api/"):
+            answer.headers.setdefault("Cache-Control", "no-cache")
+        return answer
+
     app.mount("/css", StaticFiles(directory=WEB / "css"), name="css")
     app.mount("/img", StaticFiles(directory=WEB / "img"), name="img")
     app.mount("/js", StaticFiles(directory=WEB / "js"), name="js")
     app.mount("/logo", StaticFiles(directory=WEB / "logo"), name="logo")
+    if (WEB / "giong").exists():  # tệp đọc sẵn, dùng khi VNPT chưa trả lời
+        app.mount("/giong", StaticFiles(directory=WEB / "giong"), name="giong")
 
     @app.get("/", include_in_schema=False)
     def home() -> FileResponse:
@@ -365,3 +366,7 @@ if (WEB / "index.html").exists():
     @app.get("/kiem-giay-to.html", include_in_schema=False)
     def check_page() -> FileResponse:
         return FileResponse(WEB / "kiem-giay-to.html")
+
+    @app.get("/do-giong.html", include_in_schema=False)
+    def voice_page() -> FileResponse:
+        return FileResponse(WEB / "do-giong.html")

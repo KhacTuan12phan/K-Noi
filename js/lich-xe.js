@@ -107,6 +107,7 @@ const bangXe = (v) => {
     x = tinXe(v),
     toi = S.toi[v.id];
   return `<p class="tt"><b data-tt="a">${x.a}</b><span data-tt="b">${x.b}</span></p>
+${oLoiXe(v.id)}
 <div class="tai">${mat(MAT.tai)}<div><b>Tài xế tình nguyện</b><small>${v.t}, ${chuXe(v)}</small></div></div>
 <p class="dem"><b>${daLen(v)}/${v.s}</b> người đã lên xe</p>
 ${s ? `<h3>Đón tại ${s.t}</h3><ul>${s.p.map((k) => hangKhach(v, s, k)).join('')}</ul>` : `<p>${toi ? 'Mọi người nghỉ tại khu lưu trú, sáng hôm sau vào khám.' : 'Đã đón đủ, xe đang về viện.'}</p>`}
@@ -119,7 +120,7 @@ const theXe = (v) => {
     q = encodeURIComponent,
     mo = `https://www.google.com/maps/dir/?api=1&origin=${q(d[0])}&destination=${q(VIEN.join(','))}${d[1] ? '&waypoints=' + q(d.slice(1).join('|')) : ''}&travelmode=driving`;
   return `<article class="trip"><h2>${TUYEN[v.tuyen]}, ${thuong(dm(truoc(v.h)))}</h2><small>${v.t}, ${chuXe(v)}. ${v.s}/${v.seat} ghế, ${v.g}/${v.nga} ghế ngả.</small>
-<div class="theo-doi"><div class="khung"><div class="ban-do" id="bd-${v.id}" data-k="${v.id}" role="region" aria-label="Bản đồ chuyến xe ${TUYEN[v.tuyen]}"></div><span class="cham">Chạm vào bản đồ để kéo</span><b class="dong-ho" data-gio="${v.id}">${tinXe(v).gio}</b><div class="nut-bd"><button data-a="ngam" data-k="${v.id}" data-v="0">Toàn tuyến</button><button data-a="ngam" data-k="${v.id}" data-v="1">Theo xe</button></div></div><aside id="bang-${v.id}">${bangXe(v)}</aside></div>
+<div class="theo-doi"><div class="khung"><div class="ban-do" id="bd-${v.id}" data-k="${v.id}" role="region" aria-label="Bản đồ chuyến xe ${TUYEN[v.tuyen]}"></div><span class="cham">Chạm vào bản đồ để kéo</span><b class="dong-ho" data-gio="${v.id}">${tinXe(v).gio}</b><div class="nut-bd"><button data-a="ngam" data-k="${v.id}" data-v="0">Toàn tuyến</button><button data-a="ngam" data-k="${v.id}" data-v="1">Theo xe</button>${NN.tieng() === 'en' ? '' : `<button data-a="tiengxe">${GIONG_XE.dangCam() ? 'Bật tiếng' : 'Tắt tiếng'}</button>`}</div></div><aside id="bang-${v.id}">${bangXe(v)}</aside></div>
 <div class="duoi"><a class="b" href="${mo}" target="_blank" rel="noopener">Mở chỉ đường trong Google Maps</a><small>Vị trí xe trong bản chạy thử là mô phỏng. Google Maps chỉ nhận điểm đón, không nhận tên ai.</small></div>
 <details><summary>Xem cả lịch đón và điểm danh</summary><div id="lich-${v.id}">${lichDon(v)}</div></details></article>`;
 };
@@ -141,7 +142,7 @@ const taiLeaflet = () =>
   }));
 const xeTheo = (id) => ghepXe().xe.find((x) => x.id === id);
 const moBanDo = async () => {
-  if (!$('.ban-do')) return;
+  if (!$('.ban-do')) return chayXe(); /* màn hình bác tài không có bản đồ nhưng xe vẫn chạy */
   try {
     await taiLeaflet();
   } catch {
@@ -168,7 +169,7 @@ const moBanDo = async () => {
     /* điện thoại: vuốt qua bản đồ vẫn cuộn trang, chạm một cái mới kéo được bản đồ */
     if (L.Browser.mobile) m.on('click', () => (m.dragging.enable(), e.parentNode.classList.add('keo')));
     m.on('dragstart', () => (BD[v.id].theo = 0));
-    BD[v.id] = { m, cs, qua, xe, cho, theo: 0, luc: 0 };
+    BD[v.id] = { m, cs, qua, xe, cho, theo: 0 };
     datXe(v);
   });
   chayXe();
@@ -190,6 +191,16 @@ const datXe = (v) => {
   bang.querySelector('[data-tt=b]').textContent = x.b;
   return o;
 };
+/* chuyến trên điện thoại bác tài: chỉ đổi chữ và vạch đường, không vẽ lại cả màn hình */
+const datDon = (v, e) => {
+  const x = tinXe(v);
+  for (const [o, t] of [['[data-tt=a]', x.a], ['[data-tt=b]', x.b], ['.xc-gio', x.gio]]) {
+    const c = e.querySelector(o);
+    if (c.textContent !== t) c.textContent = t;
+  }
+  e.querySelector('.xc-duong i').style.width = ((S.viTri[v.id] || 0) / tramXe(v).length) * 100 + '%';
+};
+const LUC = {}; /* xe nào được làm việc kế tiếp lúc nào */
 let khung = 0,
   truocDo = 0;
 const chayXe = () => {
@@ -201,32 +212,42 @@ const nhip = (t) => {
   khung = 0;
   const dt = Math.max(0, Math.min(0.1, (t - truocDo) / 1000));
   truocDo = t;
-  if (!$('.ban-do')) return; /* rời màn hình thì xe đứng chờ */
+  if (!$('.ban-do, .xe-chay')) return; /* rời màn hình thì xe đứng chờ */
   Object.keys(S.chay).forEach((id) => {
     const v = xeTheo(id),
-      b = BD[id];
-    if (!S.chay[id] || !b || !v?.p.length) return;
+      b = $('#bd-' + id) && BD[id],
+      don = $(`.xe-chay[data-k="${id}"]`),
+      x = (LUC[id] ??= { luc: 0 });
+    if (!S.chay[id] || !(b || don) || !v?.p.length) return;
     const tr = tramXe(v),
       n = tr.length,
       d = dich(v),
-      q = S.viTri[id] || 0;
+      q = Math.min(d, S.viTri[id] || 0);
+    S.viTri[id] = q;
+    GIONG_XE.theo(v);
+    const doc = GIONG_XE.con(id);
     if (q < d) {
       const i = Math.floor(q),
         km = tr[i].km - (tr[i + 1]?.km || 0);
-      S.viTri[id] = Math.min(d, q + dt / Math.max(4, km / 7));
-      b.luc = t + 900;
-      const o = datXe(v);
-      if (b.theo && !(t < b.lia)) {
+      /* câu đang đọc dài hơn đoạn đường thì xe đi chậm lại, để tới nơi là vừa đọc xong */
+      S.viTri[id] = Math.min(d, q + dt * Math.min(1 / Math.max(4, km / 7), doc ? (d - q) / (doc + 0.4) : 1));
+      x.luc = t + 900;
+      if (don) datDon(v, don);
+      const o = b && datXe(v);
+      if (b?.theo && !(t < b.lia)) {
         b.lia = t + 600;
         b.m.panTo(o.p, { duration: 0.6, easeLinearity: 1 });
       }
     } else if (d === n) {
-      S.toi[id] = 1;
       S.chay[id] = 0;
+      if (!b) return draw(); /* tới viện thì bác tài tự bấm Tới viện rồi để báo phòng */
+      S.toi[id] = 1;
       veLich({ k: id });
-    } else if (S.chay[id] === 2) S.chay[id] = 0;
-    else if (t > b.luc) {
-      b.luc = t + 900;
+    } else if (!b) datDon(v, don); /* chờ bác tài đánh dấu từng người lên xe */
+    else if (S.chay[id] === 2) S.chay[id] = 0;
+    else if (doc) x.luc = t + 500; /* đọc tên khách xong mới điểm danh */
+    else if (t > x.luc) {
+      x.luc = t + 900;
       S.picked[tr[d].p.find((k) => !S.picked[k.id] && !S.tre[k.id]).id] = true;
       veLich({ k: id });
     }

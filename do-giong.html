@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thử và đo giọng nói | K-Nối</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b7a5b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="logo/K-Noi_bieu_tuong.svg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/kiem-giay-to.css">
+<link rel="stylesheet" href="css/do-giong.css">
+</head><body class="kg dg-giong">
+<header class="kg-dau">
+  <a href="/"><img src="logo/K-Noi_logo_nen_toi.svg" alt="K-Nối, về trang đầu" height="38"></a>
+  <p id="che-do" role="status">Đang hỏi máy chủ</p>
+</header>
+<main>
+  <div class="kg-tieu-de">
+    <h1>Thử và đo giọng nói</h1>
+    <p>Nghe ra chữ và nói ra tiếng bằng VNPT SmartVoice. Trang này dành cho đội, không dùng lời người bệnh thật.</p>
+  </div>
+  <div class="dgi-hai">
+    <section>
+      <h2>Nói ra tiếng</h2>
+      <label for="cau">Câu cần đọc</label>
+      <select id="cau"></select>
+      <div class="dgi-vung" role="group" aria-label="Giọng đọc" id="vung"></div>
+      <label class="dgi-cham"><input type="checkbox" id="cham" checked> Đọc chậm hơn một chút</label>
+      <button class="b p" id="noi" type="button">Đọc câu này</button>
+      <p id="noi-kq" role="status"></p>
+    </section>
+    <section>
+      <h2>Nghe ra chữ</h2>
+      <p>Bấm nút, chờ tiếng tít rồi nói một câu. Ngưng nói hai giây là máy tự dừng.</p>
+      <div class="nc-vach" aria-hidden="true"><i id="muc"></i></div>
+      <button class="b p" id="nghe" type="button">Bắt đầu nói</button>
+      <p id="nghe-kq" class="dgi-chu" role="status"></p>
+    </section>
+  </div>
+  <section class="dgi-do">
+    <h2>Đo 40 câu</h2>
+    <p>Mỗi người đọc hết 40 câu theo giọng của mình. Cần ít nhất 5 người, đủ ba miền, có người đọc ở chỗ ồn. Trang chỉ giữ chữ và điểm trong trình duyệt này, không giữ tiếng.</p>
+    <div class="dgi-nguoi">
+      <label>Mã người đọc<input id="nguoi" maxlength="12" value="N1" autocomplete="off"></label>
+      <label>Giọng<select id="mien"><option value="nam">Nam</option><option value="trung">Trung</option><option value="bac">Bắc</option></select></label>
+      <label class="dgi-cham"><input type="checkbox" id="on"> Chỗ đang ồn</label>
+    </div>
+    <div class="dgi-cau"><small id="thu-tu"></small><p id="doc-cau"></p><div class="row"><button class="b p" id="do" type="button">Đọc câu này</button><button class="b" id="bo" type="button">Bỏ qua</button><button class="b" id="may" type="button">Cho máy đọc thử cả 40 câu</button></div><p id="do-kq" role="status"></p></div>
+    <div id="tong"></div>
+    <div class="row"><button class="b" id="tai" type="button">Tải bảng kết quả</button><button class="b" id="xoa" type="button">Xóa kết quả</button></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="js/cau-hoi.js"></script>
+<script src="js/hoi-dap.js"></script>
+<script src="js/doc-long.js"></script>
+<script src="js/hieu-loi.js"></script>
+<script src="js/cau-do.js"></script>
+<script src="js/thu-am.js"></script>
+<script src="js/do-giong.js"></script>
+</body></html>

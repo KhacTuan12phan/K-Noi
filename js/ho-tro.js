@@ -10,7 +10,7 @@ const HO_TRO = (() => {
   let mo = 0,
     vai = '',
     khuCu = '',
-    che = '' /* '': hỏi đáp; 'nguoi': nhắn với chị Thu (js/nguoi-that.js); 'tam': nói với máy (js/tam-su.js) */,
+    che = '' /* '': hỏi đáp; 'nguoi': nhắn với chị Thu (js/nguoi-that.js); 'tam': AI lắng nghe (js/tam-su.js) */,
     dem = 0,
     tin = [];
   const nut = document.createElement('button'),
@@ -25,11 +25,11 @@ const HO_TRO = (() => {
   o.setAttribute('role', 'dialog');
   o.setAttribute('aria-label', 'Hỗ trợ 24/7');
   o.innerHTML = `<header><span class="ht-k">${K_TIM}${HOA_NHO}</span><div><b>Hỗ trợ 24/7</b><small>Trợ lý tự động, trả lời ngay</small></div><button type="button" data-ht="dong" aria-label="Đóng khung hỗ trợ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header>
-<div class="ht-che" role="group" aria-label="Chọn mục" hidden><button type="button" data-ht="che" data-v="nguoi">Người thật<i hidden></i></button><button type="button" data-ht="che" data-v="tam">Nói với máy</button><button type="button" data-ht="che" data-v="">Hỏi đáp</button></div>
+<div class="ht-che" role="group" aria-label="Chọn mục" hidden><button type="button" data-ht="che" data-v="nguoi">Người tâm sự<i hidden></i></button><button type="button" data-ht="che" data-v="tam">AI lắng nghe</button><button type="button" data-ht="che" data-v="">Hỏi đáp</button></div>
 <div class="ht-hai"><a href="tel:115"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.500 4L7.500 8.500c1 2 2 3 4 4L13 10.500l4 1.500v3c0 1-1 2-2 2C8.500 16.500 3.500 11.500 3 5c0-1 1-2 2-2z"/></svg>Nguy cấp, gọi 115</a><button type="button" data-ht="nguoi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 9.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM3.500 17c.5-3.500 3-5 6.500-5s6 1.500 6.500 5"/></svg>Gặp người thật</button></div>
 <div class="ht-tin" role="log" aria-live="polite" tabindex="0" aria-label="Các câu đã hỏi và trả lời"></div>
 <div class="ht-goi" role="group" aria-label="Câu hay hỏi"></div>
-<form class="ht-nhap"><input id="ht-chu" autocomplete="off" maxlength="600" placeholder="Anh chị muốn hỏi gì ạ?" aria-label="Anh chị muốn hỏi gì ạ?"><button aria-label="Gửi câu hỏi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10L17 3.500 13 17l-3.500-5.200zM9.500 11.800L17 3.500"/></svg></button></form>
+<form class="ht-nhap"><input id="ht-chu" autocomplete="off" maxlength="600" placeholder="Anh chị muốn hỏi gì ạ?" aria-label="Anh chị muốn hỏi gì ạ?"><span class="ht-noi" hidden></span><button aria-label="Gửi câu hỏi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10L17 3.500 13 17l-3.500-5.200zM9.500 11.800L17 3.500"/></svg></button></form>
 <p class="ht-ghi">Máy trả lời, có thể sai. Câu gõ tự do được gửi tới VNPT SmartBot, anh chị đừng ghi tên hay giấy tờ bệnh ạ.</p>`;
   document.body.append(nut, o);
 
@@ -90,9 +90,13 @@ const HO_TRO = (() => {
     o.classList.toggle('co-che', coNguoi);
     tim('.ht-che').hidden = !coNguoi;
     tim('.ht-che [data-v=tam]').hidden = vai !== 'benh';
+    /* bà gõ chữ không được thì nói, máy gõ giúp vào ô này */
+    const noi = tim('.ht-noi');
+    noi.hidden = vai !== 'benh' || NN.tieng() === 'en';
+    if (!noi.hidden && !noi.innerHTML) noi.innerHTML = nutNoi('ht-chu');
     cham();
     o.querySelectorAll('.ht-che button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === che));
-    dat(tim('header b'), ng ? 'Nói chuyện với người thật' : tam ? 'Nói với máy' : 'Hỗ trợ 24/7');
+    dat(tim('header b'), ng ? 'Nói chuyện với người thật' : tam ? 'AI lắng nghe' : 'Hỗ trợ 24/7');
     dat(tim('header small'), ng ? 'Chị Thu đọc và tự tay trả lời' : tam ? 'Máy nghe trong lúc chờ chị Thu' : 'Trợ lý tự động, trả lời ngay');
     dat(tim('.ht-ghi'), ng ? 'Bản thử: tin chỉ chuyền giữa các cửa sổ của trình duyệt này, chưa qua mạng. Nguy cấp thì gọi 115, đừng chờ tin nhắn.' : tam ? 'Máy trả lời, có thể sai. Chị Thu chỉ đọc lời kể khi mình cho phép; có lời nguy cấp thì chị được báo để gọi ngay.' : GHI);
     tim('.ht-nhap').hidden = false;
@@ -135,12 +139,17 @@ const HO_TRO = (() => {
     const j = await TRO_LY.hoi(vai || 'duan', chu),
       i = tin.indexOf(o),
       /* người bệnh, người nhà đang nặng lòng thì chỉ thêm lối nhắn cho chị Thu */
-      tamsu = vai === 'benh' && docLong(chu).m >= 2;
+      tamsu = vai === 'benh' && docLong(chu).m >= 2,
+      chuaRo = /chưa (?:nói )?rõ|(?:chưa|không) có (?:\S+ )?thông tin|not (?:sure|have)/i.test(j?.text || '');
     const ra = [];
     if (j?.urgent) {
       const c = CHAN.find((x) => x.id === (j.urgent === 'y_te' ? 'cap-cuu' : 'nguy'));
       ra.push({ w: 'may', t: c.d, goi: 1, im: 1 });
-    } else if (j?.text) ra.push({ w: 'may', t: j.text, ky: j.voice, bot: 1, tamsu });
+    } else if (j?.text && !(chuaRo && r.c)) {
+      ra.push({ w: 'may', t: j.text, ky: j.voice, bot: 1, tamsu });
+      /* máy nói chưa rõ thì đưa luôn mấy câu gần giống, để người hỏi không phải đi tìm */
+      if (chuaRo && r.L) ra.push({ w: 'may', t: HT_LOI.gan, L: r.L, im: 1 });
+    }
     else if (j?.blocked === 'thuoc') ra.push({ w: 'may', t: CHAN.find((x) => x.id === 'thuoc').d, im: 1 });
     else if (r.c) ra.push({ w: 'may', t: r.c.d, di: r.c.di });
     else {
@@ -238,7 +247,7 @@ const HO_TRO = (() => {
     ve,
     cham,
     sang,
-    /* mở thẳng mục nói với máy, hoặc mục nhắn với người thật */
+    /* mở thẳng mục AI lắng nghe, hoặc mục Người tâm sự */
     tam() {
       che = 'tam';
       bat(1);

@@ -1,0 +1,91 @@
+/* Trang do-giong.html */
+.dgi-hai {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.dg-giong main > section,
+.dgi-hai > section {
+  padding: 22px;
+  border: 1px solid #d5e4dc;
+  border-radius: 22px 22px 22px 8px;
+  background: #fff;
+}
+.dgi-do {
+  margin-top: 20px;
+}
+.dg-giong h2 {
+  margin: 0 0 8px;
+}
+.dg-giong select,
+.dg-giong input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 6px 0 12px;
+  padding: 8px 14px;
+  border: 1.5px solid #bcd6ca;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+}
+.dgi-vung {
+  display: flex;
+  gap: 8px;
+}
+.dgi-vung button {
+  flex: 1;
+  min-height: 44px;
+  border: 1.5px solid #bcd6ca;
+  border-radius: 22px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.dgi-vung button[aria-pressed='true'] {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+}
+.dgi-cham {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.dgi-chu {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.dgi-chu small {
+  display: block;
+  font-size: 15px;
+}
+.dg-giong .nc-vach {
+  margin: 14px 0;
+}
+.dgi-nguoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0 16px;
+  align-items: end;
+  max-width: 640px;
+}
+.dgi-cau {
+  margin: 8px 0 20px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #e6f2ec;
+}
+#doc-cau {
+  margin: 6px 0 14px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dgi-tot {
+  color: var(--leaf);
+}
+.dg-giong details li {
+  padding: 6px 0;
+}

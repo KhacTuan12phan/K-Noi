@@ -56,6 +56,7 @@ const veManHinh = (k) => {
 };
 let veSau = ''; /* màn hình định mở trước khi bị đưa về trang đăng nhập */
 const draw = () => {
+  if (NC.bat && !(location.hash === '#nguoi-benh' && S.ptab === 'hoi' && duocVao('benh'))) ncDung(); /* rời màn hình thì tắt micro */
   const h = DIA_CHI_CU[location.hash.slice(1)] || location.hash.slice(1),
     vao = h.startsWith('vao-') && VAO[h.slice(4)] ? h.slice(4) : '';
   if (vao && vao !== S.vaiVao) {
@@ -78,7 +79,7 @@ const draw = () => {
   if (k !== 'dang-nhap') veSau = '';
   khu = duocVao(x) ? x : 'duan'; /* mạng tri thức thuộc cả hai khu, chưa đăng nhập thì xem ở phần Về dự án */
   const ngang = NGANG.map((x) => $(x)?.scrollLeft);
-  giongDoc.xem(k);
+  docXem(k);
   $('#main').innerHTML = veManHinh(k);
   NGANG.forEach((x, i) => {
     const e = $(x);
@@ -146,6 +147,7 @@ const A = {
   ...A_ATP,
   ...A_DOC_GIAY,
   ...A_TAM_SU,
+  ...A_NOI,
   ...A_NGUOI_THAT,
   reset() {
     S = Object.assign(init(), { tk: S.tk });
@@ -315,6 +317,7 @@ const A = {
     G[4][3]();
   },
   unghep() {
+    GIONG_XE.tat();
     S.ghep = 0;
     S.picked = {};
     S.tre = {};
@@ -326,6 +329,7 @@ const A = {
     S.picked[d.v] = !S.picked[d.v];
     delete S.tre[d.v];
     if (!S.picked[d.v]) delete S.toi[d.k];
+    if (!S.chay[d.k]) GIONG_XE.bat(d.k);
     if (!S.chay[d.k]) S.chay[d.k] = 2; /* đủ người thì xe tự đi tiếp tới điểm sau */
     veLich(d, 'len-' + d.v);
     chayXe();
@@ -343,8 +347,10 @@ const A = {
       S.chay[d.k] = 0;
     }
     S.chay[d.k] = S.chay[d.k] === 1 ? 0 : 1;
+    if (S.chay[d.k]) GIONG_XE.bat(d.k);
+    else GIONG_XE.tat();
     if (S.chay[d.k] && BD[d.k]) {
-      BD[d.k].luc = performance.now() + 1100;
+      LUC[d.k] = { luc: performance.now() + 1100 };
       ngamXe(d.k, 1);
     }
     veLich(d, 'chay-' + d.k);
@@ -353,24 +359,36 @@ const A = {
   ngam(d) {
     ngamXe(d.k, +d.v);
   },
+  chaydon(d) {
+    S.chay[d.k] = S.chay[d.k] ? 0 : 1;
+    if (S.chay[d.k]) GIONG_XE.bat(d.k);
+    else GIONG_XE.tat();
+  },
+  tiengxe() {
+    GIONG_XE.tatTieng();
+    document.querySelectorAll('[data-a=tiengxe]').forEach((b) => (b.textContent = GIONG_XE.dangCam() ? 'Bật tiếng' : 'Tắt tiếng'));
+  },
   khop(d) {
     khop(+d.v);
     say('Đã khớp tiền và xuất biên lai');
   },
   ans(d) {
+    ncBam();
     ans(+d.v);
   },
   /* câu hỏi mở về tinh thần: tin thoại mẫu, lời gõ, hoặc chưa muốn kể */
   kemau(d) {
+    ncBam();
     keLong(LOI_MAU[d.v]);
   },
   guike() {
     const t = S.loiKe.trim();
-    if (t) return keLong(t);
+    if (t) return ncBam(), keLong(t);
     say('Bà chưa gõ gì, hoặc bấm Bà chưa muốn kể');
     $('#loi-ke').focus();
   },
   kethoi() {
+    ncBam();
     keLong('');
   },
   /* nhân viên gọi rồi, chọn lại mức nặng lòng cho đúng */
@@ -395,30 +413,7 @@ const A = {
     NN.chon(d.v);
   },
   docto() {
-    GIONG_BOT.dung();
-    const c = hanh(),
-      d = hen(c.h),
-      hai = (n) => String(n).padStart(2, '0');
-    if (S.q < 4) giongDoc.doc(S.q, S.q ? S.truoc || 0 : 0, `${d.getFullYear()}-${hai(d.getMonth() + 1)}-${hai(d.getDate())}`, dotCua(c)[0], S.them);
-  },
-  voice() {
-    const c = hanh();
-    S.chat.push(
-      {
-        w: 'me',
-        t: '“Đợt này chắc tôi xin cho cháu nghỉ ở nhà ít bữa, tiền chưa lo kịp.”',
-        h: '<small>Tin thoại 0:09, bản chép lời</small>',
-      },
-      {
-        w: 'bot',
-        t: 'Dạ con nghe rồi. Bà khoan hủy hẹn nha, con báo chị Thu rồi. Chị sẽ gọi cho bà ' + henGoi() + '.',
-      },
-    );
-    c.stop = 1;
-    xinGoi(c.id, 'Tin thoại: định cho cháu nghỉ ở nhà, tiền chưa lo kịp', canKhan(c) ? 1 : 0);
-    log('SmartVoice', 'Tin thoại 9 giây', 'Bản chép lời, giọng miền Nam');
-    log('Chấm điểm ưu tiên', c.id, 'Ý định hoãn điều trị, lên ' + risk(c), 1);
-    say('Đã báo phòng Công tác xã hội');
+    if (S.q < 4) docCauHoi(S.q);
   },
   tab(d) {
     S[d.k] = d.v;
@@ -522,6 +517,7 @@ const A = {
     say('Đã báo phòng Công tác xã hội gọi cho gia đình');
   },
   toivien(d) {
+    GIONG_XE.tat();
     const v = xeTheo(d.v);
     S.toi[v.id] = 1;
     S.chay[v.id] = 0;
@@ -596,7 +592,7 @@ document.addEventListener('click', (e) => {
     { toi, giu } = b.dataset,
     cao = giu && $(giu)?.getBoundingClientRect().top;
   A[k](b.dataset);
-  if (!['reset', 'sel', 'xemhs', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'menu', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
+  if (!['docto', 'docphieu', 'docdon', 'vungthu', 'ncdung', 'ncxong', 'noivao', 'reset', 'sel', 'xemhs', 'run', 'next', 'prev', 'copy', 'tin', 'ke', 'len', 'tre', 'chay', 'ngam', 'tiengxe', 'menu', 'vaothu', 'thoattk', 'tieng'].includes(k)) draw();
   if (toi) $(toi)?.scrollIntoView({ block: 'center' });
   else if (giu && $(giu)) scrollBy(0, $(giu).getBoundingClientRect().top - cao);
 });

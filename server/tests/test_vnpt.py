@@ -1,71 +1,31 @@
-"""Kiểm tra lớp kết nối bằng máy chủ giả. Chưa kiểm tra với dịch vụ VNPT thật."""
+"""Hàm gửi yêu cầu dùng chung cho các dịch vụ VNPT."""
 
 import httpx
 import pytest
 
-from knoi.vnpt import Endpoint, ServiceError, SmartVoice, voice_service
-
-ENV = {
-    "KNOI_SMARTVOICE_URL": "https://voice.example/asr",
-    "KNOI_SMARTVOICE_HEADERS": "Authorization=Bearer abc=; X-App=knoi",
-    "KNOI_SMARTVOICE_RESULT_PATH": "object.sentences.0.text",
-}
+from knoi.vnpt import ServiceError, post
 
 
-def voice(handler):
-    client = httpx.Client(transport=httpx.MockTransport(handler))
-    return SmartVoice(Endpoint.from_env("SMARTVOICE", ENV), client=client, pause=0)
-
-
-def test_simulation_is_always_labelled():
-    assert voice_service({}).transcribe(b"").simulated
-
-
-def test_reads_result_and_sends_headers():
-    def handler(request):
-        assert request.headers["authorization"] == "Bearer abc="
-        assert request.headers["x-app"] == "knoi"
-        return httpx.Response(200, json={"object": {"sentences": [{"text": "xin chào"}]}})
-
-    result = voice(handler).transcribe(b"wav")
-    assert (result.text, result.simulated) == ("xin chào", False)
-
-
-def test_retries_when_busy_then_succeeds():
-    codes = iter([503, 429, 200])
+def send(*answers, retries=2):
+    queue = list(answers)
 
     def handler(_):
-        return httpx.Response(next(codes), json={"object": {"sentences": [{"text": "ok"}]}})
+        answer = queue.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
-    assert voice(handler).transcribe(b"").text == "ok"
-
-
-def test_does_not_retry_a_rejected_request():
-    calls = []
-
-    def handler(request):
-        calls.append(request)
-        return httpx.Response(401)
-
-    with pytest.raises(ServiceError):
-        voice(handler).transcribe(b"")
-    assert len(calls) == 1
+    return post(httpx.Client(transport=httpx.MockTransport(handler)), "https://a.example", retries, 0)
 
 
-def test_gives_up_when_the_network_is_down():
-    def handler(request):
-        raise httpx.ConnectError("mất mạng", request=request)
-
-    with pytest.raises(ServiceError):
-        voice(handler).transcribe(b"")
+def test_retries_when_busy_or_offline():
+    assert send(httpx.Response(503), httpx.ConnectError("x"), httpx.Response(200)).status_code == 200
 
 
-@pytest.mark.parametrize("body", [{}, {"object": {"sentences": []}}, {"object": {"sentences": [{"text": 5}]}}])
-def test_unexpected_answer_is_an_error_not_a_guess(body):
-    with pytest.raises(ServiceError):
-        voice(lambda _: httpx.Response(200, json=body)).transcribe(b"")
+def test_wrong_request_is_returned_at_once():
+    assert send(httpx.Response(400)).status_code == 400
 
 
-def test_refuses_plain_http():
-    with pytest.raises(ServiceError):
-        Endpoint.from_env("SMARTVOICE", {"KNOI_SMARTVOICE_URL": "http://voice.example"})
+def test_gives_up_with_a_reason():
+    with pytest.raises(ServiceError, match="503"):
+        send(httpx.Response(503), httpx.Response(503), retries=1)

@@ -1,5 +1,6 @@
 /* Bốn câu hỏi thăm và lời đọc to của từng câu.
-   Trang web và api/doc-to.js dùng chung tệp này, nên câu bà thấy và câu bà nghe luôn khớp nhau. */
+   Cũng là lời đọc phiếu và điểm đón. Câu nào có chỗ trống (ngày, giờ, nơi, số tiền) thì cong-cu/xuat-loi-dap.js chép khuôn
+   sang máy chủ, để máy chủ chỉ đọc những câu này. Sửa xong thì chạy lại lệnh đó. */
 
 const HOI = [
   {
@@ -53,4 +54,60 @@ const loiDoc = (q, truoc = 0, ngay = '', dot = 0, them = 0) => {
   );
 };
 
-if (typeof module !== 'undefined') module.exports = { HOI, dap, loiDoc };
+/* câu khép lại sau bốn câu hỏi. khi: lúc chị Thu sẽ gọi */
+const LOI_KET = (khi) =>
+  `Con cảm ơn bà đã nói thật. Chị Thu ở phòng Công tác xã hội sẽ gọi cho bà ${khi} để tính cùng hai bà cháu. Nếu An Tâm sốt, khó thở hoặc chảy máu, bà gọi 115 hoặc nhờ người đưa cháu tới cơ sở y tế gần nhất ngay.`;
+
+/* Lời đọc phiếu: cơm ở đâu, xe đón mấy giờ, viện phí còn thiếu bao nhiêu */
+const LOI_PHIEU = {
+  dau: () => 'Dạ, con đọc phiếu của hai bà cháu.',
+  com: (x) => `Phiếu cơm có ${x.suat} suất, món ${x.mon}, ở ${x.bep}. Ăn từ chiều ${x.ngay}.`,
+  xe: (x) => `Xe miễn phí đón hai bà cháu ở ${x.noi}, lúc ${x.gio}, ${x.ngay}.`,
+  xeCho: () => 'Xe thì phòng đang xếp chuyến, có giờ là con báo bà ngay.',
+  thieu: (x) => `Viện phí còn thiếu ${x.tien}, phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An Tâm vào viện đúng hẹn.`,
+  du: () => 'Viện phí lần này nhà mình không phải đóng thêm.',
+  cho: () => 'Viện phí đang chờ phòng xem căn cước của bà. Bà cứ đưa An Tâm vào viện đúng hẹn.',
+  ban: () => 'Sẽ có người gọi trò chuyện với bà. Lúc nào không muốn nữa, bà cứ nói.',
+  cuoi: () => 'Có gì chưa rõ, bà bấm Gặp chị Thu nha.',
+};
+/* x: { com, xe, tien, ban }, phần nào không có thì bỏ trống */
+const loiPhieu = (x) =>
+  [
+    LOI_PHIEU.dau(),
+    x.com && LOI_PHIEU.com(x.com),
+    x.xe && (x.xe.gio ? LOI_PHIEU.xe(x.xe) : LOI_PHIEU.xeCho()),
+    x.tien && LOI_PHIEU[x.tien.k](x.tien),
+    x.ban && LOI_PHIEU.ban(),
+    LOI_PHIEU.cuoi(),
+  ]
+    .filter(Boolean)
+    .join(' ');
+/* giờ 14:30 thành "14 giờ 30 phút", ngày thành "thứ Hai, ngày 4 tháng 1", để máy đọc đúng */
+const docGio = (t) => {
+  const [g, p] = t.split(':').map(Number);
+  return p ? `${g} giờ ${p} phút` : `${g} giờ`;
+};
+const docNgayThu = (d) => `${THU[d.getDay()].toLowerCase().replace(/ (hai|ba|tư|năm|sáu|bảy)$/, (x) => ' ' + x[1].toUpperCase() + x.slice(2))}, ngày ${d.getDate()} tháng ${d.getMonth() + 1}`;
+/* Lời đọc cho bác tài: đang lái thì không nhìn điện thoại. Chỉ có tên gọi, nơi và giờ đón, không có bệnh */
+const LOI_DON = {
+  ke: (k) => `Điểm đón kế tiếp: ${k.noi}, lúc ${k.gio}.`,
+  keXa: (k) => `Điểm đón kế tiếp: ${k.noi}, còn ${k.km} cây số, tới lúc ${k.gio}.`,
+  cho: (k) => `Có ${k.nha} gia đình chờ ở đó.`,
+  toi: (k) => `Tới ${k.noi} rồi, ${k.gio}.`,
+  don: (k) => `Đón ${k.ten}, ${k.cho} chỗ.`,
+  nga: () => 'Khách cần ghế ngả.',
+  het: () => 'Đã đón đủ khách. Bác tài đi thẳng tới viện.',
+  hetSot: () => 'Đã qua hết điểm đón. Bác tài đi thẳng tới viện.',
+  vien: () => 'Đã tới bệnh viện. Cảm ơn bác tài.',
+};
+/* k: 'ke' đang đi tới điểm kế tiếp, 'toi' vừa tới điểm đón, 'het' đã đón xong, 'vien' tới viện.
+   x: { noi, gio, km, khach: [{ten, cho, nga}], sot: có người chưa tới } */
+const loiDon = (k, x = {}) => {
+  if (k === 'vien') return LOI_DON.vien();
+  if (k === 'het') return x.sot ? LOI_DON.hetSot() : LOI_DON.het();
+  const g = { ...x, gio: docGio(x.gio), nha: x.khach.length };
+  if (k === 'ke' && x.km > 0) return LOI_DON.keXa(g) + ' ' + LOI_DON.cho(g); /* đang chạy: nói gọn, tới nơi mới đọc tên từng người */
+  return [k === 'toi' ? LOI_DON.toi(g) : x.km > 0 ? LOI_DON.keXa(g) : LOI_DON.ke(g), ...x.khach.flatMap((p) => [LOI_DON.don(p), p.nga && LOI_DON.nga()])].filter(Boolean).join(' ');
+};
+
+if (typeof module !== 'undefined') module.exports = { HOI, dap, loiDoc, LOI_KET, LOI_PHIEU, loiPhieu, LOI_DON, loiDon, docGio };

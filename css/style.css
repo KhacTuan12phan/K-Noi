@@ -3726,6 +3726,91 @@ section > .nguoi {
 .doc-to:hover {
   background: #0b7a5b14;
 }
+/* chuyến đang chạy trên điện thoại bác tài */
+.xe-chay {
+  margin: 12px 0 6px;
+  padding: 14px;
+  border-radius: 20px 6px;
+  background: #e6f4ee;
+}
+.xc-dau {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.xc-dau .tt {
+  margin: 0;
+}
+.xc-dau .tt b {
+  font-size: 17px;
+}
+.xc-gio {
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: #0b7a5b;
+  color: #fff;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.xc-duong {
+  position: relative;
+  height: 6px;
+  margin: 16px 7px;
+  border-radius: 3px;
+  background: #0b7a5b33;
+}
+.xc-duong i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: #0b7a5b;
+}
+.xc-duong u {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #0b7a5b;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+.xe-chay .b.p {
+  width: 100%;
+  min-height: 52px;
+}
+.xc-duoi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+.xc-duoi .doc-to {
+  flex: none;
+  margin: 0;
+}
+.loi-xe {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.loi-xe:empty {
+  display: none;
+}
+.loi-xe svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #0b7a5b;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .doc-to svg {
   width: 20px;
   height: 20px;
@@ -6733,4 +6818,192 @@ header > .tieng + .vao-nut {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+}
+
+/* Nói chuyện bằng giọng, xem js/noi-chuyen.js */
+.nc {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 22px 22px 22px 8px;
+  background: #e6f2ec;
+}
+.nc .s {
+  margin: 0;
+}
+.nc-nut {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 16px 10px 10px;
+  border: 0;
+  border-radius: 38px;
+  background: var(--leaf);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nc-nut:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.nc-nut svg {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 13px;
+  border-radius: 50%;
+  background: #ffffff26;
+}
+.nc svg,
+.nut-noi svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nc-nut b,
+.nc-nut small {
+  display: block;
+}
+.nc-nut b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.nc-nut small {
+  color: #e2f3eb;
+  font-size: 14.5px;
+}
+.nc-vung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.nc-vung span {
+  width: 100%;
+  color: var(--mut);
+}
+.nc-vung button {
+  flex: 1;
+  min-height: 42px;
+  padding: 6px 4px;
+  border: 1.5px solid #bcd6ca;
+  border-radius: 21px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.nc-vung button[aria-pressed='true'] {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+  font-weight: 600;
+}
+.nc-pha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 18px;
+}
+.nc-pha svg {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--leaf);
+}
+.nc.nghe .nc-pha svg,
+.nc.dung .nc-pha svg {
+  background: #b5452c;
+  color: #fff;
+}
+.nc-vach {
+  height: 8px;
+  border-radius: 4px;
+  background: #cfe3da;
+  overflow: hidden;
+}
+.nc-vach i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #b5452c;
+  transform: scaleX(0.03);
+  transform-origin: left;
+  transition: transform 0.08s linear;
+}
+.nc:not(.nghe):not(.dung) .nc-vach {
+  visibility: hidden;
+}
+.nc-loi {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.nc-loi small {
+  display: block;
+  color: var(--mut);
+}
+.nc .opts {
+  margin: 0;
+}
+.doc-phieu {
+  margin: 0 0 10px;
+  min-height: 48px;
+  font-size: 16px;
+}
+.nut-noi {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 8px 0;
+  padding: 6px 16px 6px 10px;
+  border: 1.5px solid #bcd6ca;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--leaf);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nut-noi svg {
+  width: 24px;
+  height: 24px;
+}
+.nut-noi.nghe {
+  border-color: #b5452c;
+  background: #b5452c;
+  color: #fff;
+}
+.ht-noi .nut-noi {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+.ht-noi .nut-noi span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.loi-noi .stack td {
+  vertical-align: top;
 }

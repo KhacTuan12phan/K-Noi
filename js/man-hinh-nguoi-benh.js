@@ -33,8 +33,7 @@ const ask = {
   'Tôi muốn gặp người thật': () =>
     'Dạ, con đã báo chị Thu ở phòng Công tác xã hội. Chị Thu sẽ gọi cho bà ' + henGoi() + '.',
 };
-const END = () =>
-  'Con cảm ơn bà đã nói thật. Chị Thu ở phòng Công tác xã hội sẽ gọi cho bà ' + henGoi() + ' để tính cùng hai bà cháu. Nếu An Tâm sốt, khó thở hoặc chảy máu, bà gọi 115 hoặc nhờ người đưa cháu tới cơ sở y tế gần nhất ngay.';
+const END = () => LOI_KET(henGoi());
 /* trời trong lòng: nắng, mây, mưa theo mức 0 tới 10. Chỉ nhân viên thấy, ở thẻ mức nặng lòng */
 const troi = (v) => {
   const k = v / 10,
@@ -54,30 +53,60 @@ const sauCau = (c, b) => {
     xinGoi(c.id, `Vừa trả lời hỏi thăm, điểm ưu tiên ${risk(c)}/100`);
   }
 };
-const ans = (i) => {
+/* loi, can: có khi bà trả lời bằng giọng. Hồ sơ giữ nguyên lời bà, kèm máy hiểu là gì và dựa vào chữ nào */
+const NGHE_NHAN = '<small>Bà nói, VNPT SmartVoice chép lại</small>';
+const ans = (i, loi = '', can = '') => {
   const q = Q()[S.q],
     c = hanh(),
     b = risk(c);
-  S.chat.push({ w: 'bot', t: S.dap + q.t }, { w: 'me', t: q.o[i] });
+  S.chat.push({ w: 'bot', t: S.dap + q.t }, loi ? { w: 'me', t: loi, h: NGHE_NHAN } : { w: 'me', t: q.o[i] });
+  if (loi) c.nghe.push({ q: S.q, loi, hieu: q.o[i], can, g: gio() });
   S.dap = dap(S.q, +i);
   S.truoc = +i;
   q.f(i);
-  if (q.v[i]) c.noi.push(q.v[i]);
+  if (loi) c.noi.push(loi[0].toUpperCase() + loi.slice(1) + '.');
+  else if (q.v[i]) c.noi.push(q.v[i]);
   S.q++;
   log('SmartBot', `Câu ${S.q}/4 của ${c.id}`, `Ghi nhận “${q.o[i]}”`);
   sauCau(c, b);
 };
-/* lời mẫu cho câu hỏi mở, thay cho tin thoại khi chưa nối SmartVoice */
+/* lời mẫu cho câu hỏi mở, để thử khi không tiện nói */
 const LOI_MAU = ['Cháu ăn được, tôi cũng đỡ lo.', 'Tôi lo quá, đêm nằm cứ trằn trọc.', 'Đêm nào tôi cũng thức. Chắc tôi chịu hết nổi rồi con ơi.'];
 /* Bà kể trong lòng thế nào. loi rỗng là bà chưa muốn kể.
    Máy chỉ tạm xếp mức cho nhân viên xem, không nói mức hay điểm cho bà. */
-const keLong = (loi) => {
+/* gặp lời nguy cấp thì dừng hỏi, đưa ngay cho người thật */
+const baoNguy = (c, r) => {
+  S.q = 4;
+  S.chat.push({ w: 'bot', t: r.nguy ? 'Con cảm ơn bà đã nói ra. Chuyện này cần người thật ở bên bà. Con đã báo phòng Công tác xã hội gọi cho bà ngay.' : 'Dạ, có dấu hiệu đó thì bà gọi 115, hoặc nhờ người đưa An Tâm tới cơ sở y tế gần nhất ngay. Đừng chờ con hỏi tiếp.' });
+  xinGoi(c.id, r.nguy ? 'Gia đình có lời nói nguy cấp' : 'Gia đình kể có dấu hiệu cần cấp cứu', 1);
+  log('Báo khẩn', c.id, 'Dừng hỏi thăm, chuyển người thật gọi ngay', 1);
+};
+/* lời nguy cấp nghe được qua giọng, ở bất kỳ câu nào */
+const nguyCap = (c, loi, r) => {
+  S.chat.push({ w: 'me', t: loi, h: NGHE_NHAN });
+  c.noi.push(loi[0].toUpperCase() + loi.slice(1) + '.');
+  c.nghe.push({ q: S.q, loi, hieu: r.nguy ? 'Lời nói nguy cấp' : 'Dấu hiệu cần cấp cứu', can: '', g: gio() });
+  if (r.nguy) c.dis = 10;
+  c.long = { m: r.nguy ? 3 : null, can: [['lời nói nguy cấp', loi]], thoi: 0, cap: r.cap, xn: '' };
+  baoNguy(c, r);
+};
+/* lời nhắn bằng giọng cho phòng, sau khi đã hỏi thăm xong */
+const loiNhanPhong = (loi) => {
+  const c = hanh(),
+    bo = hieuLoi(3, loi)?.i === 2;
+  S.chat.push({ w: 'me', t: loi, h: NGHE_NHAN }, { w: 'bot', t: 'Dạ con gửi lời bà cho chị Thu rồi. Chị sẽ gọi cho bà ' + henGoi() + '.' });
+  c.noi.push(loi[0].toUpperCase() + loi.slice(1) + '.');
+  if (bo) c.stop = 1;
+  xinGoi(c.id, 'Lời nhắn bằng giọng: ' + loi, bo && canKhan(c) ? 1 : 0);
+};
+const keLong = (loi, noi = 0) => {
   const c = hanh(),
     q = Q()[S.q],
     b = risk(c),
-    r = loi ? docLong(loi) : null;
-  S.chat.push({ w: 'bot', t: S.dap + (S.them ? q.them : q.t) }, { w: 'me', t: loi || 'Tôi chưa muốn kể.' });
-  if (loi) c.noi.push(loi);
+    r = loi ? docLong(noi ? suaNghe(loi) : loi) : null;
+  S.chat.push({ w: 'bot', t: S.dap + (S.them ? q.them : q.t) }, { w: 'me', t: loi || 'Tôi chưa muốn kể.', ...(noi ? { h: NGHE_NHAN } : {}) });
+  if (loi) c.noi.push(noi ? loi[0].toUpperCase() + loi.slice(1) + '.' : loi);
+  if (noi) c.nghe.push({ q: S.q, loi, hieu: r.m === null ? 'Chưa đủ để xếp mức' : 'Nặng lòng mức ' + thuong(MUC_LONG[r.m].t), can: r.can.map((x) => x[1]).join(', '), g: gio() });
   S.loiKe = S.dap = '';
   if (r && r.m === null && !r.cap && !S.them) {
     S.them = 1;
@@ -88,13 +117,7 @@ const keLong = (loi) => {
   /* chưa hiểu thì tạm tính mức vừa, để người đó không bị xếp cuối danh sách */
   if (r) c.dis = r.nguy ? 10 : r.m === null ? Math.max(c.dis, MUC_LONG[2].v) : MUC_LONG[r.m].v;
   log('Xếp mức nặng lòng', c.id, !r ? 'Bà chưa muốn kể, nhân viên hỏi khi gọi' : r.m === null ? 'Chưa hiểu, chuyển nguyên lời cho nhân viên' : `Tạm xếp mức ${thuong(MUC_LONG[r.m].t)}, chờ nhân viên xem lại`, 1);
-  if (r?.nguy || r?.cap) {
-    /* gặp lời nguy cấp thì dừng hỏi, đưa ngay cho người thật */
-    S.q = 4;
-    S.chat.push({ w: 'bot', t: r.nguy ? 'Con cảm ơn bà đã nói ra. Chuyện này cần người thật ở bên bà. Con đã báo phòng Công tác xã hội gọi cho bà ngay.' : 'Dạ, có dấu hiệu đó thì bà gọi 115, hoặc nhờ người đưa An Tâm tới cơ sở y tế gần nhất ngay. Đừng chờ con hỏi tiếp.' });
-    xinGoi(c.id, r.nguy ? 'Gia đình có lời nói nguy cấp' : 'Gia đình kể có dấu hiệu cần cấp cứu', 1);
-    return log('Báo khẩn', c.id, 'Dừng hỏi thăm, chuyển người thật gọi ngay', 1);
-  }
+  if (r?.nguy || r?.cap) return baoNguy(c, r);
   S.truoc = r ? (r.m ?? 5) : 4;
   S.dap = dap(S.q, S.truoc);
   S.q++;
@@ -103,7 +126,18 @@ const keLong = (loi) => {
 };
 const MIC = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.500a2.700 2.700 0 0 0 2.700-2.700V5.700a2.700 2.700 0 0 0-5.400 0v4.100a2.700 2.700 0 0 0 2.700 2.700zM4.800 9.800a5.200 5.200 0 0 0 10.400 0M10 15v2.500"/></svg>';
 const oKe = () =>
-  `<div class="ke"><p class="ke-nhan">Bản thử chưa nghe được giọng. Bấm một tin thoại mẫu:</p><div class="ke-mau">${LOI_MAU.map((t, i) => `<button data-a="kemau" data-v="${i}">${MIC}<span>${t}</span></button>`).join('')}</div><label class="ke-nhan" for="loi-ke">Hoặc An Tâm gõ giúp bà:</label><div class="ke-go"><textarea id="loi-ke" rows="2" maxlength="400" placeholder="Bà nói sao, gõ vậy">${E(S.loiKe)}</textarea><button class="b p" data-a="guike">Gửi</button></div><button class="ke-thoi" data-a="kethoi">Bà chưa muốn kể</button></div>`;
+  `<div class="ke"><p class="ke-nhan">Không tiện nói thì bấm thử một câu mẫu:</p><div class="ke-mau">${LOI_MAU.map((t, i) => `<button data-a="kemau" data-v="${i}">${MIC}<span>${t}</span></button>`).join('')}</div><label class="ke-nhan" for="loi-ke">Hoặc An Tâm gõ giúp bà:</label><div class="ke-go"><textarea id="loi-ke" rows="2" maxlength="400" placeholder="Bà nói sao, gõ vậy">${E(S.loiKe)}</textarea><button class="b p" data-a="guike">Gửi</button></div><button class="ke-thoi" data-a="kethoi">Bà chưa muốn kể</button></div>`;
+/* những điều trên phiếu, để máy đọc cho bà nghe */
+const phieuCua = (c) => {
+  const v = ghepXe().xe.find((v) => v.p.some((p) => p.id === c.id)),
+    ngay = docNgayThu(truoc(c.h));
+  return {
+    com: c.want.com && { suat: suat(c), mon: c.diet, bep: bepCho(c).t, ngay },
+    xe: c.want.xe && c.km >= 50 && c.di >= 1 && (v ? { gio: docGio(pickup(c.km)), noi: c.don, ngay } : {}),
+    tien: { k: c.choTien ? 'cho' : left(c) ? 'thieu' : 'du', tien: fm(left(c)) },
+    ban: c.want.tam,
+  };
+};
 const TI = {
   hoi: 'M3 4h14v9H9l-4 3.5V13H3z',
   ben: 'M7 9a2.600 2.600 0 1 0 0-5.200A2.600 2.600 0 0 0 7 9zM13.500 10a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM2.500 16c.3-3 2-4.500 4.500-4.500s4.200 1.500 4.500 4.500M13 12.500c2.500-.3 4.200 1 4.500 3.500',
@@ -168,7 +202,7 @@ V['nguoi-benh'] = () => {
       '<p class="ai-day">Đây là trợ lý tự động. Muốn nói chuyện với người thật, bà bấm Gặp chị Thu.</p>' +
       S.chat.map((m) => (m.w === 'thu' ? tay2('thu', 'Chị Thu, phòng Công tác xã hội', m.t) : `<div class="${m.w}">${m.h || ''}${E(m.t)}</div>`)).join('') +
       (q
-        ? `<div class="bot">${S.dap}${S.them ? q.them : q.t}<button class="doc-to" data-a="docto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500h3L10.500 4v12L6 12.500H3zM13 7.500q2 2.500 0 5M15.300 5.200q4 4.800 0 9.600"/></svg><span>${giongDoc.nhan()}</span></button></div>${q.k ? oKe() : `<div class="opts">${q.o.map((o, i) => `<button class="b" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`}`
+        ? `<div class="bot">${S.dap}${S.them ? q.them : q.t}${NC.bat ? '' : `<button class="doc-to" data-a="docto" data-doc="cau" data-nghi="Đọc to cho bà nghe">${LOA}<span>${GIONG_BOT.nhan('cau', 'Đọc to cho bà nghe')}</span></button>`}</div>${ncVe()}${q.k ? oKe() : `<div class="opts">${q.o.map((o, i) => `<button class="b" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`}`
         : `${
             goiDang(c.id)?.khan
               ? '' /* đang báo khẩn thì chưa nhắc chuyện giấy tờ */
@@ -183,14 +217,14 @@ V['nguoi-benh'] = () => {
                 : ''
           }<div class="opts">${Object.keys(ask)
             .map((k) => `<button class="b" data-a="ask" data-v="${k}">${k}</button>`)
-            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button></div>`) +
+            .join('')}</div>${goiDang(c.id)?.khan ? '' : ncVe(1)}`) +
       /* đặt cuối để luôn nằm trong tầm mắt khi khung chat tự cuộn xuống */
       (goiDang(c.id)?.khan
         ? '<div class="warn khan" role="alert"><b>Con đã báo khẩn cho phòng Công tác xã hội.</b><p>' + (c.long?.cap ? 'Bà gọi 115, hoặc nhờ người đưa An Tâm tới cơ sở y tế gần nhất ngay.' : 'Trong lúc chờ, bà đừng ở một mình, hãy gọi người thân hoặc hàng xóm sang. Nếu bà thấy không an toàn, hoặc nghĩ tới việc làm đau mình, gọi 115 ngay.') + '</p><a class="b p" href="tel:115">Gọi 115</a></div>'
         : '');
   if (S.ptab === 'phieu')
     b = c.ok
-      ? `${c.want.com ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Ăn từ chiều ${thuong(dm(truoc(c.h)))}.</p><p class="ma">Mã phiếu<b>${c.mc}</b></p></div>` : ''}
+      ? `<button class="doc-to doc-phieu" data-a="docphieu" data-doc="phieu" data-nghi="Đọc phiếu cho bà nghe">${LOA}<span>${GIONG_BOT.nhan('phieu', 'Đọc phiếu cho bà nghe')}</span></button>${c.want.com ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Ăn từ chiều ${thuong(dm(truoc(c.h)))}.</p><p class="ma">Mã phiếu<b>${c.mc}</b></p></div>` : ''}
   ${c.want.xe && c.km >= 50 && c.di >= 1 ? `<div class="t"><h3>${ic('xe')}Vé xe 0đ</h3><div class="big">${v ? pickup(c.km) + ', ' + c.don : 'Đang xếp chuyến'}</div><p>${dm(truoc(c.h))}, ${c.pp} chỗ. Tới viện khoảng 17:00.</p><p class="ma">Mã vé<b>${c.mx}</b></p></div>` : ''}
   <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${c.choTien ? 'Chờ xác minh' : left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${c.choTien ? 'Phòng xem căn cước của bà xong thì chi phần quỹ. Bà cứ đưa An Tâm vào viện đúng hẹn.' : left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An Tâm vào viện đúng hẹn.' : 'Lần này nhà mình không phải đóng thêm.'}</p></div>
   ${c.want.tam ? `<div class="t tron"><h3>${ic('tam')}Người trò chuyện</h3><div class="big">${c.dis >= 7 ? 'Tham vấn viên sẽ gọi' : c.dis >= 4 ? 'Người đồng bệnh' : 'Hỏi thăm mỗi tuần'}</div><p>Lúc nào không muốn nữa, bà cứ nói.</p></div>` : ''}`

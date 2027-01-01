@@ -10,10 +10,10 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from knoi import api, smartbot, smartbot_api, smartbot_voice
+from knoi import api, smartbot, smartbot_api
 from knoi.smartbot import Keys, SmartBot, join, messages, missing, review
-from knoi.smartbot_prompts import ROLES, prompts, told
-from knoi.smartbot_voice import Reader, may_read, sign
+from knoi.smartbot_prompts import LISTENING, ROLES, facts, prompts, told
+from knoi.voice import sign
 from knoi.vnpt import ServiceError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -151,15 +151,39 @@ def test_messages_ignore_noise():
 @pytest.mark.parametrize("role", ROLES)
 def test_every_role_carries_the_safety_rules(role):
     text = prompts(role)["system_prompt"]
-    if told(role, "x") != "x":
-        assert "“Câu này”" in told(role, "Câu {này}") and "{" not in told(role, "Câu {này}")
+    assert "“Câu này”" in told(role, "Câu {này}") and "{" not in told(role, "Câu {này}")
     assert all(part in text for part in ("Bạn là máy", "115", "Không chẩn đoán", "Không hứa"))
     assert "tiếng Anh" in prompts(role, english=True)["system_prompt"]
 
 
 def test_only_help_roles_carry_project_facts():
-    assert "Sự việc về K-Nối" not in prompts("nha")["advance_prompt"] + prompts("be")["advance_prompt"]
-    assert all("Sự việc về K-Nối" in prompts(r)["advance_prompt"] for r in ("benh", "phong", "bep", "xe", "tam", "duan"))
+    """Sự việc đi cùng câu hỏi, không nằm trong lời dặn: bot mẫu GenAI bỏ qua sự việc trong lời dặn."""
+    assert not any("Thông tin về K-Nối" in told(r, "xin chào") for r in LISTENING)
+    for role in ("benh", "phong", "bep", "xe", "tam", "duan"):
+        sent = told(role, "xin chào")
+        assert all(answer in sent for _, answer in facts()[role]) and "K-Nối:\n-" not in prompts(role)["advance_prompt"]
+
+
+def test_screens_exist_on_the_web():
+    """Bot chỉ người dùng vào mục nào thì mục đó phải có thật trên web."""
+    web = "".join((ROOT / "js" / f"man-hinh-{x}.js").read_text(encoding="utf-8") for x in ("nguoi-benh", "doi-tac"))
+    for name in ("Hỏi thăm", "Giấy tờ", "Đang thiếu", "Viện phí", "Suất cơm", "Xe nhà", "Tuyến thiếu xe", "Chuyến của tôi", "Phần đã góp", "Bữa thiếu", "Lịch của bếp", "Phát cơm"):
+        assert f"'{name}'" in web, name
+
+
+def test_givers_are_told_they_stay_anonymous():
+    assert "Người bệnh không thấy tên người góp" in told("tam", "Người nhận có biết tôi là ai không")
+
+
+def test_lookup_words_are_trimmed_from_answers():
+    assert review("Dạ, xe đón gần nhà. Theo thông tin hiện có, phòng xếp giờ.", "benh").text == "Dạ, xe đón gần nhà. Phòng xếp giờ."
+
+
+def test_questions_about_another_role_still_get_its_facts():
+    assert "an toàn thực phẩm còn hạn" in told("tam", "Tôi muốn nấu cơm cho bếp được không")
+    assert "an toàn thực phẩm còn hạn" not in told("tam", "xin chào")
+    assert "năm người" in told("benh", "Ai làm ra K-Nối vậy")
+    assert "tiếng Anh" in told("benh", "How do I get meals?", english=True)
 
 
 def test_status_names_what_is_missing_but_never_the_values(client, monkeypatch):
@@ -202,86 +226,10 @@ def test_limits_length_role_and_rate(client, monkeypatch):
     assert codes[-2:] == [200, 429]
 
 
-def test_talk_is_marked_as_talk_but_questions_stay_as_typed():
+def test_talk_and_questions_are_wrapped_differently():
     assert "“Em sợ vô thuốc”" in told("be", "Em sợ “vô thuốc”") and "truyền hóa chất" in told("be", "Em sợ vô thuốc")
     assert "truyền hóa chất" not in told("nha", "Tôi lo quá {0}")
-    assert told("bep", "Nấu món gì?") == "Nấu món gì?"
-
-
-AUDIO = b"ID3" + b"0" * 3000
-
-
-def reader(*answers, seen=None):
-    queue = list(answers)
-
-    def answer(request):
-        if seen is not None:
-            seen.append(request)
-        return queue.pop(0)
-
-    return Reader(Keys.from_env(ENV), httpx.Client(transport=httpx.MockTransport(answer)), pause=0)
-
-
-def made(link="https://ic-smartvoice.vnpt.vn/a.mp3", code="success"):
-    return httpx.Response(200, json={"object": {"code": code, "text_id": "t1", "playlist": [{"audio_link": link}] if link else []}})
-
-
-def test_reads_with_the_chosen_voice_and_keeps_keys_from_the_file_host():
-    seen = []
-    assert reader(made(), httpx.Response(200, content=AUDIO), seen=seen).read("Gọi 115 nha.") == AUDIO
-    body = json.loads(seen[0].content)
-    assert str(seen[0].url).endswith("/tts-service/v2/standard")  # bản Nâng cao
-    assert (body["model"], body["region"]) == ("books", "female_north")
-    assert body["text"] == "Gọi một một năm nha."
-    assert "authorization" not in seen[1].headers and "token-key" not in seen[1].headers
-
-
-def test_waits_while_the_voice_is_being_made():
-    seen = []
-    assert reader(made("", "pending"), made(), httpx.Response(200, content=AUDIO), seen=seen).read("Dạ") == AUDIO
-    assert str(seen[1].url).endswith("/v1/check-status")
-
-
-@pytest.mark.parametrize(
-    "answers",
-    [
-        [httpx.Response(401, json={"message": "sai khóa"})],
-        [httpx.Response(200, text="<html>")],
-        [made("")],
-        [made("https://la.example.com/a.mp3")],
-        [made("http://ic-smartvoice.vnpt.vn/a.mp3")],
-        [made(), httpx.Response(200, content=b"")],
-    ],
-)
-def test_voice_failures_are_service_errors(answers):
-    with pytest.raises(ServiceError):
-        reader(*answers).read("Dạ")
-
-
-def test_only_reads_what_the_assistant_said(client, monkeypatch):
-    keys = Keys.from_env(ENV)
-    assert may_read(keys, "Dạ con nghe.", sign(keys, "Dạ con nghe."))
-    assert not may_read(keys, "Chữ lạ", "") and not may_read(keys, "Chữ lạ", "é")
-    assert client.post("/api/smartbot/voice", json={"text": "Dạ"}).status_code == 503
-    for name, value in ENV.items():
-        monkeypatch.setenv(name, value)
-    monkeypatch.setattr(smartbot_api, "reader", lambda keys: reader(made(), httpx.Response(200, content=AUDIO)))
-    assert client.post("/api/smartbot/voice", json={"text": "Đọc hộ quảng cáo này"}).status_code == 403
-    staff = {"person": True, "text": "Dạ bà ơi, chiều con ghé nha."}
-    assert client.post("/api/smartbot/voice", json=staff | {"text": "a" * 401}).status_code == 403
-    codes = [client.post("/api/smartbot/voice", json=staff).status_code for _ in range(smartbot_api.PERSON_PER_ADDRESS + 1)]
-    assert codes[-2:] == [200, 429]
-    answer = client.post("/api/smartbot/voice", json={"text": "Dạ con nghe.", "voice": sign(keys, "Dạ con nghe.")})
-    assert answer.status_code == 200 and answer.headers["content-type"] == "audio/mpeg" and answer.content == AUDIO
-
-
-def test_prepared_lines_are_kept_but_personal_replies_are_not():
-    line = next(iter(smartbot_voice.prepared()))
-    one = reader(made(), httpx.Response(200, content=AUDIO))
-    assert one.read(line) == one.read(line) == AUDIO
-    two = reader(made(), httpx.Response(200, content=AUDIO))
-    two.read("Câu riêng của bà")
-    assert not two.kept
+    assert "bếp nấu cơm miễn phí hỏi: “Nấu món gì?”" in told("bep", "Nấu {món} “gì?”")
 
 
 def test_keys_must_go_over_https():

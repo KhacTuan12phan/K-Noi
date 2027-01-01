@@ -6,6 +6,16 @@ const GH = ['trưa', 'chiều'];
 const nguoiGiau = (c) => `Một người bệnh ${c.age < 18 ? 'dưới 18' : 'ngoài ' + Math.floor(c.age / 10) * 10} tuổi, ở ${VUNG[c.tinh]}`;
 const nutHuy = (k, v) => `<button class="b" data-a="huy" data-k="${k}" data-v="${v}">Tôi đổi ý</button>`;
 
+/* Chuyến đang chạy trên điện thoại bác tài: bấm một lần lúc khởi hành, sau đó máy tự đọc từng điểm (js/giong-xe.js) */
+const dangDi = (v) => {
+  const x = tinXe(v),
+    n = tramXe(v).length,
+    q = S.viTri[v.id] || 0;
+  return `<div class="xe-chay" data-k="${v.id}"><div class="xc-dau"><p class="tt"><b data-tt="a">${x.a}</b><span data-tt="b">${x.b}</span></p><b class="xc-gio">${x.gio}</b></div>
+<div class="xc-duong" aria-hidden="true"><i style="width:${(q / n) * 100}%"></i>${tramXe(v).map((_, i) => `<u style="left:${(i / n) * 100}%"></u>`).join('')}<u style="left:100%"></u></div>
+${oLoiXe(v.id)}${q < n ? `<button class="b p" data-a="chaydon" data-k="${v.id}" id="chaydon">${S.chay[v.id] ? 'Tạm dừng' : q ? 'Chạy tiếp' : 'Bắt đầu chuyến'}</button>` : ''}
+${NN.tieng() === 'en' ? '' : `<div class="xc-duoi"><small>Máy tự đọc theo xe, bác tài không phải bấm.</small><button class="doc-to" data-a="docdon" data-v="${v.id}" data-doc="don-${v.id}" data-nghi="Nghe lại">${LOA}<span>${GIONG_BOT.nhan('don-' + v.id, 'Nghe lại')}</span></button></div>`}</div>`;
+};
 /* Một chuyến xe nhìn từ người lái: chờ phòng xem giấy tờ, danh sách đón, tới viện. Xe 0đ và xe nhà dùng chung. */
 const chuyen = (v, goi) => {
   const L = [...v.p].sort((x, y) => y.km - x.km),
@@ -17,7 +27,7 @@ const chuyen = (v, goi) => {
         ? '<p>Phòng Công tác xã hội đang xếp khách. Xếp xong, danh sách đón hiện ở đây.</p>'
         : S.toi[v.id]
           ? `<p><b>Đã báo tới viện.</b> ${daLen(v)} người đã tới nơi. Cảm ơn ${goi}.</p>`
-          : `<p>${L.filter((k) => S.picked[k.id]).length}/${L.length} gia đình đã lên xe.</p>${L.map((k) => `<div class="don"><label class="sw"><span><b>${pickup(k.km)} ${k.don}</b><br>${k.n}, ${k.pp} chỗ${k.nga ? ', ghế ngả' : ''}</span><input type="checkbox" id="p-${k.id}" data-p="${k.id}" ${S.picked[k.id] ? 'checked' : ''}></label>${S.picked[k.id] ? '' : S.tre[k.id] ? '<small class="hi">Chưa tới, phòng đang gọi cho gia đình</small>' : `<button class="chua" data-a="chuatoi" data-v="${k.id}">Chưa tới điểm đón</button>`}</div>`).join('')}<button class="b p" style="width:100%;margin-top:14px" data-a="toivien" data-v="${v.id}" ${xong ? '' : 'disabled'}>Tới viện rồi</button><p class="s" style="margin-top:12px">Có người mệt trên đường: dừng xe, gọi 115 rồi báo phòng Công tác xã hội.</p>`
+          : `<p>${L.filter((k) => S.picked[k.id]).length}/${L.length} gia đình đã lên xe.</p>${dangDi(v)}${L.map((k) => `<div class="don"><label class="sw"><span><b>${pickup(k.km)} ${k.don}</b><br>${k.n}, ${k.pp} chỗ${k.nga ? ', ghế ngả' : ''}</span><input type="checkbox" id="p-${k.id}" data-p="${k.id}" ${S.picked[k.id] ? 'checked' : ''}></label>${S.picked[k.id] ? '' : S.tre[k.id] ? '<small class="hi">Chưa tới, phòng đang gọi cho gia đình</small>' : `<button class="chua" data-a="chuatoi" data-v="${k.id}">Chưa tới điểm đón</button>`}</div>`).join('')}<button class="b p" style="width:100%;margin-top:14px" data-a="toivien" data-v="${v.id}" ${xong ? '' : 'disabled'}>Tới viện rồi</button><p class="s" style="margin-top:12px">Có người mệt trên đường: dừng xe, gọi 115 rồi báo phòng Công tác xã hội.</p><p class="s">Vị trí xe trong bản chạy thử là mô phỏng.</p>`
   }`;
 };
 /* các tuyến còn người chưa có chỗ; nut: nút đăng ký của từng vai */

@@ -96,7 +96,7 @@ const ntThan = () => {
 const ntNut = () => {
   const p = ntMa() && ntPhong(ntMa());
   if (p?.vai !== 'benh') return '';
-  return `${p.tin.length && p.tin.at(-1).w === 'kh' ? '<button type="button" data-a="ntmay">Nói với máy trong lúc chờ</button>' : ''}<button type="button" data-a="ntgoi">Nhờ chị Thu gọi điện</button><button type="button" data-a="ntban">Xin gặp người cùng cảnh</button>${tsNutDoi()}`;
+  return `${p.tin.length && p.tin.at(-1).w === 'kh' ? '<button type="button" data-a="ntmay">AI lắng nghe trong lúc chờ</button>' : ''}<button type="button" data-a="ntgoi">Nhờ chị Thu gọi điện</button><button type="button" data-a="ntban">Xin gặp người cùng cảnh</button>${tsNutDoi()}`;
 };
 /* người nhắn đang mở phòng thì tính là đã đọc */
 const ntKhachDoc = () => {
@@ -127,7 +127,7 @@ V['tin-nhan'] = () => {
     `<div class="two nt"><div class="list" role="group" aria-label="Người nhắn">${L.map((x) => `<button data-a="ntmo" data-v="${x.ma}" aria-pressed="${x === p}"><i class="nt-vai ${x.vai}">${matVai(x.vai)}</i><span><b>${E(x.ten)}</b><small>${E(x.tin.at(-1).t.slice(0, 60))}</small></span>${ntMoiNv(x) && x !== p ? `<strong>${ntMoiNv(x)}</strong>` : ''}</button>`).join('')}</div>
 <section class="nt-phong"><h2>${E(p.ten)}</h2>${p.khan ? `<div class="warn khan"><b>${p.khan === 'nguy' ? 'Có lời nói nguy cấp. Gọi điện ngay, đừng chỉ nhắn.' : 'Kể có dấu hiệu cần cấp cứu. Gọi điện ngay.'}</b><p>Màn hình bên kia đang hiện nút gọi 115.</p><button class="b" data-a="ntxong">Đã gọi, tắt báo khẩn</button></div>` : ''}
 <div class="nt-dong" id="nt-dong">${p.tin.map((m) => (m.w === 'kh' ? `<div class="ht-may"><p>${E(m.t)}</p><small>${m.g}</small></div>` : `<div class="nt-minh"><p class="viet">${E(m.t)}</p><small>${m.g}</small></div>`)).join('')}</div>
-<label class="ke-nhan" for="nt-chu">Trả lời ${E(goiThuong(p.ten))}</label><textarea id="nt-chu" class="viet" rows="3" maxlength="600" placeholder="Viết như đang nói chuyện">${E(ntNhap[p.ma] || '')}</textarea>
+<label class="ke-nhan" for="nt-chu">Trả lời ${E(goiThuong(p.ten))}</label><textarea id="nt-chu" class="viet" rows="3" maxlength="600" placeholder="Viết như đang nói chuyện">${E(ntNhap[p.ma] || '')}</textarea>${nutNoi('nt-chu')}
 <div class="row"><button class="b p" data-a="nttra">Gửi</button><button class="b" data-a="ntnhap" ${ntGoiY ? 'disabled' : ''}>${ntGoiY === p.ma ? 'Máy đang viết nháp…' : 'Máy viết nháp giúp'}</button></div><p class="s">Bản nháp do VNPT SmartBot viết, chưa gửi cho ai. Anh chị đọc, sửa theo ý mình rồi mới gửi.</p></section></div>`
   );
 };

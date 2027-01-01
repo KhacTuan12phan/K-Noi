@@ -95,6 +95,7 @@ const ca = (
   lyDo: '',
   moKhoa: '',
   den: '' /* giờ gia đình báo đã tới viện */,
+  nghe: [] /* câu trả lời bằng giọng: {q, loi: lời bà nói, hieu: máy hiểu, can: chữ làm căn cứ, g: giờ} */,
   choTien: 0 /* đã duyệt cơm, xe; tiền quỹ chờ xác minh người nhận */,
   dong: '' /* giờ nhân viên đóng ca */,
   ...x,
@@ -102,6 +103,7 @@ const ca = (
 const init = () => ({
   sel: 'KN-0142',
   ptab: 'hoi',
+  vung: 'nam' /* giọng đọc cho người bệnh và bác tài */,
   tk: null /* người đang đăng nhập: {vai, ten, cach} */,
   vaiVao: 'tam',
   dn: { moi: 0, ma: 0, maThu: '', luc: 0, dang: 0, xong: 0, o: {} } /* đang ở đâu trong trang đăng nhập */,

@@ -187,7 +187,7 @@ const tsGui = async (chu) => {
   else {
     const that = !!j?.text;
     tsMay(that ? j.text : j?.blocked === 'thuoc' ? TS_DAP.thuoc[ai] : tsSoan(chu, ai, TS.tin.length >> 1), { that, ky: j?.voice || '' });
-    if (!TS.daGhi) log('SmartBot', 'Nói với máy', that ? 'Trả lời được, không ghi lại nội dung' : 'Chưa nối được, dùng câu soạn sẵn', that ? 1 : 0);
+    if (!TS.daGhi) log('SmartBot', 'AI lắng nghe', that ? 'Trả lời được, không ghi lại nội dung' : 'Chưa nối được, dùng câu soạn sẵn', that ? 1 : 0);
     TS.daGhi = 1;
     /* nặng lòng thì mời gặp người thật, nhưng không mời dồn dập */
     if (j?.handoff || x.m === 3 || (x.m === 2 && TS.tin.length >= 5 && !TS.daMoi)) {

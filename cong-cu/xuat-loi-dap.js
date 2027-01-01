@@ -1,7 +1,8 @@
 /* Chép lời soạn sẵn của web sang máy chủ:
-   server/knoi/data/smartbot_facts.json   lời đáp của khung Hỗ trợ, để SmartBot chỉ nói những điều K-Nối đã viết
+   server/knoi/data/smartbot_facts.json   lời đáp của khung Hỗ trợ và các bước của từng vai, để SmartBot chỉ nói những điều K-Nối đã viết
    server/knoi/data/spoken.json           mọi câu trợ lý có thể nói, để máy chủ chỉ đọc to những câu này
-   Chạy lại mỗi khi sửa js/hoi-dap.js hoặc js/tam-su.js: node cong-cu/xuat-loi-dap.js
+   server/knoi/data/spoken_forms.json     câu có chỗ trống (ngày, giờ, nơi, số tiền), viết {} vào chỗ trống
+   Chạy lại mỗi khi sửa js/hoi-dap.js, js/luong.js, js/tam-su.js, js/cau-hoi.js hoặc js/noi-chuyen.js: node cong-cu/xuat-loi-dap.js
    Kiểm xem đã chép chưa: node cong-cu/xuat-loi-dap.js --kiem */
 const fs = require('fs'),
   path = require('path'),
@@ -9,13 +10,19 @@ const fs = require('fs'),
 const GOC = path.join(__dirname, '..'),
   DL = path.join(GOC, 'server', 'knoi', 'data');
 const W = vm.runInNewContext(
-  ['hoi-dap.js', 'doc-long.js', 'tam-su.js'].map((f) => fs.readFileSync(path.join(GOC, 'js', f), 'utf8')).join('\n') +
-    '\n;({ HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC, HT_LOI, TS_AI, TS_DAP, TS_SOAN, TS_NGHE, TS_XIN, TS_THO })',
-  { document: {} },
+  ['hoi-dap.js', 'luong.js', 'doc-long.js', 'tam-su.js', 'cau-hoi.js', 'noi-chuyen.js', 'cau-do.js'].map((f) => fs.readFileSync(path.join(GOC, 'js', f), 'utf8')).join('\n') +
+    '\n;({ HOI_DAP, LUONG, CHAN, XA_GIAO, KHONG_CHAC, HT_LOI, TS_AI, TS_DAP, TS_SOAN, TS_NGHE, TS_XIN, TS_THO, HOI, loiDoc, LOI_KET, LOI_PHIEU, LOI_DON, NC_CAU, NC_CHON, CAU_DO })',
+  { document: { addEventListener() {} } },
 );
 const hai = (x) => [x.ba, x.tam];
+/* mọi cách ghép câu đáp trước với câu hỏi 2, 3, 4, và câu hỏi thêm */
+const CAU_HOI = [1, 2, 3].flatMap((q) => [0, 1, 2, 3, 4, 5].map((i) => W.loiDoc(q, i))).concat(W.loiDoc(2, 0, '', 0, 1));
+const TRONG = new Proxy({}, { get: () => '{}' });
+const buoc = (l) => [...l.buoc.map(([a, b], i) => `Bước ${i + 1}, ${a}: ${b}`), ...(l.them || []).map(([a, b]) => `${a}: ${b}`)].join(' ');
 const TEP = {
-  'smartbot_facts.json': Object.fromEntries(Object.entries(W.HOI_DAP).map(([k, L]) => [k, L.map((x) => [x.h, x.d])])),
+  'smartbot_facts.json': Object.fromEntries(
+    Object.entries(W.HOI_DAP).map(([k, L]) => [k, [...L.map((x) => [x.h, x.d]), ...(W.LUONG[k] ? [[`Các bước của ${W.LUONG[k].ten}:`, buoc(W.LUONG[k])]] : [])]]),
+  ),
   'spoken.json': [
     ...new Set([
       ...Object.values(W.HOI_DAP).flat().map((x) => x.d),
@@ -26,7 +33,16 @@ const TEP = {
       ...Object.values(W.TS_AI).map((x) => x.chao),
       ...[...Object.values(W.TS_DAP), ...W.TS_SOAN, W.TS_XIN, W.TS_THO].flatMap(hai),
       ...hai(W.TS_NGHE).flat(),
+      ...CAU_HOI,
+      ...Object.values(W.NC_CAU),
+      ...[0, 1, 3].map(W.NC_CHON),
+      ...W.CAU_DO.map((x) => x.t) /* trang đo giọng cho máy đọc thử */,
     ]),
+  ],
+  'spoken_forms.json': [
+    W.HOI[0].t('{}', '{}') + W.loiDoc(0, 0, '', 1).slice(W.HOI[0].t('Sắp tới', 1).length),
+    W.LOI_KET('{}'),
+    ...[...Object.values(W.LOI_PHIEU), ...Object.values(W.LOI_DON)].map((f) => f(TRONG)),
   ],
 };
 for (const [ten, du] of Object.entries(TEP)) {
