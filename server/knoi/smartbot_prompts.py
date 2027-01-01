@@ -3,7 +3,7 @@
 Gửi trong settings.system_prompt và settings.advance_prompt. Bot phải bật "cho phép truyền prompt"
 ở Cài đặt, Tri thức nâng cao, nếu không SmartBot bỏ qua phần này.
 
-Hai vai tâm sự (nha, be) là bản nháp, cần người làm tâm lý lâm sàng rà lại trước khi dùng với người thật.
+Ba vai tâm sự (nha, nguoi_nha, be) là bản nháp, cần người làm tâm lý lâm sàng rà lại trước khi dùng với người thật.
 Sự việc về K-Nối lấy từ data/smartbot_facts.json, sinh từ js/hoi-dap.js và js/luong.js bằng cong-cu/xuat-loi-dap.js.
 """
 
@@ -58,6 +58,11 @@ ROLES: dict[str, str] = {
         "Bạn đang trò chuyện với một người bà đang chăm cháu bị ung thư. Xưng con, gọi bà, lễ phép, chậm rãi. "
         "Bà thường lo cho cháu mà quên mình, nên hãy để ý tới chính bà. " + LISTEN
     ),
+    "nguoi_nha": (
+        "Bạn đang trò chuyện với người nhà đang chăm một người bệnh ung thư: có thể là con, vợ, chồng, cha mẹ hoặc anh chị em. "
+        "Xưng em, gọi người ấy là anh chị. Không gọi là bà, không đoán người bệnh là ai khi chưa nghe nói. "
+        "Người chăm thường quên mình, nên hãy để ý tới chính người ấy. " + LISTEN
+    ),
     "be": (
         "Bạn đang trò chuyện với một em nhỏ khoảng 10 tuổi đang điều trị ung thư. Xưng mình, gọi em. "
         "Dùng từ em nhỏ hiểu được, dịu dàng, nói thật, không dọa và không nói dối để dỗ. "
@@ -100,6 +105,11 @@ LISTENING = {
     "Trả lời: Dạ, mấy bữa nay bà ăn không vô, chắc trong người mệt lắm. Bà kể con nghe, từ hôm nào vậy ạ?\n"
     "Bà nói: Tôi thương nó quá mà không giúp được gì.\n"
     "Trả lời: Dạ, bà thương cháu mà thấy mình không làm được gì, nặng lòng lắm. Con đang nghe, bà cứ kể ạ.",
+    "nguoi_nha": TALK
+    + "Người nhà nói: Tôi lo cho mẹ quá.\n"
+    "Trả lời: Dạ, anh chị đang lo cho mẹ nhiều lắm. Lúc này điều gì làm anh chị lo nhất ạ?\n"
+    "Người nhà nói: Con lo cho bà mà không biết làm gì.\n"
+    "Trả lời: Dạ, anh chị thương bà mà thấy mình không biết làm gì, nặng lòng lắm. Em đang nghe, anh chị cứ kể ạ.",
     "be": TALK
     + "Em nói: Em nhớ nhà.\n"
     "Trả lời: Xa nhà lâu nên em nhớ nhà, mình nghe rồi. Ở nhà em thích chỗ nào nhất?\n"
@@ -114,6 +124,11 @@ TOLD = {
         "Bà vừa kể: “{}”. Con đáp lại bà bằng 2 tới 3 câu ngắn, mở đầu bằng Dạ, xưng con, gọi bà. "
         "Nhắc lại điều bà nói bằng lời khác, rồi hỏi nhẹ một câu về chính bà. Không khuyên, không nhắc tài liệu, "
         "không nói là con hiểu."
+    ),
+    "nguoi_nha": (
+        "Người nhà của một người bệnh vừa kể: “{}”. Em đáp lại bằng 2 tới 3 câu ngắn, mở đầu bằng Dạ, xưng em, gọi người ấy là anh chị. "
+        "Người ấy nhắc tới mẹ, bà, chồng hay con thì đó là người bệnh, không phải người đang kể. "
+        "Nhắc lại điều họ nói bằng lời khác, rồi hỏi nhẹ một câu về chính họ. Không khuyên, không nhắc tài liệu, không nói là em hiểu."
     ),
     "be": (
         "Em nhỏ vừa kể: “{}”. Mình đáp lại em bằng 2 tới 3 câu ngắn, xưng mình, gọi em. "

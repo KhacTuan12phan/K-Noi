@@ -44,8 +44,8 @@ limiter = Limiter()
 
 
 class Question(BaseModel):
-    role: Literal["nha", "be", "nhap_ba", "nhap_be", "nhap", "benh", "phong", "bep", "xe", "tam", "duan"] = Field(
-        description="nha: người nhà tâm sự, be: em nhỏ tâm sự, nhap...: viết nháp cho nhân viên. Còn lại là khung Hỗ trợ của từng vai"
+    role: Literal["nha", "nguoi_nha", "be", "nhap_ba", "nhap_be", "nhap", "benh", "phong", "bep", "xe", "tam", "duan"] = Field(
+        description="nha: bà ngoại tâm sự, nguoi_nha: người nhà khác tâm sự, be: em nhỏ tâm sự, nhap...: viết nháp cho nhân viên. Còn lại là khung Hỗ trợ của từng vai"
     )
     text: str = Field(min_length=1, max_length=600, examples=["Tôi lo quá, đêm nằm cứ trằn trọc"])
     session: str = Field(pattern=r"^[A-Za-z0-9-]{8,64}$", description="Mã ngẫu nhiên của cuộc trò chuyện", examples=["thu-nghiem-1"])

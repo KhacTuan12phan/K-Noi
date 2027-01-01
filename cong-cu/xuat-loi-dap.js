@@ -15,7 +15,7 @@ const W = vm.runInNewContext(
     '\n;({ HOI_DAP, LUONG, API_VNPT, KHONG_PHAI_CAP_CUU, CHAN, XA_GIAO, KHONG_CHAC, HT_LOI, TS_AI, TS_DAP, TS_SOAN, TS_NGHE, TS_XIN, TS_THO, HOI, loiDoc, LOI_KET, LOI_PHIEU, LOI_DON, NC_CAU, NC_CHON, CAU_DO })',
   { document: { addEventListener() {} } },
 );
-const hai = (x) => [x.ba, x.tam];
+const hai = (x) => [x.ba, x.khac, x.tam];
 /* mọi cách ghép câu đáp trước với câu hỏi 2, 3, 4, và câu hỏi thêm */
 const CAU_HOI = [1, 2, 3].flatMap((q) => [0, 1, 2, 3, 4, 5].map((i) => W.loiDoc(q, i))).concat(W.loiDoc(2, 0, '', 0, 1));
 const TRONG = new Proxy({}, { get: () => '{}' });

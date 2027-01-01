@@ -277,6 +277,20 @@ const DE_CHUNG = ['sống', 'chịu đựng', 'chịu nổi', 'buông', 'tiếp 
    mà nói thật là chưa hiểu và chỉ ngay lối tới người thật (KHONG_CHAC). Đây mới là lưới an toàn chính, không phải danh sách CHAN. */
 const KHONG_CHAC = 'Dạ, em chưa hiểu chắc câu này nên không dám đoán ạ. Nếu anh chị hoặc người nhà đang thấy không ổn, anh chị gọi 115 hoặc tới bệnh viện gần nhất. Muốn có người thật nghe mình nói, anh chị gặp phòng Công tác xã hội của bệnh viện đang điều trị ạ.';
 const TEN_API = ['api', 'ekyc', 'smartbot', 'smart bot', 'smartvoice', 'smart voice', 'smartreader', 'smart reader'];
+/* Chưa chọn mình là ai thì đoán theo câu hỏi. Người đang thiếu tiền, thiếu xe mà nhận lời giới thiệu dự án thì uổng công hỏi.
+   Xét từ trên xuống; hỏi về chính dự án, hoặc không rõ, thì là khách ghé xem. */
+const DOAN_VAI = [
+  ['duan', ['dự án', 'nhóm', 'đội ngũ', 'vnpt', 'hackathon', 'cuộc thi', 'doanh thu', 'kiếm tiền', 'kinh phí', 'kinh doanh', 'thuật toán', 'công nghệ', 'chính xác', 'chấm điểm', 'máy đọc', 'project', 'team']],
+  ['phong', ['tôi là nhân viên', 'nhân viên công tác xã hội cần', 'bệnh viện muốn', 'bệnh viện tôi']],
+  ['xe', ['lái xe', 'tài xế', 'chở người bệnh', 'chở giúp', 'chạy xe']],
+  ['tam', ['góp', 'quyên', 'ủng hộ', 'tài trợ', 'tặng', 'xe nhà', 'muốn giúp', 'giúp người bệnh', 'donate', 'give money']],
+  ['bep', ['nấu', 'bếp tôi', 'bếp em', 'bếp của']],
+  ['benh', ['hết tiền', 'thiếu tiền', 'không có tiền', 'không đủ tiền', 'không còn tiền', 'đóng tiền', 'tiền thuốc', 'tiền xe', 'tiền ăn', 'viện phí', 'vay', 'nợ', 'nghèo', 'bảo hiểm', 'bhyt', 'xe', 'đi lại', 'ở xa', 'đường xa', 'cơm', 'bữa ăn', 'suất ăn', 'đói', 'nhập viện', 'vào viện', 'tái khám', 'điều trị', 'hóa trị', 'xạ trị', 'ung thư', 'bị bệnh', 'giúp tôi', 'giúp em', 'giúp nhà', 'mẹ tôi', 'ba tôi', 'bố tôi', 'con tôi', 'vợ tôi', 'chồng tôi', 'cháu tôi', 'hospital bill', 'ride', 'meal', 'meals', 'my mother', 'my father', 'my child']],
+];
+const doanVai = (chu) => {
+  const cau = tachTieng(chu);
+  return DOAN_VAI.find(([, tu]) => tu.some((t) => coCum(cau, t)))?.[0] || 'duan';
+};
 /* trả về {loai: 'chan' | 'xa-giao' | 'dap' | 'nguoi' | 'goi-y' | 'khong', c: câu đáp, L: các câu gần giống}. vai: đang đứng ở khu nào, để phá thế hòa. */
 const timDap = (chu, vai = '') => {
   const cau = tachTieng(chu),

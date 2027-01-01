@@ -6,7 +6,7 @@ const test = require('node:test'),
   fs = require('fs'),
   path = require('path'),
   vm = require('vm');
-const { timDap, HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC } = vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'hoi-dap.js'), 'utf8') + '\n;({ timDap, HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC })');
+const { timDap, doanVai, HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC } = vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'hoi-dap.js'), 'utf8') + '\n;({ timDap, doanVai, HOI_DAP, CHAN, XA_GIAO, KHONG_CHAC })');
 const la = (cau, vai) => {
   const r = timDap(cau, vai);
   return r.c?.id || r.loai;
@@ -288,4 +288,14 @@ test('lời đáp nào cũng dạ thưa, xưng em, gọi anh chị', () => {
     assert.match(d, /(ạ|nha)\.$/, d);
     assert.doesNotMatch(d, /(^|[ .])[Bb]ạn /, d);
   }
+});
+test('chưa chọn vai thì đoán theo câu hỏi, người đang cần giúp không nhận lời giới thiệu dự án', () => {
+  const D = {
+    benh: ['Nhà tôi ở xa quá, có xe nào đưa về không?', 'Tôi hết tiền đóng viện phí rồi, giờ phải làm sao?', 'Có được ăn cơm miễn phí không?', 'K-Nối có xe đưa về không', 'het tien vien phi roi', 'Mẹ tôi bị ung thư, xin giúp đỡ ở đâu'],
+    tam: ['Tôi muốn góp 500 nghìn', 'Nhà tôi có xe nhà muốn phụ một tay'],
+    bep: ['Tôi nấu được 50 suất cơm mỗi ngày'],
+    xe: ['Tôi là tài xế, muốn chở người bệnh'],
+    duan: ['Dự án này khác gì các dự án khác?', 'AI đọc bảng kê viện phí có chính xác không', 'K-Nối kiếm tiền bằng cách nào', 'Nhóm có mấy người', 'hôm nay trời đẹp'],
+  };
+  for (const [v, L] of Object.entries(D)) for (const c of L) assert.equal(doanVai(c), v, c);
 });

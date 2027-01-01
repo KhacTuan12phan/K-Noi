@@ -136,10 +136,11 @@ const HO_TRO = (() => {
   const hoiBot = async (chu, r) => {
     const o = { w: 'may', cho: 1, t: '' };
     tin.push(o);
-    const j = await TRO_LY.hoi(vai || 'duan', chu),
+    const v = vai && vai !== 'duan' ? vai : doanVai(chu),
+      j = await TRO_LY.hoi(v, chu),
       i = tin.indexOf(o),
       /* người bệnh, người nhà đang nặng lòng thì chỉ thêm lối nhắn cho chị Thu */
-      tamsu = vai === 'benh' && docLong(chu).m >= 2,
+      tamsu = v === 'benh' && docLong(chu).m >= 2,
       chuaRo = /chưa (?:nói )?rõ|(?:chưa|không) có (?:\S+ )?thông tin|not (?:sure|have)/i.test(j?.text || '');
     if (j && !j.urgent) log('SmartBot', 'Hỏi đáp', j.text ? 'Trả lời được, không ghi lại nội dung' : 'Câu trả lời không đạt, không đưa lên', 1);
     const ra = [];

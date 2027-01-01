@@ -10,10 +10,10 @@ const ntNhap = {}; /* chữ chị Thu đang gõ dở cho từng phòng */
 let ntGoiY = ''; /* mã phòng đang chờ máy viết nháp */
 const NT_VAI = ['benh', 'tam', 'bep', 'xe'];
 const ntVai = () => (S.ke ? 'benh' : NT_VAI.includes(S.tk?.vai) ? S.tk.vai : '');
-/* bà và An Tâm mỗi người một phòng, người này không đọc được lời người kia */
+/* bà, An Tâm và người nhà khác mỗi người một phòng, người này không đọc được lời người kia */
 const ntMa = () => (ntVai() === 'benh' ? TS.ai && 'benh-' + TS.ai : ntVai());
 const ntPhong = (ma) =>
-  NT.get(ma) || { ma, vai: ma.split('-')[0], ai: ma.split('-')[1] || '', ten: ma === 'benh-ba' ? 'Bà ngoại An Tâm' : ma === 'benh-tam' ? 'An Tâm' : S.tk?.ten || '', tin: [], docNv: 0, docKh: 0, khan: 0, ban: 0 };
+  NT.get(ma) || { ma, vai: ma.split('-')[0], ai: ma.split('-')[1] || '', ten: ma === 'benh-ba' ? 'Bà ngoại An Tâm' : ma === 'benh-tam' ? 'An Tâm' : ma === 'benh-khac' ? 'Người nhà An Tâm' : S.tk?.ten || '', tin: [], docNv: 0, docKh: 0, khan: 0, ban: 0 };
 const ntMoiNv = (p) => p.tin.slice(p.docNv).filter((m) => m.w === 'kh').length;
 const ntMoiKh = (p) => p.tin.slice(p.docKh).filter((m) => m.w === 'nv').length;
 const ntChuaDoc = () => [...NT.values()].filter(ntMoiNv).length;
@@ -83,7 +83,7 @@ const ntThan = () => {
   if (!ntMa()) return `<div class="ts-cua">${tsCua()}</div>`;
   const p = ntPhong(ntMa()),
     cuoi = p.tin.at(-1);
-  const dau = `<div class="nt-dau">${mat(MAT.thu)}<div><b>Chị Thu</b><small>Phòng Công tác xã hội</small><p>${NT_LOI[p.ai]}</p>${p.tin.length ? '' : `<p class="s">Chị trả lời chậm nhất ${henGoi()}.</p>`}</div></div>`;
+  const dau = `<div class="nt-dau">${mat(MAT.thu)}<div><b>Chị Thu</b><small>Phòng Công tác xã hội</small><p>${NT_LOI[p.ai] || NT_LOI['']}</p>${p.tin.length ? '' : `<p class="s">Chị trả lời chậm nhất ${henGoi()}.</p>`}</div></div>`;
   const tin = p.tin
     .map((m) => (m.w === 'kh' ? `<div class="ht-toi">${E(m.t)}</div>` : `<div class="nt-thu">${mat(MAT.thu)}<div><p class="viet">${E(m.t)}</p>${nutDoc(m.id)}<small>${m.g}</small></div></div>`))
     .join('');
