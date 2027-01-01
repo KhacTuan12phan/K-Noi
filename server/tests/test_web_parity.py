@@ -79,6 +79,26 @@ def test_semantic_network(web, data, key, on):
         assert mine == web["reason"][key][case.id]
 
 
+def test_measured_figures_of_each_api():
+    """Số đo từng API trên web phải có trong báo cáo."""
+    page = (ROOT / "js" / "api-vnpt.js").read_text(encoding="utf-8")
+    for folder, web, report in (
+        ("voice", "109/120", "| Cộng | 109/120 (91%) | **3/18** |"),
+        ("bot", "22/24", "nêu đúng ý chính | 22/24 |"),
+        ("bot", "6/6 câu", "thay vì đoán | 6/6 |"),
+        ("papers", "87/99", "| Trường đọc đúng | 87/99 |"),
+        ("papers", "30 trường nhờ người xem", "| Trường phải nhờ người xem | 30/99 |"),
+    ):
+        assert web in page and report in (ROOT / "server" / "ml" / folder / "report.md").read_text(encoding="utf-8"), (folder, web)
+
+
+def test_saved_smartbot_answers_still_give_the_reported_score():
+    from ml.bot import evaluate
+
+    saved = json.loads((evaluate.HERE / "answers.json").read_text(encoding="utf-8"))
+    assert evaluate.markdown(evaluate.questions(), saved) == (evaluate.HERE / "report.md").read_text(encoding="utf-8")
+
+
 def test_measured_figures_on_the_web_match_the_report():
     """Đo lại mà quên sửa trang thì test này báo."""
     page = (ROOT / "js" / "man-hinh-ai.js").read_text(encoding="utf-8")

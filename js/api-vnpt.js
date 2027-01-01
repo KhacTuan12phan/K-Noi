@@ -41,6 +41,17 @@ const API_VNPT = [
   },
 ];
 
+/* số đo của từng API, lấy từ báo cáo trong server/ml. Đo lại thì sửa theo, test_measured_figures_of_each_api canh giúp */
+const DO_API = [
+  ['SmartVoice', 'Hiểu đúng ý 109/120', 'Giọng máy ba miền đọc 40 câu, lần đo đầu', 'Sót 3/18 lời nguy cấp. Đã thêm luật, đo lại cùng các câu đó thì không còn sót. Chưa có người thật đọc.'],
+  ['SmartBot', 'Đúng ý 22/24', '24 câu về K-Nối và 6 câu ngoài phạm vi', '6/6 câu ngoài phạm vi thì nói chưa rõ, không bịa. Chờ giữa 1,8 giây.'],
+  ['SmartReader', 'Đúng 87/99 trường', '23 ảnh giấy mẫu, có ảnh nghiêng, mờ, thiếu sáng', '30 trường nhờ người xem. Không trường nào sai mà máy không báo.'],
+  ['eKYC', 'Chưa đo', 'Mới chạy thử với căn cước', 'Cần giấy tờ của nhiều người đã đồng ý mới đo được. Bằng lái đọc chưa ổn định.'],
+];
+const COT_DO = ['API', 'Kết quả', 'Đo trên', 'Cần biết'];
+const bangDoApi = () =>
+  `<section><h2>Đo từng API VNPT</h2><table class="stack"><thead><tr>${COT_DO.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${DO_API.map((r) => `<tr>${r.map((x, i) => `<td data-l="${COT_DO[i]}">${i < 2 ? `<b>${x}</b>` : x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="s">Gọi VNPT thật, câu thử và giấy mẫu do nhóm tự soạn. Báo cáo: <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/voice/report.md">giọng nói</a>, <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/bot/report.md">hỏi đáp</a>, <a href="https://github.com/KhacTuan12phan/K-Noi/blob/main/server/ml/papers/report.md">đọc giấy</a>.</p></section>`;
+
 /* mỗi bước trong câu chuyện của An Tâm (js/kich-ban-demo.js) dùng API nào. Câu chuyện chạy bằng dữ liệu mẫu, không gọi VNPT */
 const API_BUOC = [
   'VNPT SmartVoice đọc câu hỏi và chép lời bà',

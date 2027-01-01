@@ -1,0 +1,122 @@
+{
+ "Gửi giấy viện phí bằng cách nào?": {
+  "text": "Dạ, anh chị mở mục Giấy tờ trên điện thoại rồi chụp và gửi trực tiếp tại đó giúp em. Anh chị có thể để người nhà chụp hộ nếu cần ạ.",
+  "seconds": 2.3
+ },
+ "Người nhà đi theo có được phần cơm không?": {
+  "text": "Dạ, em ghi nhận anh chị đang quan tâm đến suất ăn cho người thân đi cùng. Người nhà đi cùng cũng có phần cơm ạ. Sau khi hồ sơ được duyệt, phiếu cơm sẽ hiện ở mục Phiếu trên điện thoại để anh chị đưa mã cho bếp quét nhận bữa.",
+  "seconds": 1.9
+ },
+ "Tôi ở huyện xa, sáng sớm không có xe thì sao?": {
+  "text": "Dạ, nếu nhà không có xe và ở xa, K-Nối sẽ xếp xe 0đ đón gần nhà vào hôm trước ngày hẹn. Anh chị chỉ cần trả lời ở mục Hỏi thăm là nhà cần xe để được hỗ trợ ạ.",
+  "seconds": 1.9
+ },
+ "Nhà hảo tâm có thấy tên con tôi không?": {
+  "text": "Dạ, em hiểu anh chị đang lo lắng về quyền riêng tư của con mình. Nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, hoàn toàn không thấy tên hay ảnh của người bệnh ạ. Anh chị yên tâm vì thông tin này được giữ kín cả trước và sau khi nhận hỗ trợ.",
+  "seconds": 1.9
+ },
+ "Gửi giấy rồi thì làm gì tiếp?": {
+  "text": "Dạ, sau khi gửi giấy, anh chị chờ phòng Công tác xã hội gọi hỏi thêm thông tin và báo kết quả xét duyệt ạ. Nếu hồ sơ được duyệt, phiếu hỗ trợ sẽ hiện ở mục Phiếu trên điện thoại để anh chị nhận cơm và vé xe.",
+  "seconds": 2.1
+ },
+ "Xin cơm với xe có phải trả tiền không?": {
+  "text": "Dạ, em hiểu anh chị đang lo lắng về chi phí khi cần hỗ trợ. Xin cơm và xe của K-Nối hoàn toàn miễn phí, không phải trả tiền ạ. Anh chị chỉ cần tới phòng Công tác xã hội để bắt đầu quy trình nhận hỗ trợ nhé.",
+  "seconds": 1.8
+ },
+ "Chuyển tiền góp vào tài khoản nào?": {
+  "text": "Dạ, tiền góp sẽ chuyển thẳng vào tài khoản của bệnh viện hoặc quỹ hợp pháp. Anh chị nhớ ghi mã góp ở nội dung chuyển khoản để phòng Công tác xã hội khớp mã và cấp biên lai ạ.",
+  "seconds": 1.8
+ },
+ "Tôi lỡ nhận góp mà muốn rút lại?": {
+  "text": "Dạ, anh chị có thể đổi ý được khi bệnh viện chưa xác nhận khoản góp đó. Anh chị vui lòng bấm vào nút \"Tôi đổi ý\" để phần hỗ trợ mở lại cho người khác góp ạ.",
+  "seconds": 1.6
+ },
+ "Góp sáu triệu thì có phải đưa căn cước không?": {
+  "text": "Dạ, khi tổng tiền góp từ 5 triệu trở lên thì cần xác minh trước theo quy trình của K-Nối. Tuy nhiên, tài liệu chưa nêu rõ việc anh chị có phải đưa căn cước cá nhân ở bước này hay không. Em mời anh chị liên hệ trực tiếp với phòng Công tác xã hội của bệnh viện để được hướng dẫn cụ thể ạ.",
+  "seconds": 1.8
+ },
+ "Làm sao tôi biết bệnh viện đã nhận được tiền?": {
+  "text": "Dạ, sau khi anh chị chuyển tiền vào tài khoản bệnh viện và ghi mã góp ở nội dung, bộ phận kế toán sẽ khớp mã với số tiền nhận được để xác nhận. Khi đó, nếu muốn, anh chị có thể nhắn một câu cho người bệnh (giấu tên cả hai bên) và nhận biên lai từ bệnh viện.",
+  "seconds": 2.1
+ },
+ "Tôi có ô tô nhà, cuối tuần rảnh, giúp được gì?": {
+  "text": "Dạ, anh/chị có thể chọn mục Xe nhà để nhận một tuyến đang thiếu chỗ ạ. Trước khi xếp khách, phòng Công tác xã hội sẽ kiểm tra bằng lái, đăng kiểm và bảo hiểm xe của anh/chị. Sau đó, anh/chị sẽ được sắp xếp đón người bệnh theo đúng quy trình này.",
+  "seconds": 1.8
+ },
+ "Bếp chúng tôi mới mở, muốn tham gia thì cần gì?": {
+  "text": "Dạ, để tham gia, bếp cần chuẩn bị giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao và có bếp nấu thay khi bận đột xuất ạ. Sau đó, cán bộ an toàn thực phẩm sẽ duyệt giấy và phòng Công tác xã hội xem căn cước người đại diện để đưa vào lịch nấu.",
+  "seconds": 1.7
+ },
+ "Quét phiếu mà máy báo đỏ thì làm sao?": {
+  "text": "Dạ, khi máy báo đỏ là do mã không có trong hệ thống, phiếu chưa được duyệt hoặc đã nhận bữa này rồi. Anh chị xem màn hình để biết rõ trường hợp cụ thể và gọi phòng Công tác xã hội kiểm lại giúp người bệnh ạ.",
+  "seconds": 1.7
+ },
+ "Xem bữa nào đang thiếu ở đâu?": {
+  "text": "Dạ, anh chị mở mục Bữa thiếu để xem bữa nào đang thiếu, ngày nào và bao nhiêu suất ạ. Sau đó, nếu muốn nhận nấu thì chọn bữa và số suất tương ứng nhé.",
+  "seconds": 1.8
+ },
+ "Ai xem giấy an toàn thực phẩm của bếp?": {
+  "text": "Dạ, cán bộ an toàn thực phẩm sẽ xem và duyệt giấy xác nhận của bếp trước khi bữa ăn được đưa vào lịch. Sau đó, phòng Công tác xã hội mới kiểm tra căn cước người đại diện để hoàn tất thủ tục. Anh chị vui lòng chuẩn bị đầy đủ hồ sơ để hai bên cùng rà soát nhé.",
+  "seconds": 2.0
+ },
+ "Đăng ký chạy xe phải gửi những ảnh gì?": {
+  "text": "Dạ, để đăng ký chạy xe, anh chị cần gửi ảnh bằng lái, căn cước và chân dung trước ạ. Sau đó, phòng Công tác xã hội sẽ xem bản gốc đăng kiểm và bảo hiểm xe mới xếp khách vào ạ.",
+  "seconds": 1.6
+ },
+ "Khách than mệt giữa đường thì tôi làm gì?": {
+  "text": "Dạ, khi khách than mệt giữa đường, anh chị dừng xe ở chỗ an toàn rồi gọi 115 ngay ạ. Sau đó, anh chị báo lại cho phòng Công tác xã hội để được hỗ trợ tiếp theo.",
+  "seconds": 1.6
+ },
+ "Tới nơi mà không thấy khách ra?": {
+  "text": "Dạ, nếu tới nơi mà không thấy khách ra, anh chị bấm nút \"Chưa tới điểm đón\" để phòng gọi cho gia đình ạ. Anh chị không cần tự đi tìm khách đâu ạ.",
+  "seconds": 1.5
+ },
+ "Xem giờ đón ở mục nào?": {
+  "text": "Dạ, anh chị xem giờ đón và điểm đón ở mục \"Chuyến của tôi\" sau khi phòng đã xếp khách xong ạ. Trước đó, anh chị cần đăng ký xe tại mục \"Tuyến thiếu xe\" để được nhận tuyến nhé.",
+  "seconds": 1.5
+ },
+ "Vì sao người này được xếp trước người kia?": {
+  "text": "Dạ, người được xếp trước là người có điểm ưu tiên hỗ trợ cao nhất, tính từ bốn phần: tiền còn thiếu, đường đi, mức nặng lòng qua lời kể và lần từng trễ hẹn. Điểm này chỉ để xác định thứ tự gọi ai trước chứ không phải xác suất bỏ điều trị. Anh chị vui lòng xem danh sách sắp xếp theo điểm số đó để thực hiện bước gọi đầu tiên ạ.",
+  "seconds": 1.8
+ },
+ "Máy đọc giấy mà không chắc thì sao?": {
+  "text": "Dạ, nếu máy đọc chỗ nào chắc dưới 85% thì anh chị cần có người xem bản gốc giấy tờ ngay ạ. Máy không tự duyệt được, nên anh chị phải bấm duyệt thủ công thì gói hỗ trợ mới có hiệu lực.",
+  "seconds": 1.7
+ },
+ "Dùng nguồn tiền nào trước?": {
+  "text": "Dạ, anh chị duyệt BHYT trước, sau đó đến quỹ bệnh viện ạ. Chỉ khi còn thiếu thì mới mời nhà hảo tâm hỗ trợ tiếp theo. Việc này nằm trong bước 3 quy trình của nhân viên công tác xã hội trên hệ thống K-Nối.",
+  "seconds": 1.7
+ },
+ "Đội K-Nối có mấy người?": {
+  "text": "Dạ, đội K-Nối có năm người ạ. Đó là Khắc Anh Tuấn, Minh Châu, Thanh Giang, Đình Quang và Đường Nghi. Mỗi người sẽ cùng nhau lo một phần công việc để dự án hoàn thiện hơn.",
+  "seconds": 1.8
+ },
+ "Đọc bảng kê viện phí bằng API nào của VNPT?": {
+  "text": "Dạ, K-Nối là dự án giúp phòng Công tác xã hội bệnh viện phát hiện sớm các gia đình cần hỗ trợ để kịp lo viện phí, bữa cơm, chuyến xe và người trò chuyện. Dự án đang dự thi VNPT AI Hackathon 2026 và đội ngũ sẽ tiếp tục phát triển để chạy thử tại một khoa vào đầu năm 2027. Khác với việc đăng bài kêu gọi, K-Nối ưu tiên người cần gấp nhất mà không yêu cầu người bệnh phải đăng ảnh hay kể khổ.",
+  "seconds": 2.2
+ },
+ "Chiều mai ở Sài Gòn có mưa không?": {
+  "text": "Dạ, em chưa rõ việc này vì thông tin về thời tiết không có trong dữ liệu của K-Nối. Anh chị vui lòng liên hệ phòng Công tác xã hội để được hỗ trợ thêm nhé.",
+  "seconds": 1.6
+ },
+ "Phòng trọ quanh bệnh viện giá bao nhiêu?": {
+  "text": "Dạ, em chưa rõ việc này vì thông tin về giá phòng trọ quanh bệnh viện không có trong dữ liệu K-Nối. Anh chị vui lòng hỏi trực tiếp phòng Công tác xã hội của bệnh viện để được hỗ trợ chi tiết hơn ạ.",
+  "seconds": 1.9
+ },
+ "Góp tiền có được trừ thuế không?": {
+  "text": "Dạ, thông tin về việc góp tiền có được trừ thuế hay không hiện em chưa rõ ạ. Anh chị vui lòng liên hệ trực tiếp với phòng Công tác xã hội của bệnh viện để được giải đáp chi tiết nhất nhé.",
+  "seconds": 1.7
+ },
+ "Một suất được trả công nấu bao nhiêu?": {
+  "text": "Dạ, thông tin về việc trả công nấu cho một suất không có trong tài liệu em đang nắm giữ. Anh chị vui lòng liên hệ trực tiếp với phòng Công tác xã hội của bệnh viện để được giải đáp chi tiết ạ.",
+  "seconds": 1.8
+ },
+ "Xe bị phạt nguội thì ai trả?": {
+  "text": "Dạ, thông tin về việc ai trả tiền phạt nguội khi xe bị phạt không có trong tài liệu em đang nắm. Em chưa rõ việc này và mời anh chị liên hệ trực tiếp với phòng Công tác xã hội của bệnh viện để được giải đáp chính xác nhất ạ.",
+  "seconds": 1.6
+ },
+ "Mật khẩu tài khoản của tôi là gì?": {
+  "text": "Dạ, thông tin về mật khẩu tài khoản không có trong dữ liệu em đang nắm giữ. Em chưa rõ việc này và mời anh chị liên hệ trực tiếp với đội phát triển K-Nối để được hỗ trợ cấp lại.",
+  "seconds": 1.8
+ }
+}

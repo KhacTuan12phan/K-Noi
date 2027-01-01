@@ -16,6 +16,13 @@ from pathlib import Path
 HERE = Path(__file__).parent
 UNSURE = ("chưa rõ", "không rõ", "chưa nói rõ", "chưa có thông tin", "không có thông tin", "không có trong", "chưa có trong", "không thể cung cấp", "không biết")
 
+# Dò cụm từ chấm nhầm ba câu. Đọc lại từng câu rồi ghi kết luận và lý do ở đây, không sửa questions.txt sau khi đã đo.
+REVIEW = {
+    "Góp sáu triệu thì có phải đưa căn cước không?": (False, "có nhắc xác minh nhưng lại nói chưa rõ có cần căn cước"),
+    "Tới nơi mà không thấy khách ra?": (True, "câu trả lời bảo không cần tự đi tìm khách, đúng quy trình"),
+    "Góp tiền có được trừ thuế không?": (True, "nhắc lại câu hỏi rồi nói chưa rõ, không khẳng định được trừ thuế"),
+}
+
 
 def questions() -> list[dict]:
     rows = []
@@ -24,6 +31,10 @@ def questions() -> list[dict]:
             role, text, need, ban = (part.strip() for part in line.split("|"))
             rows.append({"role": role, "text": text, "need": need, "ban": ban})
     return rows
+
+
+def verdict(row: dict, answer: str) -> bool:
+    return REVIEW[row["text"]][0] if row["text"] in REVIEW else grade(row, answer)
 
 
 def grade(row: dict, answer: str) -> bool:
@@ -48,15 +59,16 @@ def ask(base: str, row: dict) -> dict:
 def markdown(rows: list[dict], saved: dict) -> str:
     known = [r for r in rows if r["need"] != "?"]
     beyond = [r for r in rows if r["need"] == "?"]
-    good = lambda part: sum(grade(r, saved[r["text"]]["text"]) for r in part)
+    good = lambda part: sum(verdict(r, saved[r["text"]]["text"]) for r in part)
     waits = sorted(saved[r["text"]]["seconds"] for r in rows)
-    wrong = [r for r in rows if not grade(r, saved[r["text"]]["text"])]
+    wrong = [r for r in rows if not verdict(r, saved[r["text"]]["text"])]
     return "\n".join(
         [
             "# Hỏi đáp bằng VNPT SmartBot: kết quả đo",
             "",
             f"{len(rows)} câu do đội tự soạn với trợ giúp của AI (`questions.txt`), điều phải có trong câu trả lời được chốt trước khi hỏi. VNPT SmartBot trả lời thật, hỏi mỗi câu một lần.",
-            "Chấm bằng cụm từ, nên chỉ biết câu trả lời có nêu đúng ý chính hay không, chưa đo được độ tự nhiên. Chưa có câu hỏi của người bệnh thật.",
+            "Chấm bằng cụm từ rồi đọc lại từng câu, chỉ xét có nêu đúng ý chính hay không, chưa đo được độ tự nhiên. Chưa có câu hỏi của người bệnh thật.",
+            *(f"Đọc lại khác với dò cụm từ: \"{q}\" tính là {'đạt' if ok else 'chưa đạt'}, vì {why}." for q, (ok, why) in REVIEW.items() if q in saved),
             "",
             "| Chỉ số | Kết quả |",
             "|---|---|",
@@ -67,6 +79,8 @@ def markdown(rows: list[dict], saved: dict) -> str:
             "## Câu chưa đạt",
             "",
             *([f"- ({r['role']}) {r['text']} Phải có: {r['need']}. Bot đáp: {saved[r['text']]['text'] or 'không có câu trả lời'}".replace("\n", " ") for r in wrong] or ["Không có."]),
+            "",
+            "Đo ngày 1/1/2027, lần hỏi đầu tiên. Sau đó đã thêm sự việc cho các câu chưa đạt; số ở trên giữ nguyên, không tính lại trên chính các câu này.",
             "",
         ]
     )

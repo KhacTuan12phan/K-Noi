@@ -184,6 +184,8 @@ Trang web gọi máy chủ ở bốn chỗ: kiểm giấy tờ tùy thân (eKYC)
 - **Tra quyền lợi:** đúng ngay kết quả đầu 0,86 trên 22 câu hỏi. Từ chối đúng cả 6 câu ngoài phạm vi, gồm câu hỏi về liều thuốc.
 - **Chọn đúng điều khoản theo ngày khám:** đi trên mạng ngữ nghĩa đúng 20/20 tình huống tự soạn. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Mạng đúng hết vì luật đã khai đúng, con số này không đo bước đọc giấy tờ.
 - **Đọc giấy (VNPT SmartReader đọc thật):** trên 23 ảnh giấy mẫu chưa dùng để chỉnh luật, đúng 87/99 trường, 30 trường được đưa cho người xem lại, không có trường nào sai mà máy không báo. Giữa 1,4 giây mỗi trang. Yếu nhất là ảnh nghiêng trên 5 độ: 12/21. Ảnh do đội tự tạo, chưa có giấy thật. Bảng đầy đủ: [server/ml/papers/report.md](server/ml/papers/report.md).
+- **Hỏi đáp (VNPT SmartBot trả lời thật):** 30 câu chốt đáp án trước khi hỏi, lần hỏi đầu: 22/24 câu về K-Nối nêu đúng ý, 6/6 câu ngoài phạm vi thì nói chưa rõ thay vì đoán, chờ giữa 1,8 giây. Chi tiết: [server/ml/bot/report.md](server/ml/bot/report.md).
+- **Xác minh danh tính (VNPT eKYC):** chưa đo. Mới chạy thử với căn cước, cần giấy tờ của nhiều người đã đồng ý.
 - **Nghe và hiểu (VNPT SmartVoice chép thật):** lần đo đầu, giọng máy ba miền đọc 40 câu, hiểu đúng ý 109/120 (91%) và sót 3/18 lời nguy cấp, chưa đạt yêu cầu bằng 0. Đã thêm các chữ hay nghe lầm; đo lại trên chính các câu đó thì không còn sót. Chưa có người thật đọc. Chi tiết: [server/ml/voice/report.md](server/ml/voice/report.md).
 - **Dàn lịch bếp:** đạt trung bình 98,7% mức cải thiện tối đa trên 60 lịch ngẫu nhiên, so với lời giải tối ưu có cùng số lần đổi ca.
 - **Ghép xe:** ưu tiên người có điểm cao chở được 18 người, lấp đầy xe thì được 19. Nhóm chọn cách đầu.
@@ -227,6 +229,7 @@ pip install -r requirements-dev.txt
 python -m pytest            # kiểm thử, cần Node.js để so với bản web
 python -m ml.train_signals  # huấn luyện lại mô hình đọc tín hiệu
 python -m ml.evaluate       # đo lại và ghi ml/report.md
+python -m ml.bot.evaluate   # chấm lại 30 câu hỏi SmartBot đã lưu, ghi ml/bot/report.md
 ```
 
 GitHub tự chạy toàn bộ kiểm thử, cả Python lẫn Node.js, mỗi khi có thay đổi trên nhánh `main`.
