@@ -26,6 +26,7 @@ from .ekyc_api import (
     warning_view,
 )
 from .models import Case, Vehicle
+from .reader_api import router as reader_router
 from .smartbot_api import router as smartbot_router
 from .store import NotFound, Store
 
@@ -40,6 +41,7 @@ store = Store()
 add_error_handlers(app)
 app.include_router(ekyc_router)
 app.include_router(smartbot_router)
+app.include_router(reader_router)
 
 
 @app.exception_handler(NotFound)
@@ -217,20 +219,6 @@ async def analyse_voice(file: Annotated[UploadFile, File()]) -> dict:
         raise HTTPException(413, "Tệp quá 10 MB")
     transcript = vnpt.voice_service().transcribe(audio)
     return {"simulated": transcript.simulated, **analyse_message(Message(text=transcript.text))}
-
-
-@app.post("/api/documents", tags=["AI"], dependencies=[Staff])
-async def read_document(file: Annotated[UploadFile, File()]) -> dict:
-    """Đọc giấy tờ. Trường nào dưới 85% độ chắc thì người phải đối chiếu."""
-    image = await file.read(MAX_UPLOAD + 1)
-    if len(image) > MAX_UPLOAD:
-        raise HTTPException(413, "Tệp quá 10 MB")
-    document = vnpt.reader_service().read_document(image)
-    return {
-        "simulated": document.simulated,
-        "fields": [{"name": f.name, "value": f.value, "confidence": f.confidence} for f in document.fields],
-        "to_review": document.to_review,
-    }
 
 
 @app.post("/api/policies/search", tags=["AI"])

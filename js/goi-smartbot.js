@@ -1,4 +1,4 @@
-/* Hỏi VNPT SmartBot qua máy chủ của K-Nối. Dùng chung cho mục Tâm sự và khung Hỗ trợ 24/7.
+/* Hỏi VNPT SmartBot qua máy chủ của K-Nối. Dùng chung cho phần tâm sự và phần hỏi đáp trong khung Hỗ trợ 24/7.
    Trình duyệt không thấy khóa VNPT và không gửi kèm tên hay hồ sơ, chỉ gửi câu vừa gõ và vai đang hỏi.
    Lời dặn cho từng vai nằm ở server/knoi/smartbot_prompts.py. */
 const TRO_LY = (() => {

@@ -18,6 +18,8 @@ const GT_O = [
   ['cc2', 'Căn cước, mặt sau'],
   ['mat', 'Ảnh chân dung'],
   ['atp', 'Giấy an toàn thực phẩm'],
+  ['bk', 'Bảng kê viện phí'],
+  ['hn', 'Giấy hộ nghèo, cận nghèo'],
 ];
 const tongGop = () => daNhan(S.pl).reduce((t, p) => t + p.v, 0);
 /* dau: dòng đầu ở màn hình nhân viên; moi: lời mời gửi ảnh; chua: khi chưa có ảnh; xn: điều nhân viên xác nhận */
@@ -63,19 +65,25 @@ const XM = {
     ai: () => 'Bếp 0đ',
   },
   atp: {
-    moi: 'Gửi ảnh giấy chứng nhận đủ điều kiện an toàn thực phẩm. Cán bộ an toàn thực phẩm của bệnh viện xem, không gửi VNPT.',
+    moi: 'Gửi ảnh giấy chứng nhận đủ điều kiện an toàn thực phẩm. Cán bộ an toàn thực phẩm của bệnh viện xem và duyệt.',
     ten: () => BEP[0].t,
     ai: () => 'Bếp 0đ',
   },
+  /* bảng kê viện phí và giấy hộ nghèo: không phải danh tính, chỉ dùng chung chỗ giữ ảnh. Xem doc-giay.js */
+  giay: {
+    ten: (h) => h.id.slice(5),
+    ai: () => 'Người bệnh',
+  },
 };
 const tenTam = () => hoSo('tam').ten || VAO.tam.mau;
-/* id: mã xe như X3, hoặc benh:KN-0142, tam, bep, atp */
+/* id: mã xe như X3, hoặc benh:KN-0142, giay:KN-0142, tam, bep, atp */
 const hoSo = (id) => S.veh.find((v) => v.id === id) || (S.xm[id] ??= { id });
 const loaiXM = (h) => XM[h.id.split(':')[0]] || XM.xe;
-/* ảnh mỗi vai cần gửi. VNPT eKYC không đọc giấy an toàn thực phẩm nên ảnh đó không gửi đi. */
+/* ảnh mỗi vai cần gửi. Giấy an toàn thực phẩm, bảng kê và giấy hộ nghèo do SmartReader đọc, không qua eKYC. */
 const GT_VAI = new Map([
   [XM.xe, ['bl1', 'bl2', 'cc1', 'cc2', 'mat']],
   [XM.atp, ['atp']],
+  [XM.giay, ['bk', 'hn']],
 ]);
 const gtCan = (h) => GT_O.filter(([o]) => (GT_VAI.get(loaiXM(h)) || ['cc1', 'cc2', 'mat']).includes(o));
 const daXM = (id) => !!S.xm[id]?.ok;
@@ -113,6 +121,7 @@ const gtDat = async (g, o, c) => {
   const url = URL.createObjectURL(await EKYC.tep(c));
   if (g.anh[o]) URL.revokeObjectURL(g.anh[o].url);
   g.anh[o] = { c, url };
+  if (g.doc) delete g.doc[o]; /* ảnh mới thì kết quả đọc cũ không còn đúng */
 };
 
 /* ---- bên gửi ---- */
@@ -128,7 +137,7 @@ const gtGui = (v0) => {
       `<div class="${o}"><label>${g.anh[o] ? `<img src="${g.anh[o].url}" alt="">` : '<span>Chọn ảnh</span>'}<input type="file" accept="image/*" data-gt="${o}" data-xe="${v.id}" aria-label="${t}"></label><div><small>${t}</small>${g.anh[o] ? `<button data-a="gtxoay" data-v="${v.id}" data-k="${o}">Xoay</button>` : ''}</div></div>`,
   ).join('')}</div>${g.loi ? `<p class="hi" role="alert">${E(g.loi)}</p>` : ''}${
     atp
-      ? `<div class="opts"><button class="b p" data-a="gtgui" data-v="atp">Gửi giấy của bếp</button><button class="b" data-a="atpmien">Bếp không thuộc diện phải có giấy</button><button class="b" data-a="gtmau" data-v="atp">Dùng giấy mẫu để xem thử</button></div>`
+      ? `<label class="gt-dy"><input type="checkbox" id="gt-dy-atp" data-dy="atp" ${g.dongY ? 'checked' : ''}><span>Gửi ảnh này tới VNPT để máy điền sẵn ngày và tên bếp. Không chọn thì cán bộ tự điền.</span></label><div class="opts"><button class="b p" data-a="gtgui" data-v="atp">Gửi giấy của bếp</button><button class="b" data-a="atpmien">Bếp không thuộc diện phải có giấy</button><button class="b" data-a="gtmau" data-v="atp">Dùng giấy mẫu để xem thử</button></div>`
       : `
 <label class="gt-dy"><input type="checkbox" id="gt-dy-${v.id}" data-dy="${v.id}" ${g.dongY ? 'checked' : ''}><span>Tôi đồng ý để phòng Công tác xã hội gửi ảnh giấy tờ tùy thân và chân dung tới VNPT để kiểm.</span></label>
 <div class="opts"><button class="b p" data-a="gtgui" data-v="${v.id}">Gửi cho phòng</button><button class="b" data-a="gtmau" data-v="${v.id}">Dùng giấy tờ mẫu để xem thử</button></div><p class="s gt-ghi">Ảnh chỉ nằm trong thẻ trình duyệt này. Phòng kiểm xong là xóa.</p>`
@@ -275,6 +284,7 @@ const A_GIAY_TO = {
     if (g.loi) return;
     Object.assign(v, { gt: { luc: gio() }, xin: '', xn: 0, ly: '', tick: {}, han: '' });
     if (v.id === 'tam') v.ten = S.tk?.vai === 'tam' ? S.tk.ten : '';
+    if (v.id === 'atp' && g.dongY) dgGuiAtp(v);
     log(loaiXM(v).ai(v), loaiXM(v).ten(v), 'Gửi ảnh giấy tờ', 1);
     say(v.id === 'atp' ? 'Đã gửi cho cán bộ an toàn thực phẩm' : 'Đã gửi giấy tờ cho phòng Công tác xã hội');
   },

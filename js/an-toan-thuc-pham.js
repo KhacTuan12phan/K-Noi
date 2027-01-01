@@ -1,5 +1,6 @@
 /* Khu của cán bộ an toàn thực phẩm (Khoa Dinh dưỡng của bệnh viện): duyệt giấy của bếp, hoặc ghi lại là đã tới xem bếp.
-   Tách khỏi nhân viên công tác xã hội vì việc này cần chuyên môn, và VNPT eKYC không đọc loại giấy này.
+   Tách khỏi nhân viên công tác xã hội vì việc này cần chuyên môn.
+   Bếp đồng ý thì VNPT SmartReader đọc và điền sẵn ngày (doc-giay.js); cán bộ vẫn là người xem ảnh, đánh dấu và duyệt.
    Cán bộ chỉ thấy giấy của bếp, không thấy căn cước người đại diện hay hồ sơ người bệnh.
 
    Hồ sơ là S.xm.atp, dùng chung cách gửi và giữ ảnh với xac-minh.js, thêm:
@@ -42,7 +43,7 @@ V['an-toan'] = () => {
   if (!con) return `${dau}<div class="note"><p><b>Chưa có giấy nào chờ duyệt.</b></p>${h.ly ? `<p>Đã trả lại lúc ${h.xin}. Lý do: ${E(h.ly)}</p>` : ''}</div>`;
   return `${dau}<div class="note gt-phong atp">
 ${bua.length ? bua.map((x) => `<p><b>${BEP[0].t}</b> nhận nấu ${so(x.n)} suất, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}.</p>`).join('') : `<p><b>${BEP[0].t}</b></p>`}
-${mien ? '<p><b>Bếp báo không thuộc diện phải có giấy chứng nhận.</b> Bếp vẫn phải đủ điều kiện an toàn thực phẩm, nên cần người tới xem.</p>' : h.gt.mau ? '<p><b>Giấy mẫu, không có ảnh thật.</b></p>' : `<div class="gt-xem"><button data-a="gtxem" data-v="atp" data-k="atp" aria-label="Phóng to: Giấy an toàn thực phẩm"><img src="${g.anh.atp.url}" alt=""><small>Bấm vào ảnh để phóng to</small></button></div>`}
+${mien ? '<p><b>Bếp báo không thuộc diện phải có giấy chứng nhận.</b> Bếp vẫn phải đủ điều kiện an toàn thực phẩm, nên cần người tới xem.</p>' : h.gt.mau ? '<p><b>Giấy mẫu, không có ảnh thật.</b></p>' : `<div class="gt-xem"><button data-a="gtxem" data-v="atp" data-k="atp" aria-label="Phóng to: Giấy an toàn thực phẩm"><img src="${g.anh.atp.url}" alt=""><small>Bấm vào ảnh để phóng to</small></button></div>${dgAtp(h)}`}
 <fieldset class="atp-kiem"><legend>Đã kiểm</legend>${L.map((t, i) => `<label class="gt-dy"><input type="checkbox" id="atp-${i}" data-atp="${i}" ${tick[i] ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>
 <label class="gt-khoa"><span>${mien ? 'Xem lại bếp trước ngày' : 'Giấy có hiệu lực đến'}</span><input id="atp-han" data-atph="han" inputmode="numeric" placeholder="31/12/2028" value="${E(h.han || '')}"><small>Ghi theo dạng ngày/tháng/năm.</small></label>
 <div class="row"><button class="b p" data-a="atpduyet">${mien ? 'Duyệt bếp này' : 'Duyệt giấy này'}</button></div>

@@ -1,13 +1,13 @@
-"""Lớp kết nối tới các dịch vụ VNPT AI.
+"""Lớp kết nối chép lời VNPT SmartVoice, và hàm gửi yêu cầu dùng chung.
 
-TRẠNG THÁI: chưa gọi thử với VNPT. Ban tổ chức cấp tài nguyên API ở Vòng 2, và nhóm
+TRẠNG THÁI của phần chép lời: chưa gọi thử với VNPT. Ban tổ chức cấp tài nguyên API ở Vòng 2, và nhóm
 chưa có tài liệu đặc tả chính thức. Vì vậy:
 - Địa chỉ, tên trường gửi đi và chỗ lấy kết quả đều nằm trong biến môi trường, không
   viết cứng một địa chỉ đoán mò.
 - Khi chưa cấu hình, hệ thống dùng bản mô phỏng và luôn ghi rõ simulated = True.
 
-Phần nghiệp vụ chỉ biết hai hàm transcribe và read_document. Đổi nhà cung cấp hay đổi
-đặc tả thì chỉ sửa tệp này. VNPT eKYC đã có tài liệu chính thức nên nằm riêng ở ekyc.py.
+Phần nghiệp vụ chỉ biết hàm transcribe. Đổi nhà cung cấp hay đổi đặc tả thì chỉ sửa tệp này.
+Dịch vụ đã có tài liệu chính thức thì nằm riêng: eKYC ở ekyc.py, SmartBot ở smartbot.py, SmartReader ở reader.py.
 """
 
 from __future__ import annotations
@@ -41,39 +41,13 @@ class DocumentField:
         return self.confidence is None or self.confidence < REVIEW_BELOW
 
 
-@dataclass(frozen=True)
-class Document:
-    fields: list[DocumentField]
-    simulated: bool
-
-    @property
-    def to_review(self) -> list[str]:
-        return [f.name for f in self.fields if f.needs_review]
-
-
 class SpeechToText(Protocol):
     def transcribe(self, audio: bytes) -> Transcript: ...
-
-
-class DocumentReader(Protocol):
-    def read_document(self, image: bytes) -> Document: ...
 
 
 class SimulatedVoice:
     def transcribe(self, audio: bytes) -> Transcript:
         return Transcript("Đợt này chắc tôi xin nghỉ ở nhà ít bữa, tiền chưa lo kịp.", simulated=True)
-
-
-class SimulatedReader:
-    def read_document(self, image: bytes) -> Document:
-        return Document(
-            [
-                DocumentField("loai_giay_to", "Giấy xác nhận hộ cận nghèo", 0.97),
-                DocumentField("ngay_cap", "05/01/2026", 0.93),
-                DocumentField("het_han", "31/12/2026", 0.71),
-            ],
-            simulated=True,
-        )
 
 
 @dataclass(frozen=True)
@@ -171,21 +145,6 @@ class SmartVoice(HttpService):
         return Transcript(text, simulated=False)
 
 
-class SmartReader(HttpService):
-    def read_document(self, image: bytes) -> Document:
-        rows = self.send(image, "document.jpg")
-        try:
-            fields = [DocumentField(str(r["name"]), str(r["value"]), float(r["confidence"])) for r in rows]
-        except (TypeError, KeyError, ValueError) as error:
-            raise ServiceError("Cần ánh xạ lại các trường của SmartReader theo tài liệu chính thức") from error
-        return Document(fields, simulated=False)
-
-
 def voice_service(env: Mapping[str, str] | None = None) -> SpeechToText:
     endpoint = Endpoint.from_env("SMARTVOICE", env)
     return SmartVoice(endpoint) if endpoint else SimulatedVoice()
-
-
-def reader_service(env: Mapping[str, str] | None = None) -> DocumentReader:
-    endpoint = Endpoint.from_env("SMARTREADER", env)
-    return SmartReader(endpoint) if endpoint else SimulatedReader()

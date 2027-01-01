@@ -1,4 +1,4 @@
-/* Mục Tâm sự của người bệnh, mở trong khung Hỗ trợ (js/ho-tro.js): một chỗ để kể nỗi lo, lúc nào cũng có, khi bác sĩ và điều dưỡng chưa kịp ngồi nghe.
+/* Phần tâm sự của người bệnh, nằm trong khung Hỗ trợ 24/7 (js/ho-tro.js), mở bằng nút Gặp chị Thu hoặc nút Hỗ trợ: một chỗ để kể nỗi lo, lúc nào cũng có, khi bác sĩ và điều dưỡng chưa kịp ngồi nghe.
    VNPT SmartBot trả lời; chưa nối được thì dùng câu soạn sẵn ở dưới.
 
    Thứ tự không đổi: luật chặn xét trước, SmartBot đứng sau. Lời nguy cấp, cấp cứu, muốn bỏ điều trị, hỏi thuốc
@@ -187,7 +187,7 @@ const tsGui = async (chu) => {
   else {
     const that = !!j?.text;
     tsMay(that ? j.text : j?.blocked === 'thuoc' ? TS_DAP.thuoc[ai] : tsSoan(chu, ai, TS.tin.length >> 1), { that, ky: j?.voice || '' });
-    if (!TS.daGhi) log('SmartBot', 'Mục Tâm sự', that ? 'Trả lời được, không ghi lại nội dung' : 'Chưa nối được, dùng câu soạn sẵn', that ? 1 : 0);
+    if (!TS.daGhi) log('SmartBot', 'Nói với máy', that ? 'Trả lời được, không ghi lại nội dung' : 'Chưa nối được, dùng câu soạn sẵn', that ? 1 : 0);
     TS.daGhi = 1;
     /* nặng lòng thì mời gặp người thật, nhưng không mời dồn dập */
     if (j?.handoff || x.m === 3 || (x.m === 2 && TS.tin.length >= 5 && !TS.daMoi)) {
@@ -224,11 +224,7 @@ const tsTho = () => {
   }, 200);
 };
 
-/* mục Tâm sự trên màn hình điện thoại: giới thiệu và lối mở khung */
-const tamSu = () =>
-  TS.ai
-    ? `<h2>Tâm sự</h2><p>Cuộc trò chuyện còn đang mở.</p><div class="ts-ai"><button class="b p" data-a="tsmolai">Nhắn tiếp với chị Thu</button><button class="b" data-a="tsmay">Nói với máy</button><button class="b" data-a="tsdoi">${TS.ai === 'ba' ? 'Đổi sang An Tâm kể' : 'Đổi sang bà kể'}</button></div>`
-    : tsCua();
+/* chọn ai đang kể, hiện khi mở phần này lần đầu */
 const tsCua = () =>
   `<h2>Tâm sự với người thật</h2><p>Lo, buồn, sợ, hay chỉ muốn có ai nghe, mình nhắn cho chị Thu ở phòng Công tác xã hội. Chỗ này không hỏi giấy tờ, không chấm điểm.</p>
 <div class="ts-ai"><p><b>Ai đang kể vậy ạ?</b></p><button class="b p" data-a="tsai" data-v="ba">Bà kể</button><button class="b p" data-a="tsai" data-v="tam">An Tâm kể</button></div>
@@ -264,11 +260,13 @@ const tsThan = () => {
     TS.tin.length < 2 ? `<div class="ts-mo">${TS_AI[TS.ai].mo.map((t, i) => `<button data-a="tsmo" data-v="${i}">${t}</button>`).join('')}</div>` : ''
   }${nhoGoi}`;
 };
+/* bà và An Tâm dùng chung máy: đổi người kể thì lời của người trước không hiện nữa */
+const tsNutDoi = () => `<button type="button" data-a="tsdoi">${TS.ai === 'ba' ? 'Đổi sang An Tâm kể' : 'Đổi sang bà kể'}</button>`;
 /* hàng nút trên ô gõ */
 const tsNut = () =>
   !TS.ai || TS.khan || TS.tho
     ? ''
-    : `${NN.tieng() === 'vi' ? `<button type="button" data-a="tsdoc" aria-pressed="${!!TS.doc}">${TS.doc ? 'Tắt tự đọc' : 'Bật tự đọc'}</button>` : ''}<button type="button" data-a="tstho">Thở chậm một phút</button>${TS.daXin ? '' : '<button type="button" data-a="tsphieu">Nhờ chị Thu gọi</button>'}`;
+    : `${NN.tieng() === 'vi' ? `<button type="button" data-a="tsdoc" aria-pressed="${!!TS.doc}">${TS.doc ? 'Tắt tự đọc' : 'Bật tự đọc'}</button>` : ''}<button type="button" data-a="tstho">Thở chậm một phút</button>${TS.daXin ? '' : '<button type="button" data-a="tsphieu">Nhờ chị Thu gọi</button>'}${tsNutDoi()}`;
 const tsDuoc = () => S.tk?.vai === 'benh' || !!S.ke;
 /* ra khỏi vai người bệnh thì xóa lời kể */
 const tsDon = () => {

@@ -108,9 +108,9 @@ const TI = {
   hoi: 'M3 4h14v9H9l-4 3.5V13H3z',
   ben: 'M7 9a2.600 2.600 0 1 0 0-5.200A2.600 2.600 0 0 0 7 9zM13.500 10a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM2.500 16c.3-3 2-4.500 4.500-4.500s4.200 1.500 4.500 4.500M13 12.500c2.500-.3 4.200 1 4.500 3.500',
   phieu: 'M2.5 5h15v3.2a1.8 1.8 0 0 0 0 3.6V15h-15v-3.2a1.8 1.8 0 0 0 0-3.6zM12 5v10',
+  giay: 'M5 2.5h7l3.5 3.5v11.5H5zM12 2.5V6h3.500M7.5 10h5.500M7.5 13.500h5.500',
   rieng: 'M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 6 0V9',
   thieu: 'M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM10 6v5M10 13.6v.2',
-  tam: 'M10 16.5C5 13 2.500 10.500 2.500 7.500c0-4 5.500-5 7.500-1.500 2-3.500 7.500-2.500 7.500 1.500 0 3-2.500 5.500-7.500 9z',
   toi: 'M5 3h10v14l-2.5-1.7L10 17l-2.5-1.7L5 17zM7.5 7h5M7.5 10.300h5',
   lich: 'M3.5 4.5h13v12h-13zM3.5 8.500h13M7 3v3M13 3v3',
   phat: 'M2.5 9.5h15c0 4.5-3 7-5.5 7H8c-2.5 0-5.5-2.5-5.5-7zM7 6.5c0-1.5 1-1.5 1-3M11.5 6.5c0-1.5 1-1.5 1-3',
@@ -159,8 +159,10 @@ V['nguoi-benh'] = () => {
   const idXM = 'benh:' + c.id,
     xmBenh = c.want.tien && !daXM(idXM);
   let b = '';
+  if (S.ptab === 'tam') S.ptab = 'hoi'; /* mục Tâm sự đã gộp vào khung Hỗ trợ 24/7; phiên mở từ bản trước thì về Hỏi thăm */
   if (S.ptab === 'cccd')
     b = `<h2>Căn cước của bà</h2>${xmBenh ? gtGui(hoSo(idXM)) : '<p><b>Phòng đã xác minh xong.</b> Ảnh đã được xóa.</p>'}<button class="b" style="width:100%;margin-top:8px" data-a="tab" data-k="ptab" data-v="hoi">Quay lại hỏi thăm</button>`;
+  if (S.ptab === 'giay') b = dgNha();
   if (S.ptab === 'hoi')
     b =
       '<p class="ai-day">Đây là trợ lý tự động. Muốn nói chuyện với người thật, bà bấm Gặp chị Thu.</p>' +
@@ -170,8 +172,10 @@ V['nguoi-benh'] = () => {
         : `${
             goiDang(c.id)?.khan
               ? '' /* đang báo khẩn thì chưa nhắc chuyện giấy tờ */
-              : !c.gui
-              ? '<div class="viec"><b>Việc tiếp theo: gửi ảnh giấy tờ</b><p>Bảng kê viện phí và giấy hộ cận nghèo. An Tâm chụp giúp bà nha.</p><button class="b p" data-a="gui">Chụp và gửi 2 giấy tờ</button></div>'
+              : !c.gui || giayMat(c)
+              ? '<div class="viec"><b>Việc tiếp theo: gửi ảnh giấy tờ</b><p>Bảng kê viện phí và giấy hộ cận nghèo. An Tâm chụp giúp bà nha.</p><button class="b p" data-a="tab" data-k="ptab" data-v="giay">Chụp và gửi 2 giấy tờ</button></div>'
+              : giayThat(c) && gtCan(hoSoGiay(c)).some(([o]) => dgMo(dgO(hoSoGiay(c), o), o))
+              ? '<div class="viec"><b>Có tờ giấy máy chưa đọc rõ</b><p>Giấy còn trong tay thì An Tâm chụp lại giúp bà nha.</p><button class="b p" data-a="tab" data-k="ptab" data-v="giay">Xem và chụp lại</button></div>'
               : xmBenh && !choXM(idXM)
                 ? '<div class="viec"><b>Việc tiếp theo: gửi ảnh căn cước của bà</b><p>Phòng cần biết đúng người rồi mới chi tiền quỹ. Cơm và xe không phải chờ. Chưa có căn cước thì bà bấm Gặp chị Thu, tới viện phòng xem trực tiếp.</p><button class="b p" data-a="tab" data-k="ptab" data-v="cccd">Gửi ảnh căn cước</button></div>'
               : c.ok && !c.den
@@ -179,12 +183,11 @@ V['nguoi-benh'] = () => {
                 : ''
           }<div class="opts">${Object.keys(ask)
             .map((k) => `<button class="b" data-a="ask" data-v="${k}">${k}</button>`)
-            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button><button class="b" data-a="tab" data-k="ptab" data-v="tam">Tôi muốn tâm sự</button></div>`) +
+            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button></div>`) +
       /* đặt cuối để luôn nằm trong tầm mắt khi khung chat tự cuộn xuống */
       (goiDang(c.id)?.khan
         ? '<div class="warn khan" role="alert"><b>Con đã báo khẩn cho phòng Công tác xã hội.</b><p>' + (c.long?.cap ? 'Bà gọi 115, hoặc nhờ người đưa An Tâm tới cơ sở y tế gần nhất ngay.' : 'Trong lúc chờ, bà đừng ở một mình, hãy gọi người thân hoặc hàng xóm sang. Nếu bà thấy không an toàn, hoặc nghĩ tới việc làm đau mình, gọi 115 ngay.') + '</p><a class="b p" href="tel:115">Gọi 115</a></div>'
         : '');
-  if (S.ptab === 'tam') b = tamSu();
   if (S.ptab === 'phieu')
     b = c.ok
       ? `${c.want.com ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Ăn từ chiều ${thuong(dm(truoc(c.h)))}.</p><p class="ma">Mã phiếu<b>${c.mc}</b></p></div>` : ''}
@@ -213,7 +216,7 @@ V['nguoi-benh'] = () => {
         'ptab',
         [
           ['hoi', 'Hỏi thăm'],
-          ['tam', 'Tâm sự'],
+          ['giay', 'Giấy tờ'],
           ['phieu', 'Phiếu'],
           ['ben', 'Người giúp'],
           ['rieng', 'Riêng tư'],

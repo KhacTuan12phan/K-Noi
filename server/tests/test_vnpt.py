@@ -3,7 +3,7 @@
 import httpx
 import pytest
 
-from knoi.vnpt import Endpoint, ServiceError, SmartReader, SmartVoice, reader_service, voice_service
+from knoi.vnpt import Endpoint, ServiceError, SmartVoice, voice_service
 
 ENV = {
     "KNOI_SMARTVOICE_URL": "https://voice.example/asr",
@@ -19,7 +19,6 @@ def voice(handler):
 
 def test_simulation_is_always_labelled():
     assert voice_service({}).transcribe(b"").simulated
-    assert reader_service({}).read_document(b"").simulated
 
 
 def test_reads_result_and_sends_headers():
@@ -70,9 +69,3 @@ def test_unexpected_answer_is_an_error_not_a_guess(body):
 def test_refuses_plain_http():
     with pytest.raises(ServiceError):
         Endpoint.from_env("SMARTVOICE", {"KNOI_SMARTVOICE_URL": "http://voice.example"})
-
-
-def test_low_confidence_fields_go_to_a_person():
-    rows = [{"name": "ho_ten", "value": "A", "confidence": 0.99}, {"name": "han", "value": "B", "confidence": 0.84}]
-    client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(200, json=rows)))
-    assert SmartReader(Endpoint("https://ocr.example"), client=client).read_document(b"").to_review == ["han"]

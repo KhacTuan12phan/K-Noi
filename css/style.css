@@ -1238,7 +1238,7 @@ input[type='range'] {
   font-weight: 500;
   cursor: pointer;
   color: var(--mut);
-  padding: 4px;
+  padding: 4px 1px;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -6538,5 +6538,199 @@ header > .tieng + .vao-nut {
   }
   .gt-xem button {
     flex-basis: calc(50% - 6px);
+  }
+}
+/* Đọc giấy bằng SmartReader, xem js/doc-giay.js */
+.dg-o {
+  grid-template-columns: 1fr 1fr;
+}
+.gt-o.dg-o label {
+  aspect-ratio: 0.78;
+  text-align: center;
+}
+.dg-meo {
+  margin: 0 0 14px;
+}
+.dg-meo summary {
+  min-height: 32px;
+  color: var(--link);
+  font-weight: 500;
+  cursor: pointer;
+}
+.dg-meo ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.dg-meo li {
+  padding: 2px 0;
+}
+.dg-gui {
+  margin: 10px 0 14px;
+}
+.dg-gui li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid #dfe8e4;
+}
+.dg-gui img {
+  width: 64px;
+  height: 84px;
+  border-radius: 8px;
+  background: #e9efec;
+  object-fit: cover;
+}
+.dg-gui b,
+.dg-gui span {
+  display: block;
+}
+.dg-gui .tot span {
+  color: var(--leaf);
+}
+.dg-gui .mo span {
+  color: #8a5a00;
+}
+.dg-gui .b {
+  margin-top: 8px;
+}
+.dg-lai {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.dg-to {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 22px;
+  margin: 14px 0 22px;
+}
+.dg-to .gt-xem {
+  align-items: flex-start;
+  margin: 0;
+}
+.dg-to .gt-xem button {
+  flex: 1;
+}
+.dg-to .gt-xem img {
+  height: 190px;
+}
+.dg-to h3 {
+  margin: 0 0 6px;
+}
+.dg-bang td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.dg-bang input,
+.dg-bang select {
+  width: 100%;
+  max-width: 230px;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #b9c5c0;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+.dg-bang .xem input,
+.dg-bang .xem select {
+  border-color: #c98a1b;
+  background: #fffaf0;
+}
+.doc.dg-bang td:last-child {
+  white-space: nowrap;
+}
+.dg-bang td small {
+  display: block;
+}
+.dg .row + .s {
+  margin-top: 12px;
+}
+.dg-kiem {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 4px 24px;
+  margin: 0 0 18px;
+}
+.dg-kiem li {
+  position: relative;
+  padding: 4px 0 4px 26px;
+}
+.dg-kiem li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 12px;
+  height: 7px;
+  border: solid var(--leaf);
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+}
+.dg-kiem .lech {
+  color: var(--red);
+  font-weight: 600;
+}
+.dg-kiem .lech::before {
+  left: 7px;
+  top: 7px;
+  width: 0;
+  height: 14px;
+  border-width: 0 0 0 3px;
+  border-color: var(--red);
+  border-left-style: dotted;
+  transform: none;
+}
+.dg-kiem .chua::before {
+  top: 14px;
+  height: 0;
+  border-width: 0 0 2.5px;
+  border-color: #8b9a94;
+  transform: none;
+}
+.dg-loi {
+  margin: 0 0 18px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #e6f2ec;
+}
+.dg-loi p {
+  margin: 0;
+}
+.dg-loi b {
+  font-size: 1.15em;
+}
+.dg-atp {
+  margin: 0 0 10px;
+}
+.dg-atp div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  padding: 6px 0;
+}
+.dg-atp dd {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .dg-to {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg-to .gt-xem img {
+    height: 150px;
+  }
+  .dg-atp div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 }

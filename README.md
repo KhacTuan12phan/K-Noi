@@ -152,13 +152,13 @@ flowchart LR
 | Tìm điều khoản theo câu hỏi tự do | Chưa có | Chạy thật phần tìm điều khoản, chưa có LLM viết câu trả lời |
 | Đọc to bốn câu hỏi thăm | Trên Vercel gọi giọng VNPT ở `api/doc-to.js` khi có khóa. Trên máy, hoặc chưa có khóa, thì phát tệp đọc sẵn cùng giọng | Không cần |
 | Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
-| Đọc giấy tờ (VNPT SmartReader) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
+| Đọc bảng kê viện phí, giấy hộ nghèo, giấy an toàn thực phẩm (VNPT SmartReader) | Chạy thật khi máy chủ có khóa. Câu chuyện mẫu và nút "Dùng giấy mẫu" vẫn dùng kết quả soạn sẵn | Chạy thật với VNPT |
 | Xác minh danh tính (VNPT eKYC) | Chạy thật khi máy chủ có khóa và nhân viên nhập khóa | Chạy thật với CCCD. Bằng lái chưa chạy được, đang thử xoay ảnh. Chưa có khóa thì mô phỏng |
 | Nhắn với người thật | Chạy thật giữa các cửa sổ của cùng một trình duyệt. Hai máy khác nhau chưa thấy tin của nhau | Chưa có, cần nơi lưu chung |
 | Hỏi đáp và nói với máy (VNPT SmartBot) | Chạy thật khi máy chủ có khóa, chưa có thì dùng câu soạn sẵn | Chạy thật với VNPT |
 | Đọc to lời đáp (giọng VNPT) | Chạy thật khi máy chủ có khóa, chưa có thì dùng giọng trên máy | Chạy thật với VNPT |
 
-Trang web gọi máy chủ ở hai chỗ: kiểm giấy tờ (eKYC) và trợ lý (SmartBot). Các phần còn lại chạy độc lập và dùng chung dữ liệu mẫu.
+Trang web gọi máy chủ ở ba chỗ: kiểm giấy tờ tùy thân (eKYC), đọc giấy (SmartReader) và trợ lý (SmartBot). Các phần còn lại chạy độc lập và dùng chung dữ liệu mẫu.
 
 ## Kết quả đo
 
@@ -169,6 +169,7 @@ Trang web gọi máy chủ ở hai chỗ: kiểm giấy tờ (eKYC) và trợ l�
 - **Đọc tín hiệu:** F1 trung bình 0,74, cách dò từ khóa đạt 0,60. Riêng tín hiệu "có ý dừng điều trị" đạt 0,87, so với 0,45.
 - **Tra quyền lợi:** đúng ngay kết quả đầu 0,86 trên 22 câu hỏi. Từ chối đúng cả 6 câu ngoài phạm vi, gồm câu hỏi về liều thuốc.
 - **Chọn đúng điều khoản theo ngày khám:** đi trên mạng ngữ nghĩa đúng 20/20 tình huống tự soạn. Tìm theo chữ đúng 12/20, thêm bộ lọc ngày đúng 16/20. Mạng đúng hết vì luật đã khai đúng, con số này không đo bước đọc giấy tờ.
+- **Đọc giấy (VNPT SmartReader đọc thật):** trên 23 ảnh giấy mẫu chưa dùng để chỉnh luật, đúng 87/99 trường, 30 trường được đưa cho người xem lại, không có trường nào sai mà máy không báo. Giữa 1,4 giây mỗi trang. Yếu nhất là ảnh nghiêng trên 5 độ: 12/21. Ảnh do đội tự tạo, chưa có giấy thật. Bảng đầy đủ: [server/ml/papers/report.md](server/ml/papers/report.md).
 - **Dàn lịch bếp:** đạt trung bình 98,7% mức cải thiện tối đa trên 60 lịch ngẫu nhiên, so với lời giải tối ưu có cùng số lần đổi ca.
 - **Ghép xe:** ưu tiên người có điểm cao chở được 18 người, lấp đầy xe thì được 19. Nhóm chọn cách đầu.
 
@@ -298,7 +299,7 @@ Xác minh đặt đúng chỗ tiền và trách nhiệm đi qua, không bắt m�
 | Bếp 0đ | Một lần, trước bữa nhận nấu thêm đầu tiên | Bữa chưa vào lịch | Căn cước người đại diện, chân dung. Giấy an toàn thực phẩm duyệt riêng, xem dưới |
 | Người lái xe | Trước khi chở khách | Chưa được xếp khách | Bằng lái, căn cước, chân dung |
 
-- **Giấy an toàn thực phẩm** do cán bộ an toàn thực phẩm của bệnh viện duyệt, đăng nhập riêng ở `#vao-atp`, vì việc này cần chuyên môn và VNPT eKYC không đọc loại giấy này. Cán bộ kiểm từng mục, ghi ngày hết hạn, duyệt hoặc trả lại kèm lý do. Nhân viên công tác xã hội không duyệt thay được.
+- **Giấy an toàn thực phẩm** do cán bộ an toàn thực phẩm của bệnh viện duyệt, đăng nhập riêng ở `#vao-atp`, vì việc này cần chuyên môn và VNPT eKYC không đọc loại giấy này. Bếp đồng ý thì SmartReader đọc và điền sẵn ngày. Cán bộ kiểm từng mục, ghi ngày hết hạn, duyệt hoặc trả lại kèm lý do. Nhân viên công tác xã hội không duyệt thay được.
 - Bếp ăn tập thể không đăng ký kinh doanh thực phẩm có thể không thuộc diện phải có giấy chứng nhận ([khoản 1 Điều 12 Nghị định 15/2018/NĐ-CP](https://luatvietnam.vn/linh-vuc-khac/dieu-kien-an-toan-thuc-pham-doi-voi-bep-an-tap-the-883-96949-article.html)), nhưng vẫn phải đủ điều kiện an toàn. Bếp như vậy thì cán bộ tới xem bếp rồi ghi lại.
 - Danh mục kiểm trong `js/an-toan-thuc-pham.js` là bản nháp, cần Khoa Dinh dưỡng duyệt.
 - Mức 5 triệu là giả định (`NGUONG_GOP` trong `js/xac-minh.js`), bệnh viện quyết định khi dùng thật.
@@ -354,6 +355,37 @@ Một câu gõ vào đi qua bốn bước:
 - Bot mẫu GenAI hay coi lời kể là câu tra tài liệu. Máy chủ bọc lời kể lại (`told` trong `smartbot_prompts.py`) và bỏ câu trả lời kiểu "trong tài liệu không có".
 - **Lời dặn và câu soạn sẵn ở mục Nói với máy là bản nháp**, cần người làm tâm lý lâm sàng rà lại trước khi dùng với người bệnh thật. Mục này không thay được tham vấn viên.
 
+## Bật VNPT SmartReader
+
+Đọc ba loại giấy: bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo, giấy an toàn thực phẩm của bếp. Khóa của SmartReader là bộ riêng, khóa eKYC và SmartBot không gọi được.
+
+1. Điền vào `server/.env`:
+
+   ```
+   KNOI_SMARTREADER_TOKEN_ID=
+   KNOI_SMARTREADER_TOKEN_KEY=
+   KNOI_SMARTREADER_ACCESS_TOKEN=
+   ```
+
+2. Tắt rồi chạy lại `server\chay.bat`, vì máy chủ chỉ đọc `.env` lúc khởi động.
+3. Mở `/api/smartreader/status`. Ra `{"ready":true,"missing":[]}` là đủ khóa.
+4. Trên Vercel: thêm đúng ba biến đó ở **Settings, Environment Variables**, rồi **Redeploy**.
+
+**Giấy đi như thế nào**
+
+1. Người nhà vào mục **Giấy tờ** ở thanh dưới điện thoại, chụp hai tờ, đánh dấu đồng ý rồi bấm gửi. Máy đọc ngay, không đợi nhân viên. Tờ nào đọc không rõ thì người nhà được nhờ chụp lại liền.
+2. Máy chủ gọi `addFile`, rồi `ocr/scan-table` (bảng kê, giấy hộ nghèo) hoặc `ocr/scan` (giấy an toàn thực phẩm).
+3. Luật của K-Nối trong `server/knoi/reader.py` xếp lại dòng theo tọa độ (ảnh nghiêng vài độ vẫn đúng dòng), lấy trường, rồi tự kiểm: các phần cộng lại có đúng tổng, hai chỗ ghi tổng có giống nhau, tên người bệnh có trên giấy, giấy còn hạn tới ngày vào viện.
+4. Trường nào dưới 85%, do máy suy ra, hoặc dính vào phép kiểm bị lệch thì nhân viên xem lại. Loại hộ lấy theo ô đánh dấu X, không lấy theo tiêu đề, vì mẫu in sẵn cả "hộ nghèo, hộ cận nghèo".
+5. Nhân viên bấm **Đã đối chiếu bản gốc** thì số mới vào hồ sơ, mạng tri thức tính lại quyền lợi BHYT chưa dùng, và ảnh được xóa. Nhật ký ghi số giây và trường nào người đã sửa.
+
+**Nên biết**
+
+- **VNPT có hạn mức lượt đọc.** Ngày 01/01/2027, sau khoảng 55 lượt đọc trong chừng 10 phút thì VNPT báo `Rate limit exceed` (mã 401, giống lỗi sai khóa). Gặp vậy thì màn hình báo hết lượt và nhân viên gõ tay theo ảnh. Mỗi tờ giấy tốn một lượt.
+- Không dùng SmartReader cho căn cước, bằng lái (eKYC lo), bệnh án, và không kết luận giấy thật hay giả.
+- Để trình diễn: in `server/ml/papers/giay-mau-An-Tam.pdf` ra giấy rồi chụp. Số trên giấy khớp với hồ sơ An Tâm.
+- Đo lại: `python -m ml.papers.evaluate --goi` trong thư mục `server`. Hết lượt thì lệnh dừng và giữ phần đã có, lần sau chạy tiếp.
+
 ## Bật đăng nhập Google
 
 Bấm Google thì hiện bảng chọn tài khoản của Google. Không cần thẻ thanh toán, không cần client secret. **Đã bật ngày 31/12/2026** cho https://knoi.io.vn, dự án Google Cloud `K-Noi` (k-noi-519402). Các bước dưới đây dùng khi cần tạo lại:
@@ -393,7 +425,8 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/hoi-dap.js, js/ho-tro.js  Khung Hỗ trợ 24/7: câu hỏi, lời đáp, luật chặn và giao diện
   js/nguoi-that.js           Nhắn với chị Thu, và màn hình Tin nhắn của chị
   js/tam-su.js               Nói với máy trong lúc chờ: luật chặn, câu soạn sẵn, bài thở
-  js/goi-smartbot.js         Gọi máy chủ hỏi SmartBot, dùng chung cho Tâm sự và Hỗ trợ
+  js/doc-giay.js             Đọc giấy bằng SmartReader: màn hình gửi ảnh và bảng đối chiếu
+  js/goi-smartbot.js         Gọi máy chủ hỏi SmartBot, dùng chung cho tâm sự và hỏi đáp
   js/cau-hinh.js             Mã công khai cho đăng nhập Google và SMS
   js/an-toan-thuc-pham.js    Cán bộ an toàn thực phẩm duyệt giấy của bếp
   js/xac-minh.js             Xác minh người bệnh, nhà hảo tâm, bếp, người lái: gửi ảnh và kiểm
@@ -402,6 +435,7 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
   api/ekyc.py                Hàm trên Vercel gọi VNPT eKYC, cấu hình ở vercel.json và requirements.txt
   api/smartbot.py            Hàm trên Vercel gọi VNPT SmartBot
+  api/smartreader.py         Hàm trên Vercel gọi VNPT SmartReader
   js/ngon-ngu.js             Bộ chuyển ngữ VN | EN
   js/tieng-anh.js            Từ điển Việt sang Anh, sửa câu tiếng Anh ở đây
   js/khu.js                  Mỗi vai một khu màn hình riêng, và khu Về dự án
@@ -423,7 +457,9 @@ server/knoi/                 Máy chủ, Python và FastAPI
   policy.py                  Tra quyền lợi, không có nguồn thì không trả lời
   privacy.py                 Che thông tin định danh
   ledger.py                  Sổ đối soát chống sửa
-  vnpt.py                    Lớp kết nối VNPT SmartVoice, SmartReader
+  reader.py                  Đọc giấy bằng VNPT SmartReader, lấy trường và tự kiểm
+  reader_api.py              Địa chỉ đọc giấy, giới hạn lượt
+  vnpt.py                    Lớp kết nối VNPT SmartVoice
   ekyc.py                    Kiểm giấy tờ tài xế bằng VNPT eKYC
   ekyc_api.py                Bốn địa chỉ thử eKYC, dùng chung cho máy này và Vercel
   smartbot.py                Hỏi VNPT SmartBot, gom câu và soát câu trả lời
@@ -442,10 +478,10 @@ Các tệp trong `js/` dùng chung biến toàn cục, nên phải nạp đúng 
 - Nơi lưu chung cho tin nhắn, để người bệnh ở nhà và chị Thu ở bệnh viện nhắn được cho nhau, và chị Thu biết có tin mới khi đang tắt trang.
 - Đăng nhập thật cho nhân viên và người bệnh, có kiểm quyền ở máy chủ. Hiện trang web chỉ chặn vai trên giao diện, máy chủ có một khóa chung cho nhân viên.
 - Cơ sở dữ liệu. Trên web, dữ liệu nằm trong thẻ trình duyệt và mất khi đóng thẻ. Trên máy chủ, dữ liệu nằm trong bộ nhớ và mất khi tắt.
-- Nối phần còn lại của trang web với máy chủ, và với VNPT SmartVoice, SmartReader.
+- Nối phần còn lại của trang web với máy chủ, và với VNPT SmartVoice.
 - Hỏi nơi cấp để xác minh giấy tờ.
 - Cán bộ BHYT rà lại các điều khoản trong `policies.json` và `ontology.json`.
-- Chuyên gia tâm lý hoặc nhân viên công tác xã hội rà bốn mức nặng lòng, ngưỡng báo khẩn, lời dặn và câu soạn sẵn ở mục Tâm sự.
+- Chuyên gia tâm lý hoặc nhân viên công tác xã hội rà bốn mức nặng lòng, ngưỡng báo khẩn, lời dặn và câu soạn sẵn ở phần tâm sự.
 - Câu nói thật của người bệnh, có đồng ý và đã che danh tính, để huấn luyện và đo lại.
 - Một bệnh viện đồng ý chạy thử. Đội chưa ký với bệnh viện nào; đầu năm 2027 đội xin gặp phòng Công tác xã hội để đề xuất chạy thử ở một khoa.
 

@@ -144,6 +144,7 @@ const datHan = (c, t) => {
 const A = {
   ...A_GIAY_TO,
   ...A_ATP,
+  ...A_DOC_GIAY,
   ...A_TAM_SU,
   ...A_NGUOI_THAT,
   reset() {
@@ -236,7 +237,6 @@ const A = {
   },
   gap() {
     /* đang hỏi thăm dở hay chưa cũng vậy: bấm là nhắn được với chị Thu ngay */
-    S.ptab = 'tam';
     HO_TRO.nguoi();
   },
   nhan(d) {
@@ -274,6 +274,11 @@ const A = {
   xinanh() {
     const c = cur();
     c.docs = c.chk = 0;
+    const h = S.xm['giay:' + c.id];
+    if (h) {
+      gtXoa(h.gm);
+      Object.assign(h, { gt: null, ok: '', xin: gio() });
+    }
     if (c === hanh()) {
       c.gui = 0;
       S.chat.push({ w: 'bot', t: 'Dạ bà ơi, ảnh giấy tờ lần trước chưa dùng được. Bà nhờ An Tâm chụp gửi lại giúp con nha.' });
@@ -420,8 +425,16 @@ const A = {
     const e = $('#scr');
     if (e) e.scrollTop = 0;
   },
+  /* giấy mẫu: không có ảnh, không gọi VNPT */
   gui() {
+    const h = S.xm['giay:' + hanh().id];
+    if (h) {
+      gtXoa(h.gm);
+      Object.assign(h, { gt: null, ok: '', xin: '' });
+    }
+    hanh().docs = hanh().chk = 0;
     guiAnh(hanh());
+    S.ptab = 'hoi';
     say('Đã gửi giấy tờ cho phòng Công tác xã hội');
   },
   den() {

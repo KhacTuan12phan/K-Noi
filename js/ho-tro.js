@@ -113,7 +113,6 @@ const HO_TRO = (() => {
   const sang = (c) => {
     if ((c === 'tam' && !tsDuoc()) || (c === 'nguoi' && !ntVai())) {
       /* chưa vào vai người bệnh thì qua màn hình của vai đó trước */
-      S.ptab = 'tam';
       bat(0);
       return go('nguoi-benh');
     }
@@ -135,7 +134,7 @@ const HO_TRO = (() => {
     tin.push(o);
     const j = await TRO_LY.hoi(vai || 'duan', chu),
       i = tin.indexOf(o),
-      /* người bệnh, người nhà đang nặng lòng thì chỉ thêm lối tới mục Tâm sự */
+      /* người bệnh, người nhà đang nặng lòng thì chỉ thêm lối nhắn cho chị Thu */
       tamsu = vai === 'benh' && docLong(chu).m >= 2;
     const ra = [];
     if (j?.urgent) {

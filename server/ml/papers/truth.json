@@ -1,0 +1,542 @@
+[
+ {
+  "file": "giay_ho-01.jpg",
+  "look": "ro",
+  "kind": "giay_ho",
+  "name": "Nguyễn Thanh Phúc",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Võ Ngọc Quý",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-02.jpg",
+  "look": "nghieng",
+  "kind": "giay_ho",
+  "name": "Trần Thanh Mai",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Nguyễn Ngọc Mai",
+   "loai_ho": "Hộ nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-03.jpg",
+  "look": "mo",
+  "kind": "giay_ho",
+  "name": "Lê Minh Sơn",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Huỳnh Hữu Sơn",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-04.jpg",
+  "look": "toi",
+  "kind": "giay_ho",
+  "name": "Nguyễn Thanh Mai",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Ngô Hữu Lan",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-05.jpg",
+  "look": "kho",
+  "kind": "giay_ho",
+  "name": "Nguyễn Ngọc Dũng",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Bùi Minh Dũng",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2026"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": false
+  }
+ },
+ {
+  "file": "giay_ho-06.jpg",
+  "look": "ro",
+  "kind": "giay_ho",
+  "name": "Huỳnh Thị Thảo",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Võ Minh Lan",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-07.jpg",
+  "look": "nghieng",
+  "kind": "giay_ho",
+  "name": "Lê Thị Dũng",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Trần Minh Sơn",
+   "loai_ho": "Hộ nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-08.jpg",
+  "look": "mo",
+  "kind": "giay_ho",
+  "name": "Phạm Hữu Sơn",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Võ Thị Tâm",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-09.jpg",
+  "look": "toi",
+  "kind": "giay_ho",
+  "name": "Bùi Ngọc Nga",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Ngô Minh Hạnh",
+   "loai_ho": "Hộ nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-10.jpg",
+  "look": "kho",
+  "kind": "giay_ho",
+  "name": "Lê Minh Nga",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Huỳnh Văn Dũng",
+   "loai_ho": "Hộ nghèo",
+   "hieu_luc_den": "31/12/2026"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": false
+  }
+ },
+ {
+  "file": "giay_ho-11.jpg",
+  "look": "ro",
+  "kind": "giay_ho",
+  "name": "Phạm Minh Nga",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Trần Văn Bình",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-12.jpg",
+  "look": "nghieng",
+  "kind": "giay_ho",
+  "name": "Võ Ngọc Mai",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Đỗ Hữu Bình",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-13.jpg",
+  "look": "mo",
+  "kind": "giay_ho",
+  "name": "Ngô Thanh Bình",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Võ Hữu Nga",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-14.jpg",
+  "look": "toi",
+  "kind": "giay_ho",
+  "name": "Ngô Minh Hòa",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Võ Hữu Mai",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2027"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": true
+  }
+ },
+ {
+  "file": "giay_ho-15.jpg",
+  "look": "kho",
+  "kind": "giay_ho",
+  "name": "Huỳnh Văn Phúc",
+  "on": "2027-01-04",
+  "fields": {
+   "ho_ten": "Võ Hữu Dũng",
+   "loai_ho": "Hộ cận nghèo",
+   "hieu_luc_den": "31/12/2026"
+  },
+  "checks": {
+   "ten": true,
+   "con_han": false
+  }
+ },
+ {
+  "file": "bang_ke-01.jpg",
+  "look": "ro",
+  "kind": "bang_ke",
+  "name": "Nguyễn Ngọc Hòa",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 23250000,
+   "bhyt": 11628800,
+   "nguoi_benh": 11621200,
+   "cung_tra": 2907200,
+   "tu_tra": 8714000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-02.jpg",
+  "look": "nghieng",
+  "kind": "bang_ke",
+  "name": "Đặng Văn Thảo",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 13383000,
+   "bhyt": 10439200,
+   "nguoi_benh": 2943800,
+   "cung_tra": 2609800,
+   "tu_tra": 334000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-03.jpg",
+  "look": "mo",
+  "kind": "bang_ke",
+  "name": "Đỗ Thanh Tâm",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 17866000,
+   "bhyt": 9516000,
+   "nguoi_benh": 8350000,
+   "cung_tra": 2379000,
+   "tu_tra": 5971000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-04.jpg",
+  "look": "toi",
+  "kind": "bang_ke",
+  "name": "Huỳnh Minh Thảo",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 11307000,
+   "bhyt": 7648000,
+   "nguoi_benh": 2659000,
+   "cung_tra": 1912000,
+   "tu_tra": 747000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": false,
+   "cong_dong": false,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-05.jpg",
+  "look": "kho",
+  "kind": "bang_ke",
+  "name": "Đặng Thị Phúc",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 6755000,
+   "bhyt": 3492000,
+   "nguoi_benh": 3263000,
+   "cung_tra": 873000,
+   "tu_tra": 2390000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-06.jpg",
+  "look": "ro",
+  "kind": "bang_ke",
+  "name": "Đỗ Ngọc Hòa",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 17881000,
+   "bhyt": 11444800,
+   "nguoi_benh": 6436200,
+   "cung_tra": 2861200,
+   "tu_tra": 3575000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-07.jpg",
+  "look": "nghieng",
+  "kind": "bang_ke",
+  "name": "Trần Văn Dũng",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 21324000,
+   "bhyt": 7531200,
+   "nguoi_benh": 13792800,
+   "cung_tra": 1882800,
+   "tu_tra": 11910000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-08.jpg",
+  "look": "mo",
+  "kind": "bang_ke",
+  "name": "Lê Ngọc Sơn",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 11314000,
+   "bhyt": 4688000,
+   "nguoi_benh": 6626000,
+   "cung_tra": 1172000,
+   "tu_tra": 5454000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-09.jpg",
+  "look": "toi",
+  "kind": "bang_ke",
+  "name": "Đỗ Thị Thảo",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 18670000,
+   "bhyt": 11417600,
+   "nguoi_benh": 6252400,
+   "cung_tra": 2854400,
+   "tu_tra": 3398000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": false,
+   "cong_dong": false,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-10.jpg",
+  "look": "kho",
+  "kind": "bang_ke",
+  "name": "Nguyễn Thanh Phúc",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 16513000,
+   "bhyt": 11979200,
+   "nguoi_benh": 4533800,
+   "cung_tra": 2994800,
+   "tu_tra": 1539000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-11.jpg",
+  "look": "ro",
+  "kind": "bang_ke",
+  "name": "Phạm Thị Tâm",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 12976000,
+   "bhyt": 9320000,
+   "nguoi_benh": 3656000,
+   "cung_tra": 2330000,
+   "tu_tra": 1326000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-12.jpg",
+  "look": "nghieng",
+  "kind": "bang_ke",
+  "name": "Huỳnh Ngọc Sơn",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 22663000,
+   "bhyt": 12178400,
+   "nguoi_benh": 10484600,
+   "cung_tra": 3044600,
+   "tu_tra": 7440000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-13.jpg",
+  "look": "mo",
+  "kind": "bang_ke",
+  "name": "Võ Thanh Dũng",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 7737000,
+   "bhyt": 2396000,
+   "nguoi_benh": 5341000,
+   "cung_tra": 599000,
+   "tu_tra": 4742000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-14.jpg",
+  "look": "toi",
+  "kind": "bang_ke",
+  "name": "Đặng Thanh Sơn",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 23611000,
+   "bhyt": 5889600,
+   "nguoi_benh": 16721400,
+   "cung_tra": 1472400,
+   "tu_tra": 15249000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": false,
+   "cong_dong": false,
+   "cong_benh": true
+  }
+ },
+ {
+  "file": "bang_ke-15.jpg",
+  "look": "kho",
+  "kind": "bang_ke",
+  "name": "Đặng Hữu Dũng",
+  "on": "2027-01-04",
+  "fields": {
+   "tong": 10904000,
+   "bhyt": 5712000,
+   "nguoi_benh": 5192000,
+   "cung_tra": 1428000,
+   "tu_tra": 3764000
+  },
+  "checks": {
+   "ten": true,
+   "cong_tong": true,
+   "cong_dong": true,
+   "cong_benh": true
+  }
+ }
+]

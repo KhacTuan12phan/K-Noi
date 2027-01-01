@@ -96,7 +96,7 @@ const ntThan = () => {
 const ntNut = () => {
   const p = ntMa() && ntPhong(ntMa());
   if (p?.vai !== 'benh') return '';
-  return `${p.tin.length && p.tin.at(-1).w === 'kh' ? '<button type="button" data-a="ntmay">Nói với máy trong lúc chờ</button>' : ''}<button type="button" data-a="ntgoi">Nhờ chị Thu gọi điện</button><button type="button" data-a="ntban">Xin gặp người cùng cảnh</button>`;
+  return `${p.tin.length && p.tin.at(-1).w === 'kh' ? '<button type="button" data-a="ntmay">Nói với máy trong lúc chờ</button>' : ''}<button type="button" data-a="ntgoi">Nhờ chị Thu gọi điện</button><button type="button" data-a="ntban">Xin gặp người cùng cảnh</button>${tsNutDoi()}`;
 };
 /* người nhắn đang mở phòng thì tính là đã đọc */
 const ntKhachDoc = () => {
@@ -113,7 +113,7 @@ V['tin-nhan'] = () => {
   if (!L.length)
     return (
       dau +
-      '<div class="note"><b>Chưa có ai nhắn.</b><p>Muốn thử: mở thêm một cửa sổ của trình duyệt này, vào vai Người bệnh, bấm Tâm sự rồi nhắn một câu. Tin hiện ở đây ngay.</p><p>Bản thử chuyền tin giữa các cửa sổ trên cùng một máy, chưa chuyền qua mạng.</p></div>'
+      '<div class="note"><b>Chưa có ai nhắn.</b><p>Muốn thử: mở thêm một cửa sổ của trình duyệt này, vào vai Người bệnh, bấm Gặp chị Thu rồi nhắn một câu. Tin hiện ở đây ngay.</p><p>Bản thử chuyền tin giữa các cửa sổ trên cùng một máy, chưa chuyền qua mạng.</p></div>'
     );
   const p = L.find((x) => x.ma === ntChon) || L[0];
   ntChon = p.ma;

@@ -84,11 +84,9 @@ def test_message_is_masked_before_analysis(client):
     assert body["signals"][0]["signal"] == "tien"
 
 
-def test_voice_and_documents_are_labelled_simulated(client):
+def test_voice_is_labelled_simulated(client):
     voice = client.post("/api/voice", files={"file": ("a.wav", b"abc")}).json()
-    paper = client.post("/api/documents", files={"file": ("a.jpg", b"abc")}).json()
-    assert voice["simulated"] and paper["simulated"]
-    assert paper["to_review"] == ["het_han"]
+    assert voice["simulated"]
 
 
 def test_plans(client):

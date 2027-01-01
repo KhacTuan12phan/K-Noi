@@ -7,6 +7,10 @@
       "maxDuration": 60,
       "excludeFiles": "{giong/**,img/**,logo/**,css/**,js/**,cong-cu/**,server/ml/**,server/tests/**}"
     },
+    "api/smartreader.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{giong/**,img/**,logo/**,css/**,js/**,cong-cu/**,server/ml/**,server/tests/**}"
+    },
     "api/smartbot.py": {
       "maxDuration": 60,
       "excludeFiles": "{giong/**,img/**,logo/**,css/**,js/**,cong-cu/**,server/ml/**,server/tests/**}"
@@ -14,6 +18,7 @@
   },
   "rewrites": [
     { "source": "/api/ekyc/:ten", "destination": "/api/ekyc?ten=:ten" },
-    { "source": "/api/smartbot/:ten", "destination": "/api/smartbot?ten=:ten" }
+    { "source": "/api/smartbot/:ten", "destination": "/api/smartbot?ten=:ten" },
+    { "source": "/api/smartreader/:ten", "destination": "/api/smartreader?ten=:ten" }
   ]
 }

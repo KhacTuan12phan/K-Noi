@@ -74,7 +74,7 @@ const truocDuyet = (c, chan) => {
   const goi = goiDang(c.id),
     nut = (a, chu, them) => `<button class="b" data-a="${a}" ${them}>${chu}</button>`,
     viec = [
-      [c.docs, 'Đọc giấy tờ', c.gui ? nut('doc', 'Đọc 2 giấy tờ', 'data-toi="#ct .doc"') : '<small>Đang chờ gia đình gửi ảnh</small>'],
+      [c.docs, 'Đọc giấy tờ', giayMat(c) ? '<small>Ảnh không còn, cần gửi lại</small>' : giayThat(c) ? '<small>Máy đang đọc</small>' : c.gui ? nut('doc', 'Đọc 2 giấy tờ', 'data-toi="#ct .doc"') : '<small>Đang chờ gia đình gửi ảnh</small>'],
       [c.docs && c.chk && !c.flag && !chan, 'Đối chiếu bản gốc', c.docs ? nut('toigiay', c.flag ? 'Xem chỗ cần kiểm tra' : 'Tới phần giấy tờ', `data-toi="${c.flag ? '#ct .warn' : '#ct .doc'}"`) : ''],
       ...(S.goi.some((g) => g.id === c.id) ? [[!goi, 'Gọi cho gia đình', goi ? nut('goixong', 'Đã gọi xong', `data-v="${c.id}" data-giu="[data-a=ok]"`) : '']] : []),
     ],
@@ -115,9 +115,11 @@ V.ca = () => {
   const duDuyet = c.docs && c.chk && !c.flag && !chan && !goiDang(c.id);
   const idXM = 'benh:' + c.id,
     XAC = !c.want.tien ? '' : ` <section><h2>Người nhận hỗ trợ</h2>${daXM(idXM) ? xmGhi(idXM) : gtPhong(hoSo(idXM))}</section>`;
-  const GIAY = ` <section><div class="row sp"><h2>Giấy tờ</h2>${c.docs || !c.gui ? '' : `<button class="b p" data-a="doc">Đọc 2 giấy tờ</button>`}</div>${
+  const THAT = giayThat(c),
+    XONG = dgDaXong(c); /* gia đình gửi ảnh thật: xem doc-giay.js */
+  const GIAY = `${THAT ? dgPhong(c) : ` <section><div class="row sp"><h2>Giấy tờ</h2>${c.docs || !c.gui ? '' : `<button class="b p" data-a="doc">Đọc 2 giấy tờ</button>`}</div>${
       c.docs
-        ? `<table class="doc"><thead><tr><th>Trường</th><th>Máy đọc được</th><th style="text-align:right">Độ chắc chắn</th></tr></thead><tbody>${[
+        ? `<table class="doc"><thead><tr><th>Trường</th><th>Máy đọc được</th><th style="text-align:right">Độ chắc chắn</th></tr></thead><tbody>${XONG || [
             ['Tổng chi phí đợt này', so(c.cost) + 'đ', 99],
             ['BHYT đã tính', so(c.bh) + 'đ', 98],
             [c.giay + ', người đứng tên', c.n, 96],
@@ -125,12 +127,12 @@ V.ca = () => {
             .map((f) => `<tr><td>${f[0]}</td><td><b>${f[1]}</b></td><td>${f[2]}%</td></tr>`)
             .join(
               '',
-            )}<tr><td>Hiệu lực đến${c.chk ? '' : '<br><small>Con dấu đè lên chữ</small>'}</td><td>${c.chk ? `<b>${E(c.hl)}</b>` : `<input id="hl" value="${E(c.hl)}" aria-label="Hiệu lực đến">`}</td><td>${c.chk ? `Người xác nhận${c.ok ? '' : '<br><button class="b" data-a="suahl">Sửa ngày</button>'}` : '<span class="hi">71%</span>'}</td></tr></tbody></table>${c.chk ? '' : '<div class="row" style="margin-top:12px"><button class="b" data-a="chk">Đã đối chiếu bản gốc</button><small>Dưới 85% thì cần xem lại bản gốc. Kết quả đọc ở đây là dữ liệu mẫu.</small></div>'}${baoHan}`
+            )}<tr><td>Hiệu lực đến${c.chk || XONG ? '' : '<br><small>Con dấu đè lên chữ</small>'}</td><td>${c.chk ? `<b>${E(c.hl)}</b>` : `<input id="hl" value="${E(c.hl)}" aria-label="Hiệu lực đến">`}</td><td>${c.chk ? `Người xác nhận${c.ok ? '' : '<br><button class="b" data-a="suahl">Sửa ngày</button>'}` : XONG ? 'Đang sửa' : '<span class="hi">71%</span>'}</td></tr></tbody></table>${c.chk ? '' : '<div class="row" style="margin-top:12px"><button class="b" data-a="chk">Đã đối chiếu bản gốc</button>' + (XONG ? '' : '<small>Dưới 85% thì cần xem lại bản gốc. Kết quả đọc ở đây là dữ liệu mẫu.</small>') + '</div>'}${baoHan}`
         : c.gui
           ? '<p class="s">Gia đình đã gửi ảnh bảng kê viện phí và ' + thuong(c.giay) + '.</p>'
           : '<p class="s">Đang chờ gia đình gửi ảnh bảng kê viện phí và ' + thuong(c.giay) + '.</p>'
-    }</section>
- <section><h2>Tiền viện phí đợt này: ${fm(c.cost)}</h2>${c.ben && c.docs && !c.benOn ? `<div class="note"><b>Còn quyền lợi BHYT chưa dùng.</b> ${c.giay} chưa được cập nhật vào thẻ. Nếu bộ phận BHYT xác nhận, gia đình bớt được khoảng ${fm(c.ben)}. <a href="#mang">Xem căn cứ</a><div style="margin-top:8px"><button class="b" data-a="ben">Gửi bộ phận BHYT</button></div></div>` : ''}
+    }</section>`}
+ <section><h2>Tiền viện phí đợt này: ${fm(c.cost)}</h2>${THAT ? '<p class="s">Số đang có trong hồ sơ. Đối chiếu giấy xong thì thay bằng số trên giấy.</p>' : ''}${c.ben && c.docs && !c.benOn && !THAT ? `<div class="note"><b>Còn quyền lợi BHYT chưa dùng.</b> ${c.giay} chưa được cập nhật vào thẻ. Nếu bộ phận BHYT xác nhận, gia đình bớt được khoảng ${fm(c.ben)}. <a href="#mang">Xem căn cứ</a><div style="margin-top:8px"><button class="b" data-a="ben">Gửi bộ phận BHYT</button></div></div>` : ''}
  <div class="wf" role="img" aria-label="Các nguồn trả viện phí"><span class="c1" style="width:${w(c.bh)}"></span><span class="c2" style="width:${w(ben)}"></span><span class="c3" style="width:${w(q)}"></span><span class="c4" style="width:${w(c.got)}"></span><span class="c5" style="width:${w(l)}"></span></div>
  <div class="key">${[
    ['c1', 'BHYT', c.bh],

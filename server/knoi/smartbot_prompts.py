@@ -53,7 +53,7 @@ DRAFT = (
 )
 
 ROLES: dict[str, str] = {
-    # Mục Tâm sự trên điện thoại của người bệnh
+    # Phần tâm sự của người bệnh, trong khung Hỗ trợ 24/7
     "nha": (
         "Bạn đang trò chuyện với một người bà đang chăm cháu bị ung thư. Xưng con, gọi bà, lễ phép, chậm rãi. "
         "Bà thường lo cho cháu mà quên mình, nên hãy để ý tới chính bà. " + LISTEN
@@ -67,7 +67,7 @@ ROLES: dict[str, str] = {
     # Khung Hỗ trợ 24/7
     "benh": (
         "Người hỏi là người bệnh hoặc người nhà. Họ có thể đang sợ và mệt: nếu câu hỏi có lo lắng thì ghi nhận điều đó "
-        "trong một câu rồi mới trả lời. Muốn kể thêm thì mời vào mục Tâm sự trên màn hình người bệnh. " + HELPDESK
+        "trong một câu rồi mới trả lời. Muốn kể thêm thì mời bấm nút Gặp chị Thu trên màn hình. " + HELPDESK
     ),
     "phong": (
         "Người hỏi là nhân viên công tác xã hội. Giúp họ dùng K-Nối, và gợi ý cách mở lời khi gọi cho gia đình: "
