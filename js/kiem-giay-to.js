@@ -1,5 +1,4 @@
-/* Trang kiem-giay-to.html: thử bốn API VNPT eKYC qua máy chủ K-Nối.
-   Trình duyệt không bao giờ thấy khóa VNPT. Khóa nhân viên chỉ nằm trong thẻ đang mở, đóng thẻ là mất. */
+/* Trang kiem-giay-to.html: thử bốn API VNPT eKYC qua máy chủ K-Nối. Phần gọi máy chủ và xử lý ảnh ở goi-ekyc.js. */
 (() => {
   const $ = (id) => document.getElementById(id);
   /* dựng phần tử bằng chữ thuần, không ghép HTML, vì nội dung đến từ VNPT */
@@ -25,37 +24,18 @@
     { id: 'liveness-face', api: 'Liveness Face 2D', ten: 'Người thật hay ảnh chụp lại', can: ['face'], tot: 'Không thấy dấu ảnh chụp lại' },
     { id: 'compare', api: 'Compare', ten: 'Khuôn mặt có khớp giấy tờ không', can: ['front', 'face'], tot: 'Khuôn mặt khớp' },
   ];
-  /* Vercel nhận tối đa 4,5 MB mỗi lần gửi, hai ảnh cạnh dài 2000 điểm vẫn dưới mức này */
-  const CANH_DAI = 2000;
-
   const anh = {}; /* tên ô -> canvas đã xoay đúng hướng, thu nhỏ */
   const kq = {}; /* tên bước -> { dang } hoặc { loi } hoặc { phan: [{ ten, tra }] } */
   let lan = 0; /* đổi ảnh thì kết quả của lượt gọi cũ bị bỏ */
 
   /* ---- khóa nhân viên ---- */
-  const nho = {
-    doc: () => {
-      try {
-        return sessionStorage.getItem('knoi-khoa-nv') || '';
-      } catch {
-        return '';
-      }
-    },
-    ghi: (v) => {
-      try {
-        sessionStorage.setItem('knoi-khoa-nv', v);
-      } catch {
-        /* trình duyệt chặn lưu thì nhập lại sau khi tải trang */
-      }
-    },
-  };
   const baoKhoa = (sai, chu) => {
     $('o-khoa').classList.toggle('sai', sai);
     $('khoa-ghi').textContent = chu || 'Là giá trị KNOI_STAFF_KEY bạn đã đặt cho máy chủ.';
   };
-  $('khoa').value = nho.doc();
+  $('khoa').value = EKYC.khoa.doc();
   $('khoa').oninput = () => {
-    nho.ghi($('khoa').value.trim());
+    EKYC.khoa.ghi($('khoa').value);
     baoKhoa(false);
     ve();
   };
@@ -63,25 +43,15 @@
 
   /* ---- gọi máy chủ ---- */
   async function goi(duong, than) {
-    const khoa = $('khoa').value.trim();
-    if (/[^\x21-\x7e]/.test(khoa)) throw new Error('Khóa nhân viên chỉ gồm chữ không dấu, số và ký hiệu, không có khoảng trắng.');
-    let r;
     try {
-      r = await fetch('/api/ekyc/' + duong, than ? { method: 'POST', body: than, headers: { 'X-Staff-Key': khoa } } : {});
-    } catch {
-      throw new Error('Không gọi được máy chủ. Trên máy thì mở chay.bat rồi vào http://localhost:8000/kiem-giay-to.html.');
+      return await EKYC.goi(duong, than);
+    } catch (e) {
+      if (e.saiKhoa) {
+        baoKhoa(true, e.message + ' Xem lại KNOI_STAFF_KEY của máy chủ.');
+        $('khoa').focus();
+      }
+      throw e;
     }
-    const j = await r.json().catch(() => null);
-    if (r.ok && j) return j;
-    if (r.status === 401) {
-      baoKhoa(true, 'Khóa chưa đúng. Xem lại KNOI_STAFF_KEY của máy chủ.');
-      $('khoa').focus();
-      throw new Error('Khóa nhân viên chưa đúng.');
-    }
-    if (r.status === 413) throw new Error('Ảnh quá nặng, chọn ảnh nhẹ hơn.');
-    if (r.status === 504) throw new Error('VNPT trả lời quá lâu nên máy chủ đã dừng. Thử lại sau ít phút.');
-    if (r.status === 404 && !j?.detail?.length) throw new Error('Máy chủ này chưa có phần eKYC.');
-    throw new Error(typeof j?.detail === 'string' ? j.detail : `Máy chủ báo lỗi, mã ${r.status}.`);
   }
 
   async function hoiMayChu() {
@@ -97,29 +67,11 @@
 
   /* ---- ảnh ---- */
   async function chonAnh(o, tep) {
-    let hinh;
     try {
-      hinh = await createImageBitmap(tep, { imageOrientation: 'from-image' });
-    } catch {
-      khung[o].ghi.textContent = 'Không mở được tệp này. Chọn ảnh JPG hoặc PNG.';
-      return;
+      datAnh(o, await EKYC.mo(tep));
+    } catch (e) {
+      khung[o].ghi.textContent = e.message;
     }
-    const tl = Math.min(1, CANH_DAI / Math.max(hinh.width, hinh.height)),
-      c = el('canvas', { width: Math.round(hinh.width * tl), height: Math.round(hinh.height * tl) }),
-      g = c.getContext('2d');
-    g.fillStyle = '#fff';
-    g.fillRect(0, 0, c.width, c.height);
-    g.drawImage(hinh, 0, 0, c.width, c.height);
-    datAnh(o, c);
-  }
-  function xoay(o) {
-    const cu = anh[o],
-      c = el('canvas', { width: cu.height, height: cu.width }),
-      g = c.getContext('2d');
-    g.translate(0, c.height);
-    g.rotate(-Math.PI / 2);
-    g.drawImage(cu, 0, 0);
-    datAnh(o, c);
   }
   function datAnh(o, c) {
     lan++;
@@ -130,13 +82,11 @@
     for (const b of BUOC) if (b.can.includes(o) || kq[b.id]?.dang) delete kq[b.id];
     ve();
   }
-  const tep = (o) => new Promise((xong) => anh[o].toBlob((b) => xong(b), 'image/jpeg', 0.9));
-
   const khung = {};
   for (const o of Object.keys(O_ANH)) {
     const chon = el('input', { type: 'file', accept: 'image/*' }),
       hop = el('label', { className: 'kg-khung' }),
-      nut = el('button', { type: 'button', textContent: 'Xoay', onclick: () => xoay(o) }),
+      nut = el('button', { type: 'button', textContent: 'Xoay', onclick: () => datAnh(o, EKYC.xoay(anh[o])) }),
       ghi = el('small');
     chon.setAttribute('aria-label', 'Chọn ảnh ' + O_ANH[o].toLowerCase());
     nut.setAttribute('aria-label', `Xoay ảnh ${O_ANH[o].toLowerCase()} 90 độ`);
@@ -169,7 +119,7 @@
     ve();
     const gui = async (ten, o) => {
       const f = new FormData();
-      for (const [k, v] of Object.entries(o)) f.append(k, typeof v === 'string' && anh[v] ? await tep(v) : v, ...(anh[v] ? [v + '.jpg'] : []));
+      for (const [k, v] of Object.entries(o)) f.append(k, typeof v === 'string' && anh[v] ? await EKYC.tep(anh[v]) : v, ...(anh[v] ? [v + '.jpg'] : []));
       phan.push({ ten, tra: await goi(b.id, f) });
     };
     let moi;
@@ -180,12 +130,12 @@
       if (b.id === 'compare') await gui('', { front: 'front', face: 'face' });
       moi = { phan };
     } catch (e) {
-      moi = { phan, loi: e.message };
+      moi = { phan, loi: e.message, dung: e.dung };
     }
     if (luot !== lan) return false;
     kq[b.id] = moi;
     ve();
-    return !moi.loi || !/Khóa nhân viên|Không gọi được/.test(moi.loi);
+    return !moi.dung;
   }
   $('ca-bon').onclick = async () => {
     for (const b of BUOC) if (!thieu(b).length && !(await chay(b))) break; /* sai khóa hoặc mất máy chủ thì dừng */
@@ -200,7 +150,7 @@
   $('hien-so').onchange = () => ve();
 
   /* ---- vẽ ---- */
-  const cheSo = (v) => ($('hien-so').checked || v.length < 5 ? v : '•'.repeat(v.length - 3) + v.slice(-3));
+  const cheSo = (v) => ($('hien-so').checked ? v : EKYC.cheSo(v));
   function bangTruong(tra) {
     const than = el('tbody');
     for (const f of tra.fields) {

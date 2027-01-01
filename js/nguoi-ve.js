@@ -41,6 +41,16 @@ const NGUOI = (() => {
       <path d="M68 92l10 30M92 92l-10 30" stroke="#e8674a" stroke-width="2.600"/><rect x="69" y="116" width="22" height="24" rx="3" fill="#fff"/><path d="M80 133c-5-3-7-5.500-7-8 0-3.500 5-4.500 7-1.300 2-3.200 7-2.200 7 1.300 0 2.500-2 5-7 8z" fill="#e8674a"/>
       <path d="M34 140C32 116 40 92 52 74l12 8c-8 16-10 36-8 58z" fill="#8fd3b2"/><ellipse cx="57" cy="70" rx="9" ry="10" fill="${da}"/><rect x="50" y="44" width="10" height="30" rx="4" fill="#0b2f26" transform="rotate(-8 55 59)"/>`,
     ),
+    /* cán bộ an toàn thực phẩm: áo blouse, cầm bảng kiểm */
+    atp: khung(
+      160,
+      140,
+      `<path d="M54 60C48 26 62 12 80 12s32 14 26 48l-3 16H57z" fill="${toc}"/>
+      ${co(80, 68)}${vai(80, 86, 54, 54, '#fff')}<path d="M68 87l12 18 12-18-4-3q-8 7-16 0z" fill="#8cc6d6"/><path d="M80 105v35" stroke="#d3dfda" stroke-width="2"/>${dau(80, 48, 20, 23)}
+      <path d="M59 46C58 24 70 17 82 17c14 0 21 11 19 28-7-2-15-7-20-14-5 7-12 12-22 15z" fill="${toc}"/>
+      ${mat2(80, 51)}<g fill="none" stroke="#0e4a40" stroke-width="1.800"><circle cx="72" cy="51" r="6.500"/><circle cx="88" cy="51" r="6.500"/><path d="M78.500 50q1.500-1 3 0"/></g>${cuoi(80, 61)}${ma(80, 59)}
+      <g transform="rotate(6 116 104)"><rect x="96" y="80" width="40" height="52" rx="4" fill="#c78b5a"/><rect x="100" y="86" width="32" height="42" rx="2" fill="#fff"/><rect x="108" y="76" width="16" height="8" rx="3" fill="#6a4b41"/><path d="M104 96l3 3 5-6M104 107l3 3 5-6M104 118l3 3 5-6" fill="none" stroke="#2f9e78" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 97h12M116 108h12M116 119h9" stroke="#d9cdbb" stroke-width="2.400" stroke-linecap="round"/></g><ellipse cx="98" cy="122" rx="9" ry="8" fill="${da}"/>`,
+    ),
     /* người góp giơ tờ biên lai */
     tam: khung(
       140,

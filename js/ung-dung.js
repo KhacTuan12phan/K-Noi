@@ -89,6 +89,7 @@ const draw = () => {
   if (!same) dongMenu();
   now = k;
   veKhung(k);
+  donGiayTo();
   guide();
   moBanDo();
   if (k !== 'dang-nhap') catTin();
@@ -139,6 +140,8 @@ const datHan = (c, t) => {
   if (!c.ben) c.benOn = 0;
 };
 const A = {
+  ...A_GIAY_TO,
+  ...A_ATP,
   reset() {
     S = Object.assign(init(), { tk: S.tk });
     raQuyen();
@@ -289,7 +292,7 @@ const A = {
   },
   ok() {
     duyet(cur());
-    say('Đã duyệt gói cho ' + thuong(cur().n));
+    say(cur().choTien ? 'Đã duyệt, tiền quỹ chờ xác minh người nhận' : 'Đã duyệt gói cho ' + thuong(cur().n));
   },
   dan() {
     G[3][3]();
@@ -339,11 +342,6 @@ const A = {
   },
   ngam(d) {
     ngamXe(d.k, +d.v);
-  },
-  okxe(d) {
-    S.veh.find((v) => v.id === d.v).ok = 1;
-    log('eKYC', 'Tài xế xe ' + d.v, 'Khớp giấy tờ');
-    say('Đã nhận xe và xếp lại chuyến');
   },
   khop(d) {
     khop(+d.v);
@@ -488,6 +486,7 @@ const A = {
     say('Cảm ơn anh chị. Phòng Công tác xã hội sẽ gọi xác nhận');
   },
   ck(d) {
+    if (canXmTam()) return;
     S.pl[+d.v].ck = 1;
     say('Cảm ơn anh chị. Đang chờ bệnh viện xác nhận');
   },
@@ -513,6 +512,7 @@ const A = {
   },
   okcom(d) {
     const x = S.gc[+d.v];
+    if (!bepDu()) return;
     x.ok = 1;
     chiaChoBep(x.i, x.m, x.n);
     log('Lịch bếp', 'Bếp nhận nấu thêm', so(S.gc[+d.v].n) + ' suất', 1);

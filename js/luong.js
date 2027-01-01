@@ -13,7 +13,7 @@ const LUONG = {
     khong: 'Điểm ưu tiên, tên người góp',
     buoc: [
       ['Trả lời hỏi thăm', 'Bốn câu ngắn về tiền, xe và tinh thần. Người nhà trả lời giúp cũng được.'],
-      ['Gửi ảnh giấy tờ', 'Bảng kê viện phí, và giấy hộ nghèo hoặc cận nghèo nếu có.'],
+      ['Gửi ảnh giấy tờ', 'Bảng kê viện phí, giấy hộ nghèo hoặc cận nghèo nếu có, và căn cước của người đại diện.'],
       ['Chờ phòng gọi và xét', 'Có người thật gọi hỏi thêm, rồi báo kết quả.'],
       ['Nhận hỗ trợ', 'Phiếu cơm, vé xe, phần viện phí và người trò chuyện.'],
       ['Vào viện đúng hẹn', 'Tới viện thì báo một tiếng. Đợt sau bắt đầu lại từ bước 1.'],
@@ -45,7 +45,7 @@ const LUONG = {
     khong: 'Tên, ảnh, quê quán, ngày vào viện của người mình góp viện phí',
     buoc: [
       ['Xem ai đang thiếu', 'Chỉ có độ tuổi, vùng, bệnh và số tiền. Không có tên hay ảnh.'],
-      ['Nhận phần góp', 'Phần đã nhận được giữ lại, người khác không góp trùng.'],
+      ['Nhận phần góp', 'Phần đã nhận được giữ lại, người khác không góp trùng. Tổng từ 5 triệu thì xác minh trước.'],
       ['Chuyển tiền', 'Vào thẳng tài khoản bệnh viện, ghi mã góp ở nội dung.'],
       ['Chờ bệnh viện xác nhận', 'Kế toán khớp mã góp với số tiền nhận được.'],
       ['Nhận biên lai', 'Muốn thì nhắn người bệnh một câu, giấu tên cả hai bên.'],
@@ -66,7 +66,7 @@ const LUONG = {
     buoc: [
       ['Xem bữa đang thiếu', 'Thiếu bữa nào, ngày nào, bao nhiêu suất.'],
       ['Nhận nấu hoặc đổi ngày', 'Nhận bữa đang thiếu, hoặc trả lời khi phòng nhờ dời ngày.'],
-      ['Chờ phòng xác nhận', 'Phòng xem giấy an toàn thực phẩm rồi đưa vào lịch.'],
+      ['Chờ phòng xác nhận', 'Phòng xem căn cước người đại diện, cán bộ an toàn thực phẩm duyệt giấy của bếp, rồi bữa vào lịch.'],
       ['Nấu và phát cơm', 'Quét phiếu, mỗi phiếu nhận một lần mỗi bữa.'],
       ['Báo xong bữa', 'Chốt số suất đã phát hôm nay.'],
     ],
@@ -81,13 +81,16 @@ const LUONG = {
     khong: 'Tên bệnh, hoàn cảnh, viện phí của khách',
     buoc: [
       ['Xem tuyến thiếu xe', 'Tuyến nào, ngày nào, còn bao nhiêu người chưa có chỗ.'],
-      ['Đăng ký xe', 'Nhận một tuyến, ghi loại xe.'],
+      ['Đăng ký xe', 'Nhận một tuyến, gửi ảnh bằng lái và căn cước.'],
       ['Chờ phòng xác nhận', 'Phòng xem giấy tờ xe, rồi xếp khách vào xe.'],
       ['Đón khách', 'Tới từng điểm đón, ai lên xe thì chạm để đánh dấu.'],
       ['Tới viện, báo xong', 'Phòng Công tác xã hội biết khách đã tới nơi.'],
     ],
   },
 };
+
+/* Cán bộ an toàn thực phẩm của bệnh viện: không phải một trong năm vai, chỉ duyệt giấy của bếp, xem an-toan-thuc-pham.js */
+LUONG.atp = { ten: 'Cán bộ an toàn thực phẩm', o: 'an-toan', gioi: 'Xem giấy an toàn thực phẩm của bếp, duyệt hoặc trả lại kèm lý do.', buoc: [] };
 
 /* góp suất cơm khác góp viện phí ở bước đầu và bước cuối; góp xe nhà thì đi đúng năm bước của Xe 0đ */
 LUONG.tam.theo = {
@@ -108,7 +111,7 @@ const xeToi = () => {
 const xeNha = () => S.veh.filter((v) => v.nha && !v.huy).reverse();
 const buocXe = (id) => {
   const v = ghepXe().xe.find((x) => x.id === id);
-  return !v.ok || !v.p.length ? 2 : S.toi[v.id] ? 5 : v.p.every((k) => S.picked[k.id] || S.tre[k.id]) ? 4 : 3;
+  return !v.ok ? (gtCon(hoSo(id)) ? 2 : 1) : !v.p.length ? 2 : S.toi[v.id] ? 5 : v.p.every((k) => S.picked[k.id] || S.tre[k.id]) ? 4 : 3;
 };
 /* đang nói tới cách góp nào: ở mục đã góp mà chưa góp cách đang chọn thì lấy cách đã góp */
 const loaiGop = () => {
@@ -122,7 +125,7 @@ const BUOC = {
     if (S.ttab === 'thieu') return 0;
     if (k === 'xe') return xeNha().length ? buocXe(xeNha()[0].id) : 0;
     const p = daNhan(S.pl).filter((x) => !!x.com === (k === 'com')).pop();
-    return !p ? 0 : p.ok ? 5 : p.ck ? 3 : 2;
+    return !p ? 0 : p.ok ? 5 : p.ck ? 3 : canXmTam() ? 1 : 2;
   },
   bep: () => (S.btab === 'thieu' ? 0 : S.btab === 'phat' ? (S.xongBua ? 5 : 3) : S.moves.some((m) => m.st === 'cho' && CA[m.i][0] === 0) ? 1 : daNhan(S.gc).some((x) => !x.ok) ? 2 : 3),
   xe: () => (S.xtab === 'thieu' ? 0 : buocXe(xeToi().id)),
@@ -144,6 +147,9 @@ const CHAM = [
   ['Bếp không đổi ngày được', 'Nhân viên, bếp', 'Bữa đó hiện lại ở mục đang thiếu để bếp khác nhận.', 1],
   ['Khách chưa tới điểm đón', 'Xe, nhân viên, người bệnh', 'Bác tài bấm chưa tới, nhân viên gọi cho gia đình. Bác tài không phải tự tìm.', 1],
   ['Giấy tờ mờ hoặc nhầm', 'Người bệnh, nhân viên', 'Người bệnh quay lại bước 2. Nhà hảo tâm chưa thấy ca này.', 1],
+  ['Người nhà chưa gửi được căn cước', 'Người bệnh, nhân viên', 'Cơm, xe và người trò chuyện vẫn duyệt ngay. Tiền quỹ chờ tới khi nhân viên xem giấy, qua ảnh hoặc trực tiếp ở viện.', 1],
+  ['Một người góp khoản lớn', 'Nhà hảo tâm, nhân viên', 'Tổng góp từ 5 triệu thì xác minh người góp, rồi mới hiện nội dung chuyển khoản. Người bệnh vẫn không biết tên.', 1],
+  ['Giấy an toàn thực phẩm hết hạn hoặc chưa rõ', 'Bếp, cán bộ an toàn thực phẩm', 'Cán bộ trả lại kèm lý do. Bếp không thuộc diện phải có giấy thì cán bộ tới xem bếp. Chưa duyệt thì bữa chưa vào lịch.', 1],
   ['Nhận góp mà 24 giờ chưa chuyển tiền', 'Nhà hảo tâm, nhân viên', 'Tự mở lại phần đó, báo cho người đã nhận.', 0],
   ['Người bệnh không tới viện', 'Tất cả', 'Không đóng ca. Nhân viên gọi trong ngày, chỗ xe và suất cơm chuyển cho người khác.', 0],
 ];

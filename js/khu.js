@@ -38,6 +38,8 @@ const KHU = {
       ['mang', 'Căn cứ xét hỗ trợ', 'mang', 'Căn cứ'],
     ],
   },
+  /* không thuộc năm vai: chuyên môn của bệnh viện, chỉ duyệt an toàn thực phẩm của bếp */
+  atp: { ten: 'An toàn thực phẩm', gon: 1, man: [['an-toan', 'Duyệt an toàn thực phẩm', 'so']] },
   duan: {
     ten: 'Về dự án',
     man: [

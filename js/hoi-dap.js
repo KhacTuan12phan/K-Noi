@@ -167,7 +167,7 @@ const HOI_DAP = {
     {
       id: 'that-mo-phong',
       h: 'Phần nào chạy thật?',
-      d: 'Dạ, phần chạy thật là chấm điểm ưu tiên, xếp lịch bếp, ghép xe, đối soát tiền góp và tra quyền lợi bảo hiểm y tế ạ. Phần còn mô phỏng là đọc ảnh giấy tờ, hiểu lời nói tự do và kiểm giấy tờ tài xế, đang chờ nối VNPT AI. Người và số tiền đều là dữ liệu mẫu ạ.',
+      d: 'Dạ, phần chạy thật là chấm điểm ưu tiên, xếp lịch bếp, ghép xe, đối soát tiền góp và tra quyền lợi bảo hiểm y tế ạ. Kiểm giấy tờ tài xế đã nối VNPT eKYC, nhân viên có khóa mới bấm được. Phần còn mô phỏng là đọc ảnh giấy tờ người bệnh và hiểu lời nói tự do, đang chờ nối VNPT AI. Người và số tiền đều là dữ liệu mẫu ạ.',
       di: ['#ai', 'Xem chi tiết'],
       tu: ['xài được chưa', 'xài được thật', 'dùng thật', 'hoạt động chưa', 'chạy chưa', 'công nghệ', 'demo', 'dữ liệu', 'thật không', 'chạy thật', 'mô phỏng', 'dữ liệu thật', 'dữ liệu mẫu', 'vnpt', 'smartbot', 'smartvoice', 'smartreader', 'công nghệ gì', 'dùng ai', 'simulated', 'what is real'],
     },

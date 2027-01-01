@@ -12,7 +12,7 @@ const chuyen = (v, goi) => {
     xong = L.every((k) => S.picked[k.id] || S.tre[k.id]);
   return `<p><b>${TUYEN[v.tuyen]}</b><br>${hoa(thuong(dm(truoc(v.h))))}</p>${
     !v.ok
-      ? '<p>Đang chờ phòng xem giấy tờ xe.</p>' + nutHuy('xe', v.id)
+      ? gtGui(v) + nutHuy('xe', v.id)
       : !L.length
         ? '<p>Phòng Công tác xã hội đang xếp khách. Xếp xong, danh sách đón hiện ở đây.</p>'
         : S.toi[v.id]
@@ -28,7 +28,7 @@ const theTuyen = (mine, nut) => {
     Object.entries(by)
       .map(
         ([t, k]) =>
-          `<div class="give"><b>${TUYEN[t]}</b><p>${hoa(thuong(dm(truoc(k[0].h))))}, ${k.reduce((s, x) => s + x.pp, 0)} người chưa có chỗ. Đón ở ${[...new Set(k.map((x) => x.don))].join(', ')}.</p>${mine.some((x) => !x.ok && x.tuyen === t) ? '<b>Anh chị đã đăng ký, phòng đang xem giấy tờ xe.</b>' : nut(t)}</div>`,
+          `<div class="give"><b>${TUYEN[t]}</b><p>${hoa(thuong(dm(truoc(k[0].h))))}, ${k.reduce((s, x) => s + x.pp, 0)} người chưa có chỗ. Đón ở ${[...new Set(k.map((x) => x.don))].join(', ')}.</p>${mine.some((x) => !x.ok && x.tuyen === t) ? '<b>Anh chị đã đăng ký tuyến này. Xem ở mục chuyến của mình.</b>' : nut(t)}</div>`,
       )
       .join('') || '<p><b>Tuyến nào cũng đủ xe rồi.</b></p>'
   );
@@ -44,7 +44,7 @@ const CACH_GOP = [
 const DANG_THIEU = {
   tien: () =>
     S.cases
-      .filter((c) => c.ok && c.share && left(c) > 0)
+      .filter((c) => c.ok && !c.choTien && c.share && left(c) > 0)
       .sort((a, b) => risk(b) - risk(a))
       .map((c) => {
         const l = Math.max(0, left(c) - c.hold);
@@ -84,7 +84,9 @@ const theGop = (p) => {
       ? `<p><b>Bệnh viện đã nhận tiền.</b> Biên lai BL-${1041 + p.so}.</p>${sau()}`
       : p.ck
         ? '<p>Đang chờ bệnh viện xác nhận đã nhận tiền.</p>' + nutHuy('tien', p.so)
-        : `<p>Chuyển vào tài khoản bệnh viện, nội dung ghi <b>${p.ma}</b>.</p><div class="opts"><button class="b p" data-a="ck" data-v="${p.so}">Tôi chuyển tiền rồi</button>${nutHuy('tien', p.so)}</div>`
+        : canXmTam()
+          ? '<p>Xác minh xong thì nội dung chuyển khoản hiện ở đây.</p>' + nutHuy('tien', p.so)
+          : `<p>Chuyển vào tài khoản bệnh viện, nội dung ghi <b>${p.ma}</b>.</p><div class="opts"><button class="b p" data-a="ck" data-v="${p.so}">Tôi chuyển tiền rồi</button>${nutHuy('tien', p.so)}</div>`
   }</div>`;
 };
 V['nha-hao-tam'] = () => {
@@ -96,7 +98,7 @@ V['nha-hao-tam'] = () => {
     S.ttab === 'thieu'
       ? `<div class="chon-gop" role="group" aria-label="Anh chị muốn góp gì?">${CACH_GOP.map(([k, t]) => `<button data-a="tab" data-k="tloai" data-v="${k}" aria-pressed="${S.tloai === k}">${ic(k)}<span>${t}</span></button>`).join('')}</div>${DANG_THIEU[S.tloai]()}`
       : n
-        ? X.map((x) => `<div class="give"><small>Xe nhà, ${thuong(x.t)}</small>${chuyen(xe.find((v) => v.id === x.id), 'anh chị')}</div>`).join('') + P.map(theGop).join('')
+        ? (canXmTam() ? `<div class="give"><b>Xác minh người góp</b><p>Anh chị đã nhận góp tổng ${fm(tongGop())}. Từ ${fm(NGUONG_GOP)} trở lên, phòng cần biết ai góp. Người bệnh vẫn không biết tên anh chị.</p>${gtGui(hoSo('tam'))}</div>` : '') + X.map((x) => `<div class="give"><small>Xe nhà, ${thuong(x.t)}</small>${chuyen(xe.find((v) => v.id === x.id), 'anh chị')}</div>`).join('') + P.map(theGop).join('')
         : '<p><b>Anh chị chưa góp khoản nào.</b></p><button class="b p" style="width:100%" data-a="tab" data-k="ttab" data-v="thieu">Xem đang thiếu gì</button>';
   return vaiDuo(
     'tam',
@@ -138,7 +140,7 @@ V['bep-0d'] = () => {
       m[D * 2 + B] = (m[D * 2 + B] || 0) + n;
     });
     b = `${w.length ? `<h2>Phòng nhờ đổi ngày</h2>${w.map((x) => `<div class="give"><p>Dời <b>${CA[x.i][3]} suất</b> từ ${GH[CA[x.i][2]]} ${thuong(TH[CA[x.i][1]])} sang <b>${GH[x.to[1]]} ${thuong(dm(at(x.to[0] + 1)))}</b>.</p><div class="row"><button class="b p" data-a="mv" data-v="${x.j}" data-k="ok">Đổi được</button><button class="b" data-a="mv" data-v="${x.j}" data-k="no">Không đổi được</button></div></div>`).join('')}` : ''}
-${G.length ? `<h2>Bữa nhận thêm</h2>${G.map((x) => `<div class="give"><b>${so(x.n)} suất, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}</b><p>${x.ok ? 'Phòng đã xác nhận.' : 'Đang chờ phòng xác nhận.'}</p>${x.ok ? '' : nutHuy('com', x.so)}</div>`).join('')}` : ''}
+${G.length ? `<h2>Bữa nhận thêm</h2>${G.map((x) => `<div class="give"><b>${so(x.n)} suất, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}</b><p>${x.ok ? 'Phòng đã xác nhận.' : 'Đang chờ phòng xác nhận.'}</p>${x.ok ? '' : nutHuy('com', x.so)}</div>`).join('')}${!daXM('bep') && bepDoi() ? `<h2>Người đại diện của bếp</h2>${gtGui(hoSo('bep'))}` : ''}${!atpCon() && bepDoi() ? `<h2>Giấy an toàn thực phẩm</h2>${gtGui(hoSo('atp'))}` : ''}` : ''}
 <h2>Lịch nấu 7 ngày tới</h2><ul class="mv">${Object.entries(m)
       .sort((a, b) => a[0] - b[0])
       .map(([k, n]) => `<li><span>${hoa(GH[k % 2])} ${thuong(dm(at(Math.floor(k / 2) + 1)))}</span><b>${so(n)} suất</b></li>`)

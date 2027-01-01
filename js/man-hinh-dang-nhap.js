@@ -18,6 +18,12 @@ const VAO = {
     loi: 'Dùng email bệnh viện cấp. Quản trị của bệnh viện mở tài khoản cho anh chị.',
     vi: 'Nhân viên không dùng tài khoản Google cá nhân, vì bên trong có hồ sơ người bệnh.',
   },
+  atp: {
+    o: 'thu',
+    mau: 'Chị Hà, Khoa Dinh dưỡng',
+    loi: 'Dùng email bệnh viện cấp.',
+    vi: 'Vai này chỉ thấy giấy an toàn thực phẩm của bếp, không thấy căn cước hay hồ sơ người bệnh.',
+  },
 };
 /* điều cần biết thêm khi đăng ký mới, chỉ dành cho bên đến giúp */
 const DK = {
@@ -51,7 +57,7 @@ const vaoVoi = (ten, cach, anh = '') => {
   go(KHU[S.tk.vai].man.some((m) => m[0] === veSau) ? veSau : LUONG[S.tk.vai].o);
 };
 /* năm gương mặt để chọn vai: cắt phần đầu từ đúng hình ở trang chủ, tên gọi ngắn cho vừa một hàng */
-const GUONG = { benh: ['Người bệnh', '46 2 124 124'], tam: ['Nhà hảo tâm', '24 7 74 74'], bep: ['Bếp 0đ', '16 0 80 80'], xe: ['Xe 0đ', '26 2 86 86'], phong: ['Nhân viên CTXH', '36 6 88 88'] };
+const GUONG = { benh: ['Người bệnh', '46 2 124 124'], tam: ['Nhà hảo tâm', '24 7 74 74'], bep: ['Bếp 0đ', '16 0 80 80'], xe: ['Xe 0đ', '26 2 86 86'], phong: ['Nhân viên CTXH', '36 6 88 88'], atp: ['An toàn thực phẩm', '36 6 88 88'] };
 /* ba mảng, cùng tên và cùng thứ tự với khu ba bên ở trang chủ: người nối đứng giữa */
 const MANG = [
   ['can', 'Bên cần giúp', ['benh']],
@@ -103,11 +109,11 @@ V['dang-nhap'] = () => {
     b = `${chon}${DK[k] ? `<div class="hai-the" role="group" aria-label="Đăng nhập hoặc đăng ký"><button data-a="dnmoi" data-v="0" aria-pressed="${!moi}">Đăng nhập</button><button data-a="dnmoi" data-v="1" aria-pressed="${!!moi}">Đăng ký mới</button></div>` : ''}
  ${moi ? `<p class="sau-dk">${DK[k].sau}</p>${DK[k].o.map(([x, n, g]) => oNhap(x, n, g, 'text', x === 'suc' ? 'inputmode="numeric"' : '')).join('')}` : ''}${oNhap(v.o, o.nhan, o.go, o.loai, 'autocomplete="off"')}
  <button class="b p" data-a="${moi ? 'dangky' : 'nhanma'}" ${d.dang ? 'disabled' : ''}>${d.dang ? 'Đang gửi mã' : (moi ? 'Gửi đăng ký' : 'Nhận mã đăng nhập') + ten}</button>${v.vi ? `<p class="vi-sao">${v.vi}</p>` : ''}${nhanh}${thu}
- ${DK[k] ? '' : `<p class="doi-the">${k === 'phong' ? 'Chưa có tài khoản? Hỏi quản trị của bệnh viện.' : 'Số chưa có ở bệnh viện? Hỏi phòng Công tác xã hội.'}</p>`}`;
+ ${DK[k] ? '' : `<p class="doi-the">${k === 'phong' ? 'Chưa có tài khoản? Hỏi quản trị của bệnh viện.<br><a href="#vao-atp">Cán bộ an toàn thực phẩm vào ở đây</a>' : k === 'atp' ? 'Chưa có tài khoản? Hỏi quản trị của bệnh viện.' : 'Số chưa có ở bệnh viện? Hỏi phòng Công tác xã hội.'}</p>`}`;
   }
   const doi = vaiVe !== k;
   vaiVe = k;
-  return `<div class="vao ${k} ${doi ? 'moi-doi' : ''}"><div class="vao-hinh"><a class="vao-logo" href="#trang-chu" aria-label="K-Nối, về trang đầu">${LOGO}</a><p class="vao-mang">${MANG.find((m) => m[2].includes(k))[1]}</p><p class="vao-ten">${LUONG[k].ten}</p><p class="vao-gioi">${LUONG[k].gioi}</p>${LA_NEN}${NGUOI[k]}</div>${NN.nut()}
+  return `<div class="vao ${k} ${k === 'atp' ? 'phong' : ''} ${doi ? 'moi-doi' : ''}"><div class="vao-hinh"><a class="vao-logo" href="#trang-chu" aria-label="K-Nối, về trang đầu">${LOGO}</a><p class="vao-mang">${MANG.find((m) => m[2].includes(k))?.[1] || 'Chuyên môn của bệnh viện'}</p><p class="vao-ten">${LUONG[k].ten}</p><p class="vao-gioi">${LUONG[k].gioi}</p>${LA_NEN}${NGUOI[k]}</div>${NN.nut()}
  <section class="the-vao" aria-live="polite"><h1>${dau[0]}</h1>${dau[1] ? `<p class="vao-phu">${dau[1]}</p>` : ''}
  ${b}
  <p class="dieu-khoan">Bằng cách tiếp tục, bạn đồng ý với <a href="#rieng-tu">Điều khoản và Quyền riêng tư</a> của K-Nối.<br>${that('sdt') ? 'Số điện thoại chỉ dùng để gửi mã đăng nhập.' : that('google') ? 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, đóng thẻ là mất. Mã qua điện thoại còn là mẫu, xin đừng điền số thật.' : 'Đây là bản chạy thử, xin đừng điền thông tin thật.'}</p><a class="ve-dau" href="#trang-chu">Về trang đầu</a></section></div>`;
@@ -262,15 +268,17 @@ const AI_THAY = [
   ['bep', ['Mã phiếu', 'Số suất', 'Loại món'], ['Tên bệnh', 'Hoàn cảnh', 'Viện phí']],
   ['xe', ['Tên gọi', 'Điểm đón', 'Loại ghế'], ['Tên bệnh', 'Hoàn cảnh', 'Viện phí']],
   ['benh', ['Phiếu cơm, vé xe của mình', 'Phần viện phí đã lo'], ['Ai đã góp tiền', 'Điểm ưu tiên']],
-  ['phong', ['Hồ sơ để xét hỗ trợ'], ['Tài khoản ngân hàng của người góp']],
+  ['phong', ['Hồ sơ để xét hỗ trợ', 'Căn cước gửi để xác minh'], ['Tài khoản ngân hàng của người góp']],
+  ['atp', ['Giấy an toàn thực phẩm của bếp'], ['Căn cước người đại diện', 'Hồ sơ người bệnh']],
 ];
 const dsNhan = (c, L) => `<ul class="nhan-ds ${c}">${L.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 V['rieng-tu'] = () =>
   H('Điều khoản và quyền riêng tư', 'Bản nháp cho bản chạy thử. Trước khi dùng với người thật, bệnh viện và người có chuyên môn pháp lý cần duyệt.') +
   `<div class="rt">
 <section class="rt-lay"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><div><div><h3>Có lấy</h3>${dsNhan('co', ['Tên', 'Email', 'Ảnh đại diện', 'Hoặc số điện thoại'])}</div><div><h3>Không lấy</h3>${dsNhan('khong', ['Mật khẩu', 'Danh bạ', 'Thư và tệp', 'Quyền đăng bài'])}</div></div></section>
-<section class="rt-thay"><h2>Ai thấy thông tin của ai</h2><div class="rt-dau" aria-hidden="true"><span></span><span>Thấy</span><span>Không thấy</span></div>${AI_THAY.map(([k, co, khong]) => `<article class="${k}"><h3><i>${matVai(k)}</i>${LUONG[k].ten}</h3><div><b>Thấy</b>${dsNhan('co', co)}</div><div><b>Không thấy</b>${dsNhan('khong', khong)}</div></article>`).join('')}<p>Nhà hảo tâm lấy xe nhà đi đón thì thấy như bác tài, và <b>không được xếp chở người mình đã góp viện phí</b>.</p></section>
+<section class="rt-thay"><h2>Ai thấy thông tin của ai</h2><div class="rt-dau" aria-hidden="true"><span></span><span>Thấy</span><span>Không thấy</span></div>${AI_THAY.map(([k, co, khong]) => `<article class="${k === 'atp' ? 'phong' : k}"><h3><i>${matVai(k)}</i>${LUONG[k].ten}</h3><div><b>Thấy</b>${dsNhan('co', co)}</div><div><b>Không thấy</b>${dsNhan('khong', khong)}</div></article>`).join('')}<p>Nhà hảo tâm lấy xe nhà đi đón thì thấy như bác tài, và <b>không được xếp chở người mình đã góp viện phí</b>.</p></section>
 <section class="rt-o hong"><h2>Người bệnh tự quyết định</h2><p><b>Tắt lúc nào cũng được</b> việc kể hoàn cảnh cho nhà hảo tâm. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p></section>
 <section class="rt-o vang"><h2>Tiền góp</h2><p>Vào thẳng <b>tài khoản bệnh viện hoặc quỹ hợp pháp</b>. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p></section>
-<section class="rt-o troi"><h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác chỉ nằm trong thẻ trình duyệt này.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, không gửi về máy chủ của K-Nối.'} <b>Đóng thẻ là mất.</b> Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>
+<section class="rt-o troi"><h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác chỉ nằm trong thẻ trình duyệt này.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, không gửi về máy chủ của K-Nối. Riêng ảnh giấy tờ để xác minh thì xem mục bên.'} <b>Đóng thẻ là mất.</b> Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>
+<section class="rt-o vang"><h2>Giấy tờ để xác minh</h2><p>Ảnh căn cước, chân dung (kèm bằng lái nếu là tài xế) nằm trong thẻ trình duyệt này. Khi nhân viên bấm kiểm, ảnh đi qua máy chủ của K-Nối tới VNPT để đọc và so khuôn mặt. <b>K-Nối không lưu ảnh.</b> VNPT giữ ảnh bao lâu là theo quy định của VNPT. Giấy an toàn thực phẩm của bếp không gửi VNPT, chỉ cán bộ an toàn thực phẩm xem. Không muốn gửi ảnh thì đưa giấy cho nhân viên xem trực tiếp.</p></section>
 <section class="rt-o xanh"><h2>Khung Hỗ trợ 24/7</h2><p>Câu bạn gõ <b>không lưu, không gửi đi đâu</b>, tải lại trang là hết. Dù vậy bạn đừng gửi tên hay giấy tờ bệnh ở đó.</p></section></div>`;

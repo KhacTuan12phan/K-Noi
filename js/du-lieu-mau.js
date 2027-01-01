@@ -95,6 +95,7 @@ const ca = (
   lyDo: '',
   moKhoa: '',
   den: '' /* giờ gia đình báo đã tới viện */,
+  choTien: 0 /* đã duyệt cơm, xe; tiền quỹ chờ xác minh người nhận */,
   dong: '' /* giờ nhân viên đóng ca */,
   ...x,
 });
@@ -113,6 +114,7 @@ const init = () => ({
   xeXem: '',
   xongBua: 0,
   gc: [] /* bữa bếp nhận nấu thêm */,
+  xm: {} /* hồ sơ xác minh của người bệnh, nhà hảo tâm, bếp; xem xac-minh.js */,
   nut: '',
   xet: '',
   q: 0,

@@ -103,7 +103,7 @@ V.ca = () => {
         ? ['Giới thiệu người đồng bệnh', 'Người từng điều trị cùng bệnh, đã được phòng hướng dẫn cách trò chuyện.']
         : ['Hỏi thăm mỗi tuần', 'Trợ lý nhắn 4 câu ngắn, thấy điều đáng lo thì báo phòng.'];
   const tick = (k, t, big, p, dis) =>
-    `<div class="pk ${c.want[k] ? '' : 'off'}"><h3>${ic(k)}${t}</h3><div class="big">${big}</div><p>${p}</p>${c.ok ? (c.want[k] ? '<span class="dd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Đã duyệt</span>' : '') : `<label><input type="checkbox" id="w-${k}" data-w="${k}" ${c.want[k] ? 'checked' : ''} ${dis ? 'disabled' : ''}>Đưa vào gói</label>`}</div>`;
+    `<div class="pk ${c.want[k] ? '' : 'off'}"><h3>${ic(k)}${t}</h3><div class="big">${big}</div><p>${p}</p>${c.ok ? (c.want[k] && !(k === 'tien' && c.choTien) ? '<span class="dd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Đã duyệt</span>' : '') : `<label><input type="checkbox" id="w-${k}" data-w="${k}" ${c.want[k] ? 'checked' : ''} ${dis ? 'disabled' : ''}>Đưa vào gói</label>`}</div>`;
   const tr = ghepXe(),
     myx = tr.xe.find((v) => v.p.some((p) => p.id === c.id)),
     vx = S.veh.find((v) => v.ok && v.tuyen === c.tuyen && v.h === c.h);
@@ -113,6 +113,8 @@ V.ca = () => {
       ? `<div class="warn"><b>Giấy hết hạn trước ngày vào viện</b><p>Giấy ghi hiệu lực đến ${E(c.hl)}, ngày vào viện là ${dm(hen(c.h))}. ${c.boHan ? 'Đã chọn xét gói mà không tính quyền lợi theo giấy này.' : 'Anh chị có thể xin giấy mới, sửa lại ngày nếu máy đọc sai, hoặc xét gói mà không tính quyền lợi theo giấy này.'}</p>${c.ok || c.boHan ? '' : '<button class="b" data-a="bohan">Xét gói, không tính quyền lợi này</button>'}</div>`
       : '';
   const duDuyet = c.docs && c.chk && !c.flag && !chan && !goiDang(c.id);
+  const idXM = 'benh:' + c.id,
+    XAC = !c.want.tien ? '' : ` <section><h2>Người nhận hỗ trợ</h2>${daXM(idXM) ? xmGhi(idXM) : gtPhong(hoSo(idXM))}</section>`;
   const GIAY = ` <section><div class="row sp"><h2>Giấy tờ</h2>${c.docs || !c.gui ? '' : `<button class="b p" data-a="doc">Đọc 2 giấy tờ</button>`}</div>${
       c.docs
         ? `<table class="doc"><thead><tr><th>Trường</th><th>Máy đọc được</th><th style="text-align:right">Độ chắc chắn</th></tr></thead><tbody>${[
@@ -140,20 +142,20 @@ V.ca = () => {
    .map((k) => `<div><i class="${k[0]}"></i>${k[1]}<b>${fm(k[2])}</b></div>`)
    .join('')}</div></section>
 `,
-    GOI = ` <section><div class="row sp"><h2>Gói hỗ trợ</h2><a href="#mang">Xem căn cứ</a></div><div class="pks">${tick('tien', 'Viện phí', c.ok ? fm(c.fund) + ' từ quỹ' : fm(quyCho(c)) + ' từ quỹ', l ? `Còn thiếu ${fm(l)}. ${c.share ? 'Sẽ mời nhà hảo tâm góp, có giấu tên' : 'Người bệnh chưa cho kể hoàn cảnh với nhà hảo tâm'}.` : 'Đã đủ, không cần mời thêm.')}
+    GOI = ` <section><div class="row sp"><h2>Gói hỗ trợ</h2><a href="#mang">Xem căn cứ</a></div><div class="pks">${tick('tien', 'Viện phí', c.choTien ? 'Chờ xác minh' : c.ok ? fm(c.fund) + ' từ quỹ' : fm(quyCho(c)) + ' từ quỹ', c.choTien ? 'Xác minh người nhận xong thì chi quỹ, rồi mới mời nhà hảo tâm.' : l ? `Còn thiếu ${fm(l)}. ${c.share ? 'Sẽ mời nhà hảo tâm góp, có giấu tên' : 'Người bệnh chưa cho kể hoàn cảnh với nhà hảo tâm'}.` : 'Đã đủ, không cần mời thêm.')}
  ${tick('com', 'Bếp 0đ', suat(c) + ' suất, món ' + c.diet, `${bepCho(c).t}, ${c.pp} người ăn trưa và chiều trong ${c.days} ngày. Món ăn theo chỉ định của khoa.`)}
  ${tick('xe', 'Chuyến xe 0đ', c.km < 50 ? 'Không cần xe' : c.di < 1 ? 'Đã có người đưa' : myx ? myx.t + ', ' + pickup(c.km) : vx ? 'Còn chỗ trên xe ' + thuong(vx.t).replace('xe ', '') : 'Chưa có xe', c.km < 50 ? 'Nhà gần viện.' : (vx ? `Đón ở ${c.don}, ${thuong(dm(truoc(c.h)))}, tới viện lúc 17:00. Có sẵn phiếu cơm chiều.` : `${TUYEN[c.tuyen]} chưa có xe ${thuong(dm(truoc(c.h)))}. Đang gọi nhà xe.`) + (c.nga ? ' Cần ghế ngả.' : ''))}
  ${tick('tam', 'Người trò chuyện', tam[0], tam[1])}</div>
  ${c.ok ? tay2('thu', 'Lời nhắn đã gửi kèm', c.note || loiThu(c)) : `<label class="viet-kem"><span>Lời nhắn gửi kèm. Đây là câu gợi ý, anh chị sửa lại theo ý mình.</span><textarea class="viet" id="note" rows="2">${E(c.note || loiThu(c))}</textarea></label>`}
  ${c.ok || duDuyet ? '' : truocDuyet(c, chan)}
- <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${duDuyet ? '' : 'disabled'}>Duyệt gói cho ${thuong(c.n)}</button><small>${duDuyet ? 'Máy chỉ gợi ý, anh chị là người quyết định.' : 'Xong các việc ở trên thì nút này mở.'}</small>`}</div></section>`;
+ <div class="row" style="margin-top:16px">${c.ok ? `<b>Gói đã duyệt.</b><a href="#${left(c) ? 'vien-phi' : 'bao-cao'}">${left(c) ? 'Theo dõi phần còn thiếu' : 'Xem báo cáo'}</a>` : `<button class="b p" data-a="ok" ${duDuyet ? '' : 'disabled'}>Duyệt gói cho ${thuong(c.n)}</button><small>${duDuyet ? (c.want.tien && !daXM(idXM) ? 'Chưa xác minh người nhận nên tiền quỹ sẽ chờ. Các phần khác duyệt ngay.' : 'Máy chỉ gợi ý, anh chị là người quyết định.') : 'Xong các việc ở trên thì nút này mở.'}</small>`}</div></section>`;
   const DONG = ` <section><h2>Kết thúc ca</h2>${c.dong ? `<p><b>Đã đóng ca lúc ${c.dong}.</b> ${hoa(thuong(c.n))} đã vào viện đúng hẹn.</p>` : `<div class="row"><button class="b p" data-a="dongca">Đã vào viện, đóng ca</button><small>${c.den ? `Gia đình báo đã tới viện lúc ${c.den}.` : `Bấm khi người bệnh đã vào viện. Hẹn ${thuong(dm(hen(c.h)))}.`}</small></div>`}</section>`;
   return (
     H('Người cần giúp', `${S.cases.length} người có hẹn vào viện trong 5 ngày tới. Ai có điểm ưu tiên hỗ trợ cao nhất thì xếp trên cùng để gọi trước.`) +
     theGoi() +
     `<div class="two"><div class="list" role="group" aria-label="Danh sách ca">${L.map((x) => {
       const k = risk(x);
-      return `<button data-a="sel" data-v="${x.id}" aria-pressed="${x === c}">${mat(MAT[x.id])}<span><b>${x.n}, ${x.age} tuổi</b><small>${x.que ? 'Quê ' + x.que : x.tinh}, hẹn ${thuong(dm(hen(x.h)))}</small><small>${x.dong ? 'Đã vào viện, đã đóng ca' : x.choAnh ? 'Chờ gia đình gửi lại ảnh' : !x.gui ? 'Chờ gia đình gửi giấy tờ' : x.flag ? 'Giấy tờ cần kiểm tra lại' : x.ok ? (left(x) ? 'Đã duyệt, còn thiếu ' + fm(left(x)) : 'Đã đủ hỗ trợ') : x.docs ? 'Chờ duyệt gói' : 'Chưa đọc giấy tờ'}</small></span><strong class="${k >= 65 ? 'hi' : ''}">${k}</strong></button>`;
+      return `<button data-a="sel" data-v="${x.id}" aria-pressed="${x === c}">${mat(MAT[x.id])}<span><b>${x.n}, ${x.age} tuổi</b><small>${x.que ? 'Quê ' + x.que : x.tinh}, hẹn ${thuong(dm(hen(x.h)))}</small><small>${x.dong ? 'Đã vào viện, đã đóng ca' : x.choAnh ? 'Chờ gia đình gửi lại ảnh' : !x.gui ? 'Chờ gia đình gửi giấy tờ' : x.flag ? 'Giấy tờ cần kiểm tra lại' : x.choTien ? 'Đã duyệt, chờ xác minh người nhận' : x.ok ? (left(x) ? 'Đã duyệt, còn thiếu ' + fm(left(x)) : 'Đã đủ hỗ trợ') : x.docs ? 'Chờ duyệt gói' : 'Chưa đọc giấy tờ'}</small></span><strong class="${k >= 65 ? 'hi' : ''}">${k}</strong></button>`;
     }).join('')}</div>
  <div id="ct"><div class="hs ${dotCua(c) ? '' : 'mot'}">${mat(MAT[c.id])}<div><h2>${c.n}, ${c.age} tuổi</h2><p>${c.dx[0].toUpperCase() + c.dx.slice(1)}, ${c.dot}</p><dl><div><dt>Hẹn vào viện</dt><dd>${dm(hen(c.h))}</dd></div><div><dt>Đón ở</dt><dd>${c.que ? c.don : c.tinh}, ${c.km} km</dd></div>${c.que ? `<div><dt>Quê</dt><dd>${c.que}</dd></div>` : ''}<div><dt>Số người đi</dt><dd>${c.pp} người</dd></div><div><dt>Mã hồ sơ</dt><dd>${c.id}</dd></div>${c.canhNha ? `<div class="rong"><dt>Hoàn cảnh</dt><dd>${c.canhNha}</dd></div>` : ''}</dl></div>${dotCua(c) ? `<figure>${canh(c)}<figcaption>Đã xong ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt</figcaption></figure>` : ''}</div>
  ${c.noi.length ? `<figure class="noi-ra"><blockquote class="viet">${c.noi.map((x) => `<span>${E(x)}</span>`).join(' ')}</blockquote><figcaption>Lời của ${tenNha(c)}, ghi lại khi hỏi thăm</figcaption></figure>` : ''}
@@ -163,7 +165,7 @@ V.ca = () => {
  ${c.docs && c.flag ? `<div class="warn"><b>Giấy tờ cần kiểm tra lại</b><p>${c.flag} Nút duyệt đang tạm khóa. Anh chị gọi hỏi gia đình trước, có thể họ gửi nhầm ảnh.</p><label class="viet-kem"><span>Anh chị đã kiểm tra thế nào?</span><textarea id="lydo" rows="2">${E(c.lyDo)}</textarea></label><div class="row" style="margin-top:12px"><button class="b p" data-a="mokhoa">Đã kiểm tra, mở khóa</button><button class="b" data-a="xinanh">Xin gia đình gửi lại ảnh</button></div></div>` : ''}
  ${c.choAnh && !c.docs ? `<div class="note"><b>Đang chờ gia đình gửi lại ảnh.</b> Đã nhắn lúc ${c.choAnh}. ${c.gui ? 'Có ảnh mới thì bấm Đọc 2 giấy tờ.' : ''}</div>` : ''}
  ${c.moKhoa ? `<div class="note"><b>Đã mở khóa lúc ${c.moKhoa}.</b> Lý do: ${E(c.lyDo)}</div>` : ''}
-${c.ok ? GOI + DONG + GIAY : GIAY + GOI}</div></div>`
+${c.ok ? (c.choTien ? XAC + GOI : GOI + XAC) + DONG + GIAY : GIAY + XAC + GOI}</div></div>`
   );
 };
 
@@ -191,7 +193,8 @@ V.bep = () => {
     ) +
     `<div class="fig"><div><b class="${t ? 'hi' : ''}">${so(t)}</b><small>suất còn thiếu trong 7 ngày tới</small></div><div><b>${so(du(g))}</b><small>suất nấu dư</small></div><div><b>${so(CA.reduce((s, x) => s + x[3], 0))}</b><small>suất ba bếp nấu trong tuần</small></div></div>
  <div class="row" style="margin-bottom:20px">${S.moves.length ? `<button class="b" data-a="undoBep">Trở về lịch cũ</button><small>Theo lịch cũ, tuần này thiếu ${so(t0)} suất.${w ? ` Còn ${w} lời nhờ đang chờ bếp trả lời.` : ' Các bếp đã trả lời hết.'}</small>` : `<button class="b p" data-a="dan">Xếp lại lịch nấu</button><small>Tổng số suất giữ nguyên, chỉ nhờ bếp đổi ngày và bữa.</small>`}</div>
- ${S.gc.map((x, i) => (x.ok || x.huy ? '' : `<div class="note row sp" style="margin-bottom:16px"><span><b>Có bếp nhận nấu thêm:</b> ${so(x.n)} suất, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}. Giấy an toàn thực phẩm còn hạn.</span><button class="b p" data-a="okcom" data-v="${i}">Đưa vào lịch</button></div>`)).join('')}
+ ${bepDoi() ? (daXM('bep') ? '' : gtPhong(hoSo('bep'))) + atpDong() : ''}
+ ${S.gc.map((x, i) => (x.ok || x.huy ? '' : `<div class="note row sp" style="margin-bottom:16px"><span><b>Có bếp nhận nấu thêm:</b> ${so(x.n)} suất, ${GH[x.m]} ${thuong(dm(at(x.i + 1)))}. ${bepDu() ? '' : 'Xong phần ở trên thì đưa vào lịch.'}</span><button class="b p" data-a="okcom" data-v="${i}" ${bepDu() ? '' : 'disabled'}>Đưa vào lịch</button></div>`)).join('')}
  ${thieuCom()
    .map((x) => [x, comChoBep(x.i, x.m, 1)])
    .filter(([, n]) => n)
@@ -230,10 +233,7 @@ V.xe = () => {
     `<div class="fig"><div><b>${seat}/${all}</b><small>người đã có chỗ</small></div><div><b>${act.length ? Math.round((seat / act.reduce((s, v) => s + v.seat, 0)) * 100) + '%' : '0%'}</b><small>số ghế có người ngồi</small></div><div><b>${fm(veP)}</b><small>tiền xe người bệnh không phải trả (một chiều, tính 900đ mỗi km)</small></div></div>
  ${S.veh
    .filter((v) => !v.ok && !v.huy)
-   .map(
-     (v) =>
-       `<div class="note row sp"><span><b>${v.nha ? 'Có xe nhà đăng ký' : 'Có xe mới đăng ký'}:</b> ${v.nha ? `${v.t} của ${E(goiThuong(v.own))}` : v.t}, ${thuong(TUYEN[v.tuyen])}, ${thuong(dm(truoc(v.h)))}. ${v.nha ? 'Bằng lái khớp, đăng kiểm và bảo hiểm xe còn hạn.' : 'Giấy tờ tài xế khớp, đăng kiểm còn hạn.'}</span><button class="b p" data-a="okxe" data-v="${v.id}">Nhận xe này</button></div>`,
-   )
+   .map(gtPhong)
    .join('')}
  <div class="row" style="margin-bottom:18px">${S.ghep ? '<button class="b" data-a="unghep">Xếp lại từ đầu</button><small>Người có điểm ưu tiên cao được xếp trước, rồi mới tính số ghế và ghế ngả.</small>' : `<button class="b p" data-a="ghep">Xếp xe cho ${khach().length} gia đình</button><small>Đã có ${S.veh.filter((v) => v.ok).length} xe nhận chạy. Xếp xong sẽ thấy xe trên bản đồ và điểm danh được từng người.</small>`}</div>
  ${act.map(theXe).join('')}
@@ -260,7 +260,8 @@ V['vien-phi'] = () => {
       'Tiền góp vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp. Ở đây chỉ đối chiếu từng khoản.',
     ) +
     `<div class="fig"><div><b>${fm(S.quy)}</b><small>quỹ bệnh viện còn lại</small></div><div><b>${fm(S.cases.filter((c) => c.ok).reduce((t, c) => t + left(c), 0))}</b><small>còn thiếu ở các ca đã duyệt</small></div><div><b>${S.pl.filter((p) => !p.ok && !p.huy).length}</b><small>khoản chờ kế toán xác nhận</small></div></div>
- <section><h2>Đối chiếu từng khoản</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ${p.com ? `${so(p.com.n)} suất cơm ${GH[p.com.m]} ${thuong(dm(at(p.com.i + 1)))}` : p.id}, lúc ${p.t}<br><small>Nội dung chuyển khoản: ${p.ma}</small>${p.com ? '<br><small>Chỉ dùng cho suất ăn, không trộn với viện phí</small>' : ''}</span>${p.huy ? '<span><b>Người góp đã hủy</b></span>' : p.ok ? `<span><b>Đã khớp</b><br><small>Biên lai BL-${String(1041 + i)}</small></span>` : `<button class="b p" data-a="khop" data-v="${i}">Bệnh viện đã nhận tiền</button>`}</li>`).join('')}</ul>` : '<p>Chưa có khoản mới. Nhà hảo tâm góp thì khoản đó hiện ở đây để kế toán đối chiếu.</p>'}</section>`
+ ${canXmTam() ? gtPhong(hoSo('tam')) : daXM('tam') ? `<section><h2>Người góp</h2>${xmGhi('tam')}</section>` : ''}
+ <section><h2>Đối chiếu từng khoản</h2>${S.pl.length ? `<ul class="mv">${S.pl.map((p, i) => `<li><span><b>${fm(p.v)}</b> cho ${p.com ? `${so(p.com.n)} suất cơm ${GH[p.com.m]} ${thuong(dm(at(p.com.i + 1)))}` : p.id}, lúc ${p.t}<br><small>Nội dung chuyển khoản: ${p.ma}</small>${p.com ? '<br><small>Chỉ dùng cho suất ăn, không trộn với viện phí</small>' : ''}</span>${p.huy ? '<span><b>Người góp đã hủy</b></span>' : p.ok ? `<span><b>Đã khớp</b><br><small>Biên lai BL-${String(1041 + i)}</small></span>` : !p.ck && canXmTam() ? '<span><b>Chờ xác minh người góp</b></span>' : `<button class="b p" data-a="khop" data-v="${i}">Bệnh viện đã nhận tiền</button>`}</li>`).join('')}</ul>` : '<p>Chưa có khoản mới. Nhà hảo tâm góp thì khoản đó hiện ở đây để kế toán đối chiếu.</p>'}</section>`
   );
 };
 

@@ -5922,3 +5922,231 @@ header > .tieng + .vao-nut {
     z-index: 45;
   }
 }
+
+/* Xác minh danh tính, xem js/xac-minh.js */
+.gt-o {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px;
+  margin: 4px 0 14px;
+}
+.gt-o .mat {
+  grid-column: 1 / -1;
+  width: 50%;
+  justify-self: center;
+}
+.gt-o .atp {
+  grid-column: 1 / -1;
+}
+.gt-o .atp label {
+  aspect-ratio: 1.3;
+}
+.atp-kiem {
+  margin: 14px 0;
+  padding: 0;
+  border: 0;
+}
+.atp-kiem legend {
+  padding: 0;
+  font-weight: 600;
+}
+.atp-kiem .gt-dy {
+  margin: 10px 0;
+}
+.atp .gt-xem button {
+  flex-basis: 320px;
+}
+.atp .gt-xem img {
+  height: 220px;
+}
+.atp .viet-kem {
+  margin-top: 22px;
+}
+.atp .viet-kem textarea {
+  border: 1px solid #b9c5c0;
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 14px;
+}
+.atp .viet-kem + .row {
+  margin-top: 10px;
+}
+.gt-o label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.586;
+  border: 1.5px dashed #a9bbb3;
+  border-radius: 12px;
+  background: #f4f8f6;
+  overflow: hidden;
+  color: var(--leaf);
+  font-weight: 500;
+  cursor: pointer;
+}
+.gt-o .mat label {
+  aspect-ratio: 1;
+  border-radius: 50px 50px 12px 12px;
+}
+.gt-o label:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.gt-o input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.gt-o img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #e9efec;
+}
+.gt-o label + div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 6px;
+  padding-top: 4px;
+}
+.gt-o button {
+  min-height: 32px;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gt-dy {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0;
+  cursor: pointer;
+}
+.gt-dy input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+}
+.gt-ghi {
+  margin: 12px 0 14px;
+}
+.gt-phong > p {
+  max-width: none;
+}
+.gt-xem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+.gt-xem button {
+  flex: 0 1 148px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: zoom-in;
+}
+.gt-xem img {
+  display: block;
+  width: 100%;
+  height: 94px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: #e9dfda;
+  object-fit: contain;
+}
+.gt-khoa {
+  display: grid;
+  grid-template-columns: auto minmax(0, 260px) 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.gt-khoa small {
+  font-weight: 400;
+}
+.gt-khoa input {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b9c5c0;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+}
+.gt-khoa.sai input {
+  border-color: var(--red);
+}
+.gt-kq {
+  margin: 16px 0;
+}
+.gt-kq li {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 8px 0;
+  border-top: 1px solid #ecd9d0;
+}
+.gt-kq b {
+  font-weight: 500;
+}
+.gt-kq span,
+.gt-kq small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.gt-kq .tot span {
+  color: var(--leaf);
+}
+.gt-kq .xem span {
+  color: #8a5a00;
+  font-weight: 600;
+}
+.gt-kq .hong span {
+  color: var(--red);
+  font-weight: 600;
+}
+.doc.gt-bang td:last-child {
+  text-align: left;
+  white-space: normal;
+}
+.gt-bang td {
+  vertical-align: top;
+}
+.gt-to {
+  max-width: min(94vw, 1100px);
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  text-align: center;
+}
+.gt-to::backdrop {
+  background: #06302699;
+}
+.gt-to img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  margin: 0 auto 12px;
+}
+@media (max-width: 760px) {
+  .gt-khoa,
+  .gt-kq li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gt-xem button {
+    flex-basis: calc(50% - 6px);
+  }
+}

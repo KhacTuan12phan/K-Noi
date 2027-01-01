@@ -155,7 +155,11 @@ V['nguoi-benh'] = () => {
   const c = hanh(),
     q = Q()[S.q],
     v = ghepXe().xe.find((v) => v.p.some((p) => p.id === c.id));
+  const idXM = 'benh:' + c.id,
+    xmBenh = c.want.tien && !daXM(idXM);
   let b = '';
+  if (S.ptab === 'cccd')
+    b = `<h2>Căn cước của bà</h2>${xmBenh ? gtGui(hoSo(idXM)) : '<p><b>Phòng đã xác minh xong.</b> Ảnh đã được xóa.</p>'}<button class="b" style="width:100%;margin-top:8px" data-a="tab" data-k="ptab" data-v="hoi">Quay lại hỏi thăm</button>`;
   if (S.ptab === 'hoi')
     b =
       '<p class="ai-day">Đây là trợ lý tự động. Muốn nói chuyện với người thật, bà bấm Gặp chị Thu.</p>' +
@@ -167,6 +171,8 @@ V['nguoi-benh'] = () => {
               ? '' /* đang báo khẩn thì chưa nhắc chuyện giấy tờ */
               : !c.gui
               ? '<div class="viec"><b>Việc tiếp theo: gửi ảnh giấy tờ</b><p>Bảng kê viện phí và giấy hộ cận nghèo. An Tâm chụp giúp bà nha.</p><button class="b p" data-a="gui">Chụp và gửi 2 giấy tờ</button></div>'
+              : xmBenh && !choXM(idXM)
+                ? '<div class="viec"><b>Việc tiếp theo: gửi ảnh căn cước của bà</b><p>Phòng cần biết đúng người rồi mới chi tiền quỹ. Cơm và xe không phải chờ. Chưa có căn cước thì bà bấm Gặp chị Thu, tới viện phòng xem trực tiếp.</p><button class="b p" data-a="tab" data-k="ptab" data-v="cccd">Gửi ảnh căn cước</button></div>'
               : c.ok && !c.den
                 ? '<div class="viec"><b>Tới viện rồi thì bấm cho phòng biết</b><button class="b p" data-a="den">Hai bà cháu tới viện rồi</button></div>'
                 : ''
@@ -181,7 +187,7 @@ V['nguoi-benh'] = () => {
     b = c.ok
       ? `${c.want.com ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Ăn từ chiều ${thuong(dm(truoc(c.h)))}.</p><p class="ma">Mã phiếu<b>${c.mc}</b></p></div>` : ''}
   ${c.want.xe && c.km >= 50 && c.di >= 1 ? `<div class="t"><h3>${ic('xe')}Vé xe 0đ</h3><div class="big">${v ? pickup(c.km) + ', ' + c.don : 'Đang xếp chuyến'}</div><p>${dm(truoc(c.h))}, ${c.pp} chỗ. Tới viện khoảng 17:00.</p><p class="ma">Mã vé<b>${c.mx}</b></p></div>` : ''}
-  <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An Tâm vào viện đúng hẹn.' : 'Lần này nhà mình không phải đóng thêm.'}</p></div>
+  <div class="t tron"><h3>${ic('tien')}Viện phí</h3><div class="big">${c.choTien ? 'Chờ xác minh' : left(c) ? 'Còn thiếu ' + fm(left(c)) : 'Đã đủ'}</div><p>${c.choTien ? 'Phòng xem căn cước của bà xong thì chi phần quỹ. Bà cứ đưa An Tâm vào viện đúng hẹn.' : left(c) ? 'Phòng đang mời nhà hảo tâm góp tiếp. Bà cứ đưa An Tâm vào viện đúng hẹn.' : 'Lần này nhà mình không phải đóng thêm.'}</p></div>
   ${c.want.tam ? `<div class="t tron"><h3>${ic('tam')}Người trò chuyện</h3><div class="big">${c.dis >= 7 ? 'Tham vấn viên sẽ gọi' : c.dis >= 4 ? 'Người đồng bệnh' : 'Hỏi thăm mỗi tuần'}</div><p>Lúc nào không muốn nữa, bà cứ nói.</p></div>` : ''}`
       : '<p><b>Chưa có phiếu.</b></p><p>Phòng Công tác xã hội duyệt xong thì phiếu cơm và vé xe hiện ở đây.</p><button class="b p" style="width:100%" data-a="tab" data-k="ptab" data-v="hoi">Trả lời hỏi thăm</button>';
   if (S.ptab === 'ben') {

@@ -151,7 +151,7 @@ flowchart LR
 | Đọc to câu hỏi (VNPT SmartVoice) | Đã viết phần gọi ở `api/doc-to.js`, chờ khóa. Chưa có khóa thì phát tệp đọc sẵn | Không cần |
 | Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
 | Đọc giấy tờ (VNPT SmartReader) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
-| Kiểm giấy tờ tài xế (VNPT eKYC) | Mô phỏng ở khu nhân viên. Có trang thử riêng `kiem-giay-to.html` gọi được VNPT | Chạy thật với CCCD. Bằng lái chưa chạy được, đang thử xoay ảnh. Chưa có khóa thì mô phỏng |
+| Xác minh danh tính (VNPT eKYC) | Chạy thật khi máy chủ có khóa và nhân viên nhập khóa | Chạy thật với CCCD. Bằng lái chưa chạy được, đang thử xoay ảnh. Chưa có khóa thì mô phỏng |
 | Hội thoại (VNPT SmartBot) | Mô phỏng | Chưa làm |
 
 Trang web hiện chưa gọi máy chủ Python. Hai phần chạy độc lập và dùng chung dữ liệu mẫu.
@@ -281,6 +281,27 @@ Dùng để kiểm giấy tờ tài xế Xe 0đ trên máy chủ Python. Xe chư
 - Số API theo mục lục file Excel của VNPT. Bốn endpoint thử riêng nằm ở mục **VNPT eKYC** trong `/docs`, không lưu gì.
 - Thử bằng giao diện: mở http://localhost:8000/kiem-giay-to.html. Chọn ảnh một lần, chạy từng bước hoặc cả bốn.
 
+### Trên web, ai cần xác minh và khi nào
+
+Xác minh đặt đúng chỗ tiền và trách nhiệm đi qua, không bắt mọi người làm như nhau.
+
+| Ai | Khi nào | Nếu chưa xác minh | Gửi gì |
+|---|---|---|---|
+| Người bệnh, hoặc người nhà đại diện | Trước khi chi tiền quỹ | Cơm, xe, người trò chuyện vẫn duyệt ngay. Tiền quỹ và lời mời nhà hảo tâm phải chờ | Căn cước, chân dung |
+| Nhà hảo tâm | Tổng góp từ 5 triệu đồng | Phần góp được giữ, chưa hiện nội dung chuyển khoản. Người bệnh không biết tên | Căn cước, chân dung |
+| Bếp 0đ | Một lần, trước bữa nhận nấu thêm đầu tiên | Bữa chưa vào lịch | Căn cước người đại diện, chân dung. Giấy an toàn thực phẩm duyệt riêng, xem dưới |
+| Người lái xe | Trước khi chở khách | Chưa được xếp khách | Bằng lái, căn cước, chân dung |
+
+- **Giấy an toàn thực phẩm** do cán bộ an toàn thực phẩm của bệnh viện duyệt, đăng nhập riêng ở `#vao-atp`, vì việc này cần chuyên môn và VNPT eKYC không đọc loại giấy này. Cán bộ kiểm từng mục, ghi ngày hết hạn, duyệt hoặc trả lại kèm lý do. Nhân viên công tác xã hội không duyệt thay được.
+- Bếp ăn tập thể không đăng ký kinh doanh thực phẩm có thể không thuộc diện phải có giấy chứng nhận ([khoản 1 Điều 12 Nghị định 15/2018/NĐ-CP](https://luatvietnam.vn/linh-vuc-khac/dieu-kien-an-toan-thuc-pham-doi-voi-bep-an-tap-the-883-96949-article.html)), nhưng vẫn phải đủ điều kiện an toàn. Bếp như vậy thì cán bộ tới xem bếp rồi ghi lại.
+- Danh mục kiểm trong `js/an-toan-thuc-pham.js` là bản nháp, cần Khoa Dinh dưỡng duyệt.
+- Mức 5 triệu là giả định (`NGUONG_GOP` trong `js/xac-minh.js`), bệnh viện quyết định khi dùng thật.
+- Nhân viên công tác xã hội nhập khóa do K-Nối cấp, bấm **Kiểm bằng VNPT eKYC**, xem bản gốc rồi mới bấm xác minh. Ai không gửi ảnh được thì nhân viên bấm **Đã xem bản gốc trực tiếp**.
+- Ảnh và kết quả đọc chỉ nằm trong bộ nhớ của thẻ đang mở: tải lại trang là mất, xác minh xong là xóa.
+- Như các phần khác của bản web, các vai phải dùng **cùng một thẻ trình duyệt** (đăng xuất vai này, đăng nhập vai kia). Hai máy khác nhau chưa thấy ảnh của nhau, vì chưa có nơi lưu chung.
+- Không muốn dùng giấy tờ thật thì bấm **Dùng giấy tờ mẫu để xem thử**, không cần khóa.
+- Chưa có: phát hiện một căn cước dùng cho nhiều hồ sơ. Việc này cần nơi lưu chung giữa các máy.
+
 ### Đưa lên Vercel
 
 Web vẫn là trang tĩnh. Vercel chỉ chạy thêm một hàm Python, `api/ekyc.py`, gồm đúng bốn API trên và dùng chung mã với `server/knoi`. Các chức năng nhân viên khác không lên mạng.
@@ -331,6 +352,9 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/doc-long.js             Câu hỏi mở về tinh thần: tạm xếp mức nặng lòng từ lời kể, kèm căn cứ
   js/hoi-dap.js, js/ho-tro.js  Khung Hỗ trợ 24/7: câu hỏi, lời đáp, luật chặn và giao diện
   js/cau-hinh.js             Mã công khai cho đăng nhập Google và SMS
+  js/an-toan-thuc-pham.js    Cán bộ an toàn thực phẩm duyệt giấy của bếp
+  js/xac-minh.js             Xác minh người bệnh, nhà hảo tâm, bếp, người lái: gửi ảnh và kiểm
+  js/goi-ekyc.js             Gọi máy chủ kiểm giấy tờ, thu nhỏ và xoay ảnh
   js/giong-doc.js            Nút đọc to: SmartVoice, tệp đọc sẵn, rồi giọng trên máy
   api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
   api/ekyc.py                Hàm trên Vercel gọi VNPT eKYC, cấu hình ở vercel.json và requirements.txt

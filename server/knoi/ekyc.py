@@ -194,7 +194,7 @@ class SimulatedEkyc:
     def check(self, kind: str, front: bytes, back: bytes, face: bytes | None = None) -> DriverCheck:
         rows = [
             DocumentField("so_giay_to", "000000000000", 0.98),
-            DocumentField("ho_ten", "TÀI XẾ MẪU", 0.97),
+            DocumentField("ho_ten", "NGUYỄN VĂN MẪU", 0.97),
             DocumentField("ngay_sinh", "01/01/1980", 0.96),
             DocumentField("ngay_cap", "01/01/2022", 0.71),
             DocumentField("noi_cap", "Nơi cấp mẫu", 0.95),

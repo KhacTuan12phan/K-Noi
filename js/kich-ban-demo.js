@@ -12,8 +12,16 @@ const loiThu = (c) =>
   c.age < 18
     ? `Dạ ${c.nha || 'mẹ'} ${thuong(c.n)} ơi, ${tuXung(c.xung || 'chị')} là Thu ở phòng Công tác xã hội. ${hoa(c.xung || 'chị')} cứ đưa cháu vào viện đúng hẹn nha, mấy việc còn lại phòng lo cùng ${c.xung || 'chị'}.`
     : `Dạ ${thuong(c.n)} ơi, ${tuXung(c.goi)} là Thu ở phòng Công tác xã hội. ${hoa(c.goi)} cứ vào viện đúng hẹn nha, mấy việc còn lại phòng lo cùng ${c.goi}.`;
+const chiQuy = (c) => {
+  c.choTien = 0;
+  c.fund = quyCho(c);
+  S.quy -= c.fund;
+  log('Ghép nguồn', c.id, `Đã xác minh, chi quỹ ${fm(c.fund)}`, 1);
+};
+/* chưa xác minh người nhận thì cơm, xe, người trò chuyện vẫn duyệt; chỉ tiền quỹ và lời mời nhà hảo tâm phải chờ */
 const duyet = (c) => {
-  c.fund = c.want.tien ? quyCho(c) : 0;
+  c.choTien = c.want.tien && !daXM('benh:' + c.id) ? 1 : 0;
+  c.fund = c.want.tien && !c.choTien ? quyCho(c) : 0;
   S.quy -= c.fund;
   c.ok = 1;
   c.note ||= loiThu(c);
@@ -81,7 +89,7 @@ const G = [
   [
     'ca',
     'Duyệt gói hỗ trợ',
-    'Chị Thu gọi cho bà, rồi duyệt một lần cả bốn phần. Xem lại bảo hiểm trước, còn thiếu mới dùng tới quỹ.',
+    'Chị Thu gọi cho bà, xác minh căn cước của bà, rồi duyệt một lần cả bốn phần. Xem lại bảo hiểm trước, còn thiếu mới dùng tới quỹ.',
     () => {
       const c = hanh();
       S.sel = c.id;
@@ -93,6 +101,9 @@ const G = [
         c.benOn = 1;
         log('Mạng tri thức', c.giay, 'Quyền lợi chưa dùng, ước tính ' + fm(c.ben), 1);
       }
+      /* bà ngoại gửi căn cước, chị Thu xem rồi mới chi quỹ; câu chuyện dùng giấy tờ mẫu */
+      const h = hoSo('benh:' + c.id);
+      if (!h.ok) Object.assign(h, { gt: { luc: gio(), mau: 1 } }), xmXong(h);
       if (!c.ok) duyet(c);
     },
     '.pks',
