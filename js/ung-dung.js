@@ -90,6 +90,8 @@ const draw = () => {
   now = k;
   veKhung(k);
   donGiayTo();
+  tsDon();
+  if (k === 'tin-nhan' && $('#nt-dong')) $('#nt-dong').scrollTop = 1e6;
   guide();
   moBanDo();
   if (k !== 'dang-nhap') catTin();
@@ -142,6 +144,8 @@ const datHan = (c, t) => {
 const A = {
   ...A_GIAY_TO,
   ...A_ATP,
+  ...A_TAM_SU,
+  ...A_NGUOI_THAT,
   reset() {
     S = Object.assign(init(), { tk: S.tk });
     raQuyen();
@@ -231,8 +235,9 @@ const A = {
     go(G[0][0]);
   },
   gap() {
-    S.ptab = 'hoi';
-    A.ask({ v: 'Tôi muốn gặp người thật' });
+    /* đang hỏi thăm dở hay chưa cũng vậy: bấm là nhắn được với chị Thu ngay */
+    S.ptab = 'tam';
+    HO_TRO.nguoi();
   },
   nhan(d) {
     S.loi[d.k] = d.v;
@@ -385,6 +390,7 @@ const A = {
     NN.chon(d.v);
   },
   docto() {
+    GIONG_BOT.dung();
     const c = hanh(),
       d = hen(c.h),
       hai = (n) => String(n).padStart(2, '0');

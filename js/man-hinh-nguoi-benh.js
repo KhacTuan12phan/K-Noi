@@ -110,6 +110,7 @@ const TI = {
   phieu: 'M2.5 5h15v3.2a1.8 1.8 0 0 0 0 3.6V15h-15v-3.2a1.8 1.8 0 0 0 0-3.6zM12 5v10',
   rieng: 'M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 6 0V9',
   thieu: 'M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM10 6v5M10 13.6v.2',
+  tam: 'M10 16.5C5 13 2.500 10.500 2.500 7.500c0-4 5.500-5 7.500-1.500 2-3.500 7.500-2.500 7.500 1.500 0 3-2.500 5.500-7.500 9z',
   toi: 'M5 3h10v14l-2.5-1.7L10 17l-2.5-1.7L5 17zM7.5 7h5M7.5 10.300h5',
   lich: 'M3.5 4.5h13v12h-13zM3.5 8.500h13M7 3v3M13 3v3',
   phat: 'M2.5 9.5h15c0 4.5-3 7-5.5 7H8c-2.5 0-5.5-2.5-5.5-7zM7 6.5c0-1.5 1-1.5 1-3M11.5 6.5c0-1.5 1-1.5 1-3',
@@ -178,11 +179,12 @@ V['nguoi-benh'] = () => {
                 : ''
           }<div class="opts">${Object.keys(ask)
             .map((k) => `<button class="b" data-a="ask" data-v="${k}">${k}</button>`)
-            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button></div>`) +
+            .join('')}<button class="b" data-a="voice">Gửi tin thoại mẫu</button><button class="b" data-a="tab" data-k="ptab" data-v="tam">Tôi muốn tâm sự</button></div>`) +
       /* đặt cuối để luôn nằm trong tầm mắt khi khung chat tự cuộn xuống */
       (goiDang(c.id)?.khan
         ? '<div class="warn khan" role="alert"><b>Con đã báo khẩn cho phòng Công tác xã hội.</b><p>' + (c.long?.cap ? 'Bà gọi 115, hoặc nhờ người đưa An Tâm tới cơ sở y tế gần nhất ngay.' : 'Trong lúc chờ, bà đừng ở một mình, hãy gọi người thân hoặc hàng xóm sang. Nếu bà thấy không an toàn, hoặc nghĩ tới việc làm đau mình, gọi 115 ngay.') + '</p><a class="b p" href="tel:115">Gọi 115</a></div>'
         : '');
+  if (S.ptab === 'tam') b = tamSu();
   if (S.ptab === 'phieu')
     b = c.ok
       ? `${c.want.com ? `<div class="t com"><h3>${ic('com')}Phiếu cơm</h3><div class="big">${suat(c)} suất, món ${c.diet}</div><p>${bepCho(c).t}. Ăn từ chiều ${thuong(dm(truoc(c.h)))}.</p><p class="ma">Mã phiếu<b>${c.mc}</b></p></div>` : ''}
@@ -201,7 +203,7 @@ V['nguoi-benh'] = () => {
     b = `<h2>${c.ok ? L.length + ' người đang lo cùng hai bà cháu' : 'Có gì bà cứ nhắn chị Thu'}</h2>${c.ok ? '<p class="s">Mỗi bông hoa là một người.</p>' : ''}${canhNguoi(L, c.ok ? '' : 'Duyệt xong thì cô bếp, bác tài và người trò chuyện cũng hiện ở đây.')}`;
   }
   if (S.ptab === 'rieng')
-    b = `<p><b>Chuyện của An Tâm, kể cho ai là do bà quyết định.</b></p><label class="sw"><span>Cho phòng Công tác xã hội xem hồ sơ để xét hỗ trợ<br><small>Cần có thì phòng mới xét được</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh cho nhà hảo tâm, giấu tên<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Bà tắt mục này thì nhà hảo tâm không còn thấy hoàn cảnh của An Tâm nữa. Cơm, xe và tiền từ quỹ bệnh viện vẫn như cũ.</p>`;
+    b = `<p><b>Chuyện của An Tâm, kể cho ai là do bà quyết định.</b></p><label class="sw"><span>Cho phòng Công tác xã hội xem hồ sơ để xét hỗ trợ<br><small>Cần có thì phòng mới xét được</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh cho nhà hảo tâm, giấu tên<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Bà tắt mục này thì nhà hảo tâm không còn thấy hoàn cảnh của An Tâm nữa. Cơm, xe và tiền từ quỹ bệnh viện vẫn như cũ.</p><p class="s" style="margin-top:10px">Nhắn cho chị Thu thì chị đọc. Lời nói với máy thì chị chỉ đọc khi bà cho; có lời nguy cấp, chị được báo để gọi ngay.</p>`;
   return (
     vaiDuo(
       'benh',
@@ -211,6 +213,7 @@ V['nguoi-benh'] = () => {
         'ptab',
         [
           ['hoi', 'Hỏi thăm'],
+          ['tam', 'Tâm sự'],
           ['phieu', 'Phiếu'],
           ['ben', 'Người giúp'],
           ['rieng', 'Riêng tư'],

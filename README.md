@@ -37,7 +37,9 @@ Mọi việc đều đi qua nhân viên công tác xã hội, và chỉ người
 - **Suất cơm:** góp tiền cho một bữa đang thiếu. Bếp nhận nấu rồi thì bữa đó mới hết thiếu.
 - **Xe nhà:** nhận một tuyến đang thiếu chỗ, phòng xem giấy tờ xe rồi mới xếp khách. Đã góp viện phí cho ai thì không được xếp chở người đó.
 
-**Khung Hỗ trợ 24/7** có ở mọi màn hình. Trợ lý tự động trả lời 25 câu soạn sẵn cho từng vai, bằng tiếng Việt và tiếng Anh. Gặp lời than muốn chết, cấp cứu, muốn bỏ điều trị, hỏi thuốc, hỏi về người khác hay nghi lừa đảo thì dừng câu thường, chỉ tới người thật hoặc 115. Câu nào không hiểu chắc thì nói thật là chưa hiểu. Chữ người dùng gõ không lưu và không gửi đi đâu.
+**Nói chuyện với người thật.** Người bệnh, người nhà, bếp, tài xế và nhà hảo tâm nhắn thẳng cho chị Thu ở phòng Công tác xã hội, chị đọc và tự tay trả lời ở mục **Tin nhắn**. Lời chị Thu hiện bằng chữ viết tay và được đọc to cho bà. Máy không có cảm xúc, không thay được phần này. Máy chỉ làm hai việc: nghe trong lúc chờ (mục **Nói với máy**), và viết nháp khi chị Thu bấm, chị sửa rồi mới gửi. Bà ngoại và An Tâm mỗi người một cuộc trò chuyện riêng, không đọc được của nhau. Gặp lời nguy cấp thì hiện nút gọi 115, không bắt ai ngồi chờ tin nhắn.
+
+**Khung Hỗ trợ 24/7** có ở mọi màn hình, cho cả năm vai. Câu hay hỏi thì đáp bằng lời soạn sẵn, câu gõ tự do thì VNPT SmartBot trả lời theo đúng vai đang hỏi. Gặp lời than muốn chết, cấp cứu, muốn bỏ điều trị, hỏi thuốc, hỏi về người khác hay nghi lừa đảo thì luật chặn dừng lại trước, chỉ tới người thật hoặc 115. Chưa nối SmartBot thì câu nào không hiểu chắc, trợ lý nói thật là chưa hiểu. K-Nối không lưu chữ người dùng gõ.
 
 ## Chạy trên máy
 
@@ -116,7 +118,7 @@ Người đang rối thì khó tự cho mình một con số. K-Nối hỏi mộ
 - Lời kể chưa đủ thì máy hỏi thêm đúng một lần. Vẫn chưa hiểu thì chuyển nguyên lời cho nhân viên, và tạm tính mức vừa để người đó không bị xếp cuối.
 - Bốn mức theo cách chia của NCCN mà [Bệnh viện Trung ương Quân đội 108](https://yhqs.vn/tcyhqs/article/download/346/260/1090) đã dùng.
 - Thang 0 đến 10 đã kiểm ở [Bệnh viện K](https://pmc.ncbi.nlm.nih.gov/articles/PMC8559463) là thang người bệnh tự chấm, nên mức do máy xếp **không** phải kết quả sàng lọc. Một [nghiên cứu trên 101 người bệnh ung thư ở Hàn Quốc](https://www.jmir.org/2026/1/e91405) cho thấy mô hình ngôn ngữ chấm khá sát bác sĩ nhưng hay chấm cao hơn.
-- Bản này dò cụm từ trong `js/doc-long.js`, chưa phải mô hình AI. Nối VNPT SmartBot thì thay đúng chỗ này, các luật chặn vẫn chạy trước.
+- Việc xếp mức dò cụm từ trong `js/doc-long.js`, không giao cho SmartBot, để nhân viên luôn thấy đúng chữ làm căn cứ.
 
 ## Kiến trúc
 
@@ -143,18 +145,20 @@ flowchart LR
 | Đối soát | Chạy thật | Chạy thật, khớp mã góp với sao kê, sổ chống sửa |
 | Đọc tín hiệu từ lời người bệnh | Mô phỏng | Chạy thật, mô hình tự huấn luyện |
 | Tạm xếp mức nặng lòng từ lời kể | Chạy thật, bằng cách dò cụm từ | Chưa có |
-| Khung Hỗ trợ 24/7 | Chạy thật, trả lời câu soạn sẵn. Lời nhắn cho đội chưa gửi đi đâu | Không cần |
+| Khung Hỗ trợ 24/7 | Chạy thật. Lời nhắn cho đội chưa gửi đi đâu | Câu gõ tự do hỏi VNPT SmartBot |
 | Góp viện phí, suất cơm, xe nhà | Chạy thật trên dữ liệu mẫu, chưa nhận tiền thật | Có phần viện phí |
 | Đăng nhập Google cho nhà hảo tâm, bếp, xe | Chạy thật | Không cần |
 | Đăng nhập bằng mã SMS | Mô phỏng, mã hiện trên màn hình | Chưa làm |
 | Tìm điều khoản theo câu hỏi tự do | Chưa có | Chạy thật phần tìm điều khoản, chưa có LLM viết câu trả lời |
-| Đọc to câu hỏi (VNPT SmartVoice) | Đã viết phần gọi ở `api/doc-to.js`, chờ khóa. Chưa có khóa thì phát tệp đọc sẵn | Không cần |
+| Đọc to bốn câu hỏi thăm | Trên Vercel gọi giọng VNPT ở `api/doc-to.js` khi có khóa. Trên máy, hoặc chưa có khóa, thì phát tệp đọc sẵn cùng giọng | Không cần |
 | Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
 | Đọc giấy tờ (VNPT SmartReader) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
 | Xác minh danh tính (VNPT eKYC) | Chạy thật khi máy chủ có khóa và nhân viên nhập khóa | Chạy thật với CCCD. Bằng lái chưa chạy được, đang thử xoay ảnh. Chưa có khóa thì mô phỏng |
-| Hội thoại (VNPT SmartBot) | Mô phỏng | Chưa làm |
+| Nhắn với người thật | Chạy thật giữa các cửa sổ của cùng một trình duyệt. Hai máy khác nhau chưa thấy tin của nhau | Chưa có, cần nơi lưu chung |
+| Hỏi đáp và nói với máy (VNPT SmartBot) | Chạy thật khi máy chủ có khóa, chưa có thì dùng câu soạn sẵn | Chạy thật với VNPT |
+| Đọc to lời đáp (giọng VNPT) | Chạy thật khi máy chủ có khóa, chưa có thì dùng giọng trên máy | Chạy thật với VNPT |
 
-Trang web hiện chưa gọi máy chủ Python. Hai phần chạy độc lập và dùng chung dữ liệu mẫu.
+Trang web gọi máy chủ ở hai chỗ: kiểm giấy tờ (eKYC) và trợ lý (SmartBot). Các phần còn lại chạy độc lập và dùng chung dữ liệu mẫu.
 
 ## Kết quả đo
 
@@ -237,7 +241,9 @@ Nút "Đọc to cho bà nghe" thử lần lượt ba nguồn: VNPT SmartVoice, t
 3. Vào Vercel, Settings, Environment Variables, thêm đúng ba biến đó, rồi Redeploy.
 4. Mở màn hình người bệnh, bấm đọc, rồi xem Nhật ký xử lý. Có dòng "SmartVoice" kèm nhãn "chạy thật" là xong. Khi đó sửa lại dòng SmartVoice ở `js/man-hinh-ai.js` và bảng trên.
 
-Hai biến tùy chọn: `KNOI_SMARTVOICE_GIONG` (mặc định `female_south`, giọng nữ miền Nam) và `KNOI_SMARTVOICE_TTS_URL` (mặc định `https://api.idg.vnpt.vn/tts-service/v2/standard`; gói cơ bản thì đổi thành `.../v2/grpc`).
+Đã đặt khóa SmartBot thì không cần khóa SmartVoice riêng, hàm này dùng luôn khóa đó.
+
+Hai biến tùy chọn: `KNOI_SMARTVOICE_GIONG` (mặc định `female_north`, giọng nữ miền Bắc, đọc sách) và `KNOI_SMARTVOICE_TTS_URL` (mặc định `https://api.idg.vnpt.vn/tts-service/v2/standard`; gói cơ bản thì đổi thành `.../v2/grpc`).
 
 Có khóa rồi thì chạy thêm `cong-cu/thu-smartvoice.js --luu` để tạo lại cả bộ tệp dự phòng bằng giọng VNPT.
 
@@ -246,7 +252,7 @@ Có khóa rồi thì chạy thêm `cong-cu/thu-smartvoice.js --luu` để tạo 
 - Mỗi câu đọc một lần rồi Vercel giữ lại, đỡ tốn lượt gọi.
 - Phần gọi viết theo tài liệu tích hợp của VNPT, mới thử với SmartVoice giả lập, chưa thử bằng khóa thật.
 
-Tệp đọc sẵn hiện nay tạo bằng Piper với giọng VAIS1000 (CC BY 4.0), không phải giọng VNPT.
+Tệp đọc sẵn hiện nay tạo bằng giọng VNPT nữ miền Bắc, đọc sách, ngày 1/1/2027.
 
 ## Bật VNPT eKYC
 
@@ -304,7 +310,7 @@ Xác minh đặt đúng chỗ tiền và trách nhiệm đi qua, không bắt m�
 
 ### Đưa lên Vercel
 
-Web vẫn là trang tĩnh. Vercel chỉ chạy thêm một hàm Python, `api/ekyc.py`, gồm đúng bốn API trên và dùng chung mã với `server/knoi`. Các chức năng nhân viên khác không lên mạng.
+Web vẫn là trang tĩnh. Phần eKYC chạy bằng một hàm Python, `api/ekyc.py`, gồm đúng bốn API trên và dùng chung mã với `server/knoi`. Các chức năng nhân viên khác không lên mạng.
 
 1. Vào Vercel, Settings, Environment Variables, thêm `KNOI_EKYC_TOKEN_ID`, `KNOI_EKYC_TOKEN_KEY`, `KNOI_EKYC_ACCESS_TOKEN` và `KNOI_STAFF_KEY`, cho cả Production và Preview. Đặt khóa nhân viên khác với khóa trên máy. Thêm `KNOI_EKYC_URL` nếu không dùng địa chỉ mặc định.
 2. Đẩy mã lên một nhánh riêng, thử trên bản xem trước rồi mới gộp vào `main`.
@@ -313,6 +319,40 @@ Web vẫn là trang tĩnh. Vercel chỉ chạy thêm một hàm Python, `api/eky
 - Đổi biến môi trường thì phải Redeploy mới có hiệu lực.
 - Hàm chạy ở Singapore, tối đa 60 giây mỗi lần. Giấy tờ thật sẽ đi qua máy chủ này trước khi tới VNPT, nên bản trên Vercel chỉ để thử với giấy tờ của người đã đồng ý.
 - Giấy tờ tùy thân và khuôn mặt được gửi sang VNPT, nên phải hỏi tài xế đồng ý trước.
+
+## Bật VNPT SmartBot
+
+Dùng cho khung Hỗ trợ của cả năm vai, mục Nói với máy, bản nháp cho chị Thu và giọng đọc. Ngoài ba khóa còn cần **mã bot**, vì SmartBot trả lời theo con bot do mình tạo.
+
+1. Đăng nhập https://console-smartbot.vnpt.vn, bấm **Tạo bot**, chọn mẫu **Trợ lý GenAI**, ngôn ngữ Tiếng Việt, rồi chép mã bot (Bot id).
+2. Vào **Cài đặt**, **Tri thức nâng cao**, bật cho phép truyền prompt. Không bật thì bot không nhận lời dặn của K-Nối.
+3. Điền vào `server/.env`, hoặc vào Vercel, Settings, Environment Variables:
+
+   ```
+   KNOI_SMARTBOT_TOKEN_ID=
+   KNOI_SMARTBOT_TOKEN_KEY=
+   KNOI_SMARTBOT_ACCESS_TOKEN=
+   KNOI_SMARTBOT_BOT_ID=
+   ```
+
+   Sửa `.env` thì tắt máy chủ rồi chạy lại. Sửa trên Vercel thì Redeploy.
+4. Mở `/api/smartbot/status`. Ra `{"ready":true,"missing":[]}` là đủ khóa. Rồi mở http://localhost:8000/docs, mục **VNPT SmartBot**, thử `POST /api/smartbot/chat`.
+5. Trên web, câu do SmartBot viết có dòng "VNPT SmartBot trả lời". Hiện "Câu soạn sẵn" là chưa nối được, xem lý do ở cửa sổ dòng lệnh hoặc bảng điều khiển của trình duyệt.
+
+Một câu gõ vào đi qua bốn bước:
+
+1. **Luật chặn trên web** (`js/hoi-dap.js`, `js/doc-long.js`): lời nguy cấp, cấp cứu, bỏ điều trị, thuốc men thì đáp bằng câu đã soạn và đưa tới người thật.
+2. **Máy chủ** dò lời nguy cấp thêm một lần, che số điện thoại, số giấy tờ, email, rồi gắn lời dặn theo vai (`server/knoi/smartbot_prompts.py`).
+3. **SmartBot** trả lời. Máy chủ gom đủ câu rồi mới đưa ra, không cho chữ chạy dần.
+4. **Soát câu của máy** (`review` trong `server/knoi/smartbot.py`): có liều thuốc hoặc hứa khỏi bệnh thì bỏ cả câu trả lời, có số điện thoại lạ hay đường dẫn thì bỏ câu chứa nó.
+
+- Người bệnh không có khóa nhân viên nên địa chỉ này mở cho mọi người, có giới hạn 600 chữ mỗi câu và 40 lượt mỗi phút cho một địa chỉ mạng. Giới hạn đếm trong bộ nhớ, chỉ là hàng rào thô.
+- Sửa `js/hoi-dap.js` hoặc `js/tam-su.js` thì chạy `node cong-cu/xuat-loi-dap.js`, để SmartBot biết cùng những điều đó.
+- Bot làm theo kịch bản thì tạo biến `vai` trên VNPT để rẽ nhánh: `nha`, `be`, `benh`, `phong`, `bep`, `xe`, `tam`, `duan`.
+- **Giọng đọc** là nữ miền Bắc, đọc sách, bản Nâng cao, tốc độ 1.0 (`VOICE` trong `server/knoi/smartbot_voice.py`). Phần "Thiết lập giọng" trên trang VNPT chỉ áp dụng cho bot thoại; bot chữ không trả âm thanh, nên máy chủ gọi thẳng dịch vụ giọng đọc bằng cùng khóa SmartBot.
+- Máy chủ chỉ đọc câu soạn sẵn, câu SmartBot vừa viết, và lời nhắn ngắn của nhân viên (có giới hạn lượt), để người ngoài không mượn khóa đọc chữ tùy ý.
+- Bot mẫu GenAI hay coi lời kể là câu tra tài liệu. Máy chủ bọc lời kể lại (`told` trong `smartbot_prompts.py`) và bỏ câu trả lời kiểu "trong tài liệu không có".
+- **Lời dặn và câu soạn sẵn ở mục Nói với máy là bản nháp**, cần người làm tâm lý lâm sàng rà lại trước khi dùng với người bệnh thật. Mục này không thay được tham vấn viên.
 
 ## Bật đăng nhập Google
 
@@ -351,6 +391,9 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/cau-hoi.js              Bốn câu hỏi thăm và lời đọc to, dùng chung với api/doc-to.js
   js/doc-long.js             Câu hỏi mở về tinh thần: tạm xếp mức nặng lòng từ lời kể, kèm căn cứ
   js/hoi-dap.js, js/ho-tro.js  Khung Hỗ trợ 24/7: câu hỏi, lời đáp, luật chặn và giao diện
+  js/nguoi-that.js           Nhắn với chị Thu, và màn hình Tin nhắn của chị
+  js/tam-su.js               Nói với máy trong lúc chờ: luật chặn, câu soạn sẵn, bài thở
+  js/goi-smartbot.js         Gọi máy chủ hỏi SmartBot, dùng chung cho Tâm sự và Hỗ trợ
   js/cau-hinh.js             Mã công khai cho đăng nhập Google và SMS
   js/an-toan-thuc-pham.js    Cán bộ an toàn thực phẩm duyệt giấy của bếp
   js/xac-minh.js             Xác minh người bệnh, nhà hảo tâm, bếp, người lái: gửi ảnh và kiểm
@@ -358,6 +401,7 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/giong-doc.js            Nút đọc to: SmartVoice, tệp đọc sẵn, rồi giọng trên máy
   api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
   api/ekyc.py                Hàm trên Vercel gọi VNPT eKYC, cấu hình ở vercel.json và requirements.txt
+  api/smartbot.py            Hàm trên Vercel gọi VNPT SmartBot
   js/ngon-ngu.js             Bộ chuyển ngữ VN | EN
   js/tieng-anh.js            Từ điển Việt sang Anh, sửa câu tiếng Anh ở đây
   js/khu.js                  Mỗi vai một khu màn hình riêng, và khu Về dự án
@@ -382,6 +426,10 @@ server/knoi/                 Máy chủ, Python và FastAPI
   vnpt.py                    Lớp kết nối VNPT SmartVoice, SmartReader
   ekyc.py                    Kiểm giấy tờ tài xế bằng VNPT eKYC
   ekyc_api.py                Bốn địa chỉ thử eKYC, dùng chung cho máy này và Vercel
+  smartbot.py                Hỏi VNPT SmartBot, gom câu và soát câu trả lời
+  smartbot_voice.py          Đọc to bằng giọng VNPT
+  smartbot_prompts.py        Lời dặn SmartBot cho từng vai
+  smartbot_api.py            Địa chỉ hỏi SmartBot, giới hạn lượt
   api.py                     Các API
 server/ml/                   Dữ liệu huấn luyện, huấn luyện, đo chất lượng
 server/tests/                Kiểm thử
@@ -391,12 +439,13 @@ Các tệp trong `js/` dùng chung biến toàn cục, nên phải nạp đúng 
 
 ## Còn thiếu trước khi dùng thật
 
+- Nơi lưu chung cho tin nhắn, để người bệnh ở nhà và chị Thu ở bệnh viện nhắn được cho nhau, và chị Thu biết có tin mới khi đang tắt trang.
 - Đăng nhập thật cho nhân viên và người bệnh, có kiểm quyền ở máy chủ. Hiện trang web chỉ chặn vai trên giao diện, máy chủ có một khóa chung cho nhân viên.
 - Cơ sở dữ liệu. Trên web, dữ liệu nằm trong thẻ trình duyệt và mất khi đóng thẻ. Trên máy chủ, dữ liệu nằm trong bộ nhớ và mất khi tắt.
-- Nối trang web với máy chủ, và với VNPT SmartVoice, SmartBot, SmartReader, eKYC.
+- Nối phần còn lại của trang web với máy chủ, và với VNPT SmartVoice, SmartReader.
 - Hỏi nơi cấp để xác minh giấy tờ.
 - Cán bộ BHYT rà lại các điều khoản trong `policies.json` và `ontology.json`.
-- Chuyên gia tâm lý hoặc nhân viên công tác xã hội rà bốn mức nặng lòng và ngưỡng báo khẩn.
+- Chuyên gia tâm lý hoặc nhân viên công tác xã hội rà bốn mức nặng lòng, ngưỡng báo khẩn, lời dặn và câu soạn sẵn ở mục Tâm sự.
 - Câu nói thật của người bệnh, có đồng ý và đã che danh tính, để huấn luyện và đo lại.
 - Một bệnh viện đồng ý chạy thử. Đội chưa ký với bệnh viện nào; đầu năm 2027 đội xin gặp phòng Công tác xã hội để đề xuất chạy thử ở một khoa.
 

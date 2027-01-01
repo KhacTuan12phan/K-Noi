@@ -3,7 +3,7 @@
 
    Bốn mức 0, 1 tới 3, 4 tới 7, 8 tới 10 theo cách chia của NCCN mà Bệnh viện Trung ương Quân đội 108 đã dùng
    (Tạp chí Y học Quân sự số 368, 2024). Thang này gốc là để người bệnh tự chấm, nên mức máy xếp chỉ là gợi ý, không phải kết quả sàng lọc.
-   Bản này dò cụm từ. Khi nối VNPT SmartBot thì mô hình trả về đúng dạng {m, can} như docLong, các luật chặn vẫn chạy trước. */
+   Việc xếp mức vẫn dò cụm từ, không giao cho SmartBot: nhân viên cần thấy đúng chữ làm căn cứ. */
 
 const MUC_LONG = [
   { t: 'Không nặng lòng', k: '0', v: 0 },

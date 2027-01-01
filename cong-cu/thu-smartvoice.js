@@ -1,6 +1,6 @@
 /* Gọi thử VNPT SmartVoice bằng khóa thật, chạy trên máy của người giữ khóa.
 
-   1. Tạo tệp .env.local ở thư mục gốc (đã nằm trong .gitignore), điền ba khóa KNOI_SMARTVOICE_...
+   1. Tạo tệp .env.local ở thư mục gốc (đã nằm trong .gitignore), điền ba khóa KNOI_SMARTVOICE_... hoặc KNOI_SMARTBOT_...
    2. node --env-file=.env.local cong-cu/thu-smartvoice.js        nghe thử một câu
       node --env-file=.env.local cong-cu/thu-smartvoice.js --luu  tạo lại cả bộ tệp đọc sẵn trong giong/ */
 

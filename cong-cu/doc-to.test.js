@@ -47,7 +47,8 @@ test('gọi đúng địa chỉ, đủ ba khóa, trả về tệp âm thanh và 
   assert.equal(r.gui[0].o.headers['Token-id'], 'id-1');
   assert.equal(r.gui[0].o.headers['Token-key'], 'key-1');
   assert.match(r.gui[0].than.text, /này, ngày \d+ tháng \d+, An Tâm vào viện hóa trị đợt 3\./);
-  assert.equal(r.gui[0].than.region, 'female_south');
+  assert.equal(r.gui[0].than.region, 'female_north');
+  assert.equal(r.gui[0].than.model, 'books');
   assert.equal(r.gui[1].o.headers, undefined, 'không gửi khóa sang nơi giữ tệp');
   assert.equal(r.dau['Content-Type'], 'audio/mpeg');
   assert.match(r.dau['Cache-Control'], /s-maxage=604800/);

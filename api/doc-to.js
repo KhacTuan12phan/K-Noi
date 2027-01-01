@@ -14,14 +14,16 @@ const HAN = 9000; /* quá 9 giây thì thôi, trang web chuyển sang tệp đ�
 const doi = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function cauHinh(env = process.env) {
-  const id = env.KNOI_SMARTVOICE_TOKEN_ID?.trim(),
-    key = env.KNOI_SMARTVOICE_TOKEN_KEY?.trim(),
+  /* không đặt khóa SmartVoice riêng thì dùng khóa SmartBot: VNPT cho khóa đó gọi giọng đọc (đã thử 1/1/2027) */
+  const nha = env.KNOI_SMARTVOICE_ACCESS_TOKEN?.trim() ? 'KNOI_SMARTVOICE_' : 'KNOI_SMARTBOT_',
+    id = env[nha + 'TOKEN_ID']?.trim(),
+    key = env[nha + 'TOKEN_KEY']?.trim(),
     /* trang quản lý token có khi chép ra sẵn chữ "bearer " ở đầu */
-    ma = env.KNOI_SMARTVOICE_ACCESS_TOKEN?.trim().replace(/^bearer\s+/i, '');
+    ma = env[nha + 'ACCESS_TOKEN']?.trim().replace(/^bearer\s+/i, '');
   if (!id || !key || !ma) return null;
   return {
     url: env.KNOI_SMARTVOICE_TTS_URL?.trim() || 'https://api.idg.vnpt.vn/tts-service/v2/standard',
-    giong: env.KNOI_SMARTVOICE_GIONG?.trim() || 'female_south',
+    giong: env.KNOI_SMARTVOICE_GIONG?.trim() || 'female_north',
     dau: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ma, 'Token-id': id, 'Token-key': key },
   };
 }
@@ -41,8 +43,8 @@ async function goi(url, dau, than, het) {
 /* trả về tệp âm thanh của một câu */
 async function taoGiong(text, ch) {
   const het = Date.now() + HAN,
-    than = { text, text_split: false, region: ch.giong, speed: '0.9', audio_format: 'mp3', domain: 'general' };
-  if (!/\/grpc$/.test(ch.url)) than.model = 'news'; /* bản cơ bản không có trường model */
+    than = { text, text_split: false, region: ch.giong, speed: '1.0', audio_format: 'mp3', domain: 'general' };
+  if (!/\/grpc$/.test(ch.url)) than.model = 'books'; /* giọng đọc sách; bản cơ bản không có trường model */
   let o = await goi(ch.url, ch.dau, than, het);
   const xong = () => o.code !== 'pending' && o.playlist?.some((p) => p.audio_link);
   while (!xong()) {

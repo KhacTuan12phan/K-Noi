@@ -1,5 +1,6 @@
 /* Khung Hỗ trợ 24/7: câu hỏi, lời đáp soạn sẵn và cách tìm câu. Tệp này không đụng tới màn hình, kiểm bằng cong-cu/ho-tro.test.js.
-   Khi chạy thật, phần hiểu câu hỏi do VNPT SmartBot làm; các luật chặn (CHAN) vẫn đứng trước máy.
+   Câu gõ tự do không khớp thì VNPT SmartBot trả lời theo vai; các luật chặn (CHAN) luôn đứng trước máy.
+   Sửa lời đáp thì chạy node cong-cu/xuat-loi-dap.js, để SmartBot biết cùng những điều này.
    Sửa lời đáp ở đây thì sửa luôn câu tiếng Anh ở mục "Khung hỗ trợ" trong js/tieng-anh.js. */
 
 /* h: câu hỏi hiện trên nút, d: lời đáp, di: nút đi tiếp [địa chỉ, chữ], tu: cụm từ nhận ra câu này */
@@ -167,7 +168,7 @@ const HOI_DAP = {
     {
       id: 'that-mo-phong',
       h: 'Phần nào chạy thật?',
-      d: 'Dạ, phần chạy thật là chấm điểm ưu tiên, xếp lịch bếp, ghép xe, đối soát tiền góp và tra quyền lợi bảo hiểm y tế ạ. Kiểm giấy tờ tài xế đã nối VNPT eKYC, nhân viên có khóa mới bấm được. Phần còn mô phỏng là đọc ảnh giấy tờ người bệnh và hiểu lời nói tự do, đang chờ nối VNPT AI. Người và số tiền đều là dữ liệu mẫu ạ.',
+      d: 'Dạ, chạy thật là chấm điểm ưu tiên, xếp lịch bếp, ghép xe, đối soát tiền góp, tra quyền lợi bảo hiểm y tế, và kiểm giấy tờ tùy thân bằng VNPT eKYC ạ. Câu gõ tự do do VNPT SmartBot trả lời, chưa nối được thì em dùng câu soạn sẵn. Còn mô phỏng là đọc bảng kê viện phí và chép lời tin thoại. Người và số tiền đều là dữ liệu mẫu ạ.',
       di: ['#ai', 'Xem chi tiết'],
       tu: ['xài được chưa', 'xài được thật', 'dùng thật', 'hoạt động chưa', 'chạy chưa', 'công nghệ', 'demo', 'dữ liệu', 'thật không', 'chạy thật', 'mô phỏng', 'dữ liệu thật', 'dữ liệu mẫu', 'vnpt', 'smartbot', 'smartvoice', 'smartreader', 'công nghệ gì', 'dùng ai', 'simulated', 'what is real'],
     },
@@ -233,6 +234,14 @@ const XA_GIAO = [
   { id: 'chao', d: 'Dạ, em chào anh chị ạ. Anh chị cần hỏi gì cứ nhắn em ạ.', tu: ['xin chào', 'chào', 'hello', 'hi', 'alo', 'hey'] },
   { id: 'vang', d: 'Dạ vâng ạ. Anh chị cần gì thêm cứ hỏi em ạ.', tu: ['vâng', 'dạ', 'ừ', 'ok', 'oke', 'okay', 'được rồi', 'hiểu rồi', 'biết rồi', 'yes'] },
 ];
+/* lời mở và lời nối của khung Hỗ trợ */
+const HT_LOI = {
+  chao: 'Dạ, em chào anh chị ạ. Em là trợ lý tự động của đội K-Nối. Anh chị muốn hỏi về phần nào ạ?',
+  chon: 'Dạ vâng ạ. Anh chị bấm một câu bên dưới, hoặc gõ câu của mình. Muốn đổi phần thì chọn lại ở đây ạ.',
+  nguoi: 'Dạ vâng ạ. Anh chị hoặc người nhà đang điều trị thì gặp phòng Công tác xã hội của bệnh viện, ở đó có người thật trong giờ làm việc. Muốn nhắn đội K-Nối thì anh chị viết vào đây ạ.',
+  gan: 'Dạ, hay anh chị muốn hỏi một trong mấy câu này ạ?',
+  nhan: 'Dạ, em cảm ơn anh chị ạ. Đây là bản chạy thử nên lời nhắn chưa gửi đi đâu và chưa có ai gọi lại. Cần giúp thật thì anh chị tới phòng Công tác xã hội của bệnh viện đang điều trị ạ.',
+};
 const CHU_DEM = ['em', 'anh', 'chị', 'bạn', 'đội', 'knối', 'nha', 'nhé', 'ạ', 'nhiều', 'lắm', 'rồi', 'dạ', 'vâng', 'ad', 'admin', 'shop', 'you', 'very', 'much', 'so', 'there', 'cả', 'nhà', 'tôi', 'mình', 'thì'];
 /* muốn nói chuyện với người: mở lời nhắn cho đội, và chỉ chỗ có người thật */
 const GAP_NGUOI = ['chị thu', 'ai trực', 'có ai không', 'có ai ở đó', 'cho gặp', 'tư vấn viên', 'tổng đài', 'gọi điện', 'nói chuyện', 'gặp người thật', 'người thật', 'gặp nhân viên', 'nói chuyện với người', 'gặp đội', 'liên hệ', 'liên lạc', 'hotline', 'số điện thoại', 'gọi cho ai', 'để lại lời nhắn', 'nhắn đội', 'zalo', 'email', 'real person', 'contact', 'talk to someone'];
@@ -282,7 +291,7 @@ const timDap = (chu, vai = '') => {
     )
     .filter((r) => r.m)
     .sort((a, b) => b.m - a.m);
-  if (L[0]?.m >= 2 && L[0].phu > 0.25 && !DE_CHUNG.some(co)) return { loai: 'dap', c: L[0].x };
+  if (L[0]?.m >= 2 && L[0].phu > 0.25 && !DE_CHUNG.some(co)) return { loai: 'dap', c: L[0].x, phu: L[0].phu };
   if (GAP_NGUOI.some((t) => coCum(cau, t))) return { loai: 'nguoi' };
   return L.length ? { loai: 'goi-y', L: L.slice(0, 3).map((r) => r.x) } : { loai: 'khong' };
 };

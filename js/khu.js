@@ -15,6 +15,7 @@ const BT = {
   so: 'M5 3h10v14H5zM7.5 7h5M7.5 10h5M7.5 13h3',
   doi: 'M7 9.5a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM1.8 16c.4-3 2.4-4.3 5.2-4.3s4.8 1.3 5.2 4.3M13 4.3a2.6 2.6 0 0 1 0 5M14.8 12c2 .5 3.1 1.8 3.4 4',
   vai: 'M4 7h11l-3-3M16 13H5l3 3',
+  tin: 'M3 4h14v9H9l-4 3.500V13H3zM6.500 7.500h7M6.500 10h4',
   khoa: 'M5 9h10v7.500H5zM7 9V6.500a3 3 0 0 1 6 0V9',
   ra: 'M8 3.500H4v13h4M8.500 10H17M13.500 6.500L17 10l-3.500 3.500',
   menu: 'M3.5 5.5h13M3.5 10h13M3.5 14.5h13',
@@ -31,6 +32,7 @@ const KHU = {
     ten: 'Phòng Công tác xã hội',
     man: [
       ['ca', 'Người cần giúp', 'ca', 'Cần giúp', () => S.cases.filter((c) => (!c.ok && risk(c) >= 65) || goiDang(c.id)).length],
+      ['tin-nhan', 'Tin nhắn', 'tin', 'Tin nhắn', () => ntChuaDoc()],
       ['bep', 'Lịch bếp 0đ', 'bep', 'Lịch bếp', () => S.moves.filter((m) => m.st === 'cho').length + S.gc.filter((x) => !x.ok && !x.huy).length],
       ['xe', 'Chuyến xe 0đ', 'xe', 'Chuyến xe', () => S.veh.filter((v) => !v.ok && !v.huy).length],
       ['vien-phi', 'Viện phí', 'phi', 'Viện phí', () => S.pl.filter((p) => !p.ok && !p.huy).length],

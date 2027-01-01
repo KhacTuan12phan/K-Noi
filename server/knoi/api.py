@@ -26,6 +26,7 @@ from .ekyc_api import (
     warning_view,
 )
 from .models import Case, Vehicle
+from .smartbot_api import router as smartbot_router
 from .store import NotFound, Store
 
 WEB = Path(__file__).resolve().parents[2]
@@ -38,6 +39,7 @@ app = FastAPI(
 store = Store()
 add_error_handlers(app)
 app.include_router(ekyc_router)
+app.include_router(smartbot_router)
 
 
 @app.exception_handler(NotFound)

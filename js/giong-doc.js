@@ -26,7 +26,7 @@ const giongDoc = (() => {
       may.src = src;
       may.play().then(duoc, hong).finally(() => clearTimeout(h));
     });
-  const bangMay = (chu) => {
+  const bangMay = (chu, xong = dung) => {
     const y = window.speechSynthesis,
       g = y?.getVoices().find((v) => /^vi/i.test(v.lang));
     if (!g) return false;
@@ -34,7 +34,7 @@ const giongDoc = (() => {
     u.lang = 'vi-VN';
     u.voice = g;
     u.rate = 0.95;
-    u.onend = dung;
+    u.onend = xong;
     y.speak(u);
     return true;
   };
@@ -76,5 +76,6 @@ const giongDoc = (() => {
   const xem = (k) => {
     if (dang && !(k === 'nguoi-benh' && S.ptab === 'hoi' && S.q === cau)) dung();
   };
-  return { doc, nhan, xem };
+  window.speechSynthesis?.getVoices(); /* gọi trước để trình duyệt nạp danh sách giọng */
+  return { doc, dung, bangMay, nhan, xem };
 })();

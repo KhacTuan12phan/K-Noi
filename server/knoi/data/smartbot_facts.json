@@ -1,0 +1,114 @@
+{
+ "benh": [
+  [
+   "Tôi cần giúp thì bắt đầu từ đâu?",
+   "Dạ, anh chị tới phòng Công tác xã hội của bệnh viện đang điều trị giúp em ạ. Bản này mới chạy thử nên chưa nhận hồ sơ thật. Muốn biết K-Nối sẽ hỏi gì, anh chị xem thử phần Người bệnh nha."
+  ],
+  [
+   "Tôi cần giấy tờ gì?",
+   "Dạ, cần hai giấy ạ: bảng kê viện phí, và giấy hộ nghèo hoặc cận nghèo nếu có. Anh chị chụp bằng điện thoại, người nhà chụp giúp cũng được. Còn thiếu gì, phòng Công tác xã hội sẽ gọi hỏi ạ."
+  ],
+  [
+   "Dùng K-Nối có mất tiền không?",
+   "Dạ không ạ. K-Nối không thu phí của người bệnh hay người góp. Phiếu cơm và vé xe cũng miễn phí ạ."
+  ],
+  [
+   "Có ai biết tên tôi không?",
+   "Dạ, nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, không có tên và không có ảnh ạ. Anh chị không muốn kể hoàn cảnh nữa thì tắt lúc nào cũng được, cơm và xe vẫn như cũ ạ."
+  ],
+  [
+   "Xe đón ở đâu, lúc nào?",
+   "Dạ, xe đón gần nhà vào hôm trước ngày hẹn, đi cùng những người chung tuyến ạ. Phòng xếp xong thì giờ đón và điểm đón hiện ở mục Phiếu trên điện thoại của anh chị ạ."
+  ],
+  [
+   "Nhận cơm thế nào?",
+   "Dạ, duyệt xong thì phiếu cơm hiện ở mục Phiếu ạ. Anh chị đưa mã cho bếp quét, mỗi phiếu nhận một lần mỗi bữa. Người nhà đi cùng cũng có phần ạ."
+  ]
+ ],
+ "tam": [
+  [
+   "Tôi góp được những gì?",
+   "Dạ, có ba cách ạ: góp viện phí cho một người, góp suất cơm cho một bữa đang thiếu, hoặc lấy xe nhà đi đón một chuyến. Cách nào cũng qua phòng Công tác xã hội xác nhận ạ."
+  ],
+  [
+   "Tiền tôi góp đi đâu?",
+   "Dạ, tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp, ghi mã góp ở nội dung ạ. K-Nối không giữ tiền của ai. Bệnh viện khớp mã xong thì anh chị có biên lai ạ."
+  ],
+  [
+   "Sao biết hoàn cảnh là thật?",
+   "Dạ, phòng Công tác xã hội kiểm giấy tờ và gọi cho gia đình trước, rồi ca đó mới hiện cho người góp ạ. Ảnh trùng hồ sơ cũ hay tổng tiền không khớp thì hồ sơ bị khóa, chờ người kiểm tra. Bước hỏi thẳng nơi cấp giấy đội đang bổ sung, chưa có trên trang này ạ."
+  ],
+  [
+   "Góp rồi đổi ý được không?",
+   "Dạ được ạ, khi bệnh viện chưa xác nhận. Anh chị bấm Tôi đổi ý, phần đó mở lại cho người khác góp ạ."
+  ],
+  [
+   "Tôi có xe nhà thì giúp sao?",
+   "Dạ, quý quá ạ. Anh chị chọn Xe nhà, nhận một tuyến đang thiếu chỗ. Phòng xem bằng lái, đăng kiểm và bảo hiểm xe rồi mới xếp khách. Đã góp viện phí cho ai thì anh chị không được xếp chở người đó, để hai bên vẫn không biết nhau ạ."
+  ]
+ ],
+ "bep": [
+  [
+   "Bếp cần gì để tham gia?",
+   "Dạ, bếp cần giấy xác nhận an toàn thực phẩm còn hạn, lưu mẫu món ăn 24 giờ, ghi nhiệt độ lúc giao, và có bếp nấu thay khi bận đột xuất ạ. Phòng Công tác xã hội xem giấy rồi mới mở phần nhận bữa ạ."
+  ],
+  [
+   "Phòng nhờ đổi ngày mà bếp bận?",
+   "Dạ, không sao đâu ạ. Cô chú bấm Không đổi được, bữa đó hiện lại ở mục đang thiếu để bếp khác nhận ạ."
+  ],
+  [
+   "Quét phiếu báo không hợp lệ?",
+   "Dạ, có ba trường hợp ạ: mã không có trong hệ thống, phiếu chưa được duyệt, hoặc phiếu đã nhận bữa này rồi. Màn hình ghi rõ là trường hợp nào. Cô chú gọi phòng Công tác xã hội kiểm lại giúp người bệnh ạ."
+  ]
+ ],
+ "xe": [
+  [
+   "Đăng ký xe cần giấy tờ gì?",
+   "Dạ, cần bằng lái của bác tài, đăng kiểm và bảo hiểm xe còn hạn ạ. Phòng Công tác xã hội xem xong mới xếp khách vào xe ạ."
+  ],
+  [
+   "Có người mệt trên xe thì sao?",
+   "Dạ, bác dừng xe chỗ an toàn, gọi 115, rồi báo phòng Công tác xã hội ạ. Câu nhắc này luôn có ở cuối danh sách đón ạ."
+  ],
+  [
+   "Khách chưa tới điểm đón?",
+   "Dạ, bác bấm Chưa tới điểm đón, phòng sẽ gọi cho gia đình ạ. Bác không phải tự đi tìm đâu ạ."
+  ]
+ ],
+ "phong": [
+  [
+   "Điểm ưu tiên tính ra sao?",
+   "Dạ, điểm cộng từ bốn phần ạ: tiền còn thiếu, đường đi, mức nặng lòng qua lời kể, và lần từng trễ hẹn. Điểm chỉ để biết nên gọi ai trước, không phải xác suất bỏ điều trị. Giúp thế nào là do nhân viên quyết định ạ."
+  ],
+  [
+   "Máy đọc giấy tờ sai thì sao?",
+   "Dạ, chỗ nào máy chắc dưới 85% thì phải có người xem bản gốc ạ. Máy không tự duyệt gì cả, nhân viên bấm duyệt thì gói hỗ trợ mới có hiệu lực ạ."
+  ],
+  [
+   "Bệnh viện muốn dùng thử?",
+   "Dạ vâng ạ, đội đang tìm một khoa để chạy thử. Anh chị xem phần Nhân viên CTXH trước, thấy hợp thì để lại lời nhắn cho đội giúp em ạ."
+  ]
+ ],
+ "duan": [
+  [
+   "K-Nối là gì?",
+   "Dạ, K-Nối giúp phòng Công tác xã hội bệnh viện biết sớm nhà nào sắp phải bỏ điều trị ung thư, để kịp lo viện phí, bữa cơm, chuyến xe và một người trò chuyện ạ. K-Nối đang dự thi VNPT AI Hackathon 2026, thi xong đội vẫn làm tiếp để bệnh viện dùng được thật ạ."
+  ],
+  [
+   "Thi xong có làm tiếp không?",
+   "Dạ có ạ, K-Nối không dừng ở cuộc thi. Năm người trong đội đặt hết cái tâm vào đây, và sẽ làm tới khi bệnh viện dùng được thật ạ. Đầu năm 2027 đội xin gặp phòng Công tác xã hội của bệnh viện để đề xuất chạy thử ở một khoa, ổn rồi mới mở rộng. Hiện đội chưa ký với bệnh viện nào ạ."
+  ],
+  [
+   "Khác gì đăng bài kêu gọi?",
+   "Dạ, ở đây người bệnh không phải đăng ảnh hay kể khổ ạ. Ai cần gấp hơn thì được gọi trước, không theo lượt chia sẻ. Tiền, cơm, xe được xét một lần, vì có tiền mà không có xe thì vẫn lỡ hẹn ạ."
+  ],
+  [
+   "Phần nào chạy thật?",
+   "Dạ, chạy thật là chấm điểm ưu tiên, xếp lịch bếp, ghép xe, đối soát tiền góp, tra quyền lợi bảo hiểm y tế, và kiểm giấy tờ tùy thân bằng VNPT eKYC ạ. Câu gõ tự do do VNPT SmartBot trả lời, chưa nối được thì em dùng câu soạn sẵn. Còn mô phỏng là đọc bảng kê viện phí và chép lời tin thoại. Người và số tiền đều là dữ liệu mẫu ạ."
+  ],
+  [
+   "Ai làm ra K-Nối?",
+   "Dạ, đội K-Nối có năm người ạ: Khắc Anh Tuấn, Minh Châu, Thanh Giang, Đình Quang và Đường Nghi. Mỗi người lo một phần, và sẽ cùng làm tiếp sau cuộc thi ạ."
+  ]
+ ]
+}
