@@ -140,7 +140,7 @@ class RejectsType6(Vnpt):
         assert body["img_back"]
         if path == "/ai/v1/ocr/id":
             return httpx.Response(401, json={"message": "IDG-00000401", "errors": ["No permission to access api"]})
-        reply = {-1: self.auto, 4: self.four}.get(body["type"])
+        reply = {-1: self.auto, 4: self.four}.get(body.get("type"))
         return ok(reply) if reply else WRONG
 
 
@@ -153,18 +153,19 @@ def test_licence_falls_back_to_other_ways_of_asking():
 
 
 def test_an_id_card_is_never_accepted_as_a_licence():
-    with pytest.raises(RuleError, match="không phải do hạng A1.*loại 5 .*không phải bằng lái"):
+    with pytest.raises(RuleError, match="Nhân viên xem bản gốc") as error:
         service(RejectsType6(LICENCE | {"type_id": 5, "card_type": "CĂN CƯỚC CÔNG DÂN"})).check("bang_lai", JPG, JPG)
+    assert "IDG" not in str(error.value) and "không phải bằng lái" in " ".join(error.value.technical)
 
 
 def test_trying_every_way_says_what_to_do_next():
     """Bảng thử chỉ có loại giấy, hạng, ngày hết hạn: chụp gửi VNPT không lộ tên và số bằng."""
     blocked = service(RejectsType6(None)).try_licence(JPG, JPG)
-    assert [w["code"] for w in blocked["ways"]] == ["IDG-00010445"] * 4 + [""]
-    assert "Thử thêm một bằng lái khác" in blocked["verdict"] and "No permission" in blocked["ways"][4]["detail"]
+    assert [w["code"] for w in blocked["ways"]] == ["IDG-00010445"] * 11 + [""]
+    assert "Thử thêm một bằng lái khác" in blocked["verdict"] and "No permission" in blocked["ways"][-1]["detail"]
     a1 = LICENCE | {"type_id": 4, "rank": "A1", "card_type": "GIẤY PHÉP LÁI XE"}
     found = service(RejectsType6(None, a1)).try_licence(JPG, JPG)
-    assert [w["ok"] for w in found["ways"]] == [False, True, False, False, False]
+    assert [w["ok"] for w in found["ways"]] == [False, True]  # đọc được thì dừng, không tốn thêm lượt
     assert found["ways"][1]["rank"] == "A1" and "Type 4" in found["verdict"]
     assert "790123456789" not in str(found) and "NGUYỄN VĂN THỬ" not in str(found)
     # căn cước gửi nhầm thì không được coi là bằng lái
@@ -411,7 +412,7 @@ def test_licence_ways_needs_the_staff_key(client, monkeypatch):
     monkeypatch.setenv("KNOI_STAFF_KEY", "khoa-thu-nghiem")
     assert client.post(path, files=files).status_code == 401 and not real.client._transport.handler.calls
     answer = client.post(path, files=files, headers={"X-Staff-Key": "khoa-thu-nghiem"}).json()
-    assert len(answer["ways"]) == 5 and not answer["simulated"]
+    assert len(answer["ways"]) == 12 and not answer["simulated"]
 
 
 def test_rejects_bad_requests_before_calling_vnpt(client):
@@ -420,3 +421,19 @@ def test_rejects_bad_requests_before_calling_vnpt(client):
     assert client.post("/api/vehicles/X1/driver-check", files={"front": ("a.jpg", JPG)}).status_code == 422
     assert client.post("/api/vehicles/X1/driver-check", files=PHOTOS, data={"document": "ho_chieu"}).status_code == 422
     assert client.post("/api/vehicles", json=VAN | {"route": "QL99"}).status_code == 422
+
+
+def test_call_log_shows_codes_but_no_keys_or_personal_data(capsys, monkeypatch):
+    monkeypatch.delenv("VERCEL", raising=False)
+    monkeypatch.delenv("KNOI_CALL_LOG", raising=False)
+    with pytest.raises(RuleError):
+        service(RejectsType6(None)).ocr("bang_lai", JPG, JPG)
+    service(Vnpt(LICENCE | {"type_id": 4})).ocr("bang_lai", JPG, JPG)
+    log = capsys.readouterr().out
+    assert "'type': 6" in log and "HTTP 400 LỖI" in log and "IDG-00010445" in log and "KẾT LUẬN" in log
+    assert "ĐƯỢC" in log and "'rank': 'D'" in log
+    for secret in ("id-thu", "key-thu", "ma-thu", "790123456789", "NGUYỄN VĂN THỬ", "02/01/1980", "Dương Quảng", "hash"):
+        assert secret not in log
+    monkeypatch.setenv("VERCEL", "1")
+    service(Vnpt()).ocr("bang_lai", JPG, JPG)
+    assert capsys.readouterr().out == ""

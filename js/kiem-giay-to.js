@@ -20,7 +20,7 @@
   };
   const BUOC = [
     { id: 'ocr', api: 'OCR', ten: 'Đọc chữ trên giấy tờ', can: ['front', 'back'], tot: 'Đọc được, không có cảnh báo' },
-    { id: 'licence-ways', api: 'OCR, năm cách gọi, tốn năm lượt', ten: 'Thử mọi cách đọc bằng lái', can: ['front', 'back'], rieng: 'bang_lai' },
+    { id: 'licence-ways', api: 'OCR, tối đa 12 lượt, đọc được thì dừng', ten: 'Thử mọi cách đọc bằng lái', can: ['front', 'back'], rieng: 'bang_lai' },
     { id: 'liveness-card', api: 'Liveness Card', ten: 'Giấy tờ thật hay ảnh chụp lại', can: ['front', 'back'], tot: 'Không thấy dấu chụp lại hay bản in' },
     { id: 'liveness-face', api: 'Liveness Face 2D', ten: 'Người thật hay ảnh chụp lại', can: ['face'], tot: 'Không thấy dấu ảnh chụp lại' },
     { id: 'compare', api: 'Compare', ten: 'Khuôn mặt có khớp giấy tờ không', can: ['front', 'face'], tot: 'Khuôn mặt khớp' },
@@ -134,7 +134,7 @@
       if (b.id === 'compare') await gui('', { front: 'front', face: 'face' });
       moi = { phan };
     } catch (e) {
-      moi = { phan, loi: e.message, dung: e.dung };
+      moi = { phan, loi: e.message, dung: e.dung, kyThuat: e.kyThuat };
     }
     if (luot !== lan) return false;
     kq[b.id] = moi;
@@ -203,6 +203,11 @@
       el('details', {}, el('summary', { textContent: 'Xem dữ liệu trả về' }), el('pre', { textContent: JSON.stringify(goc, null, 2) })),
     ];
   }
+  /* VNPT không đọc được bằng lái thì không phải lỗi của người gửi: tô vàng, mã lỗi để trong mục mở ra xem */
+  const veLoi = ({ loi, kyThuat }) =>
+    kyThuat
+      ? [el('p', { className: 'xem', textContent: 'Nhân viên chọn hạng theo bản gốc' }), el('div', { textContent: loi }), el('details', {}, el('summary', { textContent: 'Chi tiết kỹ thuật' }), el('pre', { textContent: kyThuat.join('\n') }))]
+      : [el('p', { className: 'hong', textContent: 'Chưa kiểm được' }), el('div', { className: 'loi', textContent: loi })];
   function ve() {
     for (const o of Object.keys(O_ANH)) {
       const { chon, hop, nut } = khung[o];
@@ -223,7 +228,7 @@
           nut = el('button', { className: 'b', type: 'button', textContent: k?.dang ? 'Đang kiểm' : k ? 'Kiểm lại' : 'Kiểm', disabled: ban || t.length > 0 || chuaKhoa, onclick: () => chay(b) });
         nut.setAttribute('aria-label', `${nut.textContent}: ${b.ten}`);
         const ghi = t.length ? `Cần thêm ảnh ${t.join(' và ')}` : chuaKhoa ? 'Cần nhập khóa nhân viên' : '',
-          ra = k && !k.dang ? el('div', { className: 'kg-kq' }, ...k.phan.flatMap((p) => vePhan(b, p)), ...(k.loi ? [el('p', { className: 'hong', textContent: 'Chưa kiểm được' }), el('div', { className: 'loi', textContent: k.loi })] : [])) : '';
+          ra = k && !k.dang ? el('div', { className: 'kg-kq' }, ...k.phan.flatMap((p) => vePhan(b, p)), ...(k.loi ? veLoi(k) : [])) : '';
         const hang = el('div', { className: 'kg-b' }, el('div', { className: 'row sp' }, el('div', {}, el('h2', { textContent: b.ten }), el('small', { textContent: b.api + (ghi ? '. ' + ghi : '') })), nut), ra);
         hang.setAttribute('aria-busy', !!k?.dang);
         return hang;

@@ -38,7 +38,9 @@ Kind = Annotated[
 def add_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(RuleError)
     def _rule_broken(_, error: RuleError):
-        return JSONResponse({"detail": str(error)}, status_code=422)
+        # technical: nhật ký các cách đã thử, giao diện để trong mục mở ra xem
+        technical = getattr(error, "technical", None)
+        return JSONResponse({"detail": str(error)} | ({"technical": technical} if technical else {}), status_code=422)
 
     @app.exception_handler(ServiceError)
     def _service_down(_, error: ServiceError):
@@ -96,7 +98,7 @@ def ocr(front: Front, back: Back, document: Kind = "bang_lai") -> dict:
 
 @router.post("/licence-ways", dependencies=[Staff], summary="Thử mọi cách đọc bằng lái")
 def licence_ways(front: Front, back: Back) -> dict:
-    """Gửi một bằng lái theo năm cách gọi OCR trong tài liệu. Tốn năm lượt OCR, không trả tên hay số bằng, không lưu gì."""
+    """Gửi một bằng lái theo nhiều cách gọi OCR, đọc được thì dừng. Tối đa 12 lượt OCR, không trả tên hay số bằng, không lưu gì."""
     service = connect()
     return {"simulated": service.simulated, **service.try_licence(read_photo(front, "Mặt trước"), read_photo(back, "Mặt sau"))}
 

@@ -233,6 +233,7 @@ async function gtKiem(v) {
         return GT.get(v.gm) === g && draw();
       }
       ra.loi = e.message;
+      ra.kyThuat = e.kyThuat;
     }
     if (GT.get(v.gm) !== g) return; /* đã hủy hoặc trang đã làm lại trong lúc chờ */
     g.kq.push(ra);
@@ -285,7 +286,7 @@ ${gtMay?.needs_key ? `<label class="gt-khoa ${g.saiKhoa ? 'sai' : ''}"><span>Kh�
 ${g.loi ? `<p class="hi" role="alert">${E(g.loi)}</p>` : ''}
 ${gtMay?.loi ? '' : `<button class="b ${g.kq ? '' : 'p'}" data-a="gtkiem" data-v="${v.id}" ${g.dang || gtMay?.simulated == null ? 'disabled' : ''}>${g.dang ? `Đang kiểm ${Math.min(g.kq.length + 1, viec)}/${viec}` : g.kq ? 'Kiểm lại' : 'Kiểm bằng VNPT eKYC'}</button>`}`;
   const kq = g.kq?.length
-    ? `<ul class="gt-kq" aria-live="polite">${g.kq.map((k) => `<li class="${k.loi ? 'hong' : k.canh.length ? 'xem' : 'tot'}"><b>${k.ten}</b><div>${k.loi ? `<span>Chưa kiểm được</span><small>${E(k.loi)}</small>` : k.canh.length ? k.canh.map((c) => `<span>${E(c)}</span>`).join('') : `<span>${k.tot}</span>`}</div></li>`).join('')}</ul>${gtBang(g.kq)}<p class="s">Máy chỉ nêu dấu cần xem lại, người quyết định là anh chị.${x === XM.xe && !docCua(g.kq, 'Đọc bằng lái') && !g.dang ? ' VNPT không đọc được bằng lái thì vẫn xác minh được: chọn hạng theo bản gốc ở dưới, hoặc <a href="kiem-giay-to.html" target="_blank" rel="noopener">thử các cách đọc khác</a>.' : ''}</p>`
+    ? `<ul class="gt-kq" aria-live="polite">${g.kq.map((k) => `<li class="${k.kyThuat ? 'xem' : k.loi ? 'hong' : k.canh.length ? 'xem' : 'tot'}"><b>${k.ten}</b><div>${k.kyThuat ? `<span>Chọn hạng theo bản gốc</span><small>${E(k.loi)}</small>` : k.loi ? `<span>Chưa kiểm được</span><small>${E(k.loi)}</small>` : k.canh.length ? k.canh.map((c) => `<span>${E(c)}</span>`).join('') : `<span>${k.tot}</span>`}</div></li>`).join('')}</ul>${gtBang(g.kq)}<p class="s">Máy chỉ nêu dấu cần xem lại, người quyết định là anh chị.${x === XM.xe && !docCua(g.kq, 'Đọc bằng lái') && !g.dang ? ' VNPT không đọc được bằng lái thì vẫn xác minh được: chọn hạng theo bản gốc ở dưới, hoặc <a href="kiem-giay-to.html" target="_blank" rel="noopener">thử các cách đọc khác</a>.' : ''}</p>`
     : '';
   return `<div class="note gt-phong">${x.dau(v)}${kiem}${kq}
 ${x === XM.xe ? gtHang(v) : ''}<div id="gt-chot-${v.id}">${gtChot(v)}</div></div>`;

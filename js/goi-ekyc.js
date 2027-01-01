@@ -38,6 +38,7 @@ const EKYC = (() => {
     if (r.status === 413) throw loi('Ảnh quá nặng, chọn ảnh nhẹ hơn.');
     if (r.status === 504) throw loi('VNPT trả lời quá lâu nên máy chủ đã dừng. Thử lại sau ít phút.');
     if (r.status === 404 && (!j || j.detail === 'Not Found')) throw loi('Máy chủ này chưa có phần kiểm giấy tờ.', { dung: 1 });
+    if (j?.technical) throw loi(j.detail, { kyThuat: j.technical }); /* VNPT không đọc được bằng lái: không phải lỗi, nhân viên chọn hạng */
     throw loi(typeof j?.detail === 'string' ? j.detail : `Máy chủ báo lỗi, mã ${r.status}.`);
   }
 

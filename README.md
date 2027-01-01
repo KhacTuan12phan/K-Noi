@@ -325,6 +325,7 @@ Dùng để kiểm giấy tờ tài xế Xe 0đ trên máy chủ Python. Xe chư
 - Máy chỉ nêu dấu cần xem lại (`warnings`) và trường cần đối chiếu (`to_review`), không tự duyệt và không tự kết luận giấy giả.
 - Số giấy tờ, họ tên, ngày sinh chỉ trả về một lần cho nhân viên, máy chủ không lưu. Ảnh nằm ở VNPT, mã ảnh dùng được 7 ngày.
 - Số API theo mục lục file Excel của VNPT. Bốn endpoint thử riêng nằm ở mục **VNPT eKYC** trong `/docs`, không lưu gì.
+- Mỗi lượt gọi VNPT eKYC được in ra cửa sổ đang chạy máy chủ: gửi mã loại giấy gì, VNPT trả mã lỗi gì, mất bao lâu. Không in khóa, họ tên hay số giấy tờ. Trên Vercel thì tắt; đặt `KNOI_CALL_LOG` là `1` hoặc `0` để bật, tắt. Mã ở `server/knoi/call_log.py`.
 - Thử bằng giao diện: mở http://localhost:8000/kiem-giay-to.html. Chọn ảnh một lần, chạy từng bước hoặc cả bốn.
 
 ### Trên web, ai cần xác minh và khi nào

@@ -32,6 +32,7 @@ from typing import Any, Mapping, Protocol
 
 from PIL import Image, ImageOps
 
+from . import call_log
 from .models import RuleError
 from .vnpt import DocumentField, ServiceError, post
 
@@ -45,14 +46,24 @@ LICENCE_TYPE = 4  # type_id trong kết quả OCR, khác với mã 6 lúc gửi 
 OCR_WEB, OCR_APP = "/ai/v1/web/ocr/id", "/ai/v1/ocr/id"
 WRONG_KIND = "IDG-00010445"  # VNPT phân loại được mặt trước, nhưng ra loại khác với loại gửi lên
 
-# Các cách gọi OCR cho bằng lái mà tài liệu cho phép: [tên, type, mặt sau gửi ảnh nào, địa chỉ].
+# Các cách gọi OCR để dò xem VNPT đọc bằng lái bằng cách nào: [tên, type (None: không gửi), hai ảnh gửi đi, địa chỉ].
+# Mã 7, 5, 9, 2, 0 trong tài liệu là giấy tờ khác, thử để loại trừ trường hợp tài liệu ghi lệch mã.
+BOTH, TURNED = ("front", "back"), ("front_180", "back_180")
 LICENCE_WAYS = (
-    ("Đúng tài liệu: type 6, đủ hai mặt", 6, "back", OCR_WEB),
-    ("Type 4, mã VNPT dùng cho bằng lái trong kết quả", LICENCE_TYPE, "back", OCR_WEB),
-    ("Type -1, để VNPT tự nhận loại", AUTO, "back", OCR_WEB),
-    ("Type 6, gửi mặt trước vào cả hai ô", 6, "front", OCR_WEB),
-    ("Type 6, địa chỉ dành cho ứng dụng điện thoại", 6, "back", OCR_APP),
+    ("Đúng tài liệu: type 6, đủ hai mặt", 6, BOTH, OCR_WEB),
+    ("Type 4, mã VNPT dùng cho bằng lái trong kết quả", LICENCE_TYPE, BOTH, OCR_WEB),
+    ("Type -1, để VNPT tự nhận loại", AUTO, BOTH, OCR_WEB),
+    ("Không gửi type", None, BOTH, OCR_WEB),
+    ("Type 6, xoay ngược ảnh 180 độ", 6, TURNED, OCR_WEB),
+    ("Type 6, gửi mặt trước vào cả hai ô", 6, ("front", "front"), OCR_WEB),
+    ("Type 7", 7, BOTH, OCR_WEB),
+    ("Type 5", 5, BOTH, OCR_WEB),
+    ("Type 9", 9, BOTH, OCR_WEB),
+    ("Type 2", 2, BOTH, OCR_WEB),
+    ("Type 0", 0, BOTH, OCR_WEB),
+    ("Type 6, địa chỉ dành cho ứng dụng điện thoại", 6, BOTH, OCR_APP),
 )
+TRY_SECONDS = 45  # Vercel dừng hàm sau 60 giây
 
 # Lỗi do ảnh, người chụp sửa được. Các mã còn lại là lỗi khóa, gói cước hoặc hệ thống.
 PHOTO_ERRORS = {
@@ -154,6 +165,14 @@ FIELDS = (
     ("noi_cap", "issue_place", "issue_place_prob"),
     ("ngay_het_han", "valid_date", None),
 )
+
+
+class LicenceNotRead(RuleError):
+    """VNPT không đọc được bằng lái. Không phải lỗi của người gửi: nhân viên chọn hạng theo bản gốc."""
+
+    def __init__(self, seen: list[str]) -> None:
+        super().__init__("VNPT chưa đọc được bằng lái này. Nhân viên xem bản gốc rồi chọn hạng, vẫn xác minh được.")
+        self.technical = seen
 
 
 class PhotoError(RuleError):
@@ -377,42 +396,52 @@ class VnptEkyc:
                 continue
             return paper, used
         if kind == "bang_lai" and first.brief.startswith(WRONG_KIND):
-            raise PhotoError(
-                "VNPT chưa nhận ảnh này là bằng lái. Lỗi ở bước nhận loại giấy tờ, chưa tới bước đọc hạng, nên không phải do hạng A1 hay B. "
-                "Anh chị xem bản gốc để xác minh. Chi tiết để báo VNPT: " + " | ".join(seen),
-                first.brief,
-            )
+            call_log.say("KẾT LUẬN  VNPT không nhận bằng lái này ở bước phân loại giấy tờ, chưa tới bước đọc hạng")
+            raise LicenceNotRead(seen)
         raise PhotoError(f"{first} Đã thử: " + " | ".join(seen), first.brief) if len(seen) > 1 else first
 
     def try_licence(self, front: bytes, back: bytes) -> dict:
-        """Gửi một bằng lái theo mọi cách trong tài liệu, để biết cách nào VNPT đọc được. Mỗi cách tốn một lượt OCR.
+        """Gửi một bằng lái theo từng cách, để biết cách nào VNPT đọc được. Đọc được thì dừng. Mỗi cách tốn một lượt OCR.
 
         Chỉ trả loại giấy, hạng và ngày hết hạn, không trả tên hay số, để chụp kết quả gửi VNPT được.
         """
-        session = new_session()
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            sent = dict(zip(("front", "back"), pool.map(self.upload, ("front", "back"), (turned(front)[0][1], turned(back)[0][1]))))
-
-            def ask(way: tuple) -> dict:
-                name, type_id, second, path = way
-                row = {"name": name, "ok": False, "code": SUCCESS, "detail": "", "card_type": "", "rank": "", "expiry": ""}
-                try:
-                    paper = self.read(type_id, sent["front"], sent[second], session, path)
-                except PhotoError as error:
-                    code, _, detail = error.brief.partition(" ")
-                    return row | {"code": code, "detail": detail}
-                except ServiceError as error:
-                    return row | {"code": "", "detail": str(error)}
-                licence = type_id == KINDS["bang_lai"] or str(paper.get("type_id")) == str(LICENCE_TYPE)
-                return row | {
+        session, started, ways = new_session(), time.monotonic(), []
+        sides = {"front": turned(front)[0][1], "back": turned(back)[0][1]}
+        sides |= {f"{k}_180": upside_down(v) for k, v in sides.items()}
+        sent: dict[str, str] = {}
+        call_log.say(f"THỬ BẰNG LÁI  {len(LICENCE_WAYS)} cách")
+        for number, (name, type_id, pair, path) in enumerate(LICENCE_WAYS, 1):
+            if time.monotonic() - started > TRY_SECONDS:
+                call_log.say("HẾT GIỜ  dừng, chưa thử các cách còn lại")
+                break
+            call_log.say(f"CÁCH {number}  {name}")
+            for side in pair:
+                if side not in sent:
+                    sent[side] = self.upload(side.split("_")[0], sides[side])
+            row = {"name": name, "ok": False, "code": SUCCESS, "detail": "", "card_type": "", "rank": "", "expiry": ""}
+            try:
+                paper = self.read(type_id, sent[pair[0]], sent[pair[1]], session, path)
+            except PhotoError as error:
+                code, _, detail = error.brief.partition(" ")
+                ways.append(row | {"code": code, "detail": detail})
+                continue
+            except ServiceError as error:
+                ways.append(row | {"code": "", "detail": str(error)})
+                continue
+            licence = type_id == KINDS["bang_lai"] or str(paper.get("type_id")) == str(LICENCE_TYPE)
+            ways.append(
+                row
+                | {
                     "ok": licence,
                     "detail": "" if licence else "VNPT đọc được nhưng nhận ra giấy tờ khác, không phải bằng lái",
                     "card_type": str(paper.get("card_type") or ""),
                     "rank": str(paper.get("rank") or ""),
                     "expiry": str(paper.get("valid_date") or ""),
                 }
-
-            ways = list(pool.map(ask, LICENCE_WAYS))
+            )
+            if licence:
+                break
+        call_log.say("KẾT LUẬN  " + licence_verdict(ways))
         return {"ways": ways, "verdict": licence_verdict(ways)}
 
     def upload(self, name: str, photo: bytes) -> str:
@@ -479,28 +508,36 @@ class VnptEkyc:
         except PhotoError:
             return [f"chua_xet_duoc_{side}"]
 
-    def read(self, type_id: int, front: str, back: str, session: str, path: str = OCR_WEB) -> dict:
+    def read(self, type_id: int | None, front: str, back: str, session: str, path: str = OCR_WEB) -> dict:
         """API 1. Đọc chữ trên hai mặt giấy tờ."""
         body = {
             "img_front": front,
             "img_back": back,
             "client_session": session,
             "token": uuid.uuid4().hex,
-            "type": type_id,
             "step_id": 0,
             "crop_param": "0,0",
             "validate_postcode": False,
         }
+        if type_id is not None:
+            body["type"] = type_id
         return self._call(path, json=body)
 
     def _call(self, path: str, **kwargs) -> dict:
-        response = post(
-            self.client, self.keys.url + path, self.retries, self.pause, headers=self.keys.headers, **kwargs
-        )
+        call_log.request(path, kwargs)
+        started = time.monotonic()
+        try:
+            response = post(
+                self.client, self.keys.url + path, self.retries, self.pause, headers=self.keys.headers, **kwargs
+            )
+        except ServiceError as error:
+            call_log.say(f"TRẢ   {path}  {error}")
+            raise
         try:
             body = response.json()
         except ValueError:
             body = None
+        call_log.answer(path, response.status_code, body if isinstance(body, dict) else None, time.monotonic() - started)
         if not isinstance(body, dict):
             raise ServiceError(f"VNPT eKYC không trả về JSON, mã {response.status_code}")
         code = str(body.get("message") or "")
@@ -533,7 +570,7 @@ def licence_verdict(ways: list[dict]) -> str:
         return "Ảnh chưa đạt: mờ, lóa, bị che, hoặc hai mặt không cùng một giấy tờ. Chụp lại rồi thử tiếp."
     if WRONG_KIND in codes:
         return (
-            "VNPT nhìn thấy giấy tờ nhưng không chấp nhận là bằng lái. Thử thêm một bằng lái khác: cũng bị như vậy thì khóa này "
+            "VNPT nhìn thấy giấy tờ nhưng không nhận là bằng lái ở cách nào. Thử thêm một bằng lái khác: cũng bị như vậy thì khóa này "
             "nhiều khả năng chưa mở phần bằng lái, gửi bảng này cho VNPT. Bằng kia đọc được thì do mẫu bằng hoặc ảnh."
         )
     return "Chưa gọi được phần đọc chữ của VNPT. Xem chi tiết ở từng dòng."
@@ -566,6 +603,12 @@ def turned(photo: bytes) -> list[tuple[str, bytes]]:
             ("xoay phải 90 độ", save(upright.transpose(Image.Transpose.ROTATE_270))),
         ]
     return ways
+
+
+def upside_down(photo: bytes) -> bytes:
+    out = io.BytesIO()
+    Image.open(io.BytesIO(photo)).convert("RGB").transpose(Image.Transpose.ROTATE_180).save(out, "JPEG", quality=95)
+    return out.getvalue()
 
 
 def _yes(value: Any) -> bool:
