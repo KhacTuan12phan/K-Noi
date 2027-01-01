@@ -8,8 +8,9 @@ Số API theo mục lục tài liệu "VNPT eKYC, mô tả API 2025" (file Excel
 6. Compare: khuôn mặt trong ảnh chân dung có khớp ảnh trên giấy tờ không.
 
 TRẠNG THÁI: đã gọi VNPT thật với CCCD ngày 1/1/2027, chạy được. Bằng lái bị VNPT báo sai loại
-(IDG-00010445), ảnh gửi lên lại nằm xoay 90 độ. Nên máy chủ thử xoay ảnh trước, rồi mới thử
-cách gọi khác, xem VnptEkyc.find_paper.
+(IDG-00010445), cả khi ảnh đã nằm ngang và với bằng A1. Theo tài liệu, mã này nghĩa là VNPT phân loại được mặt
+trước nhưng ra loại khác với loại gửi lên, tức là hỏng trước bước đọc hạng. try_licence thử mọi cách gọi để tìm ra
+cách dùng được, hoặc có bằng chứng gửi VNPT.
 
 - Ba khóa chỉ nằm ở biến môi trường của máy chủ. Chưa có khóa thì mô phỏng, luôn ghi simulated = True.
 - Máy chỉ nêu dấu cần xem lại. Nhân viên đối chiếu bản gốc rồi mới duyệt xe (Store.verify_vehicle).
@@ -41,6 +42,17 @@ SUCCESS = "IDG-00000000"
 AUTO = -1
 KINDS = {"bang_lai": 6, "cccd": AUTO}
 LICENCE_TYPE = 4  # type_id trong kết quả OCR, khác với mã 6 lúc gửi đi
+OCR_WEB, OCR_APP = "/ai/v1/web/ocr/id", "/ai/v1/ocr/id"
+WRONG_KIND = "IDG-00010445"  # VNPT phân loại được mặt trước, nhưng ra loại khác với loại gửi lên
+
+# Các cách gọi OCR cho bằng lái mà tài liệu cho phép: [tên, type, mặt sau gửi ảnh nào, địa chỉ].
+LICENCE_WAYS = (
+    ("Đúng tài liệu: type 6, đủ hai mặt", 6, "back", OCR_WEB),
+    ("Type 4, mã VNPT dùng cho bằng lái trong kết quả", LICENCE_TYPE, "back", OCR_WEB),
+    ("Type -1, để VNPT tự nhận loại", AUTO, "back", OCR_WEB),
+    ("Type 6, gửi mặt trước vào cả hai ô", 6, "front", OCR_WEB),
+    ("Type 6, địa chỉ dành cho ứng dụng điện thoại", 6, "back", OCR_APP),
+)
 
 # Lỗi do ảnh, người chụp sửa được. Các mã còn lại là lỗi khóa, gói cước hoặc hệ thống.
 PHOTO_ERRORS = {
@@ -59,8 +71,8 @@ PHOTO_ERRORS = {
 STEPS = {
     "/file-service/v1/addFile": "gửi ảnh",
     "/ai/v1/web/card/liveness": "xét giấy tờ thật",
-    "/ai/v1/web/ocr/id": "đọc chữ",
-    "/ai/v1/web/ocr/id/front": "đọc chữ mặt trước",
+    OCR_WEB: "đọc chữ",
+    OCR_APP: "đọc chữ, địa chỉ ứng dụng",
     "/ai/v1/face/liveness": "xét khuôn mặt thật",
     "/ai/v1/web/face/liveness": "xét khuôn mặt thật, địa chỉ web",
     "/ai/v1/web/face/compare": "so khuôn mặt",
@@ -183,6 +195,7 @@ class DriverChecker(Protocol):
 
     def check(self, kind: str, front: bytes, back: bytes, face: bytes | None = None) -> DriverCheck: ...
     def ocr(self, kind: str, front: bytes, back: bytes) -> DriverCheck: ...
+    def try_licence(self, front: bytes, back: bytes) -> dict: ...
     def card_liveness(self, photo: bytes) -> Verdict: ...
     def face_liveness(self, photo: bytes) -> Verdict: ...
     def compare(self, front: bytes, face: bytes) -> Verdict: ...
@@ -206,6 +219,10 @@ class SimulatedEkyc:
 
     def ocr(self, kind: str, front: bytes, back: bytes) -> DriverCheck:
         return self.check(kind, front, back)
+
+    def try_licence(self, front: bytes, back: bytes) -> dict:
+        row = {"ok": True, "code": SUCCESS, "detail": "", "card_type": "GIẤY PHÉP LÁI XE", "rank": "D", "expiry": "01/01/2032"}
+        return {"ways": [{"name": way[0], **row} for way in LICENCE_WAYS], "verdict": "Mô phỏng, chưa gọi VNPT."}
 
     def card_liveness(self, photo: bytes) -> Verdict:
         return Verdict({"liveness": "success", "liveness_msg": "Giấy tờ thật (mô phỏng)"}, [], simulated=True)
@@ -323,8 +340,7 @@ class VnptEkyc:
         """Đọc giấy tờ, thử lại khi VNPT từ chối ảnh. Trả về kết quả OCR và mã hai ảnh đã dùng.
 
         1. Gọi đúng tài liệu. Ảnh chụp dọc thì thử thêm hai hướng xoay, vì thẻ thường nằm ngang trong ảnh.
-        2. Riêng bằng lái: để VNPT tự nhận loại, rồi chỉ đọc mặt trước. /ocr/id/front không có trong
-           tài liệu được cấp, chỉ thấy ở mã nguồn của nơi khác đã tích hợp.
+        2. Riêng bằng lái: thử mã 4 (mã VNPT trả về cho bằng lái), rồi để VNPT tự nhận loại.
         """
         fronts, backs = turned(front), turned(back)
         sent: dict[int, dict[str, str]] = {}
@@ -336,16 +352,16 @@ class VnptEkyc:
             return sent[turn]
 
         names = max(fronts, backs, key=len)
-        tries = [(name, turn, KINDS[kind], True) for turn, (name, _) in enumerate(names)]
+        tries = [(name, turn, KINDS[kind]) for turn, (name, _) in enumerate(names)]
         if kind == "bang_lai":
             # Ảnh dọc thì hướng hay gặp nhất là thẻ xoay phải, tức là cần xoay trái (vị trí 1).
             best = min(1, len(names) - 1)
-            tries += [("VNPT tự nhận loại", best, AUTO, True), ("chỉ mặt trước", best, KINDS[kind], False)]
+            tries += [("type 4", best, LICENCE_TYPE), ("VNPT tự nhận loại", best, AUTO)]
         first, seen = None, []
-        for name, turn, type_id, both in tries:
+        for name, turn, type_id in tries:
             used = images(turn)
             try:
-                paper = self.read(type_id, used["front"], used["back"] if both else None, session)
+                paper = self.read(type_id, used["front"], used["back"], session)
             except PhotoError as error:
                 first = first or error
                 seen.append(f"{name}: {error.brief}")
@@ -355,12 +371,49 @@ class VnptEkyc:
                     raise  # lỗi khóa hoặc hệ thống ngay lần đầu thì thử tiếp cũng vô ích
                 seen.append(f"{name}: {error}")
                 continue
-            # VNPT tự nhận loại thì căn cước cũng đọc được, nên phải chắc đây là bằng lái.
-            if type_id == AUTO and kind == "bang_lai" and str(paper.get("type_id")) != str(LICENCE_TYPE):
+            # Không gửi đúng mã 6 thì giấy tờ khác cũng đọc được, nên phải chắc đây là bằng lái.
+            if type_id != KINDS[kind] and kind == "bang_lai" and str(paper.get("type_id")) != str(LICENCE_TYPE):
                 seen.append(f"{name}: VNPT nhận ra loại {paper.get('type_id')} ({paper.get('card_type')}), không phải bằng lái")
                 continue
             return paper, used
+        if kind == "bang_lai" and first.brief.startswith(WRONG_KIND):
+            raise PhotoError(
+                "VNPT chưa nhận ảnh này là bằng lái. Lỗi ở bước nhận loại giấy tờ, chưa tới bước đọc hạng, nên không phải do hạng A1 hay B. "
+                "Anh chị xem bản gốc để xác minh. Chi tiết để báo VNPT: " + " | ".join(seen),
+                first.brief,
+            )
         raise PhotoError(f"{first} Đã thử: " + " | ".join(seen), first.brief) if len(seen) > 1 else first
+
+    def try_licence(self, front: bytes, back: bytes) -> dict:
+        """Gửi một bằng lái theo mọi cách trong tài liệu, để biết cách nào VNPT đọc được. Mỗi cách tốn một lượt OCR.
+
+        Chỉ trả loại giấy, hạng và ngày hết hạn, không trả tên hay số, để chụp kết quả gửi VNPT được.
+        """
+        session = new_session()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            sent = dict(zip(("front", "back"), pool.map(self.upload, ("front", "back"), (turned(front)[0][1], turned(back)[0][1]))))
+
+            def ask(way: tuple) -> dict:
+                name, type_id, second, path = way
+                row = {"name": name, "ok": False, "code": SUCCESS, "detail": "", "card_type": "", "rank": "", "expiry": ""}
+                try:
+                    paper = self.read(type_id, sent["front"], sent[second], session, path)
+                except PhotoError as error:
+                    code, _, detail = error.brief.partition(" ")
+                    return row | {"code": code, "detail": detail}
+                except ServiceError as error:
+                    return row | {"code": "", "detail": str(error)}
+                licence = type_id == KINDS["bang_lai"] or str(paper.get("type_id")) == str(LICENCE_TYPE)
+                return row | {
+                    "ok": licence,
+                    "detail": "" if licence else "VNPT đọc được nhưng nhận ra giấy tờ khác, không phải bằng lái",
+                    "card_type": str(paper.get("card_type") or ""),
+                    "rank": str(paper.get("rank") or ""),
+                    "expiry": str(paper.get("valid_date") or ""),
+                }
+
+            ways = list(pool.map(ask, LICENCE_WAYS))
+        return {"ways": ways, "verdict": licence_verdict(ways)}
 
     def upload(self, name: str, photo: bytes) -> str:
         """Trả về mã ảnh để dùng cho các API khác. Mã dùng được 7 ngày."""
@@ -426,7 +479,7 @@ class VnptEkyc:
         except PhotoError:
             return [f"chua_xet_duoc_{side}"]
 
-    def read(self, type_id: int, front: str, back: str | None, session: str) -> dict:
+    def read(self, type_id: int, front: str, back: str, session: str, path: str = OCR_WEB) -> dict:
         """API 1. Đọc chữ trên hai mặt giấy tờ."""
         body = {
             "img_front": front,
@@ -438,10 +491,7 @@ class VnptEkyc:
             "crop_param": "0,0",
             "validate_postcode": False,
         }
-        if back is None:
-            del body["img_back"]
-            return self._call("/ai/v1/web/ocr/id/front", json=body)
-        return self._call("/ai/v1/web/ocr/id", json=body)
+        return self._call(path, json=body)
 
     def _call(self, path: str, **kwargs) -> dict:
         response = post(
@@ -469,6 +519,24 @@ class VnptEkyc:
         if not isinstance(body.get("object"), dict):
             raise ServiceError("VNPT eKYC trả kết quả thiếu phần object")
         return body["object"]
+
+
+def licence_verdict(ways: list[dict]) -> str:
+    """Đọc bảng kết quả giúp người thử: lỗi ở ảnh, ở cách gọi, hay ở khóa."""
+    good = [w["name"] for w in ways if w["ok"]]
+    codes = {w["code"] for w in ways if not w["ok"]}
+    if good:
+        return f"Đọc được bằng lái. Cách dùng được: {'; '.join(good)}."
+    if "IDG-00010448" in codes or "IDG-00010449" in codes:
+        return "VNPT không nhận ra một mặt của giấy tờ. Xem lại có gửi nhầm mặt trước với mặt sau không, rồi chụp lại cho đủ bốn góc."
+    if "IDG-00010003" in codes:
+        return "Ảnh chưa đạt: mờ, lóa, bị che, hoặc hai mặt không cùng một giấy tờ. Chụp lại rồi thử tiếp."
+    if WRONG_KIND in codes:
+        return (
+            "VNPT nhìn thấy giấy tờ nhưng không chấp nhận là bằng lái. Thử thêm một bằng lái khác: cũng bị như vậy thì khóa này "
+            "nhiều khả năng chưa mở phần bằng lái, gửi bảng này cho VNPT. Bằng kia đọc được thì do mẫu bằng hoặc ảnh."
+        )
+    return "Chưa gọi được phần đọc chữ của VNPT. Xem chi tiết ở từng dòng."
 
 
 def new_session() -> str:

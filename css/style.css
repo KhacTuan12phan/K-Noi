@@ -6553,7 +6553,8 @@ header > .tieng + .vao-nut {
 .gt-khoa small {
   font-weight: 400;
 }
-.gt-khoa input {
+.gt-khoa input,
+.gt-khoa select {
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid #b9c5c0;
@@ -6563,6 +6564,29 @@ header > .tieng + .vao-nut {
 }
 .gt-khoa.sai input {
   border-color: var(--red);
+}
+.gt-hang {
+  margin: 4px 0 8px;
+  padding: 0;
+  border: 0;
+}
+@media (min-width: 761px) {
+  .gt-hang .gt-khoa {
+    grid-template-columns: 120px minmax(0, 260px) 1fr;
+  }
+}
+.gt-hang legend {
+  padding: 0;
+  font-weight: 700;
+}
+.gt-hang p {
+  margin: 4px 0 12px;
+}
+.gt-ket {
+  font-weight: 600;
+}
+.gt-ket.tot {
+  color: var(--leaf);
 }
 .gt-kq {
   margin: 16px 0;

@@ -104,9 +104,9 @@ const HOI_DAP = {
     {
       id: 'xe-can',
       h: 'Đăng ký xe cần giấy tờ gì?',
-      d: 'Dạ, bác tài gửi ảnh bằng lái, căn cước và chân dung ạ. Đăng kiểm và bảo hiểm xe thì phòng Công tác xã hội xem bản gốc, xong mới xếp khách vào xe ạ.',
+      d: 'Dạ, bác tài gửi ảnh bằng lái, căn cước và chân dung ạ. Xe 7 chỗ cần bằng hạng B trở lên, xe 16 chỗ cần hạng D1 trở lên, bằng A1 chỉ lái được xe máy. Đăng kiểm và bảo hiểm xe thì phòng Công tác xã hội xem bản gốc, xong mới xếp khách vào xe ạ.',
       di: ['#vao-xe', 'Mở phần Xe 0đ'],
-      tu: ['bằng b2', 'bằng b1', 'innova', 'xe của tôi', 'chiếc xe', 'xe', 'chở', 'chở bệnh nhân', 'xe 16 chỗ', 'tuyến', 'nhà xe', 'đăng ký', 'tình nguyện', 'đăng ký xe', 'giấy tờ xe', 'bằng lái', 'đăng kiểm', 'nhà xe', 'chạy xe', 'lái xe', 'tài xế', 'bác tài', 'driver', 'sign up a vehicle'],
+      tu: ['bằng a1', 'hạng bằng', 'bằng b2', 'bằng b1', 'innova', 'xe của tôi', 'chiếc xe', 'xe', 'chở', 'chở bệnh nhân', 'xe 16 chỗ', 'tuyến', 'nhà xe', 'đăng ký', 'tình nguyện', 'đăng ký xe', 'giấy tờ xe', 'bằng lái', 'đăng kiểm', 'nhà xe', 'chạy xe', 'lái xe', 'tài xế', 'bác tài', 'driver', 'sign up a vehicle'],
     },
     {
       id: 'xe-met',

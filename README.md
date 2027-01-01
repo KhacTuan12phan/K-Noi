@@ -157,7 +157,7 @@ flowchart LR
 | Nói ra tiếng (VNPT SmartVoice) | Chạy thật: câu hỏi thăm, câu đọc lại, phiếu, điểm đón, lời đáp của trợ lý. Chưa có khóa thì phát tệp đọc sẵn hoặc giọng trên máy | Chạy thật với VNPT |
 | Nghe ra chữ (VNPT SmartVoice) | Chạy thật khi máy chủ có khóa. Câu chuyện mẫu vẫn dùng lời soạn sẵn | Chạy thật với VNPT |
 | Đọc bảng kê viện phí, giấy hộ nghèo, giấy an toàn thực phẩm (VNPT SmartReader) | Chạy thật khi máy chủ có khóa. Câu chuyện mẫu và nút "Dùng giấy mẫu" vẫn dùng kết quả soạn sẵn | Chạy thật với VNPT |
-| Xác minh danh tính (VNPT eKYC) | Chạy thật khi máy chủ có khóa và nhân viên nhập khóa | Chạy thật với CCCD. Bằng lái chưa chạy được, đang thử xoay ảnh. Chưa có khóa thì mô phỏng |
+| Xác minh danh tính (VNPT eKYC) | Chạy thật khi máy chủ có khóa và nhân viên nhập khóa | Chạy thật với CCCD. Bằng lái bị VNPT từ chối ở bước nhận loại giấy tờ (IDG-00010445), kể cả hạng A1; đang dùng **Thử mọi cách đọc bằng lái** ở `/kiem-giay-to.html` để tìm cách gọi đúng. Trong lúc đó vẫn xác minh được: so khuôn mặt với ảnh trên bằng, nhân viên chọn hạng theo bản gốc, luật xét hạng và hạn. Chưa có khóa thì mô phỏng |
 | Nhắn với người thật | Chạy thật giữa các cửa sổ của cùng một trình duyệt. Hai máy khác nhau chưa thấy tin của nhau | Chưa có, cần nơi lưu chung |
 | Hỏi đáp và AI lắng nghe (VNPT SmartBot) | Chạy thật khi máy chủ có khóa, chưa có thì dùng câu soạn sẵn | Chạy thật với VNPT |
 
@@ -168,7 +168,7 @@ flowchart LR
 | SmartVoice | Nghe ra chữ, đọc ra tiếng | Đoán cảm xúc, xác thực bằng giọng, bắt chước giọng người thân | Người nói nghe đọc lại và xác nhận |
 | SmartBot | Trả lời câu gõ tự do, lắng nghe trong lúc chờ, viết nháp | Quyết định ai được giúp, nói về thuốc. Gặp lời nguy cấp thì chuyển người thật | Nhân viên sửa nháp rồi mới gửi |
 | SmartReader | Đọc bảng kê viện phí, giấy hộ nghèo, giấy an toàn thực phẩm | Kết luận giấy thật giả, đọc bệnh án, đọc căn cước | Nhân viên, cán bộ an toàn thực phẩm |
-| eKYC | Đọc căn cước (bằng lái còn đang thử), xét thật hay chụp lại, so khuôn mặt | Tự duyệt | Nhân viên |
+| eKYC | Đọc căn cước (bằng lái đọc được thì điền sẵn), xét thật hay chụp lại, so khuôn mặt với ảnh trên cả hai giấy | Tự duyệt | Nhân viên |
 
 Bảng này, trang "AI làm việc gì", nhật ký, mạng tri thức và lời của trợ lý dùng chung mô tả ở `js/api-vnpt.js`. Trong mạng tri thức, bốn API là nút loại "Dịch vụ VNPT": chỉ đưa thông tin vào, luật suy luận không đi qua.
 
@@ -343,6 +343,13 @@ Xác minh đặt đúng chỗ tiền và trách nhiệm đi qua, không bắt m�
 - Danh mục kiểm trong `js/an-toan-thuc-pham.js` là bản nháp, cần Khoa Dinh dưỡng duyệt.
 - Mức 5 triệu là giả định (`NGUONG_GOP` trong `js/xac-minh.js`), bệnh viện quyết định khi dùng thật.
 - Nhân viên công tác xã hội nhập khóa do K-Nối cấp, bấm **Kiểm bằng VNPT eKYC**, xem bản gốc rồi mới bấm xác minh. Ai không gửi ảnh được thì nhân viên bấm **Đã xem bản gốc trực tiếp**.
+- **Bằng lái phải hợp với xe.** Hạng và ngày hết hạn được máy điền sẵn khi VNPT đọc được, không thì nhân viên chọn theo bản gốc hoặc theo VNeID của bác tài. Chưa hợp hạng hoặc hết hạn trước ngày đi thì nút nhận xe bị khóa. Luật ở `js/bang-lai.js`, theo Điều 57 và khoản 2 Điều 89 Luật Trật tự, an toàn giao thông đường bộ 2024:
+
+  | Xe | Hạng được lái |
+  |---|---|
+  | Tới 8 khách (xe 7 chỗ) | B, C1, C, D1, D2, D, E; B1 và B2 cấp trước 1/1/2025 |
+  | 9 tới 16 khách (xe 16 chỗ) | D1, D2, D, E |
+  | Không được | A1, A, A2, A3 và B1 cấp từ 1/1/2025, vì là hạng xe máy |
 - Ảnh và kết quả đọc chỉ nằm trong bộ nhớ của thẻ đang mở: tải lại trang là mất, xác minh xong là xóa.
 - Như các phần khác của bản web, các vai phải dùng **cùng một thẻ trình duyệt** (đăng xuất vai này, đăng nhập vai kia). Hai máy khác nhau chưa thấy ảnh của nhau, vì chưa có nơi lưu chung.
 - Không muốn dùng giấy tờ thật thì bấm **Dùng giấy tờ mẫu để xem thử**, không cần khóa.

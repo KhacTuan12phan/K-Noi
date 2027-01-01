@@ -34,7 +34,7 @@ const API_VNPT = [
     k: 'ekyc',
     ten: 'eKYC',
     viec: 'Kiểm đúng người',
-    lam: ['Đọc căn cước; bằng lái còn đang thử', 'Xét giấy tờ và chân dung là thật hay chụp lại', 'So khuôn mặt với ảnh trên giấy tờ'],
+    lam: ['Đọc căn cước; bằng lái đọc được thì điền sẵn, không thì nhân viên chọn hạng theo bản gốc', 'Xét giấy tờ và chân dung là thật hay chụp lại', 'So khuôn mặt với ảnh trên căn cước và bằng lái'],
     khong: 'Không tự duyệt ai. Chỉ dùng cho người đại diện gia đình, người góp từ 5 triệu, đại diện bếp và người lái xe.',
     chot: 'Nhân viên xem cảnh báo và bản gốc rồi mới xác minh',
     mang: 'Kiểm người đứng tên xe, bếp và người góp',
@@ -46,7 +46,7 @@ const DO_API = [
   ['SmartVoice', 'Hiểu đúng ý 109/120', 'Giọng máy ba miền đọc 40 câu, lần đo đầu', 'Sót 3/18 lời nguy cấp. Đã thêm luật, đo lại cùng các câu đó thì không còn sót. Chưa có người thật đọc.'],
   ['SmartBot', 'Đúng ý 22/24', '24 câu về K-Nối và 6 câu ngoài phạm vi', '6/6 câu ngoài phạm vi thì nói chưa rõ, không bịa. Chờ giữa 1,8 giây.'],
   ['SmartReader', 'Đúng 87/99 trường', '23 ảnh giấy mẫu, có ảnh nghiêng, mờ, thiếu sáng', '30 trường nhờ người xem. Không trường nào sai mà máy không báo.'],
-  ['eKYC', 'Chưa đo', 'Mới chạy thử với căn cước', 'Cần giấy tờ của nhiều người đã đồng ý mới đo được. Bằng lái đọc chưa ổn định.'],
+  ['eKYC', 'Chưa đo', 'Mới chạy thử với căn cước', 'Cần giấy tờ của nhiều người đã đồng ý mới đo được. VNPT chưa đọc được bằng lái đã thử.'],
 ];
 const COT_DO = ['API', 'Kết quả', 'Đo trên', 'Cần biết'];
 const bangDoApi = () =>

@@ -20,6 +20,7 @@
   };
   const BUOC = [
     { id: 'ocr', api: 'OCR', ten: 'Đọc chữ trên giấy tờ', can: ['front', 'back'], tot: 'Đọc được, không có cảnh báo' },
+    { id: 'licence-ways', api: 'OCR, năm cách gọi, tốn năm lượt', ten: 'Thử mọi cách đọc bằng lái', can: ['front', 'back'], rieng: 'bang_lai' },
     { id: 'liveness-card', api: 'Liveness Card', ten: 'Giấy tờ thật hay ảnh chụp lại', can: ['front', 'back'], tot: 'Không thấy dấu chụp lại hay bản in' },
     { id: 'liveness-face', api: 'Liveness Face 2D', ten: 'Người thật hay ảnh chụp lại', can: ['face'], tot: 'Không thấy dấu ảnh chụp lại' },
     { id: 'compare', api: 'Compare', ten: 'Khuôn mặt có khớp giấy tờ không', can: ['front', 'face'], tot: 'Khuôn mặt khớp' },
@@ -111,6 +112,8 @@
   $('khay').append(noi);
 
   /* ---- chạy từng bước ---- */
+  const loai = () => document.querySelector('[name=loai]:checked').value;
+  const BUOC_NAY = () => BUOC.filter((b) => !b.rieng || b.rieng === loai());
   const thieu = (b) => b.can.filter((o) => !anh[o]);
   async function chay(b) {
     const luot = lan,
@@ -124,7 +127,8 @@
     };
     let moi;
     try {
-      if (b.id === 'ocr') await gui('', { front: 'front', back: 'back', document: document.querySelector('[name=loai]:checked').value });
+      if (b.id === 'ocr') await gui('', { front: 'front', back: 'back', document: loai() });
+      if (b.id === 'licence-ways') await gui('', { front: 'front', back: 'back' });
       if (b.id === 'liveness-card') for (const o of b.can) await gui(O_ANH[o], { image: o });
       if (b.id === 'liveness-face') await gui('', { image: 'face' });
       if (b.id === 'compare') await gui('', { front: 'front', face: 'face' });
@@ -138,12 +142,13 @@
     return !moi.dung;
   }
   $('ca-bon').onclick = async () => {
-    for (const b of BUOC) if (!thieu(b).length && !(await chay(b))) break; /* sai khóa hoặc mất máy chủ thì dừng */
+    for (const b of BUOC) if (!b.rieng && !thieu(b).length && !(await chay(b))) break; /* sai khóa hoặc mất máy chủ thì dừng */
   };
   for (const r of document.querySelectorAll('[name=loai]'))
     r.onchange = () => {
       lan++;
       delete kq.ocr;
+      delete kq['licence-ways'];
       for (const b of BUOC) if (kq[b.id]?.dang) delete kq[b.id];
       ve();
     };
@@ -169,7 +174,24 @@
     const dau = el('tr', {}, el('th', { textContent: 'Trường' }), el('th', { textContent: 'Máy đọc được' }), el('th', { textContent: 'Độ chắc', style: 'text-align:right' }));
     return el('table', { className: 'doc' }, el('thead', {}, dau), than);
   }
+  /* chỉ hiện loại giấy, hạng và ngày hết hạn, nên chụp bảng này gửi VNPT được */
+  function bangCach(tra) {
+    const than = el('tbody');
+    for (const w of tra.ways)
+      than.append(
+        el(
+          'tr',
+          {},
+          el('td', { textContent: w.name }),
+          el('td', {}, el('b', { className: w.ok ? 'tot' : 'hong', textContent: w.ok ? 'Đọc được' : 'Không được' })),
+          el('td', { style: 'text-align:left', textContent: w.ok ? [w.card_type, w.rank && 'hạng ' + w.rank, w.expiry && 'hết hạn ' + w.expiry].filter(Boolean).join(', ') : `${w.code} ${w.detail}`.trim() }),
+        ),
+      );
+    const dau = el('tr', {}, el('th', { textContent: 'Cách gọi' }), el('th', { textContent: 'Kết quả' }), el('th', { textContent: 'VNPT trả lời', style: 'text-align:left' }));
+    return [el('p', { className: tra.ways.some((w) => w.ok) ? 'tot' : 'xem', textContent: tra.verdict }), el('table', { className: 'doc' }, el('thead', {}, dau), than)];
+  }
   function vePhan(b, { ten, tra }) {
+    if (tra.ways) return bangCach(tra);
     const canh = tra.warnings,
       dau = (ten ? ten + ': ' : '') + (canh.length ? 'cần người xem lại' : b.tot.replace(/^./, (c) => (ten ? c.toLowerCase() : c))),
       goc = tra.fields ? { ...tra, fields: tra.fields.map((f) => (f.name === 'so_giay_to' ? { ...f, value: cheSo(f.value) } : f)) } : tra.result;
@@ -191,10 +213,11 @@
     const so = kq.compare?.phan?.[0]?.tra.result.msg;
     noi.className = 'kg-noi' + (so === 'MATCH' ? ' khop' : so ? ' lech' : '');
 
-    const ban = BUOC.some((b) => kq[b.id]?.dang),
+    const buoc = BUOC_NAY(),
+      ban = BUOC.some((b) => kq[b.id]?.dang),
       chuaKhoa = !$('o-khoa').hidden && !$('khoa').value.trim();
     $('buoc').replaceChildren(
-      ...BUOC.map((b) => {
+      ...buoc.map((b) => {
         const k = kq[b.id],
           t = thieu(b).map((o) => O_ANH[o].toLowerCase()),
           nut = el('button', { className: 'b', type: 'button', textContent: k?.dang ? 'Đang kiểm' : k ? 'Kiểm lại' : 'Kiểm', disabled: ban || t.length > 0 || chuaKhoa, onclick: () => chay(b) });
@@ -206,7 +229,7 @@
         return hang;
       }),
     );
-    $('ca-bon').disabled = ban || chuaKhoa || BUOC.every((b) => thieu(b).length);
+    $('ca-bon').disabled = ban || chuaKhoa || buoc.every((b) => b.rieng || thieu(b).length);
   }
   ve();
   hoiMayChu();

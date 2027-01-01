@@ -94,6 +94,13 @@ def ocr(front: Front, back: Back, document: Kind = "bang_lai") -> dict:
     }
 
 
+@router.post("/licence-ways", dependencies=[Staff], summary="Thử mọi cách đọc bằng lái")
+def licence_ways(front: Front, back: Back) -> dict:
+    """Gửi một bằng lái theo năm cách gọi OCR trong tài liệu. Tốn năm lượt OCR, không trả tên hay số bằng, không lưu gì."""
+    service = connect()
+    return {"simulated": service.simulated, **service.try_licence(read_photo(front, "Mặt trước"), read_photo(back, "Mặt sau"))}
+
+
 @router.post("/liveness-card", dependencies=[Staff], summary="2. Liveness Card")
 def liveness_card(image: Annotated[UploadFile, File(description="Một mặt giấy tờ")]) -> dict:
     """Ảnh có phải chụp từ giấy tờ thật không. Không lưu kết quả."""

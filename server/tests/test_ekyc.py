@@ -122,11 +122,11 @@ WRONG = httpx.Response(400, json={"message": "IDG-00010445", "errors": ["Loại 
 
 
 class RejectsType6(Vnpt):
-    """Như VNPT thật ngày 1/1/2027: type 6 kèm mặt sau thì báo sai loại."""
+    """Như VNPT thật ngày 1/1/2027: type 6 thì báo sai loại."""
 
-    def __init__(self, auto, front=None, card_ok=True):
+    def __init__(self, auto, four=None, card_ok=True):
         super().__init__()
-        self.auto, self.front, self.card_ok = auto, front, card_ok
+        self.auto, self.four, self.card_ok = auto, four, card_ok
 
     def __call__(self, request):
         answer = super().__call__(request) if "/ocr/" not in request.url.path else None
@@ -137,10 +137,11 @@ class RejectsType6(Vnpt):
             return answer
         body = json.loads(request.read())
         self.calls.append((path, request.headers, request.content))
-        if path.endswith("/front"):
-            assert "img_back" not in body
-            return ok(self.front) if self.front else httpx.Response(404, json={"message": "IDG-00000404"})
-        return ok(self.auto) if body["type"] == -1 and self.auto else WRONG
+        assert body["img_back"]
+        if path == "/ai/v1/ocr/id":
+            return httpx.Response(401, json={"message": "IDG-00000401", "errors": ["No permission to access api"]})
+        reply = {-1: self.auto, 4: self.four}.get(body["type"])
+        return ok(reply) if reply else WRONG
 
 
 def test_licence_falls_back_to_other_ways_of_asking():
@@ -152,8 +153,23 @@ def test_licence_falls_back_to_other_ways_of_asking():
 
 
 def test_an_id_card_is_never_accepted_as_a_licence():
-    with pytest.raises(RuleError, match="loại 5 .*không phải bằng lái.*404"):
+    with pytest.raises(RuleError, match="không phải do hạng A1.*loại 5 .*không phải bằng lái"):
         service(RejectsType6(LICENCE | {"type_id": 5, "card_type": "CĂN CƯỚC CÔNG DÂN"})).check("bang_lai", JPG, JPG)
+
+
+def test_trying_every_way_says_what_to_do_next():
+    """Bảng thử chỉ có loại giấy, hạng, ngày hết hạn: chụp gửi VNPT không lộ tên và số bằng."""
+    blocked = service(RejectsType6(None)).try_licence(JPG, JPG)
+    assert [w["code"] for w in blocked["ways"]] == ["IDG-00010445"] * 4 + [""]
+    assert "Thử thêm một bằng lái khác" in blocked["verdict"] and "No permission" in blocked["ways"][4]["detail"]
+    a1 = LICENCE | {"type_id": 4, "rank": "A1", "card_type": "GIẤY PHÉP LÁI XE"}
+    found = service(RejectsType6(None, a1)).try_licence(JPG, JPG)
+    assert [w["ok"] for w in found["ways"]] == [False, True, False, False, False]
+    assert found["ways"][1]["rank"] == "A1" and "Type 4" in found["verdict"]
+    assert "790123456789" not in str(found) and "NGUYỄN VĂN THỬ" not in str(found)
+    # căn cước gửi nhầm thì không được coi là bằng lái
+    card = service(RejectsType6(LICENCE | {"type_id": 5})).try_licence(JPG, JPG)
+    assert not any(w["ok"] for w in card["ways"])
 
 
 class NeedsUprightCard(Vnpt):
@@ -385,6 +401,17 @@ def test_each_vnpt_api_has_its_own_endpoint(client, monkeypatch, name):
     answer = client.post(path, files=EACH[name], headers={"X-Staff-Key": "khoa-thu-nghiem"})
     assert answer.status_code == 200 and not answer.json()["simulated"] and answer.json()["warnings"] == []
     assert not api.store.driver_checks
+
+
+def test_licence_ways_needs_the_staff_key(client, monkeypatch):
+    files, path = EACH["ocr"], "/api/ekyc/licence-ways"
+    assert client.post(path, files=files).json()["simulated"]
+    real = service(RejectsType6(None))
+    monkeypatch.setattr(ekyc, "ekyc_service", lambda: real)
+    monkeypatch.setenv("KNOI_STAFF_KEY", "khoa-thu-nghiem")
+    assert client.post(path, files=files).status_code == 401 and not real.client._transport.handler.calls
+    answer = client.post(path, files=files, headers={"X-Staff-Key": "khoa-thu-nghiem"}).json()
+    assert len(answer["ways"]) == 5 and not answer["simulated"]
 
 
 def test_rejects_bad_requests_before_calling_vnpt(client):
