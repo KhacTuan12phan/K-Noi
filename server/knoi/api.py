@@ -2,22 +2,32 @@
 
 from __future__ import annotations
 
-import hmac
-import os
 from datetime import date
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import __version__, funding, graph, kitchen, policy, privacy, rides, risk, signals, vnpt
-from .models import Case, RuleError
+from .ekyc_api import (
+    MAX_UPLOAD,
+    Back,
+    Front,
+    Kind,
+    Staff,
+    add_error_handlers,
+    connect,
+    fields_view,
+    read_photo,
+    router as ekyc_router,
+    warning_view,
+)
+from .models import Case, Vehicle
 from .store import NotFound, Store
 
-MAX_UPLOAD = 10 * 1024 * 1024
 WEB = Path(__file__).resolve().parents[2]
 
 app = FastAPI(
@@ -26,31 +36,14 @@ app = FastAPI(
     description="Trợ lý AI cho phòng Công tác xã hội bệnh viện. Bản thử nghiệm, chỉ có dữ liệu mẫu.",
 )
 store = Store()
-
-
-def staff_only(x_staff_key: Annotated[str | None, Header()] = None) -> None:
-    """Chặn người ngoài nếu đã đặt KNOI_STAFF_KEY. Chưa đặt thì mở, vì chỉ có dữ liệu mẫu."""
-    expected = os.environ.get("KNOI_STAFF_KEY", "")
-    if expected and not hmac.compare_digest((x_staff_key or "").encode(), expected.encode()):
-        raise HTTPException(401, "Cần khóa của nhân viên")
-
-
-Staff = Depends(staff_only)
+add_error_handlers(app)
+app.include_router(ekyc_router)
 
 
 @app.exception_handler(NotFound)
 def _not_found(_, error: NotFound):
-    return JSONResponse({"detail": f"Không có ca {error.args[0]}"}, status_code=404)
-
-
-@app.exception_handler(RuleError)
-def _rule_broken(_, error: RuleError):
-    return JSONResponse({"detail": str(error)}, status_code=422)
-
-
-@app.exception_handler(vnpt.ServiceError)
-def _service_down(_, error: vnpt.ServiceError):
-    return JSONResponse({"detail": str(error)}, status_code=502)
+    key, kind = (*error.args, "ca")[:2]
+    return JSONResponse({"detail": f"Không có {kind} {key}"}, status_code=404)
 
 
 class CheckIn(BaseModel):
@@ -92,6 +85,42 @@ class Message(BaseModel):
 class ReasonIn(BaseModel):
     said: str | None = Field(None, max_length=2000, description="Câu người bệnh vừa nói, nếu có")
     on: date | None = Field(None, description="Ngày cần xét hiệu lực, bỏ trống thì lấy ngày hẹn khám")
+
+
+class VehicleIn(BaseModel):
+    name: str = Field(min_length=2, max_length=80, examples=["Xe 7 chỗ"])
+    owner: str = Field(min_length=2, max_length=80, description="Nhà xe hoặc người có xe")
+    route: str = Field(max_length=20, examples=["QL51"])
+    visit_in_days: int = Field(ge=0, le=60, description="Chở cho lịch hẹn mấy ngày nữa")
+    seats: int = Field(gt=0, le=60, description="Số ghế chở khách, không tính tài xế")
+    reclining_seats: int = Field(0, ge=0, le=60)
+
+
+class VehicleApproval(BaseModel):
+    reviewer: str = Field(min_length=2, max_length=80, description="Tên nhân viên duyệt")
+    note: str = Field(min_length=5, max_length=300, description="Đã đối chiếu bản gốc thế nào. Không ghi số giấy tờ")
+
+
+def vehicle_view(v: Vehicle) -> dict:
+    check = store.driver_checks.get(v.id)
+    return {
+        "id": v.id,
+        "name": v.name,
+        "owner": v.owner,
+        "route": v.route,
+        "visit_in_days": v.visit_in_days,
+        "seats": v.seats,
+        "reclining_seats": v.reclining_seats,
+        "verified": v.verified,
+        "driver_check": check
+        and {
+            "simulated": check.simulated,
+            "document": check.kind,
+            "warnings": warning_view(check.warnings),
+            "to_review": check.to_review,
+            "face_match": check.face_match,
+        },
+    }
 
 
 def staff_view(case: Case) -> dict:
@@ -255,6 +284,47 @@ def rides_plan() -> dict:
     }
 
 
+@app.get("/api/vehicles", tags=["Xe 0đ"], dependencies=[Staff])
+def list_vehicles() -> list[dict]:
+    """Các xe đã đăng ký, kèm kết quả kiểm giấy tờ tài xế nếu có."""
+    return [vehicle_view(v) for v in store.data["vehicles"]]
+
+
+@app.post("/api/vehicles", tags=["Xe 0đ"], status_code=201, dependencies=[Staff])
+def register_vehicle(body: VehicleIn) -> dict:
+    """Thêm một xe. Xe chưa xác thực tài xế thì chưa được xếp chở ai."""
+    return vehicle_view(store.register_vehicle(**body.model_dump()))
+
+
+@app.post("/api/vehicles/{vehicle_id}/driver-check", tags=["Xe 0đ"], dependencies=[Staff])
+def check_driver(
+    vehicle_id: str,
+    front: Front,
+    back: Back,
+    document: Kind = "bang_lai",
+    face: Annotated[UploadFile | None, File(description="Ảnh chân dung, không bắt buộc. Có thì xét người thật và so với giấy tờ")] = None,
+) -> dict:
+    """Đọc giấy tờ tài xế và tìm dấu cần xem lại bằng VNPT eKYC. Mô phỏng khi chưa có khóa.
+
+    Máy không tự duyệt. Nhân viên đối chiếu bản gốc rồi gọi verify.
+    """
+    store.vehicle(vehicle_id)
+    service = connect()
+    photos = [read_photo(front, "Mặt trước"), read_photo(back, "Mặt sau")]
+    check = service.check(document, *photos, read_photo(face, "Ảnh chân dung") if face else None)
+    store.save_driver_check(vehicle_id, check)
+    return {
+        **vehicle_view(store.vehicle(vehicle_id)),
+        "fields": fields_view(check),
+    }
+
+
+@app.post("/api/vehicles/{vehicle_id}/verify", tags=["Xe 0đ"], dependencies=[Staff])
+def verify_vehicle(vehicle_id: str, body: VehicleApproval) -> dict:
+    """Nhân viên nhận xe sau khi đối chiếu. Phải kiểm giấy tờ trước và ghi đã đối chiếu thế nào."""
+    return vehicle_view(store.verify_vehicle(vehicle_id, body.reviewer, body.note))
+
+
 @app.get("/api/funding/compare", tags=["Điều phối"], dependencies=[Staff])
 def compare_funding(pool: Annotated[int | None, Query(ge=0)] = None) -> dict:
     """So hai cách chia cùng một khoản tiền: theo lượt chia sẻ và theo nguy cơ."""
@@ -296,7 +366,12 @@ if (WEB / "index.html").exists():
     app.mount("/css", StaticFiles(directory=WEB / "css"), name="css")
     app.mount("/img", StaticFiles(directory=WEB / "img"), name="img")
     app.mount("/js", StaticFiles(directory=WEB / "js"), name="js")
+    app.mount("/logo", StaticFiles(directory=WEB / "logo"), name="logo")
 
     @app.get("/", include_in_schema=False)
     def home() -> FileResponse:
         return FileResponse(WEB / "index.html")
+
+    @app.get("/kiem-giay-to.html", include_in_schema=False)
+    def check_page() -> FileResponse:
+        return FileResponse(WEB / "kiem-giay-to.html")

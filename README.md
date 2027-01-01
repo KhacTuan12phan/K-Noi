@@ -151,7 +151,8 @@ flowchart LR
 | Đọc to câu hỏi (VNPT SmartVoice) | Đã viết phần gọi ở `api/doc-to.js`, chờ khóa. Chưa có khóa thì phát tệp đọc sẵn | Không cần |
 | Chép lời (VNPT SmartVoice) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
 | Đọc giấy tờ (VNPT SmartReader) | Mô phỏng | Có lớp kết nối, chờ API ở Vòng 2 |
-| Hội thoại (VNPT SmartBot), xác thực tài xế (VNPT eKYC) | Mô phỏng | Chưa làm |
+| Kiểm giấy tờ tài xế (VNPT eKYC) | Mô phỏng ở khu nhân viên. Có trang thử riêng `kiem-giay-to.html` gọi được VNPT | Chạy thật với CCCD. Bằng lái chưa chạy được, đang thử xoay ảnh. Chưa có khóa thì mô phỏng |
+| Hội thoại (VNPT SmartBot) | Mô phỏng | Chưa làm |
 
 Trang web hiện chưa gọi máy chủ Python. Hai phần chạy độc lập và dùng chung dữ liệu mẫu.
 
@@ -247,6 +248,51 @@ Có khóa rồi thì chạy thêm `cong-cu/thu-smartvoice.js --luu` để tạo 
 
 Tệp đọc sẵn hiện nay tạo bằng Piper với giọng VAIS1000 (CC BY 4.0), không phải giọng VNPT.
 
+## Bật VNPT eKYC
+
+Dùng để kiểm giấy tờ tài xế Xe 0đ trên máy chủ Python. Xe chưa xác thực tài xế thì không được xếp chở ai.
+
+1. Chép `server/env.example` thành `server/.env` (Git đã bỏ qua tệp này), rồi điền:
+
+   ```
+   KNOI_STAFF_KEY=
+   KNOI_EKYC_TOKEN_ID=
+   KNOI_EKYC_TOKEN_KEY=
+   KNOI_EKYC_ACCESS_TOKEN=
+   ```
+
+   `KNOI_STAFF_KEY` là khóa tự đặt cho nhân viên. Có khóa VNPT mà thiếu khóa này thì máy chủ từ chối, để người ngoài không mượn khóa VNPT được. Ban tổ chức cấp địa chỉ khác `https://api.idg.vnpt.vn` thì điền thêm `KNOI_EKYC_URL`.
+2. Trên Windows, bấm đúp `server/chay.bat`: tệp này tự tải Python, cài thư viện và mở máy chủ. Máy khác thì vào thư mục `server`, chạy `pip install -r requirements.txt` rồi `uvicorn knoi.api:app --env-file .env`.
+3. Mở http://localhost:8000/docs, mục **Xe 0đ**, thử `POST /api/vehicles/X1/driver-check` với ảnh hai mặt giấy tờ. Ô `document` phải khớp với ảnh: `bang_lai` là bằng lái, `cccd` là căn cước hoặc CMND. Ô `x-staff-key` điền khóa nhân viên. Kết quả có `"simulated": false` là đang gọi VNPT thật.
+
+| Bước | API của K-Nối | API của VNPT |
+|---|---|---|
+| Đăng ký xe, xe ở trạng thái chưa xác thực | `POST /api/vehicles` | |
+| Gửi ảnh hai mặt bằng lái hoặc CCCD, và ảnh chân dung nếu có | `POST /api/vehicles/{id}/driver-check` | addFile |
+| Đọc số giấy tờ, họ tên, hạng, ngày hết hạn | như trên, thử riêng: `POST /api/ekyc/ocr` | 1. OCR |
+| Xem ảnh có chụp từ giấy tờ thật không, từng mặt | như trên, thử riêng: `POST /api/ekyc/liveness-card` | 2. Liveness Card |
+| Xem ảnh chân dung có phải người thật không | như trên, thử riêng: `POST /api/ekyc/liveness-face` | 3. Liveness Face 2D |
+| So ảnh chân dung với ảnh trên giấy tờ | như trên, thử riêng: `POST /api/ekyc/compare` | 6. Compare |
+| Nhân viên đối chiếu bản gốc, ghi chú rồi nhận xe | `POST /api/vehicles/{id}/verify` | |
+
+- Ảnh chụp dọc mà VNPT không đọc được thì máy chủ tự xoay rồi gửi lại. Mỗi lần thử là thêm lượt gọi VNPT, nên chụp thẻ nằm ngang, chữ đứng thẳng là đỡ tốn nhất.
+- Máy chỉ nêu dấu cần xem lại (`warnings`) và trường cần đối chiếu (`to_review`), không tự duyệt và không tự kết luận giấy giả.
+- Số giấy tờ, họ tên, ngày sinh chỉ trả về một lần cho nhân viên, máy chủ không lưu. Ảnh nằm ở VNPT, mã ảnh dùng được 7 ngày.
+- Số API theo mục lục file Excel của VNPT. Bốn endpoint thử riêng nằm ở mục **VNPT eKYC** trong `/docs`, không lưu gì.
+- Thử bằng giao diện: mở http://localhost:8000/kiem-giay-to.html. Chọn ảnh một lần, chạy từng bước hoặc cả bốn.
+
+### Đưa lên Vercel
+
+Web vẫn là trang tĩnh. Vercel chỉ chạy thêm một hàm Python, `api/ekyc.py`, gồm đúng bốn API trên và dùng chung mã với `server/knoi`. Các chức năng nhân viên khác không lên mạng.
+
+1. Vào Vercel, Settings, Environment Variables, thêm `KNOI_EKYC_TOKEN_ID`, `KNOI_EKYC_TOKEN_KEY`, `KNOI_EKYC_ACCESS_TOKEN` và `KNOI_STAFF_KEY`, cho cả Production và Preview. Đặt khóa nhân viên khác với khóa trên máy. Thêm `KNOI_EKYC_URL` nếu không dùng địa chỉ mặc định.
+2. Đẩy mã lên một nhánh riêng, thử trên bản xem trước rồi mới gộp vào `main`.
+3. Mở `/api/ekyc/status`. Ra `{"simulated":false,"needs_key":true}` là khóa đã nhận. Sau đó mở `/kiem-giay-to.html`.
+
+- Đổi biến môi trường thì phải Redeploy mới có hiệu lực.
+- Hàm chạy ở Singapore, tối đa 60 giây mỗi lần. Giấy tờ thật sẽ đi qua máy chủ này trước khi tới VNPT, nên bản trên Vercel chỉ để thử với giấy tờ của người đã đồng ý.
+- Giấy tờ tùy thân và khuôn mặt được gửi sang VNPT, nên phải hỏi tài xế đồng ý trước.
+
 ## Bật đăng nhập Google
 
 Bấm Google thì hiện bảng chọn tài khoản của Google. Không cần thẻ thanh toán, không cần client secret. **Đã bật ngày 31/12/2026** cho https://knoi.io.vn, dự án Google Cloud `K-Noi` (k-noi-519402). Các bước dưới đây dùng khi cần tạo lại:
@@ -287,12 +333,14 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/cau-hinh.js             Mã công khai cho đăng nhập Google và SMS
   js/giong-doc.js            Nút đọc to: SmartVoice, tệp đọc sẵn, rồi giọng trên máy
   api/doc-to.js              Hàm trên Vercel gọi VNPT SmartVoice
+  api/ekyc.py                Hàm trên Vercel gọi VNPT eKYC, cấu hình ở vercel.json và requirements.txt
   js/ngon-ngu.js             Bộ chuyển ngữ VN | EN
   js/tieng-anh.js            Từ điển Việt sang Anh, sửa câu tiếng Anh ở đây
   js/khu.js                  Mỗi vai một khu màn hình riêng, và khu Về dự án
   js/nguoi-ve.js             Hình vẽ năm vai ở trang đầu, vẽ bằng SVG
   js/tranh-ve.js             Ô chữ cái đầu tên và ảnh đầu trang
 cong-cu/                     Kiểm thử bản web, công cụ thử khóa SmartVoice
+kiem-giay-to.html            Trang thử bốn API eKYC, kèm js/ và css/ cùng tên
 rieng-tu.html                Điều khoản và quyền riêng tư, bản tĩnh cho Google
 img/                         Ảnh đội ngũ, và ảnh minh họa do AI tạo, không phải người bệnh thật
 logo/                        Logo nền sáng, nền tối và biểu tượng
@@ -307,7 +355,9 @@ server/knoi/                 Máy chủ, Python và FastAPI
   policy.py                  Tra quyền lợi, không có nguồn thì không trả lời
   privacy.py                 Che thông tin định danh
   ledger.py                  Sổ đối soát chống sửa
-  vnpt.py                    Lớp kết nối VNPT AI
+  vnpt.py                    Lớp kết nối VNPT SmartVoice, SmartReader
+  ekyc.py                    Kiểm giấy tờ tài xế bằng VNPT eKYC
+  ekyc_api.py                Bốn địa chỉ thử eKYC, dùng chung cho máy này và Vercel
   api.py                     Các API
 server/ml/                   Dữ liệu huấn luyện, huấn luyện, đo chất lượng
 server/tests/                Kiểm thử

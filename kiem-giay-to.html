@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Kiểm giấy tờ tài xế | K-Nối</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b7a5b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="logo/K-Noi_bieu_tuong.svg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/kiem-giay-to.css">
+</head><body class="kg">
+<header class="kg-dau">
+  <a href="/"><img src="logo/K-Noi_logo_nen_toi.svg" alt="K-Nối, về trang đầu" height="38"></a>
+  <p id="che-do" role="status">Đang hỏi máy chủ</p>
+</header>
+<main>
+  <div class="kg-tieu-de">
+    <h1>Kiểm giấy tờ tài xế</h1>
+    <p>Chọn ảnh một lần, dùng cho cả bốn bước. Máy chỉ nêu dấu cần xem lại, người duyệt vẫn là nhân viên.</p>
+  </div>
+  <form class="kg-khoa" id="o-khoa" hidden autocomplete="off">
+    <label for="khoa">Khóa nhân viên</label>
+    <input id="khoa" type="password" autocomplete="off" spellcheck="false">
+    <small id="khoa-ghi">Là giá trị KNOI_STAFF_KEY bạn đã đặt cho máy chủ.</small>
+  </form>
+  <div class="kg-hai">
+    <section class="kg-anh" aria-label="Ảnh">
+      <fieldset class="kg-loai"><legend>Loại giấy tờ</legend>
+        <label><input type="radio" name="loai" value="cccd" checked><span>Căn cước, CMND</span></label>
+        <label><input type="radio" name="loai" value="bang_lai"><span>Bằng lái</span></label>
+      </fieldset>
+      <div class="kg-khay" id="khay"></div>
+      <small>Ảnh được thu nhỏ ngay trên máy bạn rồi mới gửi sang VNPT. K-Nối không lưu ảnh. Chỉ dùng giấy tờ của người đã đồng ý.</small>
+    </section>
+    <section class="kg-buoc" aria-label="Các bước kiểm">
+      <div class="row sp kg-chay"><small>Mỗi bước đều gọi VNPT và trừ lượt trong gói.</small><button class="b p" id="ca-bon" type="button">Chạy cả bốn bước</button></div>
+      <div id="buoc"></div>
+      <label class="kg-hien"><input type="checkbox" id="hien-so"> Hiện đủ số giấy tờ</label>
+    </section>
+  </div>
+</main>
+<script src="js/kiem-giay-to.js"></script>
+</body></html>

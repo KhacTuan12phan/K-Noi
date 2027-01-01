@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["sin1"],
+  "functions": {
+    "api/ekyc.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{giong/**,img/**,logo/**,css/**,js/**,cong-cu/**,server/ml/**,server/tests/**}"
+    }
+  },
+  "rewrites": [{ "source": "/api/ekyc/:ten", "destination": "/api/ekyc?ten=:ten" }]
+}

@@ -11,8 +11,9 @@ from dataclasses import replace
 from datetime import date
 
 from . import funding, graph, rides, risk
+from .ekyc import DriverCheck
 from .ledger import Donations, Ledger
-from .models import Case, RuleError, load_sample
+from .models import Case, RuleError, Vehicle, load_sample
 
 
 class NotFound(KeyError):
@@ -32,6 +33,7 @@ class Store:
             self.fund: int = data["hospital_fund"]
             self.ledger = Ledger()
             self.donations = Donations(self.ledger)
+            self.driver_checks: dict[str, DriverCheck] = {}
             self._mark_seats()
 
     def _mark_seats(self) -> None:
@@ -104,6 +106,48 @@ class Store:
             if not self.open_to_donors(case):
                 raise RuleError("Chỉ nhận góp cho ca đã được duyệt và người bệnh đồng ý chia sẻ")
             return self.donations.pledge(case_id, amount, case.gap)
+
+    def vehicle(self, vehicle_id: str) -> Vehicle:
+        for v in self.data["vehicles"]:
+            if v.id == vehicle_id:
+                return v
+        raise NotFound(vehicle_id, "xe")
+
+    def register_vehicle(self, **info) -> Vehicle:
+        """Xe mới luôn chưa xác thực, nên chưa được xếp chở ai."""
+        with self._lock:
+            routes = {r.route for r in [*self.cases.values(), *self.data["other_riders"]]}
+            if info["route"] not in routes:
+                raise RuleError("Chưa có người bệnh nào ở tuyến này, chọn một trong: " + ", ".join(sorted(routes)))
+            vehicle = Vehicle(id=f"X{len(self.data['vehicles']) + 1}", verified=False, **info)
+            self.data["vehicles"].append(vehicle)
+            self.ledger.append("dang_ky_xe", vehicle.owner, vehicle_id=vehicle.id)
+            return vehicle
+
+    def save_driver_check(self, vehicle_id: str, check: DriverCheck) -> None:
+        """Giữ kết quả để duyệt, bỏ giá trị các trường: số giấy tờ và ngày sinh không cần lưu."""
+        with self._lock:
+            self.vehicle(vehicle_id)
+            self.driver_checks[vehicle_id] = replace(check, fields=[replace(f, value="") for f in check.fields])
+
+    def verify_vehicle(self, vehicle_id: str, reviewer: str, note: str) -> Vehicle:
+        """Nhân viên đã đối chiếu bản gốc và nhận xe. Từ đây xe mới được xếp chở người bệnh."""
+        with self._lock:
+            vehicle, check = self.vehicle(vehicle_id), self.driver_checks.get(vehicle_id)
+            if check is None:
+                raise RuleError("Xe này chưa kiểm giấy tờ tài xế")
+            verified = replace(vehicle, verified=True)
+            self.data["vehicles"] = [verified if v.id == vehicle_id else v for v in self.data["vehicles"]]
+            self._mark_seats()
+            self.ledger.append(
+                "duyet_xe",
+                reviewer,
+                vehicle_id=vehicle_id,
+                warnings=check.warnings,
+                simulated=check.simulated,
+                note=note,
+            )
+            return verified
 
     def reconcile(self, statement: list[dict], actor: str) -> dict:
         with self._lock:
