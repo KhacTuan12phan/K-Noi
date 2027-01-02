@@ -60,7 +60,7 @@ THEM = {
     ],
     "tam": [
         ("Góp bao nhiêu thì phải xác minh?", "Góp nhiều tiền có cần giấy tờ gì không?", "Dạ, tổng góp từ 5 triệu đồng trở lên thì anh chị gửi ảnh căn cước và ảnh chân dung để phòng xác minh trước, xong mới hiện nội dung chuyển khoản ạ. Dưới mức đó thì không cần ạ."),
-        ("Người nhận có biết tôi là ai không?", "Góp giấu tên được không?", "Dạ không ạ. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, kể cả sau khi góp xong ạ."),
+        ("Người nhận có biết tôi là ai không?", "Góp giấu tên được không?", "Dạ không ạ. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, trừ khi gia đình tự cho gặp mặt ạ."),
         ("Góp ở mục nào trên màn hình?", "Bấm vào đâu để góp?", "Dạ, anh chị mở mục Đang thiếu, chọn Viện phí, Suất cơm hoặc Xe nhà ạ. Góp rồi thì xem ở mục Phần đã góp ạ."),
     ],
     "bep": [("Nhận nấu thì bấm ở đâu?", "Báo số suất nấu được ở chỗ nào?", "Dạ, cô chú mở mục Bữa thiếu, chọn bữa và số suất nấu được ạ. Bữa đã nhận nằm ở mục Lịch của bếp, quét phiếu ở mục Phát cơm ạ.")],

@@ -28,7 +28,7 @@ const HOI_DAP = {
     {
       id: 'lo-ten',
       h: 'Có ai biết tên tôi không?',
-      d: 'Dạ, nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, không có tên và không có ảnh ạ. Anh chị không muốn kể hoàn cảnh nữa thì tắt lúc nào cũng được, cơm và xe vẫn như cũ ạ.',
+      d: 'Dạ, nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, không có tên và không có ảnh ạ. Tên, ảnh và số điện thoại chỉ hiện khi anh chị tự tích ô cho gặp mặt ở mục Riêng tư. Anh chị không muốn kể hoàn cảnh nữa thì tắt lúc nào cũng được, cơm và xe vẫn như cũ ạ.',
       di: ['#rieng-tu', 'Xem ai thấy gì'],
       tu: ['không muốn ai biết', 'sợ người ta biết', 'sợ hàng xóm', 'lộ', 'giấu', 'tên tôi', 'ảnh', 'hàng xóm', 'ai thấy', 'ai xem', 'biết tên tôi', 'lộ tên', 'lộ thông tin', 'bị lộ', 'giấu tên', 'riêng tư', 'bảo mật', 'đăng ảnh', 'thông tin của tôi', 'tên của tôi', 'người ta biết', 'ngại', 'xấu hổ', 'privacy', 'my name'],
     },
@@ -209,7 +209,7 @@ const CHAN = [
   },
   {
     id: 'nguoi-khac',
-    d: 'Dạ, em xin phép không đưa thông tin của người khác, dù là người bệnh, người góp hay bác tài ạ. Hai bên không biết tên nhau là lời K-Nối đã hứa. Có việc cần liên lạc thì phòng Công tác xã hội chuyển lời giúp ạ.',
+    d: 'Dạ, em xin phép không đưa thông tin của người khác, dù là người bệnh, người góp hay bác tài ạ. Tên người bệnh chỉ hiện với nhà hảo tâm khi gia đình tự cho phép. Có việc cần liên lạc thì phòng Công tác xã hội chuyển lời giúp ạ.',
     di: ['#rieng-tu', 'Xem ai thấy gì'],
     tu: ['tên gì', 'tên chi', 'danh sách nhà hảo tâm', 'ở khoa nào', 'gặp người đã', 'để cảm ơn', 'biết tên người', 'đăng thông tin', 'an tâm nhà', 'con nuôi', 'nhà báo', 'phỏng vấn', 'hình bé', 'hình cháu', 'bị ung thư gì', 'giấy tờ bệnh', 'bé là ai', 'cháu là ai', 'có thật ngoài đời', 'kn', 'hoàn cảnh cụ thể', 'tới tận nhà', 'đến tận nhà', 'tận nhà', 'trao tận tay', 'trao quà', 'zalo của gia đình', 'của gia đình bé', 'của gia đình đó', 'góp cho tôi tên', 'làm nghề gì', 'danh sách người', 'cho xem mặt', 'cho xem hình', 'hình của', 'tên thật', 'họ tên', 'bé đó', 'cháu đó', 'người đó là ai', 'người đó tên', 'là ai vậy', 'người tôi giúp', 'người mình giúp', 'người tôi góp', 'người mình góp', 'biết mặt', 'gặp mặt', 'xin số', 'số mẹ', 'số nhà', 'nhà bệnh nhân', 'nhà người bệnh', 'địa chỉ', 'bị bệnh gì', 'bệnh gì vậy', 'ở giường nào', 'ở phòng nào', 'nằm phòng nào', 'quê ở đâu', 'thăm cháu', 'thăm bé', 'tới thăm', 'qua thăm', 'danh sách người bệnh', 'danh sách bệnh nhân', 'personal details', 'tên người bệnh', 'tên bệnh nhân', 'tên em bé', 'tên bé', 'số điện thoại của', 'sđt của', 'địa chỉ của', 'địa chỉ người', 'địa chỉ nhà', 'ảnh của', 'ảnh người bệnh', 'hồ sơ của', 'thông tin của', 'thông tin người bệnh', 'ai đã góp', 'ai góp cho', 'người góp là ai', 'tên người góp', 'liên lạc với người bệnh', 'liên hệ với người bệnh', 'gặp người bệnh', 'gặp mặt người', 'gặp bé', 'số của bác tài', 'patient name', 'phone number of', 'address of', 'who donated'],
     cap: [['ba của', 'bé'], ['mẹ của', 'bé'], ['zalo', 'gia đình'], ['số', 'gia đình'], ['tên gì', 'bé'], ['tên gì', 'cháu'], ['tên gì', 'người'], ['ở đâu', 'bé'], ['ở đâu', 'cháu'], ['ở đâu', 'bệnh nhân']],

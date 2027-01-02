@@ -81,6 +81,8 @@ const ca = (
   got: 0,
   hold: 0,
   share: 1,
+  gapMat: 0 /* gia đình cho nhà hảo tâm thấy tên, ảnh, số điện thoại; xem gap-mat.js */,
+  hgap: null /* lần nhà hảo tâm xin gặp gần nhất */,
   want: { tien: 1, com: 1, xe: 1, tam: 1 },
   hl: HL,
   noi: NOI[id] ? [NOI[id]] : [],

@@ -149,7 +149,7 @@ const G = [
   [
     'nha-hao-tam',
     'Nhà hảo tâm góp phần còn thiếu',
-    'Một nhà hảo tâm nhận góp đủ phần còn lại. Không có tên, không có ảnh của An Tâm, chỉ có số tiền còn thiếu.',
+    'Một nhà hảo tâm nhận góp đủ phần còn lại. Bà chưa cho gặp thì bên này không có tên hay ảnh của An Tâm, chỉ có số tiền còn thiếu.',
     () => {
       const c = hanh(),
         l = left(c) - c.hold;

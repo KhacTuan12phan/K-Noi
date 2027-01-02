@@ -58,7 +58,7 @@ const DANG_THIEU = {
       .sort((a, b) => risk(b) - risk(a))
       .map((c) => {
         const l = Math.max(0, left(c) - c.hold);
-        return `<div class="give"><b>${nguoiGiau(c)}</b><br><small>${hoa(c.dx)}${dotCua(c) ? `, đã xong ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt` : ''}. ${c.h <= 3 ? 'Cần trong vài ngày tới' : 'Cần trong tuần tới'}. Bệnh viện đã kiểm tra giấy tờ.</small><div class="pg"><span style="width:${(1 - l / c.cost) * 100}%"></span></div>${l ? `<p>Còn thiếu <b>${fm(l)}</b> trên ${fm(c.cost)}.</p><div class="opts">${l > 5e5 ? `<button class="b" data-a="gop" data-k="${c.id}" data-v="500000">Góp 500 nghìn</button>` : ''}<button class="b p" data-a="gop" data-k="${c.id}" data-v="${l}">Góp đủ ${fm(l)}</button></div>` : '<p><b>Đã có người nhận góp đủ.</b></p>'}</div>`;
+        return `<div class="give">${gapCuaTam(c)}<b>${nguoiGiau(c)}</b><br><small>${hoa(c.dx)}${dotCua(c) ? `, đã xong ${dotCua(c)[0] - 1} trên ${dotCua(c)[1]} đợt` : ''}. ${c.h <= 3 ? 'Cần trong vài ngày tới' : 'Cần trong tuần tới'}. Bệnh viện đã kiểm tra giấy tờ.</small><div class="pg"><span style="width:${(1 - l / c.cost) * 100}%"></span></div>${l ? `<p>Còn thiếu <b>${fm(l)}</b> trên ${fm(c.cost)}.</p><div class="opts">${l > 5e5 ? `<button class="b" data-a="gop" data-k="${c.id}" data-v="500000">Góp 500 nghìn</button>` : ''}<button class="b p" data-a="gop" data-k="${c.id}" data-v="${l}">Góp đủ ${fm(l)}</button></div>` : '<p><b>Đã có người nhận góp đủ.</b></p>'}</div>`;
       })
       .join('') || '<p><b>Hôm nay không còn ai thiếu viện phí.</b></p><p>Khi có người cần, phòng Công tác xã hội sẽ đưa lên đây.</p>',
   com: () => {
@@ -89,7 +89,7 @@ const theGop = (p) => {
       : S.loi[c.id]
         ? `<p class="viet">${S.loi[c.id]}</p>`
         : `<small>Anh chị muốn nhắn vài chữ không?</small><div class="opts">${LOI.map((x) => `<button class="b viet" data-a="nhan" data-k="${c.id}" data-v="${x}">${x}</button>`).join('')}</div>`;
-  return `<div class="give"><b>${k ? `${so(k.n)} suất cơm, ${fm(p.v)}` : fm(p.v)}</b><br><small>${k ? `${hoa(GH[k.m])} ${thuong(dm(at(k.i + 1)))}` : nguoiGiau(c)}</small>${
+  return `<div class="give"><b>${k ? `${so(k.n)} suất cơm, ${fm(p.v)}` : fm(p.v)}</b><br><small>${k ? `${hoa(GH[k.m])} ${thuong(dm(at(k.i + 1)))}` : nguoiGiau(c)}</small>${!k && (dangMo(c) || c.hgap) ? gapCuaTam(c) : ''}${
     p.ok
       ? `<p><b>Bệnh viện đã nhận tiền.</b> Biên lai BL-${1041 + p.so}.</p>${sau()}`
       : p.ck

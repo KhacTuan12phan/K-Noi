@@ -150,6 +150,7 @@ const A = {
   ...A_TAM_SU,
   ...A_NOI,
   ...A_NGUOI_THAT,
+  ...A_GAP,
   reset() {
     S = Object.assign(init(), { tk: S.tk });
     raQuyen();
@@ -611,6 +612,10 @@ document.addEventListener('change', (e) => {
     location.hash = 'vao-' + t.value;
   } else if (t.id === 'share') {
     hanh().share = t.checked ? 1 : 0;
+    if (!t.checked && hanh().gapMat) choGap(hanh(), 0); /* không kể hoàn cảnh thì cũng không gặp */
+    draw();
+  } else if (t.id === 'gap-mat') {
+    choGap(hanh(), t.checked);
     draw();
   } else if (t.id === 'pool') {
     S.pool = +t.value;

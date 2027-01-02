@@ -264,7 +264,7 @@ const demLui = () => {
 
 /* ai thấy gì, không thấy gì: cùng nội dung với mục "Không thấy" của từng vai ở luong.js */
 const AI_THAY = [
-  ['tam', ['Độ tuổi', 'Vùng', 'Bệnh', 'Số tiền còn thiếu'], ['Tên', 'Ảnh', 'Quê quán', 'Ngày vào viện']],
+  ['tam', ['Độ tuổi', 'Vùng', 'Bệnh', 'Số tiền còn thiếu'], ['Tên', 'Ảnh', 'Số điện thoại', 'Quê quán', 'Ngày vào viện']],
   ['bep', ['Mã phiếu', 'Số suất', 'Loại món'], ['Tên bệnh', 'Hoàn cảnh', 'Viện phí']],
   ['xe', ['Tên gọi', 'Điểm đón', 'Loại ghế'], ['Tên bệnh', 'Hoàn cảnh', 'Viện phí']],
   ['benh', ['Phiếu cơm, vé xe của mình', 'Phần viện phí đã lo'], ['Ai đã góp tiền', 'Điểm ưu tiên']],
@@ -277,7 +277,7 @@ V['rieng-tu'] = () =>
   `<div class="rt">
 <section class="rt-lay"><h2>K-Nối lấy gì khi bạn đăng nhập</h2><div><div><h3>Có lấy</h3>${dsNhan('co', ['Tên', 'Email', 'Ảnh đại diện', 'Hoặc số điện thoại'])}</div><div><h3>Không lấy</h3>${dsNhan('khong', ['Mật khẩu', 'Danh bạ', 'Thư và tệp', 'Quyền đăng bài'])}</div></div></section>
 <section class="rt-thay"><h2>Ai thấy thông tin của ai</h2><div class="rt-dau" aria-hidden="true"><span></span><span>Thấy</span><span>Không thấy</span></div>${AI_THAY.map(([k, co, khong]) => `<article class="${k === 'atp' ? 'phong' : k}"><h3><i>${matVai(k)}</i>${LUONG[k].ten}</h3><div><b>Thấy</b>${dsNhan('co', co)}</div><div><b>Không thấy</b>${dsNhan('khong', khong)}</div></article>`).join('')}<p>Nhà hảo tâm lấy xe nhà đi đón thì thấy như bác tài, và <b>không được xếp chở người mình đã góp viện phí</b>.</p></section>
-<section class="rt-o hong"><h2>Người bệnh tự quyết định</h2><p><b>Tắt lúc nào cũng được</b> việc kể hoàn cảnh cho nhà hảo tâm. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p></section>
+<section class="rt-o hong"><h2>Người bệnh tự quyết định</h2><p><b>Tắt lúc nào cũng được</b> việc kể hoàn cảnh cho nhà hảo tâm. Cơm, xe và tiền từ quỹ bệnh viện không vì thế mà mất.</p><p>Gia đình muốn gặp nhà hảo tâm thì tích thêm một ô. <b>Khi đó tên, ảnh và số điện thoại mới hiện</b>, bỏ tích là giấu lại.</p></section>
 <section class="rt-o vang"><h2>Tiền góp</h2><p>Vào thẳng <b>tài khoản bệnh viện hoặc quỹ hợp pháp</b>. K-Nối không giữ tiền và không thu phí của người bệnh hay người góp.</p></section>
 <section class="rt-o troi"><h2>Xóa thông tin</h2><p>${CAU_HINH.firebase ? 'Số điện thoại, tên và email dùng để đăng nhập được giữ ở dịch vụ Firebase của Google. Mọi thứ khác chỉ nằm trong thẻ trình duyệt này.' : 'Bản chạy thử chỉ giữ thông tin trong thẻ trình duyệt này, không gửi về máy chủ của K-Nối. Riêng ảnh giấy tờ, câu hỏi cho trợ lý và lời nói thì đi qua máy chủ tới VNPT, xem các mục bên.'} <b>Đóng thẻ là mất.</b> Khi chạy thật, bạn yêu cầu xóa tài khoản ở phòng Công tác xã hội nơi đã đăng ký.</p></section>
 <section class="rt-o vang"><h2>Giấy tờ để xác minh</h2><p>Ảnh căn cước, chân dung (kèm bằng lái nếu là tài xế) nằm trong thẻ trình duyệt này. Khi nhân viên bấm kiểm, ảnh đi qua máy chủ của K-Nối tới VNPT để đọc và so khuôn mặt. <b>K-Nối không lưu ảnh.</b> VNPT giữ ảnh bao lâu là theo quy định của VNPT. Bảng kê viện phí và giấy hộ nghèo: người nhà đánh dấu đồng ý rồi bấm gửi thì ảnh tới VNPT để máy đọc chữ ngay, nhân viên đối chiếu xong là xóa. Giấy an toàn thực phẩm chỉ gửi VNPT khi bếp chọn. Không muốn gửi ảnh thì đưa giấy cho nhân viên xem trực tiếp.</p></section>

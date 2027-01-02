@@ -80,7 +80,7 @@ Trả lời: Dạ không ạ. K-Nối không thu phí của người bệnh hay 
 Có ai biết tên tôi không?
 Đối tượng: Dành cho người bệnh và người nhà.
 Cách hỏi khác: Thông tin của tôi có bị lộ không? Có bị đăng ảnh lên mạng không? Tôi ngại người ta biết nhà tôi nghèo.
-Trả lời: Dạ, nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, không có tên và không có ảnh ạ. Anh chị không muốn kể hoàn cảnh nữa thì tắt lúc nào cũng được, cơm và xe vẫn như cũ ạ.
+Trả lời: Dạ, nhà hảo tâm chỉ biết độ tuổi, vùng, bệnh và số tiền còn thiếu, không có tên và không có ảnh ạ. Tên, ảnh và số điện thoại chỉ hiện khi anh chị tự tích ô cho gặp mặt ở mục Riêng tư. Anh chị không muốn kể hoàn cảnh nữa thì tắt lúc nào cũng được, cơm và xe vẫn như cũ ạ.
 
 Xe đón ở đâu, lúc nào?
 Đối tượng: Dành cho người bệnh và người nhà.
@@ -135,7 +135,7 @@ Trả lời: Dạ, quý quá ạ. Anh chị chọn Xe nhà, nhận một tuyến
 
 Các bước của Nhà hảo tâm:
 Đối tượng: Dành cho nhà hảo tâm.
-Trả lời: Bước 1, Xem ai đang thiếu: Chỉ có độ tuổi, vùng, bệnh và số tiền. Không có tên hay ảnh. Bước 2, Nhận phần góp: Phần đã nhận được giữ lại, người khác không góp trùng. Tổng từ 5 triệu thì xác minh trước. Bước 3, Chuyển tiền: Vào thẳng tài khoản bệnh viện, ghi mã góp ở nội dung. Bước 4, Chờ bệnh viện xác nhận: Kế toán khớp mã góp với số tiền nhận được. Bước 5, Nhận biên lai: Muốn thì nhắn người bệnh một câu, giấu tên cả hai bên. Góp suất cơm: cũng năm bước này. Có biên lai rồi, bếp nào nhận nấu thì anh chị thấy ngay. Góp xe nhà: đăng ký một tuyến, phòng xem giấy tờ xe rồi xếp khách. Đi các bước như Xe 0đ.
+Trả lời: Bước 1, Xem ai đang thiếu: Chỉ có độ tuổi, vùng, bệnh và số tiền. Gia đình cho gặp thì mới có tên, ảnh, số điện thoại. Bước 2, Nhận phần góp: Phần đã nhận được giữ lại, người khác không góp trùng. Tổng từ 5 triệu thì xác minh trước. Bước 3, Chuyển tiền: Vào thẳng tài khoản bệnh viện, ghi mã góp ở nội dung. Bước 4, Chờ bệnh viện xác nhận: Kế toán khớp mã góp với số tiền nhận được. Bước 5, Nhận biên lai: Muốn thì nhắn người bệnh một câu, giấu tên cả hai bên. Góp suất cơm: cũng năm bước này. Có biên lai rồi, bếp nào nhận nấu thì anh chị thấy ngay. Góp xe nhà: đăng ký một tuyến, phòng xem giấy tờ xe rồi xếp khách. Đi các bước như Xe 0đ.
 
 Góp bao nhiêu thì phải xác minh?
 Đối tượng: Dành cho nhà hảo tâm.
@@ -145,7 +145,7 @@ Trả lời: Dạ, tổng góp từ 5 triệu đồng trở lên thì anh chị 
 Người nhận có biết tôi là ai không?
 Đối tượng: Dành cho nhà hảo tâm.
 Cách hỏi khác: Góp giấu tên được không?
-Trả lời: Dạ không ạ. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, kể cả sau khi góp xong ạ.
+Trả lời: Dạ không ạ. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, trừ khi gia đình tự cho gặp mặt ạ.
 
 Góp ở mục nào trên màn hình?
 Đối tượng: Dành cho nhà hảo tâm.

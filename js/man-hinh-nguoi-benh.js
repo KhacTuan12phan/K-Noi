@@ -239,8 +239,7 @@ V['nguoi-benh'] = () => {
     }
     b = `<h2>${c.ok ? L.length + ' người đang lo cùng hai bà cháu' : 'Có gì bà cứ nhắn chị Thu'}</h2>${c.ok ? '<p class="s">Mỗi bông hoa là một người.</p>' : ''}${canhNguoi(L, c.ok ? '' : 'Duyệt xong thì cô bếp, bác tài và người trò chuyện cũng hiện ở đây.')}`;
   }
-  if (S.ptab === 'rieng')
-    b = `<p><b>Chuyện của An Tâm, kể cho ai là do bà quyết định.</b></p><label class="sw"><span>Cho phòng Công tác xã hội xem hồ sơ để xét hỗ trợ<br><small>Cần có thì phòng mới xét được</small></span><input type="checkbox" checked disabled></label><label class="sw"><span>Kể hoàn cảnh cho nhà hảo tâm, giấu tên<br><small>Không có tên, ảnh hay số điện thoại</small></span><input type="checkbox" id="share" ${c.share ? 'checked' : ''}></label><p class="s" style="margin-top:14px">Bà tắt mục này thì nhà hảo tâm không còn thấy hoàn cảnh của An Tâm nữa. Cơm, xe và tiền từ quỹ bệnh viện vẫn như cũ.</p><p class="s" style="margin-top:10px">Nhắn cho chị Thu thì chị đọc. Lời nói với máy thì chị chỉ đọc khi bà cho; có lời nguy cấp, chị được báo để gọi ngay.</p>`;
+  if (S.ptab === 'rieng') b = riengTu(c);
   return (
     vaiDuo(
       'benh',

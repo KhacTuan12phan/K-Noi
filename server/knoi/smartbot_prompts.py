@@ -173,7 +173,7 @@ SCREENS = {
     "tam": [
         ["Góp ở đâu?", "Mở mục Đang thiếu, chọn Viện phí, Suất cơm hoặc Xe nhà. Góp rồi thì xem ở mục Phần đã góp."],
         ["Góp bao nhiêu thì phải đưa căn cước?", "Tổng góp từ 5 triệu thì gửi ảnh căn cước và chân dung để phòng xác minh, rồi mới hiện nội dung chuyển khoản. Dưới mức đó thì không cần."],
-        ["Người nhận có biết tôi là ai không?", "Không. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, kể cả sau khi góp xong."],
+        ["Người nhận có biết tôi là ai không?", "Không. Người bệnh không thấy tên người góp, và anh chị cũng không thấy tên hay ảnh người bệnh, trừ khi gia đình tự cho gặp mặt."],
     ],
     "bep": [["Nấu được bao nhiêu suất thì báo ở đâu?", "Mở mục Bữa thiếu, chọn bữa và số suất nấu được. Bữa đã nhận nằm ở mục Lịch của bếp. Quét phiếu ở mục Phát cơm."]],
     "duan": [

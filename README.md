@@ -33,7 +33,7 @@ Mọi việc đều đi qua nhân viên công tác xã hội, và chỉ người
 
 **Ba cách góp của nhà hảo tâm**
 
-- **Viện phí:** góp cho một người, hai bên không biết tên nhau. Tiền vào thẳng tài khoản bệnh viện.
+- **Viện phí:** góp cho một người, hai bên không biết tên nhau, trừ khi gia đình tự cho gặp mặt. Tiền vào thẳng tài khoản bệnh viện.
 - **Suất cơm:** góp tiền cho một bữa đang thiếu. Bếp nhận nấu rồi thì bữa đó mới hết thiếu.
 - **Xe nhà:** nhận một tuyến đang thiếu chỗ, phòng xem giấy tờ xe rồi mới xếp khách. Đã góp viện phí cho ai thì không được xếp chở người đó.
 
@@ -216,13 +216,14 @@ Các trọng số là giả định ban đầu, cần hiệu chỉnh bằng dữ
 - Trường nào AI đọc dưới 85% độ chắc thì người phải đối chiếu bản gốc.
 - K-Nối không giữ tiền. Tiền vào thẳng tài khoản bệnh viện hoặc quỹ hợp pháp.
 - Nhà hảo tâm chỉ thấy hoàn cảnh ẩn danh khi người bệnh đồng ý: không tên, không ảnh, không tỉnh, không ngày vào viện.
+- Gia đình tích thêm ô "Cho nhà hảo tâm gặp mặt và liên hệ" ở mục Riêng tư thì tên, ảnh, số điện thoại mới hiện. Mặc định tắt, bỏ tích là giấu lại. Nhà hảo tâm không tự hẹn: phòng chọn giờ và ngồi cùng (`js/gap-mat.js`).
 - Giấy thật hay giả thì hỏi lại nơi cấp, máy không tự kết luận. Bước này đội đang bổ sung, trên trang chưa có.
 - K-Nối không chẩn đoán và không kê thuốc.
 
 ## Kiểm thử
 
 ```bash
-node --test cong-cu/*.test.js   # khung Hỗ trợ, mức nặng lòng, giọng đọc, bản tiếng Anh
+node --test cong-cu/*.test.js   # khung Hỗ trợ, mức nặng lòng, giọng đọc, gặp mặt, bản tiếng Anh
 
 cd server
 pip install -r requirements-dev.txt
@@ -464,6 +465,7 @@ index.html, css/, js/        Giao diện, HTML, CSS và JavaScript thuần
   js/tri-thuc.js             Tri thức, sinh từ ontology.json
   js/loi-tinh-toan.js        Lõi tính toán bản web
   js/man-hinh-*.js           Từng màn hình, bắt đầu từ man-hinh-trang-chu.js
+  js/gap-mat.js              Gia đình cho gặp mặt thì mới hiện tên, ảnh, số điện thoại; nhờ phòng hẹn
   js/ung-dung.js             Vẽ màn hình, xử lý thao tác, giữ phiên trong thẻ trình duyệt
   js/kich-ban-demo.js        Câu chuyện 7 bước của An Tâm
   js/luong.js                Năm vai, năm luồng: định nghĩa từng bước và cách xử lý khi các vai chạm nhau
